@@ -294,6 +294,11 @@ namespace Chipestra.App.ViewModels
             // loops="false" auto-stop is also poll-driven, and called before Status is read so a tick
             // that trips it reports the new Ready state immediately.
             _player?.PollTrackEndBySilence();
+            string? playbackFault = _player?.PollPlaybackFault();
+            if (playbackFault != null)
+            {
+                ErrorMessage = $"Playback stopped: the sound engine reported an error ({playbackFault}). See the log file native.log in the Chipestra\\logs folder of %LOCALAPPDATA%.";
+            }
 
             if (_player == null)
             {

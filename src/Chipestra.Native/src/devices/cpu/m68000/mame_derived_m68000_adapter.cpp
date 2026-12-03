@@ -72,6 +72,10 @@ std::uint8_t MameDerivedM68000Adapter::Read8(std::uint32_t address) const {
 }
 
 std::uint16_t MameDerivedM68000Adapter::Read16(std::uint32_t address) const {
+    if (wordRead_) {
+        std::uint16_t word = 0;
+        if (wordRead_(address, word)) return word;
+    }
     // Big-endian (68000 bus convention): high byte at the lower address.
     const std::uint16_t hi = Read8(address);
     const std::uint16_t lo = Read8(address + 1);
@@ -90,6 +94,13 @@ void MameDerivedM68000Adapter::Write8(std::uint32_t address, std::uint8_t value)
 }
 
 void MameDerivedM68000Adapter::Write16(std::uint32_t address, std::uint16_t value) const {
+    if (wordWrite_ && wordWrite_(address, value)) {
+        if (memoryWriteObserver_) {
+            memoryWriteObserver_(address, static_cast<std::uint8_t>(value >> 8));
+            memoryWriteObserver_(address + 1, static_cast<std::uint8_t>(value & 0xFF));
+        }
+        return;
+    }
     Write8(address, static_cast<std::uint8_t>(value >> 8));
     Write8(address + 1, static_cast<std::uint8_t>(value & 0xFF));
 }
@@ -541,11 +552,13 @@ int MameDerivedM68000Adapter::Group4(std::uint16_t op) {
             const std::uint32_t target = EffectiveAddressForOperand(ea);
             Push32(regs_.pc);
             regs_.pc = target;
+            if (exactJumpTimings_) return 16 + JumpAddressCycles(static_cast<std::uint8_t>(mode), static_cast<std::uint8_t>(reg));
             return 16 + EaExtraCycles(static_cast<std::uint8_t>(mode), static_cast<std::uint8_t>(reg), 4);
         }
         if ((op & 0xFFC0) == 0x4EC0) {  // JMP <ea>
             Operand ea = ResolveEa(static_cast<std::uint8_t>(mode), static_cast<std::uint8_t>(reg), 4);
             regs_.pc = EffectiveAddressForOperand(ea);
+            if (exactJumpTimings_) return 8 + JumpAddressCycles(static_cast<std::uint8_t>(mode), static_cast<std::uint8_t>(reg));
             return 8 + EaExtraCycles(static_cast<std::uint8_t>(mode), static_cast<std::uint8_t>(reg), 4);
         }
         RaiseIllegalInstruction();
@@ -1239,6 +1252,24 @@ std::uint32_t MameDerivedM68000Adapter::EffectiveAddressForOperand(const Operand
     return op.address;
 }
 
+// The address calculation time of the jump instructions' modes: nothing is read from the address.
+int MameDerivedM68000Adapter::JumpAddressCycles(std::uint8_t mode, std::uint8_t reg) const {
+    switch (mode) {
+        case 2: return 0;                       // (An)
+        case 5: return 2;                       // (d16,An)
+        case 6: return 6;                       // (d8,An,Xn)
+        case 7:
+            switch (reg) {
+                case 0: return 2;               // absolute word
+                case 1: return 4;               // absolute long
+                case 2: return 2;               // (d16,PC)
+                case 3: return 6;               // (d8,PC,Xn)
+                default: return 0;
+            }
+        default: return 0;
+    }
+}
+
 int MameDerivedM68000Adapter::EaExtraCycles(std::uint8_t mode, std::uint8_t reg, int size) const {
     const bool isLong = size == 4;
     switch (mode) {
@@ -1309,6 +1340,7 @@ void MameDerivedM68000Adapter::ExecuteOneInstruction() {
             break;
     }
     if (standardTimings_ && illegalInstructionCount_ == illegalBefore && lineExceptionCount_ == lineBefore) cycles = StandardCycles(op, cycles);
+    if (instructionEnd_) instructionEnd_(cycles);
     cyclesConsumedThisCall_ += static_cast<std::uint64_t>(cycles);
 }
 

@@ -431,6 +431,20 @@ void M68000StandardTimingsMatchThePublishedTimes() {
         {"MOVE.L D0,-(A0)", {0x2100}, 0, 12},
         {"EOR.W D1,D0", {0xB340}, 0, 4},
         {"CMPM.L (A1)+,(A0)+", {0xB188}, 0, 20},
+        {"TST.B D0", {0x4A00}, 0, 4},
+        {"BEQ.W taken", {0x7000, 0x6700, 0x0002}, 1, 10},
+        {"BNE.B not taken", {0x7000, 0x66F4}, 1, 8},
+        {"BCLR #7,abs.l", {0x08B9, 0x0007, 0x0000, 0x0800}, 0, 24},
+        {"BSET #7,abs.l", {0x08F9, 0x0007, 0x0000, 0x0800}, 0, 24},
+        {"BTST #7,abs.l", {0x0839, 0x0007, 0x0000, 0x0800}, 0, 20},
+        {"MOVE.B #4,D7", {0x1E3C, 0x0004}, 0, 8},
+        {"MOVE.B abs.l,D3", {0x1639, 0x0000, 0x0800}, 0, 16},
+        {"BTST #0,D3", {0x0803, 0x0000}, 0, 10},
+        {"MOVE.B D7,abs.l", {0x13C7, 0x0000, 0x0800}, 0, 16},
+        {"MOVE.B #$16,abs.l", {0x13FC, 0x0016, 0x0000, 0x0800}, 0, 20},
+        {"MOVEM.L D0/D4,-(A7)", {0x48E7, 0x8800}, 0, 24},
+        {"MOVEM.L (A7)+,D0/D4", {0x4CDF, 0x0011}, 0, 28},
+        {"RTS", {0x4E75}, 0, 16},
     };
     for (const Case& c : cases) {
         FlatMemoryHarness h;
@@ -443,6 +457,29 @@ void M68000StandardTimingsMatchThePublishedTimes() {
         for (int i = 0; i < c.prefix; ++i) h.cpu.Execute(1);
         const std::uint64_t cycles = h.cpu.Execute(1);
         Check(cycles == static_cast<std::uint64_t>(c.cycles), (std::string(c.name) + ": " + std::to_string(c.cycles) + " cycles").c_str());
+    }
+    {
+        // JSR and JMP with the published times when asked for (the default keeps the first version's estimate).
+        struct Jump { const char* name; std::vector<std::uint16_t> program; int cycles; };
+        const Jump jumps[] = {
+            {"JSR d16(PC)", {0x4EBA, 0x0002}, 18},
+            {"JSR abs.l", {0x4EB9, 0x0000, 0x0800}, 20},
+            {"JSR (A0)", {0x4E90}, 16},
+            {"JMP abs.l", {0x4EF9, 0x0000, 0x0800}, 12},
+            {"JMP (A0)", {0x4ED0}, 8},
+            {"JMP d16(PC)", {0x4EFA, 0x0002}, 10},
+        };
+        for (const Jump& j : jumps) {
+            FlatMemoryHarness h;
+            h.cpu.SetStandardTimings(true);
+            h.cpu.SetExactJumpTimings(true);
+            h.SetLong(0, 0x1000);
+            h.SetLong(4, 0x400);
+            std::uint32_t at = 0x400;
+            for (std::uint16_t w : j.program) { h.SetWord(at, w); at += 2; }
+            h.cpu.Reset();
+            Check(h.cpu.Execute(1) == static_cast<std::uint64_t>(j.cycles), (std::string(j.name) + ": " + std::to_string(j.cycles) + " cycles with the exact jump times").c_str());
+        }
     }
     {
         // ADD.L D1,D0 takes 4 cycles in the first version's times, which the default keeps (the machines made with it depend on them).

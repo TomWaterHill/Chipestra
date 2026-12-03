@@ -1,0 +1,119 @@
+<chipestra>
+  <game id="rchase2" title="レイルチェイス2" manufacturer="Sega" machine="SEGA_MODEL2" variant="MODEL2_SCSP" archive="rchase2" level_gain_db="0.3">
+    <resources>
+      <rom name="audiocpu" file="epr-18047.31" size="524288" crc32="4c31d459"/>
+      <rom name="smp0" file="mpr-18029.32" size="2097152" crc32="f6804150"/>
+      <rom name="smp2" file="mpr-18030.34" size="2097152" crc32="1167615d"/>
+    </resources>
+    <!-- The main processor starts a song with "AE 10 <song>"; the effect sequences and notes are the other messages. -->
+    <driver midi="AE 10 $S" midi2="AE 20 $S" midi3="9E $S 7F" requests="1 2 3" warmup_ms="4100"/>
+    <tracks>
+      <track id="0" title="Music Stop" command="0x00" type="control"/>
+      <track id="1" title="OPENING &amp; YOU CAN DANCE" command="0x00"/>
+      <track id="2" title="YOU CAN DANCE" command="0x01"/>
+      <track id="3" title="WILD WINDY TROCCO" command="0x02"/>
+      <track id="4" title="MONKS IN TIBET" command="0x03"/>
+      <track id="5" title="DARK BEAT" command="0x04"/>
+      <track id="6" title="GET UP!" command="0x05"/>
+      <track id="7" title="RUNNIN'" command="0x06"/>
+      <track id="8" title="LOOK OUT BEHIND US!" command="0x07"/>
+      <track id="9" title="HEAR COMES THE BEASTS" command="0x08"/>
+      <track id="10" title="CRYSTAL WAVE" command="0x09"/>
+      <track id="11" title="DEVIL'S FACTORY" command="0x0a"/>
+      <track id="12" title="END OF THE LIFE" command="0x0b"/>
+      <track id="13" title="INTERMEZZO" command="0x0c"/>
+      <track id="14" title="CONTINUE CONTINUE AND CONTINUE" command="0x0d" loops="false"/>
+      <track id="15" title="RAIL CHASE2 ENDING THEME" command="0x0e" loops="false"/>
+      <track id="16" title="RED GRAVE" command="0x0f"/>
+      <track id="17" title="VICTOR" command="0x10" loops="false"/>
+      <track id="18" title="LOOP" command="0x11"/>
+      <track id="19" title="DRUM" command="0x12"/>
+      <track id="20" title="GAME OVER" command="0x13" loops="false"/>
+      <track id="21" title="FIN" command="0x14" loops="false"/>
+      <track id="22" title="ADVERTISE" command="0x15" loops="false"/>
+      <track id="23" title="STAFF ROLL" command="0x16" loops="false"/>
+      <track id="24" title="[Voice] F_16" command="0x54" request="2" loops="false"/>
+      <track id="25" title="[Voice] F_17" command="0x55" request="2" loops="false"/>
+      <track id="26" title="[Voice] F_18" command="0x56" request="2" loops="false"/>
+      <track id="27" title="[Voice] F_19" command="0x57" request="2" loops="false"/>
+      <track id="28" title="[Voice] F_20" command="0x58" request="2" loops="false"/>
+      <track id="29" title="[Voice] F_21" command="0x59" request="2" loops="false"/>
+      <track id="30" title="[Voice] F_22" command="0x5a" request="2" loops="false"/>
+      <track id="31" title="[Voice] F_23" command="0x5b" request="2" loops="false"/>
+      <track id="32" title="[Voice] F_24" command="0x5c" request="2" loops="false"/>
+      <track id="33" title="[Voice] F_25" command="0x5d" request="2" loops="false"/>
+      <track id="34" title="[Voice] M_26" command="0x5e" request="2" loops="false"/>
+      <track id="35" title="[Voice] M_27" command="0x5f" request="2" loops="false"/>
+      <track id="36" title="[Voice] M_28" command="0x60" request="2" loops="false"/>
+      <track id="37" title="[Voice] M_29" command="0x61" request="2" loops="false"/>
+      <track id="38" title="[Voice] M_30" command="0x62" request="2" loops="false"/>
+      <track id="39" title="[Voice] M_31" command="0x63" request="2" loops="false"/>
+      <track id="40" title="[Voice] M_32" command="0x64" request="2" loops="false"/>
+      <track id="41" title="[Voice] M_33" command="0x65" request="2"/>
+      <track id="42" title="[Voice] M_34" command="0x66" request="2" loops="false"/>
+      <track id="43" title="[Voice] M_35" command="0x67" request="2" loops="false"/>
+      <track id="44" title="[Voice] M_36" command="0x68" request="2" loops="false"/>
+      <track id="45" title="[Voice] M_37" command="0x69" request="2" loops="false"/>
+      <track id="46" title="[Voice] M_38" command="0x6a" request="2" loops="false"/>
+      <track id="47" title="[Voice] M_39" command="0x6b" request="2" loops="false"/>
+      <track id="48" title="[Voice] M_40" command="0x6c" request="2"/>
+      <track id="49" title="[Voice] M_41" command="0x6d" request="2" loops="false"/>
+      <track id="50" title="[Voice] E_44" command="0x6e" request="2" loops="false"/>
+      <track id="51" title="[Voice] E_45" command="0x6f" request="2" loops="false"/>
+      <track id="52" title="[Voice] E_46" command="0x70" request="2" loops="false"/>
+      <track id="53" title="[SFX] SE_66" command="0x71" request="2" loops="false"/>
+      <track id="54" title="[SFX] SE_67" command="0x72" request="2"/>
+      <track id="55" title="[SFX] SE_68" command="0x73" request="2" loops="false"/>
+      <track id="56" title="[Voice] E_47" command="0x74" request="2" loops="false"/>
+      <track id="57" title="[Voice] E_48" command="0x75" request="2" loops="false"/>
+      <track id="58" title="[Voice] E_49" command="0x76" request="2" loops="false"/>
+      <track id="59" title="[Voice] E_50" command="0x77" request="2" loops="false"/>
+      <track id="60" title="[Voice] E_51" command="0x78" request="2" loops="false"/>
+      <track id="61" title="[SFX] SE_69" command="0x79" request="2" loops="false"/>
+      <track id="62" title="[SFX] SE_70" command="0x7a" request="2" loops="false"/>
+      <track id="63" title="[SFX] SE_71" command="0x7b" request="2" loops="false"/>
+      <track id="64" title="[SFX] SE_72" command="0x7c" request="2" loops="false"/>
+      <track id="65" title="[SFX] 9E-54" command="0x54" request="3" loops="false"/>
+      <track id="66" title="[SFX] 9E-55" command="0x55" request="3" loops="false"/>
+      <track id="67" title="[SFX] 9E-56" command="0x56" request="3" loops="false"/>
+      <track id="68" title="[SFX] 9E-57" command="0x57" request="3" loops="false"/>
+      <track id="69" title="[SFX] 9E-58" command="0x58" request="3" loops="false"/>
+      <track id="70" title="[SFX] 9E-59" command="0x59" request="3" loops="false"/>
+      <track id="71" title="[SFX] 9E-5A" command="0x5a" request="3" loops="false"/>
+      <track id="72" title="[SFX] 9E-5B" command="0x5b" request="3" loops="false"/>
+      <track id="73" title="[SFX] 9E-5C" command="0x5c" request="3" loops="false"/>
+      <track id="74" title="[SFX] 9E-5D" command="0x5d" request="3" loops="false"/>
+      <track id="75" title="[SFX] 9E-5E" command="0x5e" request="3" loops="false"/>
+      <track id="76" title="[SFX] 9E-5F" command="0x5f" request="3" loops="false"/>
+      <track id="77" title="[SFX] 9E-60" command="0x60" request="3" loops="false"/>
+      <track id="78" title="[SFX] 9E-61" command="0x61" request="3" loops="false"/>
+      <track id="79" title="[SFX] 9E-62" command="0x62" request="3" loops="false"/>
+      <track id="80" title="[SFX] 9E-63" command="0x63" request="3" loops="false"/>
+      <track id="81" title="[SFX] 9E-64" command="0x64" request="3" loops="false"/>
+      <track id="82" title="[SFX] 9E-65" command="0x65" request="3"/>
+      <track id="83" title="[SFX] 9E-66" command="0x66" request="3" loops="false"/>
+      <track id="84" title="[SFX] 9E-67" command="0x67" request="3" loops="false"/>
+      <track id="85" title="[SFX] 9E-68" command="0x68" request="3" loops="false"/>
+      <track id="86" title="[SFX] 9E-69" command="0x69" request="3" loops="false"/>
+      <track id="87" title="[SFX] 9E-6A" command="0x6a" request="3" loops="false"/>
+      <track id="88" title="[SFX] 9E-6B" command="0x6b" request="3" loops="false"/>
+      <track id="89" title="[SFX] 9E-6C" command="0x6c" request="3"/>
+      <track id="90" title="[SFX] 9E-6D" command="0x6d" request="3" loops="false"/>
+      <track id="91" title="[SFX] 9E-6E" command="0x6e" request="3" loops="false"/>
+      <track id="92" title="[SFX] 9E-6F" command="0x6f" request="3" loops="false"/>
+      <track id="93" title="[SFX] 9E-70" command="0x70" request="3" loops="false"/>
+      <track id="94" title="[SFX] 9E-71" command="0x71" request="3" loops="false"/>
+      <track id="95" title="[SFX] 9E-72" command="0x72" request="3"/>
+      <track id="96" title="[SFX] 9E-73" command="0x73" request="3" loops="false"/>
+      <track id="97" title="[SFX] 9E-74" command="0x74" request="3" loops="false"/>
+      <track id="98" title="[SFX] 9E-75" command="0x75" request="3" loops="false"/>
+      <track id="99" title="[SFX] 9E-76" command="0x76" request="3" loops="false"/>
+      <track id="100" title="[SFX] 9E-77" command="0x77" request="3" loops="false"/>
+      <track id="101" title="[SFX] 9E-78" command="0x78" request="3" loops="false"/>
+      <track id="102" title="[SFX] 9E-79" command="0x79" request="3" loops="false"/>
+      <track id="103" title="[SFX] 9E-7A" command="0x7a" request="3" loops="false"/>
+      <track id="104" title="[SFX] 9E-7B" command="0x7b" request="3" loops="false"/>
+      <track id="105" title="[SFX] 9E-7C" command="0x7c" request="3" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

@@ -95,9 +95,17 @@ All of the following come from MAME (https://github.com/mamedev/mame), tag mame0
 - Copyright holders (as listed in the original files): Hiromitsu Shioya, Olivier Galibert
 - Original implementation (path in mame0289): src/devices/sound/segapcm.cpp, segapcm.h
 
+#### SegaPCM (8-voice discrete version, used by the Space Harrier board)
+- Copyright holders (as listed in the original files): Hiromitsu Shioya, Olivier Galibert
+- Original implementation (path in mame0289): src/devices/sound/segapcm.cpp, segapcm.h (segapcm_discrete_device)
+
 #### YMW258-F (MultiPCM, Sega 315-5560)
 - Copyright holders (as listed in the original files): Miguel Angel Horna
 - Original implementation (path in mame0289): src/devices/sound/multipcm.cpp, multipcm.h, gew.cpp, gew.h
+
+#### YMF292-F (SCSP)
+- Copyright holders (as listed in the original files): ElSemi, R. Belmont
+- Original implementation (path in mame0289): src/devices/sound/scsp.cpp, scsp.h, scspdsp.cpp, scspdsp.h
 
 #### MSM5205
 - Copyright holders (as listed in the original files): Aaron Giles
@@ -152,6 +160,11 @@ The sources of the following MAME drivers were read, and the ROM layout, memory 
 - Copyright holders (as listed in the original files): Aaron Giles
 - Board referenced: X-Board
 
+#### src/mame/sega/segahang.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Aaron Giles
+- Board referenced: Space Harrier (the driver also covers Hang-On and Enduro Racer)
+
 #### src/mame/sega/segaorun.cpp
 - License: BSD-3-Clause
 - Copyright holders (as listed in the original files): Aaron Giles
@@ -202,6 +215,11 @@ The sources of the following MAME drivers were read, and the ROM layout, memory 
 - Copyright holders (as listed in the original files): Olivier Galibert
 - Board referenced: Model 1
 
+#### src/mame/sega/model2.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): R. Belmont, Olivier Galibert, ElSemi, Angelo Salese, Matthew Daniels
+- Board referenced: Model 2 (the sound boards: the Model 1 sound board of Daytona USA, and the 68000 and SCSP board of the later games)
+
 #### src/mame/shared/segam1audio.cpp
 - License: BSD-3-Clause
 - Copyright holders (as listed in the original files): R. Belmont
@@ -214,6 +232,7 @@ Parts copied directly (notes):
 - The Gradius speech_w handling is ported as-is from the handling in nemesis.cpp.
 - The explanatory comments about ld1_w/ld2_w of the K005289 reuse the wording of the comments in k005289.cpp.
 - The memory map, the clocks and the routing gain values (YMW258-F 0.5, YM3438 0.30) of the Model 1 sound board are ported as-is from segam1audio.cpp.
+- The memory map, the clocks and the SCSP output routing of the Model 2 sound board are ported as-is from model2.cpp.
 
 ### ymfm, libsoxr, pffft, miniz, pugixml
 

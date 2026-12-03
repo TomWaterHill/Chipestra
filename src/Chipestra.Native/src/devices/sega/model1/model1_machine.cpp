@@ -61,12 +61,22 @@ bool ParseModel1DriverConfig(std::string_view driverXml, Model1DriverConfig& out
         if (!attribute) continue;
         for (std::string_view token : SplitSpaces(attribute.value())) {
             std::uint8_t byte = 0;
-            if (token != "$S" && !ParseHexByte(token, byte))
-                return Fail(error, "<driver " + name + ">: expected hexadecimal bytes and $S separated by spaces");
+            if (token != "$S" && token != "$V" && token != "$K" && !ParseHexByte(token, byte))
+                return Fail(error, "<driver " + name + ">: expected hexadecimal bytes, $S, $V and $K separated by spaces");
             out.messages[n].emplace_back(token);
         }
     }
     if (out.messages[0].empty()) return Fail(error, "<driver midi> is required (the bytes that start a track)");
+    for (const pugi::xml_node set : node.children("set")) {
+        Model1DriverConfig::NoteSet noteSet;
+        if (const pugi::xml_attribute attribute = set.attribute("velocity")) {
+            if (!ParseHexByte(attribute.value(), noteSet.velocity)) return Fail(error, "<driver><set velocity>: expected one hexadecimal byte");
+        }
+        if (const pugi::xml_attribute attribute = set.attribute("status")) {
+            if (!ParseHexByte(attribute.value(), noteSet.status)) return Fail(error, "<driver><set status>: expected one hexadecimal byte");
+        }
+        out.sets.push_back(noteSet);
+    }
     if (const pugi::xml_attribute warmup = node.attribute("warmup_ms")) {
         const std::string_view text = warmup.value();
         std::uint32_t value = 0;
@@ -144,6 +154,7 @@ std::uint8_t Model1Machine::SampleByte(std::uint32_t chip, std::uint32_t address
 void Model1Machine::Initialize() {
     cpu_ = std::make_unique<MameDerivedM68000Adapter>();
     cpu_->SetStandardTimings(true);
+    cpu_->SetExactJumpTimings(exactJumpTimings_);
     cpu_->SetMemoryCallbacks([this](std::uint32_t address) { return Read(address); },
                              [this](std::uint32_t address, std::uint8_t value) { Write(address, value); });
     for (std::uint32_t chip = 0; chip < 2; ++chip) {
@@ -218,6 +229,9 @@ void Model1Machine::Reset() {
     BlockYmDc();  // the blocker has settled on the chip's constant output when the first message arrives
     for (auto& chip : pcm_scratch_) for (auto& buffer : chip) buffer.clear();
     for (auto& buffer : ym_scratch_) buffer.clear();
+    // The warmup is not part of the music: the first Render() continues from the end of it (the song is heard as soon as the driver makes it).
+    // It starts on a block boundary (256 frames, the size the player renders in), so that every later block ends where it would have after the silent lead.
+    if (alignTimeAfterWarmup_) cumulative_ticks_ = clock_converter_.CyclesToTicks(cycles_).ticks / 256 * 256;
 }
 
 void Model1Machine::Shutdown() {}
@@ -410,6 +424,10 @@ void Model1Machine::BuildMessage(const MusicCommand& command, std::vector<std::u
     for (const std::string& token : tokens) {
         if (token == "$S") {
             out.push_back(command.Value);
+        } else if (token == "$V" || token == "$K") {
+            const unsigned set = command.Auxiliary & 0x0Fu;
+            const Model1DriverConfig::NoteSet noteSet = set >= 1 && set <= driver_.sets.size() ? driver_.sets[set - 1] : Model1DriverConfig::NoteSet{};
+            out.push_back(token == "$V" ? noteSet.velocity : noteSet.status);
         } else {
             std::uint8_t byte = 0;
             ParseHexByte(token, byte);

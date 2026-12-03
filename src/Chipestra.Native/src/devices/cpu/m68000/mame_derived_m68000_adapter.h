@@ -71,6 +71,20 @@ public:
     // for every instruction form tried (601: all the addressing modes of the arithmetic, logic, move, shift, bit,
     // multiply and divide instructions, the branches and the stack instructions).
     void SetStandardTimings(bool enabled) { standardTimings_ = enabled; }
+    // true: JSR and JMP take the published times (JSR 16 and JMP 8 plus the address calculation of the mode: 0 for (An), 2 for a
+    // 16-bit displacement or an absolute word, 4 for an absolute long, 6 for an index). false (the default): the estimate that the
+    // machines made first keep.
+    void SetExactJumpTimings(bool enabled) { exactJumpTimings_ = enabled; }
+    // Word accesses that a device must see as one access (a register that acts on a write or a read of the whole word): a hook is
+    // asked first for every 16-bit read or write and returns true when it has handled it. Byte accesses and the long words' other
+    // halves go through the byte callbacks. (The long words are two word accesses.)
+    using WordReadHook = std::function<bool(std::uint32_t address, std::uint16_t& value)>;
+    using WordWriteHook = std::function<bool(std::uint32_t address, std::uint16_t value)>;
+    void SetWordHooks(WordReadHook read, WordWriteHook write) { wordRead_ = std::move(read); wordWrite_ = std::move(write); }
+    // Called at the end of every instruction with the cycles it took (the Machine uses it to place a bus write that the instruction
+    // made at the end of its time, where a write instruction does its bus cycle).
+    using InstructionEndHook = std::function<void(int cycles)>;
+    void SetInstructionEndHook(InstructionEndHook hook) { instructionEnd_ = std::move(hook); }
     SavedState SaveState() const;
     void RestoreState(const SavedState& state);
 
@@ -115,6 +129,10 @@ private:
     std::uint64_t illegalInstructionCount_ = 0;
     std::uint64_t lineExceptionCount_ = 0;
     bool standardTimings_ = false;
+    bool exactJumpTimings_ = false;
+    WordReadHook wordRead_;
+    WordWriteHook wordWrite_;
+    InstructionEndHook instructionEnd_;
 
     MemoryReadFn memoryRead_;
     MemoryWriteFn memoryWrite_;
@@ -166,6 +184,7 @@ private:
     // Approximate extra bus cycles an addressing mode costs beyond an instruction's base
     // cost (standard published 68000 timings, not MAME's bus-contention-precise model).
     int EaExtraCycles(std::uint8_t mode, std::uint8_t reg, int size) const;
+    int JumpAddressCycles(std::uint8_t mode, std::uint8_t reg) const;
     // The published time of the instruction classes whose time follows from the opcode (see the definition).
     int StandardCycles(std::uint16_t op, int handlerCycles) const;
 

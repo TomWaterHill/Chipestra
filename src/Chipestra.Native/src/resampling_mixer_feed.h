@@ -59,6 +59,15 @@ public:
     void SetAnalogFilterMode(std::uint32_t mode);
     static constexpr std::size_t kAnalogFilterFadeFrames = 3840;  // 20 ms at the canonical rate
 
+    // Total canonical samples that the converters had to fill with silence
+    // because they had not delivered enough output (including converters
+    // dropped by Reset()). Any shortfall delays that channel against the others
+    // for good, so playback is expected to keep this at 0.
+    std::uint64_t ZeroFilledSamples() const;
+
+    // Extra leading silence on top of the measured lead (canonical samples).
+    static constexpr std::size_t kLeadMarginSamples = 512;
+
 private:
     void ApplyAnalogFilter(const LogicalChannel& channel, float* data, std::size_t count);
     void AdvanceAnalogFilterFade(std::size_t count);
@@ -70,6 +79,7 @@ private:
     // alone (not per channel) lets channels with the same rate share the result.
     std::size_t GroupDelaySamplesFor(std::uint32_t nativeRate);
 
+    std::uint64_t retired_zero_filled_samples_ = 0;  // shortfalls of converters already dropped
     ConverterFactory factory_;
     LogicalChannelSink canonical_;
     std::unordered_map<ChannelId, std::unique_ptr<SampleRateConverter>> converters_;

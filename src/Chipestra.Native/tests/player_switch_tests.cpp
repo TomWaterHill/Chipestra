@@ -1,0 +1,276 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Tom Water Hill
+// The application keeps one LogicalChannelSink for a loaded game and, for each track, calls
+// chipestra_stop_playback, chipestra_send_command and chipestra_start_playback. This test runs that order (and a
+// machine reset) for one game of every Machine variant. It needs CHIPESTRA_ROM_ROOT and skips the games whose
+// ROMs are not there.
+
+#include "../tests/definition_xml_locator.h"
+#include "player_switch_tests.h"
+
+#include "mixer.h"
+#include "test_support.h"
+#include "chipestra_abi.h"
+#include "xml_definition_parser.h"
+
+#include <algorithm>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <map>
+#include <optional>
+#include <sstream>
+#include <string>
+#include <thread>
+#include <vector>
+
+namespace {
+
+const char* RomRoot() {
+#if defined(_MSC_VER)
+    static std::string value;
+    char* buffer = nullptr;
+    std::size_t size = 0;
+    if (_dupenv_s(&buffer, &size, "CHIPESTRA_ROM_ROOT") != 0 || buffer == nullptr) return nullptr;
+    value = buffer;
+    std::free(buffer);
+    return value.c_str();
+#else
+    return std::getenv("CHIPESTRA_ROM_ROOT");
+#endif
+}
+
+std::optional<std::string> ReadText(const std::filesystem::path& path) {
+    std::ifstream in(path, std::ios::binary);
+    if (!in) return std::nullopt;
+    std::ostringstream text;
+    text << in.rdbuf();
+    return text.str();
+}
+
+std::uint64_t SubmittedFrames(ChipestraHandle handle) {
+    ChipestraAudioOutputDiagnostics diagnostics{};
+    return chipestra_get_audio_output_diagnostics(handle, &diagnostics) == CHIPESTRA_OK ? diagnostics.submitted_frame_count : 0;
+}
+
+bool FramesKeepGrowing(ChipestraHandle handle, std::uint64_t blocks, int timeoutMs) {
+    const std::uint64_t target = SubmittedFrames(handle) + Mixer::kBlockSizeFrames * blocks;
+    for (int waited = 0; waited <= timeoutMs; waited += 5) {
+        if (SubmittedFrames(handle) >= target) return true;
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+    }
+    return false;
+}
+
+struct Pick {
+    std::filesystem::path Xml;
+    int RegionIndex = 0;  // which of the consoles of a game that lists several (region="usa|europe")
+    std::vector<std::pair<std::uint8_t, std::uint8_t>> Commands;  // kind, value
+};
+
+// A track a player would select by itself: not a control, effect or WSG entry, and a command that fits a byte.
+std::vector<std::pair<std::uint8_t, std::uint8_t>> SelectableCommands(const GameDefinition& definition) {
+    std::vector<std::pair<std::uint8_t, std::uint8_t>> commands;
+    for (const TrackDefinition& track : definition.Tracks) {
+        if (track.IsControlCommand || track.IsWsg || track.IsEffect) continue;
+        const unsigned long value = std::strtoul(track.Command.c_str(), nullptr, 0);
+        if (value > 0xFF) continue;
+        commands.emplace_back(static_cast<std::uint8_t>(2), static_cast<std::uint8_t>(value));
+        if (commands.size() == 2) break;
+    }
+    return commands;
+}
+
+bool SelectTrack(ChipestraHandle handle, bool playing, std::pair<std::uint8_t, std::uint8_t> command) {
+    if (playing) chipestra_stop_playback(handle);
+    chipestra_send_command(handle, command.first, command.second, 0);
+    const bool started = chipestra_start_playback(handle) == CHIPESTRA_OK;
+    return started && FramesKeepGrowing(handle, 150, 8000);
+}
+
+std::vector<std::string> SplitBar(const std::string& value) {
+    std::vector<std::string> parts;
+    std::size_t start = 0;
+    for (;;) {
+        const std::size_t bar = value.find('|', start);
+        parts.push_back(value.substr(start, bar == std::string::npos ? std::string::npos : bar - start));
+        if (bar == std::string::npos) break;
+        start = bar + 1;
+    }
+    return parts;
+}
+
+// The value of attribute `name` inside `text` (empty when absent); `begin`/`end` get the value's span.
+std::string AttributeValue(const std::string& text, const std::string& name, std::size_t& begin, std::size_t& end) {
+    const std::string key = " " + name + "=\"";
+    const std::size_t at = text.find(key);
+    if (at == std::string::npos) return {};
+    begin = at + key.size();
+    end = text.find('"', begin);
+    return end == std::string::npos ? std::string() : text.substr(begin, end - begin);
+}
+
+// The number of consoles a game lists in <driver region="...|...">.
+int RegionCount(const std::string& driverText) {
+    std::size_t begin = 0, end = 0;
+    const std::string value = AttributeValue(driverText, "region", begin, end);
+    return value.empty() ? 1 : static_cast<int>(SplitBar(value).size());
+}
+
+// The text of the game's <driver> element ("" when it has none). A game that lists several consoles gets the
+// values of the console `regionIndex` alone, as the application does when it makes one game of each (-1: as written).
+std::string DriverElementText(const std::string& xml, int regionIndex) {
+    const std::size_t begin = xml.find("<driver");
+    if (begin == std::string::npos) return {};
+    const std::size_t tagEnd = xml.find('>', begin);
+    if (tagEnd == std::string::npos) return {};
+    std::string text;
+    if (xml[tagEnd - 1] == '/') {
+        text = xml.substr(begin, tagEnd + 1 - begin);
+    } else {
+        const std::size_t close = xml.find("</driver>", tagEnd);
+        if (close == std::string::npos) return {};
+        text = xml.substr(begin, close + 9 - begin);
+    }
+    const int regions = RegionCount(text);
+    if (regions > 1 && regionIndex >= 0) {
+        for (const char* name : {"region", "warmup_frames", "release_cycle"}) {
+            std::size_t b = 0, e = 0;
+            const std::string value = AttributeValue(text, name, b, e);
+            if (value.empty()) continue;
+            const std::vector<std::string> parts = SplitBar(value);
+            const std::string chosen = parts.size() == 1 ? parts[0] : parts[static_cast<std::size_t>(regionIndex) % parts.size()];
+            text.replace(b, e - b, chosen);
+        }
+    }
+    return text;
+}
+
+// Returns 1 when the game was exercised and passed, 0 when it was skipped, -1 when it failed.
+int RunOne(const Pick& pick, const char* romRoot) {
+    const auto text = ReadText(pick.Xml);
+    if (!text) return 0;
+    ChipestraGameDefinitionHandle gameHandle = nullptr;
+    char detail[256] = {0};
+    if (chipestra_parse_game_definition(text->c_str(), static_cast<std::uint32_t>(text->size()), &gameHandle, detail, sizeof(detail)) != CHIPESTRA_OK) return 0;
+    ChipestraGameInfo gameInfo{};
+    chipestra_game_definition_get_info(gameHandle, &gameInfo);
+    std::vector<ChipestraRequiredResourceInfo> resources(gameInfo.resource_count);
+    for (std::uint32_t i = 0; i < gameInfo.resource_count; ++i) {
+        chipestra_game_definition_get_resource(gameHandle, i, &resources[i]);
+        std::snprintf(resources[i].archive, sizeof(resources[i].archive), "%s", gameInfo.archive);
+    }
+    ChipestraResourceResolutionHandle resolutionHandle = nullptr;
+    chipestra_resolve_resources(romRoot, resources.empty() ? nullptr : resources.data(), static_cast<std::uint32_t>(resources.size()), &resolutionHandle);
+    ChipestraResolutionSummary summary{};
+    if (resolutionHandle == nullptr || chipestra_resource_resolution_get_summary(resolutionHandle, &summary) != CHIPESTRA_OK || summary.ok == 0) {
+        if (resolutionHandle != nullptr) chipestra_free_resource_resolution(resolutionHandle);
+        chipestra_free_game_definition(gameHandle);
+        std::printf("  (skipped %s: ROMs not resolved)\n", pick.Xml.filename().string().c_str()); return 0;
+    }
+    std::vector<ChipestraResolvedResource> resolved(summary.resolved_count);
+    for (std::uint32_t i = 0; i < summary.resolved_count; ++i) chipestra_resource_resolution_get_resolved(resolutionHandle, i, &resolved[i]);
+    // a game with a <driver> element hands its text to the machine as one more resource (as the application does)
+    const std::string driverXml = DriverElementText(*text, pick.RegionIndex);
+    if (!driverXml.empty()) {
+        ChipestraResolvedResource driver{};
+        std::snprintf(driver.logical_name, sizeof(driver.logical_name), "%s", "driver_xml");
+        driver.data = reinterpret_cast<const std::uint8_t*>(driverXml.data());
+        driver.size = driverXml.size();
+        resolved.push_back(driver);
+    }
+    ChipestraHandle handle = nullptr;
+    chipestra_create_instance(&handle);
+    const bool loaded = chipestra_load_machine(handle, gameInfo.machine_id, gameInfo.variant_id, resolved.data(), static_cast<std::uint32_t>(resolved.size())) == CHIPESTRA_OK;
+    chipestra_free_resource_resolution(resolutionHandle);
+    chipestra_free_game_definition(gameHandle);
+    if (!loaded) {
+        chipestra_destroy_instance(handle);
+        std::printf("  (skipped %s: load failed)\n", pick.Xml.filename().string().c_str()); return 0;
+    }
+    chipestra_select_null_output(handle);
+    chipestra_start_audio_output(handle);
+
+    const auto& c = pick.Commands;
+    const auto second = c.size() > 1 ? c[1] : c[0];
+    bool ok = true;
+    auto step = [&](const char* what, bool result) {
+        if (!result) std::printf("    step failed: %s\n", what);
+        ok = result && ok;
+    };
+    step("first track", SelectTrack(handle, false, c[0]));
+    step("switch while playing", SelectTrack(handle, true, second));
+    step("the same track again", SelectTrack(handle, true, second));
+    chipestra_stop_playback(handle);
+    step("Stop, then select", SelectTrack(handle, false, c[0]));
+    chipestra_stop_playback(handle);
+    // chipestra_reset_machine needs the loaded-machine state, so the output is stopped around it
+    chipestra_stop_audio_output(handle);
+    const bool reset = chipestra_reset_machine(handle) == CHIPESTRA_OK;
+    chipestra_select_null_output(handle);
+    chipestra_start_audio_output(handle);
+    step("machine reset", reset);
+    step("reset, then select", SelectTrack(handle, false, c[0]));
+    chipestra_stop_playback(handle);
+    chipestra_stop_audio_output(handle);
+    chipestra_unload_machine(handle);
+    chipestra_destroy_instance(handle);
+    std::printf("  %s (%s/%s): %s\n", pick.Xml.filename().string().c_str(), gameInfo.machine_id, gameInfo.variant_id, ok ? "ok" : "FAILED");
+    return ok ? 1 : -1;
+}
+
+}  // namespace
+
+void EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset() {
+    std::printf("EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset\n");
+    const char* romRoot = RomRoot();
+    if (romRoot == nullptr || romRoot[0] == '\0') {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT is not set\n");
+        return;
+    }
+    const auto anchor = FindDefinitionXml("sf.xml");
+    if (!anchor) {
+        std::printf("  SKIP: the xml folder was not found\n");
+        return;
+    }
+    std::filesystem::path xmlRoot = anchor->parent_path();
+    while (xmlRoot.has_parent_path() && xmlRoot.filename() != "xml" && xmlRoot.parent_path() != xmlRoot) xmlRoot = xmlRoot.parent_path();
+
+    std::vector<std::filesystem::path> files;
+    std::error_code ec;
+    for (std::filesystem::recursive_directory_iterator it(xmlRoot, ec); !ec && it != std::filesystem::recursive_directory_iterator(); it.increment(ec)) {
+        if (it->is_regular_file(ec) && it->path().extension() == ".xml") files.push_back(it->path());
+    }
+    std::sort(files.begin(), files.end());
+
+    // the first game (in path order) of every machine/variant that has ROMs and selectable tracks
+    std::map<std::string, bool> done;
+    int exercised = 0;
+    bool allOk = true;
+    for (const std::filesystem::path& file : files) {
+        const auto text = ReadText(file);
+        if (!text) continue;
+        const XmlParseResult parsed = ParseGameDefinition(*text);
+        if (parsed.Status != XmlParseStatus::Ok) continue;
+        const std::string key = parsed.Definition.Machine + "/" + parsed.Definition.Variant;
+        if (done.count(key) != 0) continue;
+        Pick pick;
+        pick.Xml = file;
+        pick.Commands = SelectableCommands(parsed.Definition);
+        if (pick.Commands.empty()) continue;
+        const int regions = RegionCount(DriverElementText(*text, -1));
+        for (int region = 0; region < regions; ++region) {
+            pick.RegionIndex = region;
+            const int result = RunOne(pick, romRoot);
+            if (result == 0) break;  // no ROMs here: the next game of the same machine may have them
+            done[key] = true;
+            ++exercised;
+            if (result < 0) allOk = false;
+        }
+    }
+    std::printf("  %d machine variants exercised\n", exercised);
+    Check(allOk, "every machine keeps submitting audio after switches, a re-selection, a Stop and a machine reset");
+}

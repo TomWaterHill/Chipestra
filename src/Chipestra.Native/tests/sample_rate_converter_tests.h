@@ -27,3 +27,4 @@ void SoxrSrcSteadyStateAcrossManySmallBlocksNeedsNoRepeatedPadding();
 void ResamplingMixerFeedPassthroughAndResample();
 void XBoardMachineYm2151ReachesMixerThroughResampler();
 void ResamplingMixerFeedCompensatesGroupDelayAcrossDifferentNativeRates();
+void ResamplingMixerFeedNeverRunsShortOfOutputAtTheBoardRates();

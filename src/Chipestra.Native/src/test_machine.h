@@ -29,6 +29,10 @@ public:
     // (or since Initialize, if Reset hasn't been called yet).
     std::uint64_t RenderCallCount() const;
 
+    // Test-only: every Render() after the first `blocks` calls of a TestMachine throws std::runtime_error
+    // (process-wide, applies to every TestMachine). A negative value (the default) switches it off.
+    static void SetRenderFailureAfterBlocksForTest(std::int64_t blocks);
+
 private:
     std::uint64_t render_call_count_ = 0;
     std::vector<LogicalChannel> channels_{LogicalChannel{kChannelId, "TEST_MACHINE", "Channel 0"}};

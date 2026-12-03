@@ -21,6 +21,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <numeric>
 #include <vector>
 
@@ -679,4 +680,60 @@ void ResamplingMixerFeedCompensatesGroupDelayAcrossDifferentNativeRates() {
           "group delay compensation: YM2203 (downsample) and MSM5205 (upsample) onsets land within ~11ms of each "
           "other in the canonical stream (residual filter-shape difference), not the ~63-79ms apart they would "
           "without ResamplingMixerFeed's leading-silence compensation");
+}
+
+void ResamplingMixerFeedNeverRunsShortOfOutputAtTheBoardRates() {
+    // A converter that has not delivered enough output pads the block with silence, which delays that channel against the
+    // others for good. The feed's leading silence has to cover soxr's group delay and the bursts of its output, for any
+    // phase of the machine's own sample counts. Each group is the native rates of one board; every channel is fed the
+    // exact cumulative count plus a bounded wobble (a machine's sample counts per block are never perfectly regular),
+    // with several start phases, for twelve seconds.
+    struct Board {
+        const char* name;
+        std::vector<std::uint32_t> rates;
+    };
+    const std::vector<Board> boards = {
+        {"Model 1", {44643, 55556}},
+        {"Model 2", {44100}},
+        {"X-Board", {62500, 31250}},
+        {"Mega Drive", {53267, 223722}},
+        {"Street Fighter", {55930, 384000}},
+        {"Darius", {333333, 8000}},
+        {"NES", {1789773}},
+    };
+    const std::size_t kBlocks = 12 * 192000 / Mixer::kBlockSizeFrames;
+    for (const Board& board : boards) {
+        std::size_t worstShortfall = 0;
+        for (int phase = 0; phase < 4; ++phase) {
+            std::vector<LogicalChannel> channels(board.rates.size());
+            for (std::size_t i = 0; i < channels.size(); ++i) {
+                channels[i].Id = static_cast<ChannelId>(i);
+                channels[i].NativeSampleRate = board.rates[i];
+            }
+            ResamplingMixerFeed feed;
+            LogicalChannelSink native;
+            for (const LogicalChannel& c : channels) native.RegisterChannel(c.Id);
+            std::vector<std::uint64_t> fed(channels.size(), 0);
+            for (std::size_t block = 0; block < kBlocks; ++block) {
+                native.ClearAll();
+                for (std::size_t i = 0; i < channels.size(); ++i) {
+                    const double exact = static_cast<double>(block + 1) * Mixer::kBlockSizeFrames *
+                                         static_cast<double>(board.rates[i]) / 192000.0;
+                    // phase: the fraction the counts start at; wobble: +-3 samples, bounded, not a drift
+                    const double wobble = 3.0 * std::sin(static_cast<double>(block) * 0.37 + static_cast<double>(i));
+                    const auto target = static_cast<std::uint64_t>(std::max(0.0, std::floor(exact + 0.25 * phase + wobble)));
+                    const std::uint64_t count = target > fed[i] ? target - fed[i] : 0;
+                    fed[i] += count;
+                    std::vector<float> samples(static_cast<std::size_t>(count), 0.1f);
+                    native.WriteSamples(channels[i].Id, samples.data(), samples.size());
+                }
+                feed.Resample(native, channels, Mixer::kBlockSizeFrames);
+            }
+            worstShortfall = std::max<std::size_t>(worstShortfall, static_cast<std::size_t>(feed.ZeroFilledSamples()));
+        }
+        char message[160];
+        std::snprintf(message, sizeof(message), "%s: the resamplers never ran short of output (silence invented: %zu samples)", board.name,
+                      worstShortfall);
+        Check(worstShortfall == 0, message);
+    }
 }

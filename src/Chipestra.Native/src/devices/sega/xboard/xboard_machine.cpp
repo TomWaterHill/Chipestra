@@ -157,7 +157,7 @@ std::vector<LogicalChannel>& XBoardMachine::LogicalChannels() {
 void XBoardMachine::Render(EmuDuration duration, LogicalChannelSink* sink) {
     if (sink != nullptr && !channels_registered_) {
         for (const LogicalChannel& channel : channels_) {
-            sink->RegisterChannel(channel.Id);
+            if (!sink->HasChannel(channel.Id)) sink->RegisterChannel(channel.Id);  // a Reset() re-registers into a reused sink
         }
         channels_registered_ = true;
     }

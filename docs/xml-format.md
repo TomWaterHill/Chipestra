@@ -87,6 +87,7 @@ message `Failed to load game: NotFound`):
 |---|---|---|
 | `SEGA_XBOARD` | `XBOARD_BASE` | Sega X-Board (for example After Burner II, GP Rider, Thunder Blade) |
 | `SEGA_OUTRUN` | `OUTRUN_BASE` | Sega Out Run hardware |
+| `SEGA_SPACEHARRIER` | `SPACEHARRIER_BASE` | Sega Space Harrier hardware (the arcade game) |
 | `KONAMI_GRADIUS_BUBBLESYSTEM` | `GRADIUS_BASE` | Konami GX400 hardware (Gradius) |
 | `KONAMI_BUBBLESYSTEM_GRADIUS` | `BUBBLESYSTEM_BIOS_BASE` | Konami Bubble System, BIOS only (no game cartridge) |
 | `KONAMI_BUBBLESYSTEM_GRADIUS` | `BUBBLESYSTEM_GRADIUS_BASE` | Konami Bubble System with the Gradius cartridge (no shipped file uses it) |
@@ -198,6 +199,7 @@ sound is missing; some other boards refuse to load. Always use the names in the 
 |---|---|
 | `SEGA_XBOARD` | `soundcpu`, `pcm1`, `pcm2`, `pcm3` |
 | `SEGA_OUTRUN` | `soundcpu`, `pcm1` to `pcm6` |
+| `SEGA_SPACEHARRIER` | `soundcpu0` (the Z80's program from 0x0000), `soundcpu1` (from 0x4000), `pcm1` (the sample ROM from 0x0000), `pcm2` (from 0x8000) |
 | `KONAMI_GRADIUS_BUBBLESYSTEM` | `soundcpu`, `wave0`, `wave1`, `maincpu_hi`, `maincpu_lo`, `maindata_hi`, `maindata_lo` |
 | `KONAMI_BUBBLESYSTEM_GRADIUS` (BIOS only) | `soundcpu`, `wave0`, `wave1` |
 | `KONAMI_GYRUSS` | `soundcpu_lo`, `soundcpu_hi`, `audio2` |
@@ -671,6 +673,7 @@ A game with less sample ROM leaves the halves it does not have out.
 | `midi1` ... `midi7` | Other messages. A track names one with `request`: the n-th number of `requests` selects `midiN`. |
 | `requests` | The numbers the tracks' `request` can name (any numbers; their position in the list gives the message number). |
 | `warmup_ms` | How many milliseconds of the board's time the Machine lets the 68000 start up before it sends the first byte (default 400). |
+| `$V`, `$K` (in a message) | The velocity and the status byte of the track's `set`. A track names a `set` with `set="..."`, the id of a `<set id="..." status="9D" velocity="4F"/>` child of `<driver>` (at most 15); a track without a `set`, and a `set` that gives none of them, has status `9E` and velocity `7F`. |
 
 Example (the music is started by a three-byte message with the song number as the last byte, an effect by a note-on):
 
@@ -682,6 +685,19 @@ Example (the music is started by a three-byte message with the song number as th
 
 Every track starts the sound board from power-on (the driver has no command that silences every voice); "Music Stop" (`type="control"`) only does that.
 The bytes of a track are the whole of the track's definition: which message starts a song or an effect is a property of the game's sound driver.
+
+### Model 2 games with the Model 1 sound board (`SEGA_MODEL2`, variant `MODEL2_M1AUDIO`)
+
+The first Model 2 games (Daytona USA) carry the Model 1 sound board, so their definition is the one above with `machine="SEGA_MODEL2"` and `variant="MODEL2_M1AUDIO"` (the game list then shows the system as `Model 2`). The board is the same; the 68000's jump instructions take their published times.
+
+## 4i. Model 2 sound board with an SCSP: `<driver>` (`SEGA_MODEL2`, variant `MODEL2_SCSP`)
+
+The sound board of a Sega Model 2A, 2B or 2C game has a 68000 (11.2896 MHz) with 512 KB of sound RAM that is shared with a YMF292-F (SCSP), a 512 KB program ROM, up to 8 MB of sample ROM that the 68000 reads and the program copies into the RAM, and a MIDI input that receives the same kind of messages as the Model 1 board takes. `<driver>` is the same as in 4h (`midi`, `midi1` ... `midi7`, `requests`, `warmup_ms`, `<set>`).  `warmup_ms` is the time the board's own start-up takes: a message that comes earlier waits for the end of it, so it has to be at least as long as that (the start-up is not played, so a longer value costs only the time the Machine needs to run it when a track is chosen).
+
+| ROM name | Content |
+|---|---|
+| `audiocpu` | the 68000's program ROM (the 16-bit-word-swapped dump as it comes from the game's ROM set) |
+| `smp0`, `smp1`, `smp2`, `smp3` | the sample ROMs of 2 MB at 0, 0x200000, 0x400000 and 0x600000 of the sample space (word-swapped); a game that has fewer leaves the others out |
 
 ## 5. Tracks: `<tracks>` and `<track>`
 

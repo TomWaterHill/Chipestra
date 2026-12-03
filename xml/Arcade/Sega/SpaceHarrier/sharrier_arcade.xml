@@ -1,0 +1,93 @@
+<chipestra>
+  <game id="sharrier_arcade" title="スペースハリアー" manufacturer="Sega" machine="SEGA_SPACEHARRIER" variant="SPACEHARRIER_BASE"
+        archive="sharrier" level_gain_db="3.9">
+    <resources>
+      <rom name="soundcpu0" file="epr-7234.ic73" size="16384" crc32="d6397933"/>
+      <rom name="soundcpu1" file="epr-7233.ic72" size="16384" crc32="504e76d9"/>
+      <rom name="pcm1"      file="epr-7231.ic5"  size="32768" crc32="871c6b14"/>
+      <rom name="pcm2"      file="epr-7232.ic6"  size="32768" crc32="4b59340c"/>
+    </resources>
+    <tracks>
+      <track id="0" title="Music Stop" command="0x00" type="control"/>
+      <track id="SFX_E7" title="[SFX] Credit" command="0xE7" loops="false"/>
+      <track id="BGM_AD" title="Main Theme" command="0xAD"/>
+      <track id="BGM_AE" title="Main Theme [A]" command="0xAE"/>
+      <track id="BGM_AF" title="Main Theme [B]" command="0xAF"/>
+      <track id="BGM_B0" title="Main Theme [C]" command="0xB0"/>
+      <track id="BGM_A5" title="Squilla" command="0xA5"/>
+      <track id="BGM_A6" title="Ida" command="0xA6"/>
+      <track id="BGM_AA" title="Godarni" command="0xAA"/>
+      <track id="BGM_B2" title="Wiwi Jumbo" command="0xB2"/>
+      <track id="BGM_B8" title="Battle Field" command="0xB8"/>
+      <track id="BGM_AB" title="Syura" command="0xAB"/>
+      <track id="BGM_A4" title="Valda" command="0xA4"/>
+      <track id="BGM_A3" title="Stanray" command="0xA3"/>
+      <track id="BGM_B7" title="Lake Side Memory" command="0xB7" loops="false"/>
+      <track id="BGM_B9" title="Winner's Song" command="0xB9" loops="false"/>
+      <track id="SFX_81" title="[SFX] 01" command="0x81" loops="false"/>
+      <track id="SFX_82" title="[SFX] 02" command="0x82" loops="false"/>
+      <track id="SFX_86" title="[SFX] 03" command="0x86" loops="false"/>
+      <track id="SFX_87" title="[SFX] 04" command="0x87" loops="false"/>
+      <track id="SFX_89" title="[SFX] 05" command="0x89" loops="false"/>
+      <track id="SFX_A0" title="[SFX] 06" command="0xA0" loops="false"/>
+      <track id="SFX_A7" title="[SFX] 07" command="0xA7" loops="false"/>
+      <track id="SFX_B3" title="[SFX] 08" command="0xB3" loops="false"/>
+      <track id="SFX_B4" title="[SFX] 09" command="0xB4" loops="false"/>
+      <track id="SFX_B5" title="[SFX] 10" command="0xB5" loops="false"/>
+      <track id="SFX_B6" title="[SFX] 11" command="0xB6" loops="false"/>
+      <track id="SFX_BE" title="[SFX] 12" command="0xBE" loops="false"/>
+      <track id="SFX_BF" title="[SFX] 13" command="0xBF" loops="false"/>
+      <track id="SFX_C0" title="[SFX] 14" command="0xC0" loops="false"/>
+      <track id="SFX_C2" title="[SFX] 15" command="0xC2" loops="false"/>
+      <track id="SFX_C5" title="[SFX] 16" command="0xC5" loops="false"/>
+      <track id="SFX_C6" title="[SFX] 17" command="0xC6" loops="false"/>
+      <track id="SFX_C7" title="[SFX] 18" command="0xC7" loops="false"/>
+      <track id="SFX_C8" title="[SFX] 19" command="0xC8" loops="false"/>
+      <track id="SFX_C9" title="[SFX] 20" command="0xC9" loops="false"/>
+      <track id="SFX_CA" title="[SFX] 21" command="0xCA" loops="false"/>
+      <track id="SFX_CB" title="[SFX] 22" command="0xCB" loops="false"/>
+      <track id="SFX_CD" title="[SFX] 23" command="0xCD" loops="false"/>
+      <track id="SFX_CE" title="[SFX] 24" command="0xCE" loops="false"/>
+      <track id="SFX_CF" title="[SFX] 25" command="0xCF" loops="false"/>
+      <track id="SFX_D0" title="[SFX] 26" command="0xD0" loops="false"/>
+      <track id="SFX_D1" title="[SFX] 27" command="0xD1" loops="false"/>
+      <track id="SFX_D4" title="[SFX] 28" command="0xD4" loops="false"/>
+      <track id="SFX_D5" title="[SFX] 29" command="0xD5" loops="false"/>
+      <track id="SFX_D6" title="[SFX] 30" command="0xD6" loops="false"/>
+      <track id="SFX_D7" title="[SFX] 31" command="0xD7" loops="false"/>
+      <track id="SFX_D8" title="[SFX] 32" command="0xD8" loops="false"/>
+      <track id="SFX_D9" title="[SFX] 33" command="0xD9" loops="false"/>
+      <track id="SFX_DA" title="[SFX] 34" command="0xDA" loops="false"/>
+      <track id="SFX_DB" title="[SFX] 35" command="0xDB" loops="false"/>
+      <track id="SFX_DC" title="[SFX] 36" command="0xDC" loops="false"/>
+      <track id="SFX_DD" title="[SFX] 37" command="0xDD" loops="false"/>
+      <track id="SFX_DE" title="[SFX] 38" command="0xDE" loops="false"/>
+      <track id="SFX_DF" title="[SFX] 39" command="0xDF" loops="false"/>
+      <track id="SFX_E0" title="[SFX] 40" command="0xE0" loops="false"/>
+      <track id="SFX_E4" title="[SFX] 41" command="0xE4" loops="false"/>
+      <track id="SFX_E5" title="[SFX] 42" command="0xE5" loops="false"/>
+      <track id="SFX_E6" title="[SFX] 43" command="0xE6" loops="false"/>
+      <track id="SFX_E8" title="[SFX] 44" command="0xE8" loops="false"/>
+      <track id="SFX_E9" title="[SFX] 45" command="0xE9" loops="false"/>
+      <track id="SFX_EA" title="[SFX] 46" command="0xEA" loops="false"/>
+      <track id="SFX_EB" title="[SFX] 47" command="0xEB" loops="false"/>
+      <track id="SFX_EC" title="[SFX] 48" command="0xEC" loops="false"/>
+      <track id="SFX_ED" title="[SFX] 49" command="0xED" loops="false"/>
+      <track id="SFX_EE" title="[SFX] 50" command="0xEE" loops="false"/>
+      <track id="SFX_EF" title="[SFX] 51" command="0xEF" loops="false"/>
+      <track id="SFX_F0" title="[SFX] 52" command="0xF0" loops="false"/>
+      <track id="SFX_F1" title="[SFX] 53" command="0xF1" loops="false"/>
+      <track id="SFX_F2" title="[SFX] 54" command="0xF2" loops="false"/>
+      <track id="SFX_F3" title="[SFX] 55" command="0xF3" loops="false"/>
+      <track id="SFX_F4" title="[SFX] 56" command="0xF4" loops="false"/>
+      <track id="SFX_F5" title="[SFX] 57" command="0xF5" loops="false"/>
+      <track id="SFX_F6" title="[SFX] 58" command="0xF6" loops="false"/>
+      <track id="SFX_F7" title="[SFX] 59" command="0xF7" loops="false"/>
+      <track id="SFX_F8" title="[SFX] 60" command="0xF8" loops="false"/>
+      <track id="SFX_F9" title="[SFX] 61" command="0xF9" loops="false"/>
+      <track id="SFX_FA" title="[SFX] 62" command="0xFA" loops="false"/>
+      <track id="SFX_FB" title="[SFX] 63" command="0xFB" loops="false"/>
+      <track id="SFX_FC" title="[SFX] 64" command="0xFC" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

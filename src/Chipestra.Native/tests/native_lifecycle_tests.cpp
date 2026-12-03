@@ -38,6 +38,9 @@
 #include "analog_filter_tests.h"
 #include "sample_rate_converter_tests.h"
 #include "segapcm_adapter_tests.h"
+#include "spaceharrier_machine_tests.h"
+#include "player_switch_tests.h"
+#include "playback_fault_tests.h"
 #include "outrun_machine_tests.h"
 #include "outrun_reference_tests.h"
 #include "test_support.h"
@@ -55,6 +58,7 @@
 #include "metalblack_reference_tests.h"
 #include "z80_adapter_tests.h"
 #include "m68000_adapter_tests.h"
+#include "model2_scsp_machine_tests.h"
 #include "i8039_adapter_tests.h"
 #include "h6280_adapter_tests.h"
 #include "m6809_adapter_tests.h"
@@ -1446,6 +1450,42 @@ int main() {
         std::printf(g_failures == 0 ? "native lifecycle tests (Ninja Warriors only): all checks passed\n" : "native lifecycle tests (Ninja Warriors only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
+    // CHIPESTRA_TEST_GROUP=playbackfault runs only the playback thread's exception record tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "playbackfault") {
+        PlaybackPumpStopsRenderingAfterThreeExceptionsInARow();
+        PlaybackFaultIsReportedThroughTheCAbi();
+        std::printf(g_failures == 0 ? "native lifecycle tests (playback fault only): all checks passed\n" : "native lifecycle tests (playback fault only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=model2scsp runs only the Model 2 sound board (68000 + SCSP) tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "model2scsp") {
+        Model2ScspMachineIsRegisteredAndPlaysFromRealRoms();
+        Model2ScspMachineBuildsTheMessageOfATrackAndItsSet();
+        Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal();
+        std::printf(g_failures == 0 ? "native lifecycle tests (Model 2 SCSP only): all checks passed\n" : "native lifecycle tests (Model 2 SCSP only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=playerswitch runs only the all-machines player-order test.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "playerswitch") {
+        EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset();
+        std::printf(g_failures == 0 ? "native lifecycle tests (player switch only): all checks passed\n" : "native lifecycle tests (player switch only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=spaceharrier runs only the Space Harrier sound board tests (Space Harrier).
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "spaceharrier") {
+        SegaPcmDiscreteRegistersAndPlayback();
+        SpaceHarrierMachineRegisteredInDefaultCatalog();
+        SpaceHarrierRomLayoutAssemblesTheImages();
+        SpaceHarrierMachineSyntheticBusWiring();
+        SpaceHarrierMachineSwitchRestartsFromPowerOn();
+        SpaceHarrierViaDefinitionXmlRealRomBringUp();
+        SpaceHarrierViaDefinitionXmlRealRomPlaysEverySong();
+        SpaceHarrierReplayMatchesTheOriginalBoard();
+        SpaceHarrierSongSwitchThroughTheCAbiKeepsPlaying();
+        SfSongSwitchThroughTheCAbiKeepsPlaying();
+        std::printf(g_failures == 0 ? "native lifecycle tests (Space Harrier only): all checks passed\n" : "native lifecycle tests (Space Harrier only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
     if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "model1") {
         Model1MachineRegisteredInDefaultCatalog();
         Model1DriverConfigIsParsedAndChecked();
@@ -1464,6 +1504,7 @@ int main() {
         LevelMatchingDoesNotChangeTheSongEndJudgement();
         LevelMatchingGameDefinitionAttributeAndAbiFunction();
         Model1ViaDefinitionXmlRealRomMatchesTheOriginal();
+        Model2DaytonaViaDefinitionXmlRealRomMatchesTheOriginal();
         std::printf(g_failures == 0 ? "native lifecycle tests (Model 1 only): all checks passed\n" : "native lifecycle tests (Model 1 only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
@@ -1951,6 +1992,10 @@ int main() {
     LevelMatchingDoesNotChangeTheSongEndJudgement();
     LevelMatchingGameDefinitionAttributeAndAbiFunction();
     Model1ViaDefinitionXmlRealRomMatchesTheOriginal();
+    Model2DaytonaViaDefinitionXmlRealRomMatchesTheOriginal();
+    Model2ScspMachineIsRegisteredAndPlaysFromRealRoms();
+    Model2ScspMachineBuildsTheMessageOfATrackAndItsSet();
+    Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal();
     SfMachineRegisteredInDefaultCatalog();
     SfRomLayoutAssemblesTheSampleImage();
     SfSamplesCpuHasNoRam();
@@ -2033,6 +2078,20 @@ int main() {
     OutRunMachineCommandInjectionTriggersNmi();
     OutRunMachineRepeatedCommandsReArmNmi();
     OutRunMachineRegisteredInDefaultCatalog();
+
+    SegaPcmDiscreteRegistersAndPlayback();
+    SpaceHarrierMachineRegisteredInDefaultCatalog();
+    SpaceHarrierRomLayoutAssemblesTheImages();
+    SpaceHarrierMachineSyntheticBusWiring();
+    SpaceHarrierMachineSwitchRestartsFromPowerOn();
+    SpaceHarrierViaDefinitionXmlRealRomBringUp();
+    SpaceHarrierViaDefinitionXmlRealRomPlaysEverySong();
+    SpaceHarrierReplayMatchesTheOriginalBoard();
+    SpaceHarrierSongSwitchThroughTheCAbiKeepsPlaying();
+    EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset();
+    PlaybackPumpStopsRenderingAfterThreeExceptionsInARow();
+    PlaybackFaultIsReportedThroughTheCAbi();
+    SfSongSwitchThroughTheCAbiKeepsPlaying();
 
     Ym2151RegisterAccessAndStatusBusy();
     Ym2151TimerAFiresAfterProgrammedPeriod();
@@ -2161,6 +2220,7 @@ int main() {
     ResamplingMixerFeedPassthroughAndResample();
     XBoardMachineYm2151ReachesMixerThroughResampler();
     ResamplingMixerFeedCompensatesGroupDelayAcrossDifferentNativeRates();
+    ResamplingMixerFeedNeverRunsShortOfOutputAtTheBoardRates();
     AnalogFilterOffIsAnExactPassThrough();
     AnalogFilterModel1FrequencyResponseMatchesTheFirstOrderDesign();
     AnalogFilterModel2FrequencyResponseMatchesTheTwoStageDesign();

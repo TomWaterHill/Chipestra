@@ -515,6 +515,34 @@ namespace Chipestra.Core
         public ChipestraResult Stop() => StopAndRewind();
 
         /// <summary>
+        /// Asks the native playback thread whether it gave up rendering because of exceptions (it stops after
+        /// three in a row and then renders nothing). When it did, playback is stopped (state Ready, position at
+        /// the start, nothing resent: the machine just failed) and the message of the exception is returned,
+        /// once. Returns null when all is well or nothing is playing. Meant for the same UI poll tick as
+        /// <see cref="PollTrackEndBySilence"/>.
+        /// </summary>
+        public string? PollPlaybackFault()
+        {
+            if (_state != PlaybackState.Playing && _state != PlaybackState.Paused)
+            {
+                return null;
+            }
+            if (_session.GetPlaybackFault(out PlaybackFault fault) != ChipestraResult.Ok || !fault.Faulted)
+            {
+                return null;
+            }
+
+            _silenceStreakStartUtc = null;
+            _soundHeardSinceStart = false;
+            if (_session.StopPlayback() == ChipestraResult.Ok)
+            {
+                _state = PlaybackState.Ready;
+                ResetPositionBaseline();
+            }
+            return fault.LastMessage.Length > 0 ? fault.LastMessage : "unknown error";
+        }
+
+        /// <summary>
         /// Shared by <see cref="Stop"/> and <see cref="PollTrackEndBySilence"/>
         /// (both are "this track is done, go back to a from-the-top-ready
         /// state" - the only difference is who triggered it): stops the

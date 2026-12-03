@@ -10,6 +10,7 @@ void Model1MachineSerialPortDeliversTheBytesToTheProgram();
 void Model1MachineMultiPcmWritesAndSampleBanksReachTheChips();
 void Model1MachineSendsATrackAndRestartsForTheNextOne();
 void Model1ViaDefinitionXmlRealRomMatchesTheOriginal();
+void Model2DaytonaViaDefinitionXmlRealRomMatchesTheOriginal();
 void Model1MachineYmChannelsCarryNoDirectCurrent();
 void Model1MachineIdleVoiceAloneIsJudgedAsTheEndOfTheSong();
 void Model1MachineVoiceBelowTotalLevel127KeepsTheSongGoing();

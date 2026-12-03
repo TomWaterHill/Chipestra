@@ -279,6 +279,7 @@ void GyrussMachine::Reset() {
     cumulative_cycles_executed_ = 0;
     i8039_cumulative_cycles_executed_ = 0;
     sound_sync_cursor_ = 0;
+    ay_odd_cycle_carry_ = 0;
     block_base_cycles_ = 0;
     irq_awaiting_ack_ = false;
     RunBootWarmup();
@@ -347,7 +348,7 @@ void GyrussMachine::OnI8039Port2Write(std::uint8_t) {
 void GyrussMachine::Render(EmuDuration duration, LogicalChannelSink* sink) {
     if (sink != nullptr && !channels_registered_) {
         for (const LogicalChannel& channel : channels_) {
-            sink->RegisterChannel(channel.Id);
+            if (!sink->HasChannel(channel.Id)) sink->RegisterChannel(channel.Id);  // a Reset() re-registers into a reused sink
         }
         channels_registered_ = true;
     }
@@ -453,13 +454,17 @@ void GyrussMachine::Render(EmuDuration duration, LogicalChannelSink* sink) {
 
 void GyrussMachine::SyncSoundDevices(std::uint64_t z80CycleMark) {
     if (z80CycleMark <= sound_sync_cursor_) return;
-    const std::uint64_t delta = z80CycleMark - sound_sync_cursor_;
+    // The AY8910 clock is exactly half the Z80 clock, so no ClockConverter is needed. An odd number of Z80 cycles leaves
+    // half an AY8910 cycle over; it is carried to the next sync so that the many short syncs (one per bus access) do not
+    // each lose it.
+    const std::uint64_t delta = z80CycleMark - sound_sync_cursor_ + ay_odd_cycle_carry_;
     sound_sync_cursor_ = z80CycleMark;
-    // The AY8910 clock is exactly half the Z80 clock, so no ClockConverter is needed.
+    ay_odd_cycle_carry_ = delta & 1u;
+    const std::uint64_t ayCycles = delta / 2;
     for (int chip = 0; chip < 5; ++chip) {
         auto& scratch = ay_channel_scratch_[static_cast<std::size_t>(chip)];
         const std::size_t before = scratch[0].size();
-        ay_[static_cast<std::size_t>(chip)]->Render(delta / 2, scratch);
+        ay_[static_cast<std::size_t>(chip)]->Render(ayCycles, scratch);
         if (chip < 2) {
             // ay1/ay2: RC low-pass on each channel, with the Port B setting in
             // effect for this stretch (a Port B write lands after this sync).

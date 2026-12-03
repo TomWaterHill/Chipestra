@@ -558,6 +558,35 @@ namespace Chipestra.Core
         }
 
         /// <summary>
+        /// Reads the playback thread's exception record. All zero when no playback thread exists. Needs a
+        /// loaded Machine.
+        /// </summary>
+        public ChipestraResult GetPlaybackFault(out PlaybackFault fault)
+        {
+            fault = default;
+            if (_disposed)
+            {
+                throw new ObjectDisposedException(nameof(NativeRuntimeSession));
+            }
+
+            ChipestraResult result = NativeMethods.chipestra_get_playback_fault(_handle, out NativePlaybackFault native);
+            if (result != ChipestraResult.Ok)
+            {
+                return result;
+            }
+
+            byte[] text = native.LastMessage ?? System.Array.Empty<byte>();
+            int length = System.Array.IndexOf(text, (byte)0);
+            if (length < 0)
+            {
+                length = text.Length;
+            }
+            fault = new PlaybackFault(native.Faulted != 0, native.ExceptionCount, native.ConsecutiveCount,
+                                      System.Text.Encoding.UTF8.GetString(text, 0, length));
+            return ChipestraResult.Ok;
+        }
+
+        /// <summary>
         /// Number of MachineDefinitions currently registered in the MachineRegistry
         /// (Registry group). Process-wide, not tied to any particular session/instance.
         /// </summary>

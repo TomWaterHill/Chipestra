@@ -6,6 +6,8 @@
 
 #include <chrono>
 #include <cstdint>
+#include <exception>
+#include <string>
 #include <utility>
 
 #if defined(_WIN32)
@@ -99,7 +101,8 @@ private:
 
 }  // namespace
 
-PlaybackPump::PlaybackPump(RenderBlockFn renderBlock) : render_block_(std::move(renderBlock)) {}
+PlaybackPump::PlaybackPump(RenderBlockFn renderBlock, FaultLogFn faultLog)
+    : render_block_(std::move(renderBlock)), fault_log_(std::move(faultLog)) {}
 
 PlaybackPump::~PlaybackPump() {
     Stop();
@@ -113,6 +116,8 @@ void PlaybackPump::Start() {
     running_ = true;
     paused_ = false;
     stop_requested_ = false;
+    fault_ = PlaybackFaultInfo{};
+    logged_any_ = false;
     thread_ = std::thread(&PlaybackPump::Run, this);
 }
 
@@ -156,6 +161,41 @@ bool PlaybackPump::IsRunning() const {
     return running_;
 }
 
+PlaybackFaultInfo PlaybackPump::Fault() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return fault_;
+}
+
+void PlaybackPump::OnRenderException(const char* what) {
+    std::string text = (what != nullptr) ? what : "";
+    if (text.size() > 255) text.resize(255);
+    bool justFaulted = false;
+    std::uint64_t count = 0;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        ++fault_.ExceptionCount;
+        ++fault_.ConsecutiveCount;
+        fault_.LastMessage = text;
+        if (fault_.ConsecutiveCount >= kFaultThreshold && !fault_.Faulted) {
+            fault_.Faulted = true;
+            justFaulted = true;
+        }
+        count = fault_.ExceptionCount;
+    }
+    if (!fault_log_) return;
+    // The first exception is always logged; after that at most one line per second.
+    const auto now = SteadyClock::now();
+    if (justFaulted) {
+        fault_log_("playback stopped: " + std::to_string(PlaybackPump::kFaultThreshold) + " render exceptions in a row, the latest: " + text);
+        logged_any_ = true;
+        last_log_ = now;
+    } else if (!logged_any_ || now - last_log_ >= std::chrono::seconds(1)) {
+        fault_log_("render exception #" + std::to_string(count) + ": " + text);
+        logged_any_ = true;
+        last_log_ = now;
+    }
+}
+
 bool PlaybackPump::IsPaused() const {
     std::lock_guard<std::mutex> lock(mutex_);
     return paused_;
@@ -186,10 +226,24 @@ void PlaybackPump::Run() {
 
         try {
             render_block_();
-        } catch (...) {
+            std::lock_guard<std::mutex> lock(mutex_);
+            fault_.ConsecutiveCount = 0;
+        } catch (const std::exception& e) {
             // A single bad block must not take down the whole process (an
             // uncaught exception on this thread would call std::terminate).
-            // The next iteration simply tries again.
+            // The next iteration tries again; kFaultThreshold in a row is a fault.
+            OnRenderException(e.what());
+        } catch (...) {
+            OnRenderException("unknown exception");
+        }
+
+        {
+            std::unique_lock<std::mutex> lock(mutex_);
+            if (fault_.Faulted) {
+                // Nothing more is rendered; the thread waits to be stopped.
+                cv_.wait(lock, [this] { return stop_requested_; });
+                return;
+            }
         }
 
         const auto now = SteadyClock::now();

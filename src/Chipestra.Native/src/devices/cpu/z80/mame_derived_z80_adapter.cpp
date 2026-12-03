@@ -86,6 +86,20 @@ void MameDerivedZ80Adapter::Reset() {
     iy_ = 0xFFFF;
 }
 
+void MameDerivedZ80Adapter::ResetLine() {
+    pc_ = Z80RegisterPair(0);
+    wz_ = Z80RegisterPair(0);
+    i_ = 0;
+    r_ = 0;
+    r2_ = 0;
+    SetF(0x40);  // ZF, as in MAME
+    iff1_ = false;
+    iff2_ = false;
+    im_ = 0;
+    halted_ = false;
+    nmiPending_ = false;
+}
+
 MameDerivedZ80Adapter::RegisterSnapshot MameDerivedZ80Adapter::Snapshot() const {
     RegisterSnapshot snap;
     snap.af = static_cast<std::uint16_t>((af_.high << 8) | GetF());

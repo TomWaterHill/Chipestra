@@ -2,10 +2,21 @@
 // Copyright (C) 2026 Tom Water Hill
 #pragma once
 
+#include <chrono>
 #include <condition_variable>
+#include <cstdint>
 #include <functional>
 #include <mutex>
+#include <string>
 #include <thread>
+
+// What the pump knows about exceptions thrown by its render callback.
+struct PlaybackFaultInfo {
+    bool Faulted = false;                // the pump gave up rendering (kFaultThreshold exceptions in a row)
+    std::uint64_t ExceptionCount = 0;    // exceptions since Start()
+    std::uint32_t ConsecutiveCount = 0;  // exceptions since the last block that rendered
+    std::string LastMessage;             // what() of the latest exception (at most 255 bytes)
+};
 
 // PlaybackPump - the one thread that touches a Machine's mutable state and an
 // IAudioOutput once playback has started. Runs a loop of "render one Mixer
@@ -18,8 +29,13 @@
 class PlaybackPump {
 public:
     using RenderBlockFn = std::function<void()>;
+    // Receives one line of text for the log (called from the pump thread, never under the pump's lock).
+    using FaultLogFn = std::function<void(const std::string&)>;
 
-    explicit PlaybackPump(RenderBlockFn renderBlock);
+    // Consecutive exceptions after which the pump stops rendering and reports a fault.
+    static constexpr std::uint32_t kFaultThreshold = 3;
+
+    explicit PlaybackPump(RenderBlockFn renderBlock, FaultLogFn faultLog = {});
     ~PlaybackPump();
 
     PlaybackPump(const PlaybackPump&) = delete;
@@ -46,10 +62,18 @@ public:
     bool IsRunning() const;
     bool IsPaused() const;
 
+    // The exception record. Safe to call from any thread.
+    PlaybackFaultInfo Fault() const;
+
 private:
     void Run();
+    void OnRenderException(const char* what);
 
     RenderBlockFn render_block_;
+    FaultLogFn fault_log_;
+    PlaybackFaultInfo fault_;                                   // guarded by mutex_
+    bool logged_any_ = false;                                   // pump thread only
+    std::chrono::steady_clock::time_point last_log_{};          // pump thread only
     std::thread thread_;
 
     mutable std::mutex mutex_;

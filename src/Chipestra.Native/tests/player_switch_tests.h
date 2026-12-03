@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Tom Water Hill
+#pragma once
+
+// Plays every kind of Machine through the C ABI in the application's own call order. Declared here so
+// native_lifecycle_tests.cpp can register it.
+
+// One game per Machine variant, with the ROMs found under CHIPESTRA_ROM_ROOT: select a track, switch to
+// another, select the same one again, stop and select, then reset the machine and select again. Audio must
+// keep being submitted after every step (a Machine that registers its channels a second time into the sink
+// the application keeps for the loaded game throws at every block, so nothing is submitted).
+void EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset();

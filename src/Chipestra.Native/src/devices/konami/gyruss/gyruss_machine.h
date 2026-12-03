@@ -192,6 +192,7 @@ private:
     std::uint64_t i8039_cumulative_cycles_executed_ = 0;
 
     std::uint64_t sound_sync_cursor_ = 0;  // Z80-cycle mark ay_[] have been advanced to, within the current block
+    std::uint64_t ay_odd_cycle_carry_ = 0;  // 0 or 1 Z80 cycle not yet turned into an AY8910 cycle (the AY8910 runs at half the Z80 clock)
     std::uint64_t block_base_cycles_ = 0;  // Z80 cycles consumed by prior Execute() calls within the current block
     bool irq_awaiting_ack_ = false;        // command-latch IRQ asserted, deassert pending
 

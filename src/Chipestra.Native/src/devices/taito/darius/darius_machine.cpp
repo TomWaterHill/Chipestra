@@ -360,7 +360,7 @@ std::vector<LogicalChannel>& DariusMachine::LogicalChannels() { return channels_
 void DariusMachine::Render(EmuDuration duration, LogicalChannelSink* sink) {
     if (sink != nullptr && !channels_registered_) {
         for (const LogicalChannel& channel : channels_) {
-            sink->RegisterChannel(channel.Id);
+            if (!sink->HasChannel(channel.Id)) sink->RegisterChannel(channel.Id);  // a Reset() re-registers into a reused sink
         }
         channels_registered_ = true;
     }

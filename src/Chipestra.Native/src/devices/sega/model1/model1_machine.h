@@ -27,11 +27,18 @@
 //   midi       the bytes the game's main processor sends the sound board to start a track: hexadecimal bytes, with $S standing for the track's command
 //              value
 //   midi1 ... midi7   other messages, for the tracks that name one with request="..." (the n-th entry of `requests` selects midiN)
+//              $V and $K in a message stand for the velocity and the status byte of the track's set: set="..." names a
+//              <set id="..." status="9D" velocity="4F"/> child of <driver> (a track without a set, or a set that gives none of them, has status 9E and velocity 7F)
 //   requests   the numbers the tracks' request="..." can name (any distinct numbers; the position in the list is the message number)
 //   warmup_ms  how long (in milliseconds of the sound board's time) the Machine lets the sound 68000 start up before it
 //              sends the first message
 struct Model1DriverConfig {
     std::vector<std::vector<std::string>> messages;   // [0] = `midi`, [n] = `midiN` (empty when not given)
+    struct NoteSet {
+        std::uint8_t status = 0x9E;
+        std::uint8_t velocity = 0x7F;
+    };
+    std::vector<NoteSet> sets;                        // [n - 1] = the n-th <set>
     std::uint32_t warmupMilliseconds = 400;
 };
 
@@ -87,6 +94,13 @@ public:
 
     // ---- test and diagnostic observation points ----
     MameDerivedM68000Adapter& CpuForTest() { return *cpu_; }
+    // Before Initialize(): the 68000's JSR and JMP take the published times (the Model 2 games' driver uses them in its hot loops).
+    void SetExactJumpTimings(bool enabled) { exactJumpTimings_ = enabled; }
+    // true: the time spent in warmup_ms is not rendered (the first Render() starts where the warmup ended). Off by default: the boards
+    // that already play keep the silence of their first warmup_ms.
+    void SetAlignTimeAfterWarmup(bool enabled) { alignTimeAfterWarmup_ = enabled; }
+    // true: the time spent in warmup_ms is not rendered (the first Render() starts where the warmup ended). Off by default: a board that
+    // already plays keeps the silence of its first warmup_ms, as it did.
     MultiPcmDeviceAdapter& PcmForTest(std::uint32_t index) { return *pcm_[index]; }
     Ym2612DeviceAdapter& YmForTest() { return *ym_; }
     // Queues bytes for the serial port as the main processor would send them.
@@ -109,6 +123,8 @@ public:
     void SetMidiReadObserverForTest(MidiReadObserver observer) { midi_observer_ = std::move(observer); }
 
 private:
+    bool exactJumpTimings_ = false;
+    bool alignTimeAfterWarmup_ = false;
     // A one-pole DC blocker (about 30 Hz at the chip's stream rate). The YM3438 adds a constant to every channel even when it is
     // silent (the output stage's discontinuity); the board's analog output stage does not pass DC.
     struct DcBlocker {

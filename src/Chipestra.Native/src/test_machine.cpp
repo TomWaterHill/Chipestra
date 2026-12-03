@@ -2,6 +2,17 @@
 // Copyright (C) 2026 Tom Water Hill
 #include "test_machine.h"
 
+#include <atomic>
+#include <stdexcept>
+
+namespace {
+std::atomic<std::int64_t> g_failAfterBlocks{-1};
+}  // namespace
+
+void TestMachine::SetRenderFailureAfterBlocksForTest(std::int64_t blocks) {
+    g_failAfterBlocks.store(blocks);
+}
+
 void TestMachine::Initialize() {
     // No-op: deterministic, no ROM/audio device I/O. Channel registration
     // happens lazily on Render()'s first call instead, since Initialize()
@@ -22,6 +33,10 @@ std::vector<LogicalChannel>& TestMachine::LogicalChannels() {
 
 void TestMachine::Render(EmuDuration duration, LogicalChannelSink* sink) {
     ++render_call_count_;
+    const std::int64_t failAfter = g_failAfterBlocks.load();
+    if (failAfter >= 0 && render_call_count_ > static_cast<std::uint64_t>(failAfter)) {
+        throw std::runtime_error("synthetic render failure");
+    }
 
     if (sink == nullptr) {
         return;

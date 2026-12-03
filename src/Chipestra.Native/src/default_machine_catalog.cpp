@@ -19,6 +19,8 @@
 #include "devices/nintendo/nes/nes_cartridge.h"
 #include "devices/nintendo/nes/nes_machine.h"
 #include "devices/namco/dragonspirit/dragon_spirit_rom_layout.h"
+#include "devices/sega/spaceharrier/spaceharrier_machine.h"
+#include "devices/sega/spaceharrier/spaceharrier_rom_layout.h"
 #include "devices/sega/outrun/outrun_machine.h"
 #include "devices/sega/outrun/outrun_rom_layout.h"
 #include "devices/sega/xboard/xboard_machine.h"
@@ -26,6 +28,7 @@
 #include "devices/capcom/sf/sf_machine.h"
 #include "devices/capcom/sf/sf_rom_layout.h"
 #include "devices/sega/model1/model1_machine.h"
+#include "devices/sega/model2/model2_scsp_machine.h"
 #include "devices/taito/darius/darius_machine.h"
 #include "devices/taito/darius/darius_rom_layout.h"
 #include "devices/taito/metalblk/metalblack_rom_layout.h"
@@ -79,6 +82,20 @@ MachineRegistry BuildDefaultRegistry() {
         return std::make_unique<OutRunMachine>(std::move(roms.Z80Program), std::move(roms.SegaPcmSamples));
     };
     registry.Register(std::move(outrun_def));
+
+    MachineDefinition spaceharrier_def;
+    spaceharrier_def.Id = MachineId("SEGA_SPACEHARRIER");
+    spaceharrier_def.DisplayName = "Space Harrier";
+    spaceharrier_def.Category = MachineCategory::Arcade;
+    spaceharrier_def.Manufacturer = "Sega";
+    spaceharrier_def.Variants.push_back(MachineVariant{VariantId("SPACEHARRIER_BASE"), "Base"});
+    // The game XML declares "soundcpu0"/"soundcpu1" and "pcm1"/"pcm2"; an empty `resources`
+    // constructs a not-yet-playable SpaceHarrierMachine.
+    spaceharrier_def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        SpaceHarrierSoundRoms roms = AssembleSpaceHarrierSoundRoms(resources);
+        return std::make_unique<SpaceHarrierMachine>(std::move(roms.Z80Program), std::move(roms.SegaPcmSamples));
+    };
+    registry.Register(std::move(spaceharrier_def));
 
     MachineDefinition gradius_def;
     gradius_def.Id = MachineId("KONAMI_GRADIUS_BUBBLESYSTEM");
@@ -188,10 +205,35 @@ MachineRegistry BuildDefaultRegistry() {
     // constructs a not-yet-playable Model1Machine.
     model1_def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
         Model1MachineInputs inputs = AssembleModel1MachineInputs(resources);
-        return std::make_unique<Model1Machine>(std::move(inputs.program), std::move(inputs.pcm1), std::move(inputs.pcm2),
-                                               std::move(inputs.driver));
+        auto machine = std::make_unique<Model1Machine>(std::move(inputs.program), std::move(inputs.pcm1), std::move(inputs.pcm2),
+                                                       std::move(inputs.driver));
+        machine->SetAlignTimeAfterWarmup(true);
+        return machine;
     };
     registry.Register(std::move(model1_def));
+
+    // The Model 2 games that carry the Model 1 sound board (68000, two MultiPCM, YM3438): the same Machine under the
+    // name of the main board.
+    MachineDefinition model2_def;
+    model2_def.Id = MachineId("SEGA_MODEL2");
+    model2_def.DisplayName = "Model 2";
+    model2_def.Category = MachineCategory::Arcade;
+    model2_def.Manufacturer = "Sega";
+    model2_def.Variants.push_back(MachineVariant{VariantId("MODEL2_M1AUDIO"), "Model 1 sound board"});
+    model2_def.Variants.push_back(MachineVariant{VariantId("MODEL2_SCSP"), "SCSP sound board"});
+    model2_def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        if (variant.Value() == "MODEL2_SCSP") {
+            Model2ScspMachineInputs scspInputs = AssembleModel2ScspMachineInputs(resources);
+            return std::make_unique<Model2ScspMachine>(std::move(scspInputs.program), std::move(scspInputs.samples), std::move(scspInputs.driver));
+        }
+        Model1MachineInputs inputs = AssembleModel1MachineInputs(resources);
+        auto machine = std::make_unique<Model1Machine>(std::move(inputs.program), std::move(inputs.pcm1), std::move(inputs.pcm2),
+                                                       std::move(inputs.driver));
+        machine->SetExactJumpTimings(true);
+        machine->SetAlignTimeAfterWarmup(true);
+        return machine;
+    };
+    registry.Register(std::move(model2_def));
 
     MachineDefinition ninjaw_def;
     ninjaw_def.Id = MachineId("TAITO_NINJAWARRIORS");

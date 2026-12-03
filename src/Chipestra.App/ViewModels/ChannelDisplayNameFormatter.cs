@@ -26,7 +26,8 @@ namespace Chipestra.App.ViewModels
         private static readonly Regex TrailingDigits = new(@"(\d+)\s*$", RegexOptions.Compiled);
         private static readonly Regex AyPattern = new(@"^AY(\d+)\s+(\d+)$", RegexOptions.Compiled);
         private static readonly Regex DariusYm2203Pattern = new(@"^YM(\d+)\s+(FM|PSG)(\d+)$", RegexOptions.Compiled);
-        private static readonly Regex PlainFmSsgPattern = new(@"^(FM|SSG)(\d+)$", RegexOptions.Compiled);
+        private static readonly Regex PlainFmSsgPattern = new(@"^(FM|SSG)\s*(\d+)$", RegexOptions.Compiled);
+        private static readonly Regex NumberedMsm5205Pattern = new(@"^MSM5205-(\d+)$", RegexOptions.Compiled);
         private static readonly Regex Ym2610Pattern = new(@"^(ADPCM-A|ADPCM-B|FM|SSG)\s*(\d*)$", RegexOptions.Compiled);
         private static readonly Regex Rp2a03PulsePattern = new(@"^Pulse\s*(\d+)$", RegexOptions.Compiled);
         private static readonly Regex OkiInstancePattern = new(@"#(\d+)", RegexOptions.Compiled);
@@ -99,8 +100,51 @@ namespace Chipestra.App.ViewModels
             return result;
         }
 
+        /// <summary>
+        /// True when <paramref name="deviceName"/> / <paramref name="channelName"/> (as a Machine names its channels)
+        /// match a rule of this class. A name without a rule is shown as it is and trips a Debug assertion.
+        /// </summary>
+        internal static bool IsRecognized(string deviceName, string channelName) => ParseKnown(deviceName, channelName) != null;
+
         private static Parsed ParseOne(string deviceName, string channelName,
                                         Dictionary<string, string> fallbackInstanceByRawDeviceName)
+        {
+            Parsed? known = ParseKnown(deviceName, channelName);
+            if (known != null)
+            {
+                return known.Value;
+            }
+
+            // Fallback for an unrecognized pattern: never crash; Debug.Assert flags it for developers.
+            Debug.Assert(false,
+                $"ChannelDisplayNameFormatter: unrecognized DeviceName '{deviceName}' / ChannelName '{channelName}' " +
+                "- falling back to raw strings with registration-order instance numbering. " +
+                "Add a dedicated parsing rule for this chip's naming convention.");
+
+            if (!fallbackInstanceByRawDeviceName.TryGetValue(deviceName, out string? fallbackInstance))
+            {
+                fallbackInstance = (fallbackInstanceByRawDeviceName.Count + 1).ToString();
+                fallbackInstanceByRawDeviceName[deviceName] = fallbackInstance;
+            }
+            Parsed raw = NamedByCategory(deviceName, channelName);
+            return new Parsed(deviceName, fallbackInstance, raw.Category, raw.ChannelNumber);
+        }
+
+        // A chip whose channels are named "<category> <number>", "<category><number>" or just "<category>" (the
+        // number is 1 then): the category is the name without its trailing number.
+        private static Parsed NamedByCategory(string deviceName, string channelName)
+        {
+            Match trailing = TrailingDigits.Match(channelName);
+            int number = trailing.Success ? int.Parse(trailing.Groups[1].Value) : 1;
+            string category = trailing.Success ? channelName[..trailing.Index].TrimEnd() : channelName;
+            if (category.Length == 0)
+            {
+                category = channelName;
+            }
+            return new Parsed(deviceName, null, category, number);
+        }
+
+        private static Parsed? ParseKnown(string deviceName, string channelName)
         {
             Match m;
 
@@ -126,9 +170,21 @@ namespace Chipestra.App.ViewModels
                 case "i8039":
                     return new Parsed("i8039", null, "DAC", 1);
                 case "315-5818":
-                    return new Parsed("315-5818", null, channelName, 1);
+                    return new Parsed("315-5818", null, "PWM " + channelName, 1);
                 case "315-5218":
                     return new Parsed("315-5218", null, "PCM", TrailingDigitOrOne(channelName));
+                case "SegaPCM (TTL)":
+                    return new Parsed("SegaPCM (TTL)", null, "PCM", TrailingDigitOrOne(channelName));
+                case "YM2612":
+                case "YM3438":
+                case "SN76489":
+                case "VRC6":
+                case "VRC7":
+                case "N163":
+                case "5B":
+                case "RP2C33":
+                case "YMF292-F":
+                    return NamedByCategory(deviceName, channelName);
                 case "YM2610":
                     m = Ym2610Pattern.Match(channelName);
                     if (m.Success)
@@ -171,6 +227,11 @@ namespace Chipestra.App.ViewModels
                             return new Parsed("YMW258-F", chip.Groups[1].Value, "PCM", TrailingDigitOrOne(channelName));
                         }
                     }
+                    Match msm = NumberedMsm5205Pattern.Match(deviceName);
+                    if (msm.Success)
+                    {
+                        return new Parsed("MSM5205", msm.Groups[1].Value, "ADPCM", TrailingDigitOrOne(channelName));
+                    }
                     if (deviceName.StartsWith("OKIM6295", System.StringComparison.Ordinal))
                     {
                         Match inst = OkiInstancePattern.Match(deviceName);
@@ -182,25 +243,7 @@ namespace Chipestra.App.ViewModels
                     break;
             }
 
-            // Fallback for an unrecognized pattern: never crash; Debug.Assert flags it for developers.
-            Debug.Assert(false,
-                $"ChannelDisplayNameFormatter: unrecognized DeviceName '{deviceName}' / ChannelName '{channelName}' " +
-                "- falling back to raw strings with registration-order instance numbering. " +
-                "Add a dedicated parsing rule for this chip's naming convention.");
-
-            if (!fallbackInstanceByRawDeviceName.TryGetValue(deviceName, out string? fallbackInstance))
-            {
-                fallbackInstance = (fallbackInstanceByRawDeviceName.Count + 1).ToString();
-                fallbackInstanceByRawDeviceName[deviceName] = fallbackInstance;
-            }
-            Match trailing = TrailingDigits.Match(channelName);
-            int fallbackCh = trailing.Success ? int.Parse(trailing.Groups[1].Value) : 1;
-            string fallbackCategory = trailing.Success ? channelName[..trailing.Index].TrimEnd() : channelName;
-            if (fallbackCategory.Length == 0)
-            {
-                fallbackCategory = channelName;
-            }
-            return new Parsed(deviceName, fallbackInstance, fallbackCategory, fallbackCh);
+            return null;
         }
 
         private static int TrailingDigitOrOne(string channelName)

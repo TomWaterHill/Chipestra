@@ -47,6 +47,8 @@ set(CHIPESTRA_CORE_SOURCES
     src/endpoint_resampler.cpp
     src/playback_pump.h
     src/playback_pump.cpp
+    src/native_log.h
+    src/native_log.cpp
     src/machine_registry.h
     src/machine_registry.cpp
     src/default_machine_catalog.h
@@ -162,6 +164,12 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/sega/outrun/outrun_machine.cpp
     src/devices/sega/outrun/outrun_rom_layout.h
     src/devices/sega/outrun/outrun_rom_layout.cpp
+    src/devices/sega/spaceharrier/spaceharrier_machine.h
+    src/devices/sega/spaceharrier/spaceharrier_machine.cpp
+    src/devices/sega/spaceharrier/spaceharrier_rom_layout.h
+    src/devices/sega/spaceharrier/spaceharrier_rom_layout.cpp
+    src/devices/sound/segapcm/segapcm_discrete_device_adapter.h
+    src/devices/sound/segapcm/segapcm_discrete_device_adapter.cpp
     src/devices/sound/ym2612/ym2612_device_adapter.h
     src/devices/sound/ym2612/ym2612_device_adapter.cpp
     src/devices/sound/sn76489/sn76489_sound_device_adapter.h
@@ -176,6 +184,11 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/sound/segapcm/segapcm_device_adapter.cpp
     src/devices/sound/multipcm/multipcm_device_adapter.h
     src/devices/sound/multipcm/multipcm_device_adapter.cpp
+    src/devices/sound/scsp/scsp_core.h
+    src/devices/sound/scsp/scsp_core.cpp
+    src/devices/sound/scsp/scsp_dsp.cpp
+    src/devices/sega/model2/model2_scsp_machine.h
+    src/devices/sega/model2/model2_scsp_machine.cpp
     src/devices/sound/ay8910/ay8910_device_adapter.h
     src/devices/sound/ay8910/ay8910_device_adapter.cpp
     src/devices/sound/k005289/k005289_device_adapter.h
@@ -444,6 +457,10 @@ add_executable(chipestra_native_tests
     tests/gyruss_reference_tests.cpp
     tests/xboard_machine_tests.cpp
     tests/outrun_machine_tests.cpp
+    tests/spaceharrier_machine_tests.cpp
+    tests/player_switch_tests.cpp
+    tests/playback_fault_tests.cpp
+    tests/model2_scsp_machine_tests.cpp
     tests/outrun_reference_tests.cpp
     tests/ym2151_adapter_tests.cpp
     tests/segapcm_adapter_tests.cpp

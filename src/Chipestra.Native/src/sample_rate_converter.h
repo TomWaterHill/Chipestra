@@ -40,6 +40,23 @@ public:
     //
     // Default: 0 (no modeled group delay, so no compensation).
     virtual std::size_t SteadyStateGroupDelaySamples() { return 0; }
+
+    // Returns the number of leading-silence samples (output rate) that a fresh
+    // converter of this ratio needs so that, fed one canonical block of output
+    // per call like a real channel, it never runs short of output afterwards.
+    // This is at least the group delay: the converter's output arrives in
+    // bursts, and a channel whose preload only just covers its own delay runs
+    // dry whenever a burst is late. Like SteadyStateGroupDelaySamples() it
+    // consumes the converter's state (throwaway instance only).
+    //
+    // Default: the group delay.
+    virtual std::size_t RequiredLeadSamples() { return SteadyStateGroupDelaySamples(); }
+
+    // Total number of output samples Process() had to fill with silence because
+    // the converter had not produced enough yet. Leading silence that was
+    // preloaded on purpose is not counted. A shortfall delays the stream by the
+    // missing amount for good, so this is expected to stay 0 during playback.
+    virtual std::uint64_t ZeroFilledSamples() const { return 0; }
 };
 
 // LinearSampleRateConverter - linear interpolation, plus a 2-pole (cascaded

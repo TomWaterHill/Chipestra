@@ -81,6 +81,9 @@ namespace Chipestra.Core
         public static extern ChipestraResult chipestra_get_audio_output_diagnostics(IntPtr handle, out AudioOutputDiagnostics diagnostics);
 
         [DllImport(NativeLibrary, CallingConvention = CallingConvention.Cdecl)]
+        internal static extern ChipestraResult chipestra_get_playback_fault(IntPtr handle, out NativePlaybackFault fault);
+
+        [DllImport(NativeLibrary, CallingConvention = CallingConvention.Cdecl)]
         public static extern uint chipestra_get_machine_count();
 
         [DllImport(NativeLibrary, CallingConvention = CallingConvention.Cdecl)]

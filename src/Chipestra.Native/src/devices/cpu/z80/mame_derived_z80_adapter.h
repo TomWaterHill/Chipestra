@@ -37,6 +37,10 @@ public:
     void SetIoCallbacks(IoReadFn read, IoWriteFn write) override;
     void SetInterruptAcknowledgeCallback(InterruptAckFn callback) override;
     void Reset() override;
+    // The RESET line as the Z80 itself sees it (MAME z80_device::device_reset): only PC, I, R, F, the interrupt
+    // flip-flops and the interrupt mode are set; the other registers keep their values, as on the real chip.
+    // Reset() above is the power-on state. Not part of IZ80Core.
+    void ResetLine();
     std::uint64_t Execute(std::uint64_t cycleBudget) override;
     void SetInputLine(Z80InputLine line, Z80InputLineState state) override;
 

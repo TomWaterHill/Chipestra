@@ -24,11 +24,22 @@ SampleRateConverter& ResamplingMixerFeed::ConverterFor(ChannelId id, std::uint32
     if (it != converters_.end() && it->second->InputRateHz() == nativeRate) {
         return *it->second;
     }
+    if (it != converters_.end()) {
+        retired_zero_filled_samples_ += it->second->ZeroFilledSamples();
+    }
     std::unique_ptr<SampleRateConverter> converter =
         factory_(nativeRate, Mixer::kCanonicalSampleRateHz, leadingSilenceSamples);
     SampleRateConverter& ref = *converter;
     converters_[id] = std::move(converter);
     return ref;
+}
+
+std::uint64_t ResamplingMixerFeed::ZeroFilledSamples() const {
+    std::uint64_t total = retired_zero_filled_samples_;
+    for (const auto& entry : converters_) {
+        total += entry.second->ZeroFilledSamples();
+    }
+    return total;
 }
 
 std::size_t ResamplingMixerFeed::GroupDelaySamplesFor(std::uint32_t nativeRate) {
@@ -43,8 +54,16 @@ std::size_t ResamplingMixerFeed::GroupDelaySamplesFor(std::uint32_t nativeRate) 
     // stays independent of any specific converter implementation. A converter
     // that doesn't model group delay contributes 0 (no compensation). Never used
     // for real audio.
+    //
+    // The preload is the lead the converter needs so that it never runs short of
+    // output, not only its group delay: output arrives in bursts, and a channel
+    // whose preload only just covers its own delay is left short whenever a burst
+    // is late. Silence inserted at that point delays that one channel for good.
+    // The margin covers a real feed whose per-block input counts differ slightly
+    // from the probe's.
     std::unique_ptr<SampleRateConverter> probe = factory_(nativeRate, Mixer::kCanonicalSampleRateHz, 0);
-    const std::size_t delay = probe->SteadyStateGroupDelaySamples();
+    const std::size_t lead = probe->RequiredLeadSamples();
+    const std::size_t delay = lead > 0 ? lead + kLeadMarginSamples : 0;
     delay_samples_by_native_rate_[nativeRate] = delay;
     return delay;
 }
@@ -116,6 +135,9 @@ const LogicalChannelSink& ResamplingMixerFeed::Resample(const LogicalChannelSink
 }
 
 void ResamplingMixerFeed::Reset() {
+    for (const auto& entry : converters_) {
+        retired_zero_filled_samples_ += entry.second->ZeroFilledSamples();
+    }
     // Drops the converters instead of resetting them (see the header) so the
     // next Resample() reconstructs them with the group-delay compensation
     // re-seeded. The delay cache is kept: a rate's measured delay doesn't change

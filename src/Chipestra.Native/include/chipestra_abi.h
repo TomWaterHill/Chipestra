@@ -334,6 +334,24 @@ typedef struct ChipestraAudioOutputDiagnostics {
 CHIPESTRA_API ChipestraResult chipestra_get_audio_output_diagnostics(ChipestraHandle handle,
                                                     ChipestraAudioOutputDiagnostics* out_diagnostics) CHIPESTRA_NOEXCEPT;
 
+// What the playback thread knows about exceptions from rendering. The thread catches each exception and
+// tries the next block; after 3 in a row it stops rendering (a fault) and waits to be stopped with
+// chipestra_stop_playback, which also clears this record. The first exception, and at most one more per
+// second, is also written to the file native.log in the Chipestra/logs folder of %LOCALAPPDATA%.
+typedef struct ChipestraPlaybackFault {
+    uint8_t faulted;             // 1 once the thread has stopped rendering because of exceptions
+    uint32_t consecutive_count;  // exceptions since the last block that rendered
+    uint64_t exception_count;    // exceptions since playback started
+    char last_message[256];      // what() of the latest exception, NUL-terminated (empty if none)
+} ChipestraPlaybackFault;
+
+// Writes the record of `handle`'s playback thread to *out_fault. All zero when no playback thread exists
+// (before chipestra_start_playback and after chipestra_stop_playback).
+//
+// Returns CHIPESTRA_E_INVALID_ARGUMENT if handle or out_fault is null.
+// Returns CHIPESTRA_E_INVALID_STATE if handle is not a live instance, or has no Machine loaded.
+CHIPESTRA_API ChipestraResult chipestra_get_playback_fault(ChipestraHandle handle, ChipestraPlaybackFault* out_fault) CHIPESTRA_NOEXCEPT;
+
 // ---------------------------------------------------------------------
 // Channel Meter group - per-channel LEVEL/PAN/MUTE detail.
 // chipestra_get_machine_channel_count above gives only the count; these give the

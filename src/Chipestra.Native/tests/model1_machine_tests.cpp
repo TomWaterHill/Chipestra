@@ -11,6 +11,7 @@
 #include "devices/sound/multipcm/multipcm_device_adapter.h"
 #include "machine_registry.h"
 #include "mixer.h"
+#include "resampling_mixer_feed.h"
 #include "resource_resolver.h"
 #include "test_support.h"
 #include "chipestra_abi.h"
@@ -26,6 +27,7 @@
 #include <fstream>
 #include <memory>
 #include <optional>
+#include "devices/nintendo/nes/nes_driver_config.h"
 #include <sstream>
 #include <string_view>
 #include <string>
@@ -109,11 +111,7 @@ std::string ReadWholeFile(const std::filesystem::path& path) {
 
 // The <driver .../> element of a game definition's text.
 std::string ExtractDriverElement(const std::string& text) {
-    const std::size_t start = text.find("<driver");
-    if (start == std::string::npos) return {};
-    const std::size_t end = text.find("/>", start);
-    if (end == std::string::npos) return {};
-    return text.substr(start, end + 2 - start);
+    return ExtractDriverElementXml(text);   // up to the closing tag when the element has <set> children
 }
 
 struct RecordedWrite {
@@ -175,6 +173,11 @@ void Model1DriverConfigIsParsedAndChecked() {
     Check(!ParseModel1DriverConfig(DriverXml("midi=\"AE 123 $S\""), config, &error), "a message byte has at most two digits");
     Check(!ParseModel1DriverConfig(DriverXml("midi=\"AE 10 $S\" midi3=\"zz\""), config, &error), "every message is checked");
     Check(!ParseModel1DriverConfig(DriverXml("midi=\"AE 10 $S\" warmup_ms=\"20000\""), config, &error), "warmup_ms above 10000 is refused");
+    Check(ParseModel1DriverConfig("<driver midi=\"$K $S $V\"><set id=\"a\" status=\"9D\" velocity=\"4F\"/><set id=\"b\"/></driver>", config, &error),
+          "a driver with $K and $V in a message and note sets parses");
+    Check(config.sets.size() == 2 && config.sets[0].status == 0x9D && config.sets[0].velocity == 0x4F && config.sets[1].status == 0x9E && config.sets[1].velocity == 0x7F,
+          "a set gives its status and velocity, and a set that gives none has 9E and 7F");
+    Check(!ParseModel1DriverConfig("<driver midi=\"AE 10 $S\"><set id=\"a\" velocity=\"zz\"/></driver>", config, &error), "a set velocity must be a hexadecimal byte");
     Check(!ParseModel1DriverConfig("<notdriver midi=\"AE\"/>", config, &error), "the element must be <driver>");
     Check(!ParseModel1DriverConfig("<driver", config, &error), "a damaged element is refused");
 }
@@ -495,6 +498,21 @@ void Model1MachineVoiceBelowTotalLevel127KeepsTheSongGoing() {
     std::unique_ptr<Model1Machine> alone = MachineWithIdleVoiceTest(126, -1, loudSink);
     Check(!alone->LogicalChannels()[0].ExcludeFromSongEnd, "a voice at level 126 is not left out");
 }
+// Renders `seconds` of the machine through a ResamplingMixerFeed, one block at a time like playback, and returns the number of
+// samples the resamplers had to fill with silence because they had not delivered enough output (a shortfall delays that channel
+// against the others for good). Zero is expected.
+static std::uint64_t ResamplerShortfallOverSeconds(IMachine& machine, double seconds) {
+    ResamplingMixerFeed feed;
+    LogicalChannelSink sink;
+    const std::uint64_t blocks = static_cast<std::uint64_t>(seconds * static_cast<double>(kTicksPerSecond)) / Mixer::kBlockSizeFrames;
+    for (std::uint64_t b = 0; b < blocks; ++b) {
+        sink.ClearAll();
+        machine.Render(EmuDuration{Mixer::kBlockSizeFrames}, &sink);
+        feed.Resample(sink, machine.LogicalChannels(), Mixer::kBlockSizeFrames);
+    }
+    return feed.ZeroFilledSamples();
+}
+
 void Model1ViaDefinitionXmlRealRomMatchesTheOriginal() {
     std::printf("Model1ViaDefinitionXmlRealRomMatchesTheOriginal\n");
     const char* romRootEnv = GetEnvVar("CHIPESTRA_ROM_ROOT");
@@ -562,6 +580,26 @@ void Model1ViaDefinitionXmlRealRomMatchesTheOriginal() {
         }
         Check(silent == 0, "the first tracks of the XML make a sound in their first three seconds");
 
+        // The resamplers never run short of output while the first tracks play (eight seconds each).
+        {
+            std::uint64_t shortfall = 0;
+            std::size_t tried = 0;
+            for (const TrackDefinition& track : definition.Tracks) {
+                if (track.IsControlCommand) continue;
+                if (++tried > 3) break;
+                std::unique_ptr<IMachine> machine = DefaultMachineRegistry().Create(MachineId(definition.Machine), VariantId(definition.Variant), resolved.Resources);
+                if (!machine) continue;
+                machine->Initialize();
+                MusicCommand command;
+                command.Kind = MusicCommandKind::Raw;
+                command.Value = static_cast<std::uint8_t>(std::strtoul(track.Command.c_str(), nullptr, 0));
+                command.Auxiliary = track.Auxiliary;
+                machine->SendCommand(command);
+                shortfall += ResamplerShortfallOverSeconds(*machine, 8.0);
+            }
+            Check(shortfall == 0, "the resamplers never run short of output while the first tracks play");
+        }
+
         // The driver is ready for messages (its interrupt mask is below the serial port's level) well within warmup_ms.
         {
             Model1MachineInputs readyInputs = AssembleModel1MachineInputs(resolved.Resources);
@@ -621,4 +659,126 @@ void Model1ViaDefinitionXmlRealRomMatchesTheOriginal() {
         const double allowed = std::string_view(game) == "vr" ? 0.0005 : 0.0025;
         Check(worstSkew < allowed, "every write is within the allowed time of the original's (half a millisecond; 2.5 milliseconds where a note can start a tick apart)");
     }
+}
+
+// Daytona USA (Model 2 with the Model 1 sound board): the board is the same Machine under SEGA_MODEL2. The recording is the first
+// minute of the original's attract mode (the main processor's serial bytes and the MultiPCM writes of the sound 68000). The music's
+// writes (the first MultiPCM) are the original's, in the first 10.9 seconds (the start-up and the first song), within one tick of the
+// driver's timer. The second MultiPCM is written continuously by the driver (about 14,000 writes a second) and is not compared:
+// the original's board restarts on the serial reset byte a fraction of a millisecond later than this Machine.
+void Model2DaytonaViaDefinitionXmlRealRomMatchesTheOriginal() {
+    std::printf("Model2DaytonaViaDefinitionXmlRealRomMatchesTheOriginal\n");
+    const char* romRootEnv = GetEnvVar("CHIPESTRA_ROM_ROOT");
+    if (romRootEnv == nullptr || romRootEnv[0] == '\0') {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT is not set - real-ROM bring-up not exercised\n");
+        return;
+    }
+    const auto xmlPath = FindDefinitionXml("daytona.xml");
+    Check(xmlPath.has_value(), "the game's XML is in the repository's xml folder (run from the repo root)");
+    if (!xmlPath) return;
+    const std::string text = ReadWholeFile(*xmlPath);
+    const XmlParseResult parsed = ParseGameDefinition(text);
+    Check(parsed.Status == XmlParseStatus::Ok, "the game's XML parses");
+    if (parsed.Status != XmlParseStatus::Ok) return;
+    const GameDefinition& definition = parsed.Definition;
+    Check(definition.Machine == "SEGA_MODEL2" && definition.Variant == "MODEL2_M1AUDIO", "the XML names SEGA_MODEL2 / MODEL2_M1AUDIO");
+    std::vector<RequiredResource> required;
+    for (const RomResourceDefinition& rom : definition.Resources) {
+        RequiredResource r;
+        r.LogicalName = rom.Name;
+        r.AcceptedNames = {rom.File};
+        r.SizeBytes = rom.SizeBytes;
+        r.Crc32 = rom.Crc32;
+        r.Sha1 = rom.Sha1;
+        if (!definition.Archive.empty()) r.Archive = definition.Archive;
+        required.push_back(std::move(r));
+    }
+    const ResourceResolver resolver{std::filesystem::path(romRootEnv)};
+    ResourceResolutionResult resolved = resolver.Resolve(required);
+    Check(resolved.Ok, "every ROM of the XML resolves under CHIPESTRA_ROM_ROOT");
+    if (!resolved.Ok) return;
+    const std::string driverXml = ExtractDriverElement(text);
+    resolved.Resources.Add(ResolvedResource("driver_xml", std::vector<std::uint8_t>(driverXml.begin(), driverXml.end())));
+
+    // The driver takes interrupts from the serial port well within warmup_ms.
+    {
+        Model1MachineInputs readyInputs = AssembleModel1MachineInputs(resolved.Resources);
+        const std::uint32_t warmupMilliseconds = readyInputs.driver.warmupMilliseconds;
+        readyInputs.driver.warmupMilliseconds = 0;
+        auto cold = std::make_unique<Model1Machine>(std::move(readyInputs.program), std::move(readyInputs.pcm1), std::move(readyInputs.pcm2), std::move(readyInputs.driver));
+        cold->SetExactJumpTimings(true);
+        cold->Initialize();
+        LogicalChannelSink readySink;
+        double readyAt = -1.0;
+        for (int step = 0; step < 400 && readyAt < 0.0; ++step) {
+            readySink.ClearAll();
+            cold->Render(EmuDuration{kTicksPerSecond / 1000}, &readySink);
+            if (((cold->CpuForTest().Snapshot().sr >> 8) & 7) < 2) readyAt = static_cast<double>(step + 1) / 1000.0;
+        }
+        std::printf("  daytona: the driver takes interrupts from the serial port %.0f ms after the power-on; warmup_ms is %u\n", readyAt * 1000.0, warmupMilliseconds);
+        Check(readyAt > 0.0 && readyAt * 1000.0 * 2.0 <= static_cast<double>(warmupMilliseconds), "warmup_ms is at least twice the time the driver needs to start");
+    }
+
+    // The resamplers never run short of output while the first tracks play (eight seconds each).
+    {
+        std::uint64_t shortfall = 0;
+        std::size_t tried = 0;
+        for (const TrackDefinition& track : definition.Tracks) {
+            if (track.IsControlCommand) continue;
+            if (++tried > 3) break;
+            std::unique_ptr<IMachine> machine = DefaultMachineRegistry().Create(MachineId(definition.Machine), VariantId(definition.Variant), resolved.Resources);
+            if (!machine) continue;
+            machine->Initialize();
+            MusicCommand command;
+            command.Kind = MusicCommandKind::Raw;
+            command.Value = static_cast<std::uint8_t>(std::strtoul(track.Command.c_str(), nullptr, 0));
+            command.Auxiliary = track.Auxiliary;
+            machine->SendCommand(command);
+            shortfall += ResamplerShortfallOverSeconds(*machine, 8.0);
+        }
+        Check(shortfall == 0, "the resamplers never run short of output while the first tracks play");
+    }
+
+    const char* referenceEnv = GetEnvVar("CHIPESTRA_REFERENCE_DIR");
+    if (referenceEnv == nullptr || referenceEnv[0] == '\0') {
+        std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the MultiPCM writes are not compared with the original's\n");
+        return;
+    }
+    const std::filesystem::path folder = std::filesystem::path(referenceEnv) / "model2" / "daytona" / "real_game";
+    std::error_code ec;
+    if (!std::filesystem::exists(folder / "midi.txt", ec) || !std::filesystem::exists(folder / "pcm_writes.txt", ec)) {
+        std::printf("  SKIP: %s has no recording\n", folder.string().c_str());
+        return;
+    }
+    constexpr double kCompared = 10.9;
+    const auto midi = ReadMidiLog(folder / "midi.txt");
+    std::vector<RecordedWrite> expected;
+    for (const RecordedWrite& w : ReadPcmLog(folder / "pcm_writes.txt")) {
+        if (w.seconds > kCompared) break;
+        if (w.chip == 0) expected.push_back(w);
+    }
+    Check(!midi.empty() && !expected.empty(), "the recording has serial bytes and writes");
+
+    Model1MachineInputs inputs = AssembleModel1MachineInputs(resolved.Resources);
+    inputs.driver.warmupMilliseconds = 0;
+    auto machine = std::make_unique<Model1Machine>(std::move(inputs.program), std::move(inputs.pcm1), std::move(inputs.pcm2), std::move(inputs.driver));
+    machine->SetExactJumpTimings(true);
+    std::vector<RecordedWrite> actual;
+    machine->SetPcmWriteObserverForTest([&](std::uint64_t cycles, std::uint32_t chip, std::uint32_t, std::uint8_t value) {
+        if (chip == 0) actual.push_back({static_cast<double>(cycles) / 1.0e7, chip, value});
+    });
+    machine->Initialize();
+    for (const auto& entry : midi) machine->QueueMidiByteAtForTest(static_cast<std::uint64_t>(entry.first * 1.0e7 + 0.5), entry.second);
+    LogicalChannelSink sink;
+    RenderSeconds(*machine, sink, kCompared + 0.05);
+    std::size_t wrongValues = 0;
+    double worstSkew = 0.0;
+    for (std::size_t i = 0; i < expected.size() && i < actual.size(); ++i) {
+        if (expected[i].value != actual[i].value) ++wrongValues;
+        worstSkew = std::max(worstSkew, std::fabs(expected[i].seconds - actual[i].seconds));
+    }
+    std::printf("  daytona: %zu recorded writes of the first MultiPCM, %zu made, %zu values differ, worst time difference %.3f ms\n", expected.size(), actual.size(), wrongValues, worstSkew * 1000.0);
+    Check(actual.size() >= expected.size(), "the Machine makes every write of the first MultiPCM that the original made in that time");
+    Check(wrongValues == 0, "the value of every write of the first MultiPCM is the original's");
+    Check(worstSkew < 0.0025, "every write is within a tick of the driver's timer of the original's");
 }

@@ -35,7 +35,23 @@ public:
     // silence) made solely to measure delay.
     std::size_t SteadyStateGroupDelaySamples() override;
 
+    // Measured on a throwaway instance without leading silence: the total
+    // shortfall over a long stretch of blocks is exactly the preload that would
+    // have avoided every shortfall. `largestBlockOutput` (optional) receives the
+    // most output soxr delivered during one Process() call.
+    std::size_t MeasureRequiredLead(std::size_t* largestBlockOutput);
+    std::size_t RequiredLeadSamples() override { return MeasureRequiredLead(nullptr); }
+
+    std::uint64_t ZeroFilledSamples() const override { return zero_filled_samples_; }
+
 private:
+    // Feeds `numBlocks` canonical blocks of constant `value`, with the native
+    // sample count per block tracking the exact cumulative ratio.
+    void FeedProbeBlocks(std::size_t numBlocks, float value, std::vector<float>* collectInto,
+                         std::size_t* largestCallOutput);
+
+    std::uint64_t zero_filled_samples_ = 0;
+    std::size_t last_call_output_ = 0;  // soxr output delivered by the latest Process() call
     soxr_t resampler_ = nullptr;
     std::uint32_t input_rate_hz_;
     std::uint32_t output_rate_hz_;

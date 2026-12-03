@@ -13,7 +13,7 @@ It also plays the music of some Famicom / NES, Famicom Disk System and Mega Driv
 Chipestra is not a music composition tool, and it does not play VGM or other
 pre-recorded music files. No ROMs are included.
 
-Version: Ver 1.008.00
+Version: Ver 1.009.00
 
 ### Support history
 
@@ -29,6 +29,7 @@ the same hardware family.
 |---|---|
 | Sega X-Board | After Burner II, GP Rider, Thunder Blade |
 | Sega Out Run | Out Run |
+| Sega Space Harrier | Space Harrier (スペースハリアー) |
 | Konami Gyruss | Gyruss |
 | Konami Bubble System | Bubble System BIOS |
 | Konami GX400 | Gradius |
@@ -110,6 +111,24 @@ The sound board of a Sega Model 1 game is a 68000 with two YMW258-F (MultiPCM) s
 A new setting, Settings > Loudness > Level matching, brings the songs of every game to about the same loudness. Each game's XML file carries a gain (the `level_gain_db` attribute of `<game>`, between -30 and +30 dB) that was worked out from the integrated loudness (ITU-R BS.1770-4) of the game's songs, with a target of -26 LUFS; with the setting on, the gain is applied to the channels and a light limiter (it only acts above -1 dBFS) guards against clipping. Off (the default) leaves the sound exactly as before. The change takes effect within about 40 ms, also during playback. Sound effects were not measured; the gain of a game is set from its songs.
 
 The volume of The Ninja Warriors was corrected to match MAME (the distortion of sound effects such as "SE MISS" is gone). The volume and the left/right placement of Metal Black were also corrected to match MAME.
+
+#### Ver 1.009.00
+
+| System | Verified titles |
+|---|---|
+| Sega Space Harrier | Space Harrier (スペースハリアー), the arcade version: the music and sound effects of the sound board |
+| Sega Model 2 | Daytona USA (デイトナUSA), Virtua Fighter 2 (バーチャファイター2) and Rail Chase 2 (レイルチェイス2): the music and sound effects of the sound board |
+
+The sound board of the arcade Space Harrier (Sega) is a Z80 with a YM2203 and a SegaPCM sound chip of eight voices; Chipestra runs the board's own program and gives it the sound commands that the game's main processor sends (one command per track), so the main processor is not needed. The ROM files of the board are the ones of the game's ROM set (sharrier.zip in MAME's naming, found in the ROM Root by their file names and CRC-32); the programs of the main and sub processors, the video ROMs and the protection chip's code are not used. The track lists are made of the songs and sounds that the sound driver can start (many are short sound effects and voices); the names are numbers, as the sound driver has no names for them. The Space Harrier of the Super 32X is a different game in the list.
+
+The sound board of Daytona USA (Model 2) is the Model 1 sound board (see Ver 1.007.00). The sound boards of Virtua Fighter 2 (Model 2A) and Rail Chase 2 (Model 2B) are a 68000 with a YMF292-F (SCSP, 32 voices and a DSP). As with Model 1, Chipestra runs the board's own program and gives it the MIDI messages that the game's main processor sends (one message per track), so the main processor is not needed. The ROM files are those of the games' ROM sets (daytona.zip, vf2.zip and rchase2.zip in MAME's naming), found in the ROM Root by their file names and CRC-32; the program of the main processor, the video ROMs and the I/O board's ROM are not used. The names of the tracks are numbers, as the games' sound drivers have no names for them.
+
+- When the sound engine keeps failing during playback, Chipestra now stops the playback and shows a message instead of staying silent; the details are also written to the log file `%LOCALAPPDATA%\Chipestra\logs\native.log`.
+- Fixed a bug on some boards where the sound could go silent after selecting a track again or resetting the machine.
+- The channel names of the Super 32X PWM unit are now "PWM Left" and "PWM Right".
+- Fixed the delay between selecting a track and hearing the sound (Virtua Fighter and Virtua Racing).
+- Fixed a bug where the timing of the sound of some channels could be off by a very small amount (many titles).
+- Fixed a bug where the sound of Gyruss was interrupted in places.
 
 ### Features
 
@@ -237,7 +256,7 @@ Chipestra（チップエストラ。「チップ」と「オーケストラ」�
 
 Chipestra は作曲用のソフトではなく、VGM などの録音済みの音楽ファイルを再生するソフトでもありません。ROM は含まれていません。
 
-バージョン: Ver 1.008.00
+バージョン: Ver 1.009.00
 
 ### 対応の履歴
 
@@ -249,6 +268,7 @@ Chipestra は、対応している基板上のゲームを、XML 定義ファイ
 |---|---|
 | Sega X-Board | After Burner II（アフターバーナー II）、GP Rider、Thunder Blade（サンダーブレード） |
 | Sega Out Run | Out Run（アウトラン） |
+| Sega Space Harrier | Space Harrier（スペースハリアー） |
 | Konami Gyruss | Gyruss（ジャイラス） |
 | Konami Bubble System | Bubble System BIOS |
 | Konami GX400 | Gradius（グラディウス） |
@@ -327,6 +347,24 @@ NES とファミコン ディスクシステムでは、エミュレートした
 設定に「Loudness」の「Level matching」を追加しました。ゲームごとの音量の差をそろえる設定です。各ゲームの XML ファイルに、そのゲームの曲の統合ラウドネス（ITU-R BS.1770-4）から、目標 -26 LUFS として求めた補正値（`<game>` の `level_gain_db` 属性、-30〜+30 dB）が書かれていて、有効にすると、その値をチャンネルに掛け、割れを防ぐ軽いリミッター（-1 dBFS を超えるときだけ働きます）を通します。Off（既定）のときは、音は今までと完全に同じです。切り替えは約40ミリ秒で反映され、再生中でも使えます。効果音は測っておらず、補正値は曲から決めています。
 
 ニンジャウォリアーズの音量を MAME に合わせて直しました（効果音「SE MISS」などの音割れがなくなりました）。メタルブラックの音量と左右の出し方も MAME に合わせて直しました。
+
+#### Ver 1.009.00
+
+| システム | 確認したタイトル |
+|---|---|
+| Sega Space Harrier | Space Harrier（スペースハリアー。アーケード版。サウンドボードの BGM と効果音） |
+| Sega Model 2 | Daytona USA（デイトナUSA）、Virtua Fighter 2（バーチャファイター2）、Rail Chase 2（レイルチェイス2）: サウンドボードの BGM と効果音 |
+
+アーケード版のスペースハリアー（セガ）のサウンドボードは、Z80 に YM2203 と、8ボイスの SegaPCM 音源を載せたものです。Chipestra は、ボードのプログラムをそのまま動かし、ゲームのメインプロセッサーが送るサウンドコマンド（1トラックにつき1コマンド）を与えるので、メインプロセッサーは要りません。使う ROM は、ゲームの ROM セット（MAME の名前では sharrier.zip）のサウンドボードのファイルで、ROM Root の中から、ファイル名と CRC-32 で見つけます。メインプロセッサーとサブプロセッサーのプログラム、映像の ROM、保護用チップのコードは使いません。トラックの一覧は、サウンドドライバーが鳴らせる曲と音（短い効果音や声が多数）で、サウンドドライバーには名前が無いので、名前は番号です。Super 32X のスペースハリアーは、一覧では別のゲームです。
+
+Daytona USA（Model 2）のサウンドボードは、Model 1 のサウンドボードです（Ver 1.007.00 を参照）。Virtua Fighter 2（Model 2A）と Rail Chase 2（Model 2B）のサウンドボードは、68000 に YMF292-F（SCSP。32ボイスと DSP）を載せたものです。Model 1 と同じく、Chipestra は、ボードのプログラムをそのまま動かし、ゲームのメインプロセッサーが送る MIDI メッセージ（1トラックにつき1メッセージ）を与えるので、メインプロセッサーは要りません。使う ROM は、ゲームの ROM セット（MAME の名前では daytona.zip、vf2.zip、rchase2.zip）のファイルで、ROM Root の中から、ファイル名と CRC-32 で見つけます。メインプロセッサーのプログラム、映像の ROM、I/O ボードの ROM は使いません。ゲームのサウンドドライバーには名前が無いので、トラックの名前は番号です。
+
+- 再生中にサウンドエンジンでエラーが続いたとき、無音のままにせず、再生を止めてメッセージを出すようにしました。エラーの内容は、ログファイル `%LOCALAPPDATA%\Chipestra\logs\native.log` にも残ります。
+- 一部の基板で、曲を選び直したり、マシンをリセットしたりしたあとに無音になることがある不具合を直しました。
+- Super 32X の PWM のチャンネル名を「PWM Left」「PWM Right」にしました。
+- 曲を選んでから音が出るまでの遅れを直しました（バーチャファイター、バーチャレーシング）。
+- チャンネルごとの音のタイミングが、ごくわずかにずれることがある不具合を直しました（多くの作品）。
+- Gyruss の音が、ところどころ途切れる不具合を直しました。
 
 ### 機能
 

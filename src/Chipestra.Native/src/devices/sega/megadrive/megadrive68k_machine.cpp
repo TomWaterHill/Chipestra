@@ -822,7 +822,7 @@ void MegaDrive68kMachine::WriteChannels(LogicalChannelSink* sink) {
 
 void MegaDrive68kMachine::Render(EmuDuration duration, LogicalChannelSink* sink) {
     if (sink != nullptr && !channels_registered_) {
-        for (const LogicalChannel& channel : channels_) sink->RegisterChannel(channel.Id);
+        for (const LogicalChannel& channel : channels_) if (!sink->HasChannel(channel.Id)) sink->RegisterChannel(channel.Id);  // a Reset() re-registers into a reused sink
         channels_registered_ = true;
     }
     if (cartridge_.empty()) return;

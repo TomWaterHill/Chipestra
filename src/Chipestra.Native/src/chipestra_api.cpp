@@ -7,6 +7,7 @@
 #include "machine_registry.h"
 #include "level_matching.h"
 #include "mixer.h"
+#include "native_log.h"
 #include "null_audio_output.h"
 #include "playback_pump.h"
 #include "resampling_mixer_feed.h"
@@ -430,6 +431,28 @@ extern "C" ChipestraResult chipestra_get_audio_output_format(ChipestraHandle han
     }
 }
 
+extern "C" ChipestraResult chipestra_get_playback_fault(ChipestraHandle handle, ChipestraPlaybackFault* out_fault) noexcept {
+    if (handle == nullptr || out_fault == nullptr) {
+        return CHIPESTRA_E_INVALID_ARGUMENT;
+    }
+    if (!IsLiveInstance(handle) || handle->state == ChipestraInstanceOpaque::State::Created) {
+        return CHIPESTRA_E_INVALID_STATE;
+    }
+    try {
+        *out_fault = ChipestraPlaybackFault{};
+        if (handle->pump) {
+            const PlaybackFaultInfo info = handle->pump->Fault();
+            out_fault->faulted = info.Faulted ? 1 : 0;
+            out_fault->consecutive_count = info.ConsecutiveCount;
+            out_fault->exception_count = info.ExceptionCount;
+            std::strncpy(out_fault->last_message, info.LastMessage.c_str(), sizeof(out_fault->last_message) - 1);
+        }
+        return CHIPESTRA_OK;
+    } catch (...) {
+        return CHIPESTRA_E_INTERNAL;
+    }
+}
+
 extern "C" ChipestraResult chipestra_get_audio_output_diagnostics(ChipestraHandle handle,
                                                        ChipestraAudioOutputDiagnostics* out_diagnostics) noexcept {
     if (handle == nullptr || out_diagnostics == nullptr) {
@@ -471,7 +494,8 @@ extern "C" ChipestraResult chipestra_start_playback(ChipestraHandle handle) noex
         handle->resampler.Reset();
         handle->level_ramp.Reset(handle->level_matching_enabled.load(std::memory_order_relaxed),
                                  handle->level_matching_gain_db.load(std::memory_order_relaxed));
-        handle->pump = std::make_unique<PlaybackPump>([handle]() {
+        handle->pump = std::make_unique<PlaybackPump>(
+            [handle]() {
             // One EmuTick == one canonical (192kHz) output frame, so a block is exactly
             // kBlockSizeFrames ticks. The Machine writes each channel at its own native rate;
             // the resampler brings every channel up to the canonical rate before the Mixer.
@@ -523,7 +547,8 @@ extern "C" ChipestraResult chipestra_start_playback(ChipestraHandle handle) noex
             }
 
             handle->output->SubmitStereo(out.data(), out.size());
-        });
+            },
+            [](const std::string& line) { AppendNativeLog(line); });
         handle->pump->Start();
         handle->state = ChipestraInstanceOpaque::State::Playing;
         return CHIPESTRA_OK;
