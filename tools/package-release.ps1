@@ -118,13 +118,15 @@ if (Test-Path $packageXmlRoot) {
 foreach ($readme in $ReadmeSources) {
     Copy-Item $readme (Join-Path $packageDir $readme) -Force
 }
-# The README links to docs/xml-format.md, so the package carries it at the same relative path.
-$xmlFormatDoc = "docs/xml-format.md"
-if (-not (Test-Path $xmlFormatDoc)) {
-    throw "$xmlFormatDoc not found."
-}
+# The README links to docs/xml-format.md and docs/xml-format.ja.md (English and Japanese), so the package
+# carries both at the same relative paths.
 New-Item -ItemType Directory -Path (Join-Path $packageDir "docs") -Force | Out-Null
-Copy-Item $xmlFormatDoc (Join-Path $packageDir $xmlFormatDoc) -Force
+foreach ($xmlFormatDoc in @("docs/xml-format.md", "docs/xml-format.ja.md")) {
+    if (-not (Test-Path $xmlFormatDoc)) {
+        throw "$xmlFormatDoc not found."
+    }
+    Copy-Item $xmlFormatDoc (Join-Path $packageDir $xmlFormatDoc) -Force
+}
 
 # License texts that must accompany a distribution: THIRD-PARTY-NOTICES.md, the GPL-2.0 LICENSE (repo root)
 # and the full texts of the other licenses (licenses/). The .csproj already puts them next to the EXE; this

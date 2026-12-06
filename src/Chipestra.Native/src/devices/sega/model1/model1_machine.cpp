@@ -46,8 +46,9 @@ std::vector<std::string_view> SplitSpaces(std::string_view list) {
 
 }  // namespace
 
-bool ParseModel1DriverConfig(std::string_view driverXml, Model1DriverConfig& out, std::string* error) {
+bool ParseModel1DriverConfig(std::string_view driverXml, Model1DriverConfig& out, std::string* error, std::uint32_t defaultWarmupMilliseconds) {
     out = Model1DriverConfig{};
+    out.warmupMilliseconds = defaultWarmupMilliseconds;
     pugi::xml_document doc;
     const pugi::xml_parse_result parsed = doc.load_buffer(driverXml.data(), driverXml.size(), pugi::parse_default, pugi::encoding_utf8);
     if (!parsed) return Fail(error, std::string("<driver>: ") + parsed.description());

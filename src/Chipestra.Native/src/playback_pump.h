@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Tom Water Hill
 #pragma once
 
+#include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <cstdint>
@@ -35,7 +36,11 @@ public:
     // Consecutive exceptions after which the pump stops rendering and reports a fault.
     static constexpr std::uint32_t kFaultThreshold = 3;
 
-    explicit PlaybackPump(RenderBlockFn renderBlock, FaultLogFn faultLog = {});
+    // `lead`: how far ahead of real time the pump keeps its output. The first blocks are rendered at once and the
+    // schedule then runs `lead` early, so a stall of up to about `lead` (plus the catch-up allowance) does not empty the
+    // audio endpoint. It adds the same amount of latency. Zero keeps the pump exactly in step with real time.
+    explicit PlaybackPump(RenderBlockFn renderBlock, FaultLogFn faultLog = {},
+                          std::chrono::milliseconds lead = std::chrono::milliseconds(0));
     ~PlaybackPump();
 
     PlaybackPump(const PlaybackPump&) = delete;
@@ -65,16 +70,24 @@ public:
     // The exception record. Safe to call from any thread.
     PlaybackFaultInfo Fault() const;
 
+    // Blocks of audio the pump gave up because it fell more than the catch-up allowance behind real time (each is an
+    // audible gap), and the number of such events. Safe to call from any thread.
+    std::uint64_t DroppedBlockCount() const { return dropped_blocks_.load(std::memory_order_relaxed); }
+    std::uint64_t DropEventCount() const { return drop_events_.load(std::memory_order_relaxed); }
+
 private:
     void Run();
     void OnRenderException(const char* what);
 
     RenderBlockFn render_block_;
     FaultLogFn fault_log_;
+    std::chrono::nanoseconds lead_{0};
     PlaybackFaultInfo fault_;                                   // guarded by mutex_
     bool logged_any_ = false;                                   // pump thread only
     std::chrono::steady_clock::time_point last_log_{};          // pump thread only
     std::thread thread_;
+    std::atomic<std::uint64_t> dropped_blocks_{0};
+    std::atomic<std::uint64_t> drop_events_{0};
 
     mutable std::mutex mutex_;
     std::condition_variable cv_;

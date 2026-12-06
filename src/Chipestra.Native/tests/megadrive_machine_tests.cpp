@@ -114,8 +114,8 @@ void MegaDriveCartridgeDecodingAndDriverConfig() {
           "the numbers are read (hexadecimal and decimal)");
     Check(!ParseMegaDriveDriverConfig("<driver request=\"0x1804\" release_cycle=\"0\" warmup_frames=\"0\"/>", config, &error),
           "a driver without music is refused");
-    Check(!ParseMegaDriveDriverConfig("<driver music=\"0:16\" release_cycle=\"10\"/>", config, &error),
-          "a driver without warmup_frames is refused");
+    Check(!ParseMegaDriveDriverConfig("<driver music=\"0:16\" release_cycle=\"10\"/>", config, &error) && error.find("warmup_frames") != std::string::npos && error.find("required") != std::string::npos,
+          "a driver without warmup_frames is refused, and the error says that warmup_frames has to be written");
     Check(!ParseMegaDriveDriverConfig("<driver music=\"0:16\" request=\"0x3000\" release_cycle=\"0\" warmup_frames=\"0\"/>", config, &error),
           "a request address outside the Z80 RAM is refused");
     Check(!ParseMegaDriveDriverConfig("<driver music=\"0:16\" release_cycle=\"0\" warmup_frames=\"0\"><set image=\"x\"/></driver>", config, &error),

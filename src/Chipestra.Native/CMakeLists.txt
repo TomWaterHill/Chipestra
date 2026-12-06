@@ -189,6 +189,13 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/sound/scsp/scsp_dsp.cpp
     src/devices/sega/model2/model2_scsp_machine.h
     src/devices/sega/model2/model2_scsp_machine.cpp
+    src/devices/sound/mpeg_audio/mpeg_audio.h
+    src/devices/sound/mpeg_audio/mpeg_audio.cpp
+    src/devices/sound/i8251/i8251_uart.h
+    src/devices/sega/model3/dsb_unit.h
+    src/devices/sega/model3/dsb_unit.cpp
+    src/devices/sega/model3/model3_machine.h
+    src/devices/sega/model3/model3_machine.cpp
     src/devices/sound/ay8910/ay8910_device_adapter.h
     src/devices/sound/ay8910/ay8910_device_adapter.cpp
     src/devices/sound/k005289/k005289_device_adapter.h
@@ -341,6 +348,8 @@ set(CHIPESTRA_YMFM_OPL_SOURCES
 list(APPEND CHIPESTRA_THIRDPARTY_SOURCES ${CHIPESTRA_YMFM_OPL_SOURCES})
 
 if (MSVC)
+    # Compile the source files of a target in parallel (cl.exe processes); applies to every target below.
+    add_compile_options(/MP)
     # Vendored code: don't hold it to our own /W4 warning level.
     set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/../../thirdparty/miniz/miniz_tinfl.c
         ${CMAKE_CURRENT_SOURCE_DIR}/../../thirdparty/pugixml/pugixml.cpp
@@ -461,6 +470,7 @@ add_executable(chipestra_native_tests
     tests/player_switch_tests.cpp
     tests/playback_fault_tests.cpp
     tests/model2_scsp_machine_tests.cpp
+    tests/model3_machine_tests.cpp
     tests/outrun_reference_tests.cpp
     tests/ym2151_adapter_tests.cpp
     tests/segapcm_adapter_tests.cpp

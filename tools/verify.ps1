@@ -10,6 +10,12 @@
     independent command (the dotnet SDK cannot build the C++ project as part of
     the solution). The first failing step stops the script with a non-zero exit code.
 
+.PARAMETER NativeTestShards
+    Number of processes the native tests are split over (default 8; 1 runs them in one process). Every test runs
+    in exactly one shard (CHIPESTRA_TEST_SHARD=<k>/<n>, see tests/test_support.h). The sum of the PASS counts of
+    all shards is compared with src/Chipestra.Native/tests/expected_pass_count.txt when CHIPESTRA_ROM_ROOT and
+    CHIPESTRA_REFERENCE_DIR are both set, so a test that was dropped, doubled or skipped fails the step.
+
 .PARAMETER Longrun
     Also build and run chipestra_stress_longrun.exe (handle/thread leak check over
     repeated LoadGame/Play/SelectTrack/Stop cycles, plus sustained real WASAPI
@@ -25,6 +31,7 @@
 #>
 
 param(
+    [int]$NativeTestShards = 8,
     [switch]$Longrun,
     [int]$LongrunCycles = 150,
     [int]$LongrunSustainSeconds = 1800,
@@ -37,17 +44,30 @@ $RepoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoRoot
 
 $script:StepNumber = 0
+$script:StepWatch = [System.Diagnostics.Stopwatch]::StartNew()
+$script:StepTimes = New-Object System.Collections.Generic.List[string]
+$script:TotalWatch = [System.Diagnostics.Stopwatch]::StartNew()
 
 function Write-StepHeader {
     param([string]$Name)
     $script:StepNumber++
+    $script:StepWatch.Restart()
     Write-Host ""
     Write-Host "==> [$script:StepNumber] $Name" -ForegroundColor Cyan
 }
 
+function Write-StepTimes {
+    Write-Host ""
+    Write-Host "Step times:" -ForegroundColor Yellow
+    foreach ($line in $script:StepTimes) { Write-Host "  $line" }
+    Write-Host ("  total {0:N1} s" -f $script:TotalWatch.Elapsed.TotalSeconds)
+}
+
 function Write-StepOk {
     param([string]$Name)
-    Write-Host "OK  [$script:StepNumber] $Name" -ForegroundColor Green
+    $seconds = $script:StepWatch.Elapsed.TotalSeconds
+    Write-Host ("OK  [{0}] {1} ({2:N1} s)" -f $script:StepNumber, $Name, $seconds) -ForegroundColor Green
+    $script:StepTimes.Add(("{0,7:N1} s  [{1}] {2}" -f $seconds, $script:StepNumber, $Name))
 }
 
 function Write-StepFail {
@@ -59,6 +79,8 @@ function Write-StepFail {
     }
     Write-Host ""
     Write-Host "Build gate: FAIL (stopped at step $script:StepNumber - $Name)" -ForegroundColor Red
+    $script:StepTimes.Add(("{0,7:N1} s  [{1}] {2} (FAILED)" -f $script:StepWatch.Elapsed.TotalSeconds, $script:StepNumber, $Name))
+    Write-StepTimes
 }
 
 function Invoke-BuildGateStep {
@@ -113,10 +135,134 @@ Invoke-BuildGateStep -Name "Native: cmake configure (x64)" -ScriptBlock {
     cmake -S src/Chipestra.Native -B build/native -A x64 "-DCMAKE_TOOLCHAIN_FILE=$script:VcpkgToolchain" -DVCPKG_TARGET_TRIPLET=x64-windows
 }
 Invoke-BuildGateStep -Name "Native: cmake build (Release)" -ScriptBlock {
-    cmake --build build/native --config Release
+    cmake --build build/native --config Release --parallel
 }
-Invoke-BuildGateStep -Name "Native: chipestra_native_tests.exe (lifecycle/determinism)" -ScriptBlock {
-    & "$RepoRoot/build/native/Release/chipestra_native_tests.exe"
+
+# The native tests run as $NativeTestShards processes at the same time. Each test is assigned to exactly one
+# shard (tests/test_support.h), so the PASS counts add up to the count of a single-process run.
+function Invoke-NativeTestShards {
+    param([int]$Shards)
+    $exe = "$RepoRoot/build/native/Release/chipestra_native_tests.exe"
+    $logDir = "$RepoRoot/build/native/test-logs"
+    New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+    $procs = @()
+    for ($k = 0; $k -lt $Shards; $k++) {
+        $env:CHIPESTRA_TEST_SHARD = "$k/$Shards"
+        $out = "$logDir/shard-$k-of-$Shards.log"
+        $err = "$logDir/shard-$k-of-$Shards.err.log"
+        $procs += Start-Process -FilePath $exe -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
+    }
+    Remove-Item Env:\CHIPESTRA_TEST_SHARD -ErrorAction SilentlyContinue
+    foreach ($p in $procs) { $null = $p.Handle }
+    $peakBytes = 0L
+    $minFreeKb = [int64]::MaxValue
+    $tick = 0
+    while (@($procs | Where-Object { -not $_.HasExited }).Count -gt 0) {
+        $sum = 0L
+        foreach ($p in $procs) {
+            if (-not $p.HasExited) { $p.Refresh(); $sum += $p.WorkingSet64 }
+        }
+        if ($sum -gt $peakBytes) { $peakBytes = $sum }
+        if (($tick % 4) -eq 0) {
+            $free = [int64](Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory
+            if ($free -lt $minFreeKb) { $minFreeKb = $free }
+        }
+        $tick++
+        Start-Sleep -Milliseconds 500
+    }
+    $totalPass = 0
+    $totalSkip = 0
+    $problems = New-Object System.Collections.Generic.List[string]
+    $seen = @{}
+    for ($k = 0; $k -lt $Shards; $k++) {
+        $out = "$logDir/shard-$k-of-$Shards.log"
+        $text = if (Test-Path $out) { Get-Content -LiteralPath $out -Raw -Encoding UTF8 } else { '' }
+        $current = '(before the first test)'
+        foreach ($line in ($text -split "`n")) {
+            $line = $line.TrimEnd("`r")
+            if ($line -match '^== TEST (\S+)') {
+                $current = $Matches[1]
+                if ($seen.ContainsKey($current)) { $problems.Add("test $current ran in shard $($seen[$current]) and shard $k") }
+                $seen[$current] = $k
+            } elseif ($line -match '^\s+FAIL:') {
+                $problems.Add("shard ${k}: $current  $($line.Trim())")
+            } elseif ($line -match '^\s+SKIP:') {
+                $totalSkip++
+            }
+        }
+        if ($text -match 'SUMMARY: pass=(\d+) fail=(\d+)') {
+            $totalPass += [int]$Matches[1]
+        } else {
+            $last = ($text -split "`n" | Where-Object { $_ -match '^== TEST' } | Select-Object -Last 1)
+            $problems.Add("shard ${k}: no SUMMARY line (the process stopped inside: $last); see $out and the .err.log next to it")
+        }
+        if ($procs[$k].ExitCode -ne 0) {
+            $problems.Add("shard ${k}: exit code $($procs[$k].ExitCode); log $out")
+        }
+    }
+    Write-Host ("  {0} shards, {1} tests, PASS {2}, SKIP {3}; peak working set of the shards {4:N0} MB, lowest free memory {5:N0} MB; logs in build/native/test-logs" -f $Shards, $seen.Count, $totalPass, $totalSkip, ($peakBytes / 1MB), ($minFreeKb / 1024))
+    $realRoms = ($env:CHIPESTRA_ROM_ROOT -and $env:CHIPESTRA_REFERENCE_DIR)
+    $expectedFile = "$RepoRoot/src/Chipestra.Native/tests/expected_pass_count.txt"
+    if ($realRoms) {
+        $expected = [int](Get-Content -LiteralPath $expectedFile -Raw).Trim()
+        if ($totalPass -ne $expected) {
+            $problems.Add("the PASS count is $totalPass but $expected is expected (src/Chipestra.Native/tests/expected_pass_count.txt); a test is missing, ran twice or was skipped. If checks were added or removed on purpose, update that file.")
+        }
+        if ($totalSkip -gt 0) {
+            $problems.Add("$totalSkip check(s) were SKIPPED although CHIPESTRA_ROM_ROOT and CHIPESTRA_REFERENCE_DIR are set")
+        }
+    } else {
+        Write-Host "  note: CHIPESTRA_ROM_ROOT and CHIPESTRA_REFERENCE_DIR are not both set, so the PASS count is not compared with expected_pass_count.txt and SKIPs are allowed." -ForegroundColor Yellow
+    }
+    if ($problems.Count -gt 0) {
+        foreach ($m in $problems) { Write-Host "  $m" -ForegroundColor Red }
+        $global:LASTEXITCODE = 1
+    } else {
+        $global:LASTEXITCODE = 0
+    }
+}
+# Every test function must be registered with RUN_TEST in native_lifecycle_tests.cpp: a test that is declared in a
+# tests/*_tests.h header (void Name();) or defined in native_lifecycle_tests.cpp (void Name() {) but not registered
+# would never run, and the PASS count check could not see that (the count is only compared with a file). The check
+# also fails when a test is registered twice. RunMegaDriveTests is the list of the Mega Drive tests, not a test.
+function Test-NativeTestRegistration {
+    $testsDir = "$RepoRoot/src/Chipestra.Native/tests"
+    $declared = New-Object System.Collections.Generic.HashSet[string]
+    foreach ($header in (Get-ChildItem -LiteralPath $testsDir -Filter '*_tests.h')) {
+        $text = [System.IO.File]::ReadAllText($header.FullName)
+        foreach ($m in [regex]::Matches($text, '(?m)^void\s+(\w+)\s*\(\s*\)\s*;')) { [void]$declared.Add($m.Groups[1].Value) }
+    }
+    $mainText = [System.IO.File]::ReadAllText("$testsDir/native_lifecycle_tests.cpp")
+    foreach ($m in [regex]::Matches($mainText, '(?m)^void\s+(\w+)\s*\(\s*\)\s*\{')) {
+        if ($m.Groups[1].Value -ne 'RunMegaDriveTests') { [void]$declared.Add($m.Groups[1].Value) }
+    }
+    $registered = @{}
+    foreach ($m in [regex]::Matches($mainText, '(?m)^\s*RUN_TEST\((\w+)\);')) {
+        $name = $m.Groups[1].Value
+        if ($registered.ContainsKey($name)) { $registered[$name]++ } else { $registered[$name] = 1 }
+    }
+    $problems = New-Object System.Collections.Generic.List[string]
+    foreach ($name in ($declared | Sort-Object)) {
+        if (-not $registered.ContainsKey($name)) { $problems.Add("test function $name is not registered with RUN_TEST in native_lifecycle_tests.cpp (it would never run)") }
+    }
+    foreach ($name in ($registered.Keys | Sort-Object)) {
+        if ($registered[$name] -gt 1) { $problems.Add("test function $name is registered $($registered[$name]) times with RUN_TEST") }
+        if (-not $declared.Contains($name)) { $problems.Add("RUN_TEST($name): no test function of that name is declared in tests/*_tests.h or defined in native_lifecycle_tests.cpp") }
+    }
+    Write-Host ("  test registration: {0} test functions, {1} RUN_TEST registrations" -f $declared.Count, ($registered.Values | Measure-Object -Sum).Sum)
+    if ($problems.Count -gt 0) {
+        foreach ($m in $problems) { Write-Host "  $m" -ForegroundColor Red }
+        return $false
+    }
+    return $true
+}
+
+Invoke-BuildGateStep -Name "Native: chipestra_native_tests.exe (lifecycle/determinism, $NativeTestShards parallel shards)" -ScriptBlock {
+    if (-not (Test-NativeTestRegistration)) {
+        $global:LASTEXITCODE = 1
+        return
+    }
+    Invoke-NativeTestShards -Shards $NativeTestShards
 }
 
 if ($Longrun -and -not (Test-Path "$RepoRoot/src/Chipestra.Native/tools/CMakeLists.txt")) {
@@ -187,10 +333,10 @@ Write-StepOk -Name ("Version: version.props = {0}.{1}.{2}" -f $versionGroup.Chip
 
 # 3. Tests
 Invoke-BuildGateStep -Name "Tests: dotnet test (Release)" -ScriptBlock {
-    dotnet test tests/Chipestra.Core.Tests -c Release
+    dotnet test tests/Chipestra.Core.Tests -c Release --no-build
 }
 Invoke-BuildGateStep -Name "Tests: Chipestra.App.Tests (Release)" -ScriptBlock {
-    dotnet test tests/Chipestra.App.Tests -c Release
+    dotnet test tests/Chipestra.App.Tests -c Release --no-build
 }
 
 # 4. No unexpected untracked/generated files left behind.
@@ -236,6 +382,7 @@ if ($controlProblems.Count -gt 0) {
 }
 Write-StepOk -Name "Text: no control characters"
 
+Write-StepTimes
 Write-Host ""
 Write-Host "Build gate: PASS" -ForegroundColor Green
 exit 0

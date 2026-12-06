@@ -286,6 +286,8 @@ bool ParseMegaDriveDriverConfig(std::string_view driverXml, MegaDriveDriverConfi
     if (!ParseNumber(node.attribute("release_cycle").as_string(""), out.releaseCycle))
         return Fail(error, "<driver release_cycle>: expected a number of Z80 cycles");
     std::uint64_t warmupFrames = 0;
+    if (!node.attribute("warmup_frames"))
+        return Fail(error, "<driver warmup_frames> is required: write how many frames the sound program runs before the game first writes a request (0-100000; 0 for a program that starts afresh at every request)");
     if (!ParseNumber(node.attribute("warmup_frames").as_string(""), warmupFrames) || warmupFrames > 100000)
         return Fail(error, "<driver warmup_frames>: expected a number of frames (0-100000)");
     const std::uint64_t frameCycles = MegaDriveTiming::For(out.region).cyclesPerFrame;

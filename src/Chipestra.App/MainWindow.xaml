@@ -62,9 +62,9 @@
         <DataTemplate DataType="{x:Type vm:ChannelStripViewModel}">
             <!-- Narrow strip: every child row is centered/stretched with no horizontal margin of its own, so the
                  Border width alone sets the slack around the M/S buttons and PAN knob. -->
-            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0" Padding="2,2"
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0" Padding="0,2,1,2"
                     Background="{StaticResource ChannelStripBackgroundBrush}"
-                    Width="34" Height="450" UseLayoutRounding="True" SnapsToDevicePixels="True">
+                    Width="27" Height="450" UseLayoutRounding="True" SnapsToDevicePixels="True">
                 <Border.Style>
                     <Style TargetType="Border">
                         <Style.Triggers>
@@ -96,10 +96,10 @@
                          its live ActualHeight. -->
                     <!-- Both bars are a fixed 12 DIU wide with a 4 DIU gap: multiples of 4 DIU are whole device pixels at
                          100%, 125% and 150%, and layout rounding snaps the edges, so every bar has the same pixel width. -->
-                    <Grid x:Name="MeterRow" Grid.Row="1" Margin="0,4" Width="28" HorizontalAlignment="Center">
+                    <Grid x:Name="MeterRow" Grid.Row="1" Margin="0,4" Width="25" HorizontalAlignment="Center">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="12" />
-                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="1" />
                             <ColumnDefinition Width="12" />
                         </Grid.ColumnDefinitions>
 
@@ -204,7 +204,7 @@
                     <!-- PAN knob: the mouse wheel changes Pan (Knob_MouseWheel). Explicit RotateTransform CenterX/CenterY
                          because a thin Line's degenerate bounding box makes RenderTransformOrigin unreliable. -->
                     <StackPanel Grid.Row="2" Orientation="Vertical" HorizontalAlignment="Center" Margin="0,2,0,0">
-                        <Grid Width="22" Height="22" Background="Transparent"
+                        <Grid Width="22" Height="22" Background="Transparent" Tag="PanKnob"
                               MouseWheel="Knob_MouseWheel"
                               automation:AutomationProperties.Name="{Binding PanAutomationName}">
                             <Ellipse Width="22" Height="22" Fill="{StaticResource ControlBackgroundBrush}"
@@ -220,11 +220,11 @@
 
                     <!-- MUTE / SOLO, stacked vertically because the column is too narrow for side by side. -->
                     <StackPanel Grid.Row="3" Orientation="Vertical" HorizontalAlignment="Center" Margin="0,8,0,0">
-                        <ToggleButton Content="M" Width="28" Margin="0,0,0,2"
+                        <ToggleButton Content="M" Width="22" Margin="0,0,0,2"
                                       Style="{StaticResource MuteToggleButtonStyle}"
                                       IsChecked="{Binding IsMuted, Mode=TwoWay}"
                                       automation:AutomationProperties.Name="{Binding MuteAutomationName}" />
-                        <ToggleButton Content="S" Width="28"
+                        <ToggleButton Content="S" Width="22"
                                       IsChecked="{Binding IsSoloed, Mode=TwoWay}"
                                       automation:AutomationProperties.Name="{Binding SoloAutomationName}" />
                     </StackPanel>
@@ -242,7 +242,7 @@
                         <TextBlock Grid.Column="0"
                                    Text="{Binding DisplayDeviceName}"
                                    ToolTip="{Binding DisplayDeviceName}"
-                                   FontSize="10"
+                                   FontSize="9"
                                    Foreground="{StaticResource SecondaryTextBrush}"
                                    HorizontalAlignment="Center"
                                    TextTrimming="CharacterEllipsis"
@@ -255,7 +255,7 @@
                         <TextBlock Grid.Column="1"
                                    Text="{Binding DisplayChannelName}"
                                    ToolTip="{Binding DisplayChannelName}"
-                                   FontSize="11"
+                                   FontSize="9"
                                    HorizontalAlignment="Center"
                                    TextTrimming="CharacterEllipsis"
                                    MaxWidth="84"
@@ -413,9 +413,10 @@
                     </StackPanel>
                 </Grid>
 
-                <!-- Channel strips: horizontal scroll once there are more than fit. MaxHeight = the strip's fixed 450
-                     plus the horizontal scrollbar. -->
-                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" MaxHeight="472" Margin="0,4,0,4">
+                <!-- Channel strips: horizontal scroll once there are more than fit (scrollbar, mouse wheel over the strips, Shift+wheel
+                     anywhere, tilt wheel). MaxHeight = the strip's fixed 450 plus the horizontal scrollbar. -->
+                <ScrollViewer x:Name="ChannelStripsScrollViewer" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" MaxHeight="472" Margin="0,4,0,4"
+                              PreviewMouseWheel="ChannelStrips_PreviewMouseWheel">
                     <ItemsControl x:Name="ChannelStripsItemsControl" ItemsSource="{Binding ChannelMixer.Channels}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>

@@ -297,7 +297,7 @@ namespace Chipestra.App.Tests
 
         // The Channel Meter always renders at least MinDisplaySlots strips, even with no
         // Machine loaded; the tail that are not real channels are grayed out (IsActive=false).
-        private const int MinDisplaySlots = 30;
+        private const int MinDisplaySlots = 68;
 
         [Fact]
         public void Constructor_BeforeAnyRebind_PopulatesPlaceholderSlotsAllInactive()

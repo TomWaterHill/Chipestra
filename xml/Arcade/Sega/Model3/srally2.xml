@@ -1,0 +1,399 @@
+<chipestra>
+  <game id="srally2" title="セガラリー2" manufacturer="Sega" machine="SEGA_MODEL3" variant="MODEL3_DSB2" archive="srally2" level_gain_db="-10.5">
+    <resources>
+      <rom name="audiocpu" file="epr-20636.21" size="524288" crc32="7139ebf8"/>
+      <rom name="smp0" file="mpr-20614.22" size="4194304" crc32="a3930e4a"/>
+      <rom name="smp1" file="mpr-20615.24" size="4194304" crc32="62e8a94a"/>
+      <rom name="dsbcpu" file="epr-20641.2" size="131072" crc32="c9b82035"/>
+      <rom name="mpeg0" file="mpr-20637.57" size="4194304" crc32="d66e8a02"/>
+      <rom name="mpeg1" file="mpr-20638.58" size="4194304" crc32="d1513382"/>
+      <rom name="mpeg2" file="mpr-20639.59" size="4194304" crc32="f6603b7b"/>
+      <rom name="mpeg3" file="mpr-20640.60" size="4194304" crc32="9eea07b7"/>
+    </resources>
+    <!-- The main processor starts a song of the digital sound board with "AE 10 <number>" and a sound effect or voice with "A0 <10 + kind> <number>" (the numbers are found by trying them: the sound effects are the audible, different ones). -->
+    <driver midi="AE 10 $S" midi1="A0 11 $S" midi2="A0 12 $S" midi3="A0 13 $S" midi4="A0 14 $S" midi5="A0 15 $S" midi6="A0 16 $S" midi7="$K $V $S" requests="1 2 3 4 5 6 7" warmup_ms="3000">
+      <set id="A0-17" status="A0" velocity="17"/>
+      <set id="A0-18" status="A0" velocity="18"/>
+      <set id="A0-19" status="A0" velocity="19"/>
+      <set id="A0-1A" status="A0" velocity="1A"/>
+    </driver>
+    <tracks>
+      <track id="MPEG_00" title="Music Stop" command="0x00" type="control"/>
+      <track id="MPEG_02" title="Go Go! SEGA RALLY" command="0x02"/>
+      <track id="MPEG_0B" title="IGNITION ’98 …in the groove" command="0x0B"/>
+      <track id="MPEG_0A" title="Soul On Desert" command="0x0A"/>
+      <track id="MPEG_03" title="Euro Fight!!" command="0x03"/>
+      <track id="MPEG_05" title="Searchin’ For My Dreams" command="0x05"/>
+      <track id="MPEG_01" title="Go Go! SEGA RALLY [Instrumental]" command="0x01"/>
+      <track id="MPEG_04" title="Insert Jungle" command="0x04"/>
+      <track id="MPEG_08" title="Route246" command="0x08" loops="false"/>
+      <track id="MPEG_09" title="Big Sur" command="0x09"/>
+      <track id="MPEG_06" title="Night Groovin'" command="0x06"/>
+      <track id="MPEG_07" title="ESTRADA NOVA" command="0x07"/>
+      <track id="MPEG_0E" title="MNF?" command="0x0E"/>
+      <track id="MPEG_0C" title="Unused Track" command="0x0C"/>
+      <track id="MPEG_0D" title="Game Over Yeah" command="0x0D"/>
+      <track id="SE_1100" title="[SFX] SE 11-00" command="0x00" request="1" loops="false"/>
+      <track id="SE_1101" title="[SFX] SE 11-01" command="0x01" request="1" loops="false"/>
+      <track id="SE_1104" title="[SFX] SE 11-04" command="0x04" request="1" loops="false"/>
+      <track id="SE_1105" title="[SFX] SE 11-05" command="0x05" request="1" loops="false"/>
+      <track id="SE_1106" title="[SFX] SE 11-06" command="0x06" request="1" loops="false"/>
+      <track id="SE_1107" title="[SFX] SE 11-07" command="0x07" request="1" loops="false"/>
+      <track id="SE_1108" title="[SFX] SE 11-08" command="0x08" request="1" loops="false"/>
+      <track id="SE_1109" title="[SFX] SE 11-09" command="0x09" request="1" loops="false"/>
+      <track id="SE_110A" title="[SFX] SE 11-0A" command="0x0A" request="1" loops="false"/>
+      <track id="SE_110B" title="[SFX] SE 11-0B" command="0x0B" request="1" loops="false"/>
+      <track id="SE_110C" title="[SFX] SE 11-0C" command="0x0C" request="1" loops="false"/>
+      <track id="SE_1200" title="[SFX] SE 12-00" command="0x00" request="2" loops="false"/>
+      <track id="SE_1201" title="[SFX] SE 12-01" command="0x01" request="2" loops="false"/>
+      <track id="SE_1202" title="[SFX] SE 12-02" command="0x02" request="2" loops="false"/>
+      <track id="SE_1203" title="[SFX] SE 12-03" command="0x03" request="2" loops="false"/>
+      <track id="SE_1204" title="[SFX] SE 12-04" command="0x04" request="2"/>
+      <track id="SE_1206" title="[SFX] SE 12-06" command="0x06" request="2"/>
+      <track id="SE_1208" title="[SFX] SE 12-08" command="0x08" request="2"/>
+      <track id="SE_120A" title="[SFX] SE 12-0A" command="0x0A" request="2"/>
+      <track id="SE_120C" title="[SFX] SE 12-0C" command="0x0C" request="2" loops="false"/>
+      <track id="SE_120E" title="[SFX] SE 12-0E" command="0x0E" request="2"/>
+      <track id="SE_1210" title="[SFX] SE 12-10" command="0x10" request="2"/>
+      <track id="SE_1212" title="[SFX] SE 12-12" command="0x12" request="2" loops="false"/>
+      <track id="SE_1222" title="[SFX] SE 12-22" command="0x22" request="2"/>
+      <track id="SE_1300" title="[SFX] SE 13-00" command="0x00" request="3" loops="false"/>
+      <track id="SE_1301" title="[SFX] SE 13-01" command="0x01" request="3" loops="false"/>
+      <track id="SE_1302" title="[SFX] SE 13-02" command="0x02" request="3" loops="false"/>
+      <track id="SE_1303" title="[SFX] SE 13-03" command="0x03" request="3" loops="false"/>
+      <track id="SE_1304" title="[SFX] SE 13-04" command="0x04" request="3" loops="false"/>
+      <track id="SE_1305" title="[SFX] SE 13-05" command="0x05" request="3" loops="false"/>
+      <track id="SE_1306" title="[SFX] SE 13-06" command="0x06" request="3" loops="false"/>
+      <track id="SE_1307" title="[SFX] SE 13-07" command="0x07" request="3" loops="false"/>
+      <track id="SE_1308" title="[SFX] SE 13-08" command="0x08" request="3" loops="false"/>
+      <track id="SE_1309" title="[SFX] SE 13-09" command="0x09" request="3" loops="false"/>
+      <track id="SE_130A" title="[SFX] SE 13-0A" command="0x0A" request="3" loops="false"/>
+      <track id="SE_130B" title="[SFX] SE 13-0B" command="0x0B" request="3" loops="false"/>
+      <track id="SE_130C" title="[SFX] SE 13-0C" command="0x0C" request="3" loops="false"/>
+      <track id="SE_1310" title="[SFX] SE 13-10" command="0x10" request="3" loops="false"/>
+      <track id="SE_1311" title="[SFX] SE 13-11" command="0x11" request="3" loops="false"/>
+      <track id="SE_1312" title="[SFX] SE 13-12" command="0x12" request="3" loops="false"/>
+      <track id="SE_1313" title="[SFX] SE 13-13" command="0x13" request="3" loops="false"/>
+      <track id="SE_1314" title="[SFX] SE 13-14" command="0x14" request="3" loops="false"/>
+      <track id="SE_1315" title="[SFX] SE 13-15" command="0x15" request="3" loops="false"/>
+      <track id="SE_1316" title="[SFX] SE 13-16" command="0x16" request="3" loops="false"/>
+      <track id="SE_1317" title="[SFX] SE 13-17" command="0x17" request="3" loops="false"/>
+      <track id="SE_1318" title="[SFX] SE 13-18" command="0x18" request="3" loops="false"/>
+      <track id="SE_1319" title="[SFX] SE 13-19" command="0x19" request="3" loops="false"/>
+      <track id="SE_131A" title="[SFX] SE 13-1A" command="0x1A" request="3" loops="false"/>
+      <track id="SE_131B" title="[SFX] SE 13-1B" command="0x1B" request="3" loops="false"/>
+      <track id="SE_131C" title="[SFX] SE 13-1C" command="0x1C" request="3" loops="false"/>
+      <track id="SE_131D" title="[SFX] SE 13-1D" command="0x1D" request="3" loops="false"/>
+      <track id="SE_131E" title="[SFX] SE 13-1E" command="0x1E" request="3" loops="false"/>
+      <track id="SE_131F" title="[SFX] SE 13-1F" command="0x1F" request="3" loops="false"/>
+      <track id="SE_1320" title="[SFX] SE 13-20" command="0x20" request="3" loops="false"/>
+      <track id="SE_1321" title="[SFX] SE 13-21" command="0x21" request="3" loops="false"/>
+      <track id="SE_1322" title="[SFX] SE 13-22" command="0x22" request="3" loops="false"/>
+      <track id="SE_1323" title="[SFX] SE 13-23" command="0x23" request="3" loops="false"/>
+      <track id="SE_1324" title="[SFX] SE 13-24" command="0x24" request="3" loops="false"/>
+      <track id="SE_1325" title="[SFX] SE 13-25" command="0x25" request="3" loops="false"/>
+      <track id="SE_1326" title="[SFX] SE 13-26" command="0x26" request="3" loops="false"/>
+      <track id="SE_1327" title="[SFX] SE 13-27" command="0x27" request="3" loops="false"/>
+      <track id="SE_1328" title="[SFX] SE 13-28" command="0x28" request="3" loops="false"/>
+      <track id="SE_1329" title="[SFX] SE 13-29" command="0x29" request="3" loops="false"/>
+      <track id="SE_132A" title="[SFX] SE 13-2A" command="0x2A" request="3" loops="false"/>
+      <track id="SE_132E" title="[SFX] SE 13-2E" command="0x2E" request="3" loops="false"/>
+      <track id="SE_132F" title="[SFX] SE 13-2F" command="0x2F" request="3" loops="false"/>
+      <track id="SE_1330" title="[SFX] SE 13-30" command="0x30" request="3" loops="false"/>
+      <track id="SE_1400" title="[SFX] SE 14-00" command="0x00" request="4" loops="false"/>
+      <track id="SE_1401" title="[SFX] SE 14-01" command="0x01" request="4" loops="false"/>
+      <track id="SE_1402" title="[SFX] SE 14-02" command="0x02" request="4" loops="false"/>
+      <track id="SE_1403" title="[SFX] SE 14-03" command="0x03" request="4" loops="false"/>
+      <track id="SE_1404" title="[SFX] SE 14-04" command="0x04" request="4" loops="false"/>
+      <track id="SE_1405" title="[SFX] SE 14-05" command="0x05" request="4" loops="false"/>
+      <track id="SE_1406" title="[SFX] SE 14-06" command="0x06" request="4" loops="false"/>
+      <track id="SE_1407" title="[SFX] SE 14-07" command="0x07" request="4" loops="false"/>
+      <track id="SE_1408" title="[SFX] SE 14-08" command="0x08" request="4" loops="false"/>
+      <track id="SE_1500" title="[SFX] SE 15-00" command="0x00" request="5" loops="false"/>
+      <track id="SE_1501" title="[SFX] SE 15-01" command="0x01" request="5" loops="false"/>
+      <track id="SE_1502" title="[SFX] SE 15-02" command="0x02" request="5" loops="false"/>
+      <track id="SE_1503" title="[SFX] SE 15-03" command="0x03" request="5" loops="false"/>
+      <track id="SE_1504" title="[SFX] SE 15-04" command="0x04" request="5" loops="false"/>
+      <track id="SE_1505" title="[SFX] SE 15-05" command="0x05" request="5" loops="false"/>
+      <track id="SE_1506" title="[SFX] SE 15-06" command="0x06" request="5" loops="false"/>
+      <track id="SE_1507" title="[SFX] SE 15-07" command="0x07" request="5" loops="false"/>
+      <track id="SE_1508" title="[SFX] SE 15-08" command="0x08" request="5" loops="false"/>
+      <track id="SE_1509" title="[SFX] SE 15-09" command="0x09" request="5" loops="false"/>
+      <track id="SE_150A" title="[SFX] SE 15-0A" command="0x0A" request="5" loops="false"/>
+      <track id="SE_150B" title="[SFX] SE 15-0B" command="0x0B" request="5" loops="false"/>
+      <track id="SE_150C" title="[SFX] SE 15-0C" command="0x0C" request="5" loops="false"/>
+      <track id="SE_150D" title="[SFX] SE 15-0D" command="0x0D" request="5" loops="false"/>
+      <track id="SE_150E" title="[SFX] SE 15-0E" command="0x0E" request="5" loops="false"/>
+      <track id="SE_150F" title="[SFX] SE 15-0F" command="0x0F" request="5" loops="false"/>
+      <track id="SE_1510" title="[SFX] SE 15-10" command="0x10" request="5" loops="false"/>
+      <track id="SE_1600" title="[SFX] SE 16-00" command="0x00" request="6" loops="false"/>
+      <track id="SE_1602" title="[SFX] SE 16-02" command="0x02" request="6" loops="false"/>
+      <track id="SE_1603" title="[SFX] SE 16-03" command="0x03" request="6" loops="false"/>
+      <track id="SE_1604" title="[SFX] SE 16-04" command="0x04" request="6" loops="false"/>
+      <track id="SE_1605" title="[SFX] SE 16-05" command="0x05" request="6" loops="false"/>
+      <track id="SE_1606" title="[SFX] SE 16-06" command="0x06" request="6"/>
+      <track id="SE_1608" title="[SFX] SE 16-08" command="0x08" request="6" loops="false"/>
+      <track id="SE_1609" title="[SFX] SE 16-09" command="0x09" request="6" loops="false"/>
+      <track id="SE_160A" title="[SFX] SE 16-0A" command="0x0A" request="6" loops="false"/>
+      <track id="SE_160B" title="[SFX] SE 16-0B" command="0x0B" request="6" loops="false"/>
+      <track id="SE_160C" title="[SFX] SE 16-0C" command="0x0C" request="6" loops="false"/>
+      <track id="SE_160D" title="[SFX] SE 16-0D" command="0x0D" request="6" loops="false"/>
+      <track id="SE_160E" title="[SFX] SE 16-0E" command="0x0E" request="6" loops="false"/>
+      <track id="SE_160F" title="[SFX] SE 16-0F" command="0x0F" request="6" loops="false"/>
+      <track id="SE_1610" title="[SFX] SE 16-10" command="0x10" request="6" loops="false"/>
+      <track id="SE_1611" title="[SFX] SE 16-11" command="0x11" request="6" loops="false"/>
+      <track id="SE_1612" title="[SFX] SE 16-12" command="0x12" request="6" loops="false"/>
+      <track id="SE_1613" title="[SFX] SE 16-13" command="0x13" request="6" loops="false"/>
+      <track id="SE_1614" title="[SFX] SE 16-14" command="0x14" request="6" loops="false"/>
+      <track id="SE_1615" title="[SFX] SE 16-15" command="0x15" request="6" loops="false"/>
+      <track id="SE_1616" title="[SFX] SE 16-16" command="0x16" request="6" loops="false"/>
+      <track id="SE_1617" title="[SFX] SE 16-17" command="0x17" request="6" loops="false"/>
+      <track id="SE_1618" title="[SFX] SE 16-18" command="0x18" request="6" loops="false"/>
+      <track id="SE_1619" title="[SFX] SE 16-19" command="0x19" request="6" loops="false"/>
+      <track id="SE_161A" title="[SFX] SE 16-1A" command="0x1A" request="6" loops="false"/>
+      <track id="SE_161B" title="[SFX] SE 16-1B" command="0x1B" request="6" loops="false"/>
+      <track id="SE_161C" title="[SFX] SE 16-1C" command="0x1C" request="6" loops="false"/>
+      <track id="SE_161D" title="[SFX] SE 16-1D" command="0x1D" request="6" loops="false"/>
+      <track id="SE_161E" title="[SFX] SE 16-1E" command="0x1E" request="6" loops="false"/>
+      <track id="SE_161F" title="[SFX] SE 16-1F" command="0x1F" request="6" loops="false"/>
+      <track id="SE_1620" title="[SFX] SE 16-20" command="0x20" request="6" loops="false"/>
+      <track id="SE_1621" title="[SFX] SE 16-21" command="0x21" request="6" loops="false"/>
+      <track id="SE_1622" title="[SFX] SE 16-22" command="0x22" request="6" loops="false"/>
+      <track id="SE_1623" title="[SFX] SE 16-23" command="0x23" request="6" loops="false"/>
+      <track id="SE_1624" title="[SFX] SE 16-24" command="0x24" request="6" loops="false"/>
+      <track id="SE_1625" title="[SFX] SE 16-25" command="0x25" request="6" loops="false"/>
+      <track id="SE_1626" title="[SFX] SE 16-26" command="0x26" request="6" loops="false"/>
+      <track id="SE_1627" title="[SFX] SE 16-27" command="0x27" request="6" loops="false"/>
+      <track id="SE_1628" title="[SFX] SE 16-28" command="0x28" request="6" loops="false"/>
+      <track id="SE_1629" title="[SFX] SE 16-29" command="0x29" request="6" loops="false"/>
+      <track id="SE_162A" title="[SFX] SE 16-2A" command="0x2A" request="6" loops="false"/>
+      <track id="SE_162B" title="[SFX] SE 16-2B" command="0x2B" request="6" loops="false"/>
+      <track id="SE_162C" title="[SFX] SE 16-2C" command="0x2C" request="6" loops="false"/>
+      <track id="SE_162D" title="[SFX] SE 16-2D" command="0x2D" request="6" loops="false"/>
+      <track id="SE_162E" title="[SFX] SE 16-2E" command="0x2E" request="6" loops="false"/>
+      <track id="SE_162F" title="[SFX] SE 16-2F" command="0x2F" request="6" loops="false"/>
+      <track id="SE_1630" title="[SFX] SE 16-30" command="0x30" request="6" loops="false"/>
+      <track id="SE_1631" title="[SFX] SE 16-31" command="0x31" request="6" loops="false"/>
+      <track id="SE_1632" title="[SFX] SE 16-32" command="0x32" request="6" loops="false"/>
+      <track id="SE_1633" title="[SFX] SE 16-33" command="0x33" request="6" loops="false"/>
+      <track id="SE_1634" title="[SFX] SE 16-34" command="0x34" request="6" loops="false"/>
+      <track id="SE_1635" title="[SFX] SE 16-35" command="0x35" request="6" loops="false"/>
+      <track id="SE_1636" title="[SFX] SE 16-36" command="0x36" request="6" loops="false"/>
+      <track id="SE_1700" title="[SFX] SE 17-00" command="0x00" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1701" title="[SFX] SE 17-01" command="0x01" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1702" title="[SFX] SE 17-02" command="0x02" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1703" title="[SFX] SE 17-03" command="0x03" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1704" title="[SFX] SE 17-04" command="0x04" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1705" title="[SFX] SE 17-05" command="0x05" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1706" title="[SFX] SE 17-06" command="0x06" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1707" title="[SFX] SE 17-07" command="0x07" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1708" title="[SFX] SE 17-08" command="0x08" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1709" title="[SFX] SE 17-09" command="0x09" request="7" set="A0-17" loops="false"/>
+      <track id="SE_170A" title="[SFX] SE 17-0A" command="0x0A" request="7" set="A0-17" loops="false"/>
+      <track id="SE_170B" title="[SFX] SE 17-0B" command="0x0B" request="7" set="A0-17" loops="false"/>
+      <track id="SE_170C" title="[SFX] SE 17-0C" command="0x0C" request="7" set="A0-17" loops="false"/>
+      <track id="SE_170D" title="[SFX] SE 17-0D" command="0x0D" request="7" set="A0-17" loops="false"/>
+      <track id="SE_170E" title="[SFX] SE 17-0E" command="0x0E" request="7" set="A0-17" loops="false"/>
+      <track id="SE_170F" title="[SFX] SE 17-0F" command="0x0F" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1710" title="[SFX] SE 17-10" command="0x10" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1711" title="[SFX] SE 17-11" command="0x11" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1712" title="[SFX] SE 17-12" command="0x12" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1713" title="[SFX] SE 17-13" command="0x13" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1714" title="[SFX] SE 17-14" command="0x14" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1715" title="[SFX] SE 17-15" command="0x15" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1716" title="[SFX] SE 17-16" command="0x16" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1717" title="[SFX] SE 17-17" command="0x17" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1718" title="[SFX] SE 17-18" command="0x18" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1719" title="[SFX] SE 17-19" command="0x19" request="7" set="A0-17" loops="false"/>
+      <track id="SE_171A" title="[SFX] SE 17-1A" command="0x1A" request="7" set="A0-17" loops="false"/>
+      <track id="SE_171B" title="[SFX] SE 17-1B" command="0x1B" request="7" set="A0-17" loops="false"/>
+      <track id="SE_171C" title="[SFX] SE 17-1C" command="0x1C" request="7" set="A0-17" loops="false"/>
+      <track id="SE_171D" title="[SFX] SE 17-1D" command="0x1D" request="7" set="A0-17" loops="false"/>
+      <track id="SE_171E" title="[SFX] SE 17-1E" command="0x1E" request="7" set="A0-17" loops="false"/>
+      <track id="SE_171F" title="[SFX] SE 17-1F" command="0x1F" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1720" title="[SFX] SE 17-20" command="0x20" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1721" title="[SFX] SE 17-21" command="0x21" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1722" title="[SFX] SE 17-22" command="0x22" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1723" title="[SFX] SE 17-23" command="0x23" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1724" title="[SFX] SE 17-24" command="0x24" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1725" title="[SFX] SE 17-25" command="0x25" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1726" title="[SFX] SE 17-26" command="0x26" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1727" title="[SFX] SE 17-27" command="0x27" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1728" title="[SFX] SE 17-28" command="0x28" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1729" title="[SFX] SE 17-29" command="0x29" request="7" set="A0-17" loops="false"/>
+      <track id="SE_172A" title="[SFX] SE 17-2A" command="0x2A" request="7" set="A0-17" loops="false"/>
+      <track id="SE_172B" title="[SFX] SE 17-2B" command="0x2B" request="7" set="A0-17" loops="false"/>
+      <track id="SE_172C" title="[SFX] SE 17-2C" command="0x2C" request="7" set="A0-17" loops="false"/>
+      <track id="SE_172D" title="[SFX] SE 17-2D" command="0x2D" request="7" set="A0-17" loops="false"/>
+      <track id="SE_172E" title="[SFX] SE 17-2E" command="0x2E" request="7" set="A0-17" loops="false"/>
+      <track id="SE_172F" title="[SFX] SE 17-2F" command="0x2F" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1730" title="[SFX] SE 17-30" command="0x30" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1731" title="[SFX] SE 17-31" command="0x31" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1732" title="[SFX] SE 17-32" command="0x32" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1733" title="[SFX] SE 17-33" command="0x33" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1734" title="[SFX] SE 17-34" command="0x34" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1735" title="[SFX] SE 17-35" command="0x35" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1736" title="[SFX] SE 17-36" command="0x36" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1737" title="[SFX] SE 17-37" command="0x37" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1738" title="[SFX] SE 17-38" command="0x38" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1739" title="[SFX] SE 17-39" command="0x39" request="7" set="A0-17" loops="false"/>
+      <track id="SE_173A" title="[SFX] SE 17-3A" command="0x3A" request="7" set="A0-17" loops="false"/>
+      <track id="SE_173B" title="[SFX] SE 17-3B" command="0x3B" request="7" set="A0-17" loops="false"/>
+      <track id="SE_173C" title="[SFX] SE 17-3C" command="0x3C" request="7" set="A0-17" loops="false"/>
+      <track id="SE_173D" title="[SFX] SE 17-3D" command="0x3D" request="7" set="A0-17" loops="false"/>
+      <track id="SE_173E" title="[SFX] SE 17-3E" command="0x3E" request="7" set="A0-17" loops="false"/>
+      <track id="SE_173F" title="[SFX] SE 17-3F" command="0x3F" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1740" title="[SFX] SE 17-40" command="0x40" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1741" title="[SFX] SE 17-41" command="0x41" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1742" title="[SFX] SE 17-42" command="0x42" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1743" title="[SFX] SE 17-43" command="0x43" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1744" title="[SFX] SE 17-44" command="0x44" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1745" title="[SFX] SE 17-45" command="0x45" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1746" title="[SFX] SE 17-46" command="0x46" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1747" title="[SFX] SE 17-47" command="0x47" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1748" title="[SFX] SE 17-48" command="0x48" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1749" title="[SFX] SE 17-49" command="0x49" request="7" set="A0-17" loops="false"/>
+      <track id="SE_174A" title="[SFX] SE 17-4A" command="0x4A" request="7" set="A0-17" loops="false"/>
+      <track id="SE_174B" title="[SFX] SE 17-4B" command="0x4B" request="7" set="A0-17" loops="false"/>
+      <track id="SE_174C" title="[SFX] SE 17-4C" command="0x4C" request="7" set="A0-17" loops="false"/>
+      <track id="SE_174D" title="[SFX] SE 17-4D" command="0x4D" request="7" set="A0-17" loops="false"/>
+      <track id="SE_174E" title="[SFX] SE 17-4E" command="0x4E" request="7" set="A0-17" loops="false"/>
+      <track id="SE_174F" title="[SFX] SE 17-4F" command="0x4F" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1750" title="[SFX] SE 17-50" command="0x50" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1751" title="[SFX] SE 17-51" command="0x51" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1752" title="[SFX] SE 17-52" command="0x52" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1753" title="[SFX] SE 17-53" command="0x53" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1754" title="[SFX] SE 17-54" command="0x54" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1755" title="[SFX] SE 17-55" command="0x55" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1756" title="[SFX] SE 17-56" command="0x56" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1757" title="[SFX] SE 17-57" command="0x57" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1758" title="[SFX] SE 17-58" command="0x58" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1759" title="[SFX] SE 17-59" command="0x59" request="7" set="A0-17" loops="false"/>
+      <track id="SE_175A" title="[SFX] SE 17-5A" command="0x5A" request="7" set="A0-17" loops="false"/>
+      <track id="SE_1800" title="[SFX] SE 18-00" command="0x00" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1801" title="[SFX] SE 18-01" command="0x01" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1802" title="[SFX] SE 18-02" command="0x02" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1803" title="[SFX] SE 18-03" command="0x03" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1804" title="[SFX] SE 18-04" command="0x04" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1805" title="[SFX] SE 18-05" command="0x05" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1806" title="[SFX] SE 18-06" command="0x06" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1807" title="[SFX] SE 18-07" command="0x07" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1808" title="[SFX] SE 18-08" command="0x08" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1809" title="[SFX] SE 18-09" command="0x09" request="7" set="A0-18" loops="false"/>
+      <track id="SE_180A" title="[SFX] SE 18-0A" command="0x0A" request="7" set="A0-18" loops="false"/>
+      <track id="SE_180B" title="[SFX] SE 18-0B" command="0x0B" request="7" set="A0-18" loops="false"/>
+      <track id="SE_180C" title="[SFX] SE 18-0C" command="0x0C" request="7" set="A0-18" loops="false"/>
+      <track id="SE_180D" title="[SFX] SE 18-0D" command="0x0D" request="7" set="A0-18" loops="false"/>
+      <track id="SE_180E" title="[SFX] SE 18-0E" command="0x0E" request="7" set="A0-18" loops="false"/>
+      <track id="SE_180F" title="[SFX] SE 18-0F" command="0x0F" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1810" title="[SFX] SE 18-10" command="0x10" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1811" title="[SFX] SE 18-11" command="0x11" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1812" title="[SFX] SE 18-12" command="0x12" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1813" title="[SFX] SE 18-13" command="0x13" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1814" title="[SFX] SE 18-14" command="0x14" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1815" title="[SFX] SE 18-15" command="0x15" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1816" title="[SFX] SE 18-16" command="0x16" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1817" title="[SFX] SE 18-17" command="0x17" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1818" title="[SFX] SE 18-18" command="0x18" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1819" title="[SFX] SE 18-19" command="0x19" request="7" set="A0-18" loops="false"/>
+      <track id="SE_181A" title="[SFX] SE 18-1A" command="0x1A" request="7" set="A0-18" loops="false"/>
+      <track id="SE_181B" title="[SFX] SE 18-1B" command="0x1B" request="7" set="A0-18" loops="false"/>
+      <track id="SE_181C" title="[SFX] SE 18-1C" command="0x1C" request="7" set="A0-18" loops="false"/>
+      <track id="SE_181D" title="[SFX] SE 18-1D" command="0x1D" request="7" set="A0-18" loops="false"/>
+      <track id="SE_181E" title="[SFX] SE 18-1E" command="0x1E" request="7" set="A0-18" loops="false"/>
+      <track id="SE_181F" title="[SFX] SE 18-1F" command="0x1F" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1820" title="[SFX] SE 18-20" command="0x20" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1821" title="[SFX] SE 18-21" command="0x21" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1822" title="[SFX] SE 18-22" command="0x22" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1823" title="[SFX] SE 18-23" command="0x23" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1824" title="[SFX] SE 18-24" command="0x24" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1825" title="[SFX] SE 18-25" command="0x25" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1826" title="[SFX] SE 18-26" command="0x26" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1827" title="[SFX] SE 18-27" command="0x27" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1828" title="[SFX] SE 18-28" command="0x28" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1829" title="[SFX] SE 18-29" command="0x29" request="7" set="A0-18" loops="false"/>
+      <track id="SE_182A" title="[SFX] SE 18-2A" command="0x2A" request="7" set="A0-18" loops="false"/>
+      <track id="SE_182B" title="[SFX] SE 18-2B" command="0x2B" request="7" set="A0-18" loops="false"/>
+      <track id="SE_182C" title="[SFX] SE 18-2C" command="0x2C" request="7" set="A0-18" loops="false"/>
+      <track id="SE_182D" title="[SFX] SE 18-2D" command="0x2D" request="7" set="A0-18" loops="false"/>
+      <track id="SE_182E" title="[SFX] SE 18-2E" command="0x2E" request="7" set="A0-18" loops="false"/>
+      <track id="SE_182F" title="[SFX] SE 18-2F" command="0x2F" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1830" title="[SFX] SE 18-30" command="0x30" request="7" set="A0-18" loops="false"/>
+      <track id="SE_1900" title="[SFX] SE 19-00" command="0x00" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1901" title="[SFX] SE 19-01" command="0x01" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1902" title="[SFX] SE 19-02" command="0x02" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1903" title="[SFX] SE 19-03" command="0x03" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1904" title="[SFX] SE 19-04" command="0x04" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1905" title="[SFX] SE 19-05" command="0x05" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1906" title="[SFX] SE 19-06" command="0x06" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1907" title="[SFX] SE 19-07" command="0x07" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1908" title="[SFX] SE 19-08" command="0x08" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1909" title="[SFX] SE 19-09" command="0x09" request="7" set="A0-19" loops="false"/>
+      <track id="SE_190A" title="[SFX] SE 19-0A" command="0x0A" request="7" set="A0-19" loops="false"/>
+      <track id="SE_190B" title="[SFX] SE 19-0B" command="0x0B" request="7" set="A0-19" loops="false"/>
+      <track id="SE_190C" title="[SFX] SE 19-0C" command="0x0C" request="7" set="A0-19" loops="false"/>
+      <track id="SE_190D" title="[SFX] SE 19-0D" command="0x0D" request="7" set="A0-19" loops="false"/>
+      <track id="SE_190E" title="[SFX] SE 19-0E" command="0x0E" request="7" set="A0-19" loops="false"/>
+      <track id="SE_190F" title="[SFX] SE 19-0F" command="0x0F" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1910" title="[SFX] SE 19-10" command="0x10" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1911" title="[SFX] SE 19-11" command="0x11" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1912" title="[SFX] SE 19-12" command="0x12" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1913" title="[SFX] SE 19-13" command="0x13" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1914" title="[SFX] SE 19-14" command="0x14" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1915" title="[SFX] SE 19-15" command="0x15" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1916" title="[SFX] SE 19-16" command="0x16" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1917" title="[SFX] SE 19-17" command="0x17" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1918" title="[SFX] SE 19-18" command="0x18" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1919" title="[SFX] SE 19-19" command="0x19" request="7" set="A0-19" loops="false"/>
+      <track id="SE_191A" title="[SFX] SE 19-1A" command="0x1A" request="7" set="A0-19" loops="false"/>
+      <track id="SE_191B" title="[SFX] SE 19-1B" command="0x1B" request="7" set="A0-19" loops="false"/>
+      <track id="SE_191C" title="[SFX] SE 19-1C" command="0x1C" request="7" set="A0-19" loops="false"/>
+      <track id="SE_191D" title="[SFX] SE 19-1D" command="0x1D" request="7" set="A0-19" loops="false"/>
+      <track id="SE_191E" title="[SFX] SE 19-1E" command="0x1E" request="7" set="A0-19" loops="false"/>
+      <track id="SE_191F" title="[SFX] SE 19-1F" command="0x1F" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1920" title="[SFX] SE 19-20" command="0x20" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1921" title="[SFX] SE 19-21" command="0x21" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1922" title="[SFX] SE 19-22" command="0x22" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1923" title="[SFX] SE 19-23" command="0x23" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1924" title="[SFX] SE 19-24" command="0x24" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1925" title="[SFX] SE 19-25" command="0x25" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1926" title="[SFX] SE 19-26" command="0x26" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1927" title="[SFX] SE 19-27" command="0x27" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1928" title="[SFX] SE 19-28" command="0x28" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1929" title="[SFX] SE 19-29" command="0x29" request="7" set="A0-19" loops="false"/>
+      <track id="SE_192A" title="[SFX] SE 19-2A" command="0x2A" request="7" set="A0-19" loops="false"/>
+      <track id="SE_192B" title="[SFX] SE 19-2B" command="0x2B" request="7" set="A0-19" loops="false"/>
+      <track id="SE_192C" title="[SFX] SE 19-2C" command="0x2C" request="7" set="A0-19" loops="false"/>
+      <track id="SE_192D" title="[SFX] SE 19-2D" command="0x2D" request="7" set="A0-19" loops="false"/>
+      <track id="SE_192E" title="[SFX] SE 19-2E" command="0x2E" request="7" set="A0-19" loops="false"/>
+      <track id="SE_192F" title="[SFX] SE 19-2F" command="0x2F" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1930" title="[SFX] SE 19-30" command="0x30" request="7" set="A0-19" loops="false"/>
+      <track id="SE_1A00" title="[SFX] SE 1A-00" command="0x00" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A01" title="[SFX] SE 1A-01" command="0x01" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A02" title="[SFX] SE 1A-02" command="0x02" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A03" title="[SFX] SE 1A-03" command="0x03" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A04" title="[SFX] SE 1A-04" command="0x04" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A05" title="[SFX] SE 1A-05" command="0x05" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A06" title="[SFX] SE 1A-06" command="0x06" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A07" title="[SFX] SE 1A-07" command="0x07" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A08" title="[SFX] SE 1A-08" command="0x08" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A09" title="[SFX] SE 1A-09" command="0x09" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A0A" title="[SFX] SE 1A-0A" command="0x0A" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A0B" title="[SFX] SE 1A-0B" command="0x0B" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A0C" title="[SFX] SE 1A-0C" command="0x0C" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A0D" title="[SFX] SE 1A-0D" command="0x0D" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A0E" title="[SFX] SE 1A-0E" command="0x0E" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A0F" title="[SFX] SE 1A-0F" command="0x0F" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A10" title="[SFX] SE 1A-10" command="0x10" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A11" title="[SFX] SE 1A-11" command="0x11" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A12" title="[SFX] SE 1A-12" command="0x12" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A13" title="[SFX] SE 1A-13" command="0x13" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A14" title="[SFX] SE 1A-14" command="0x14" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A15" title="[SFX] SE 1A-15" command="0x15" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A16" title="[SFX] SE 1A-16" command="0x16" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A17" title="[SFX] SE 1A-17" command="0x17" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A18" title="[SFX] SE 1A-18" command="0x18" request="7" set="A0-1A" loops="false"/>
+      <track id="SE_1A19" title="[SFX] SE 1A-19" command="0x19" request="7" set="A0-1A" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

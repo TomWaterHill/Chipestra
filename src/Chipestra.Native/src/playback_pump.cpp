@@ -15,7 +15,9 @@
 #define NOMINMAX
 #include <windows.h>
 #include <timeapi.h>
+#include <avrt.h>
 #pragma comment(lib, "winmm.lib")
+#pragma comment(lib, "avrt.lib")
 #endif
 
 namespace {
@@ -101,8 +103,10 @@ private:
 
 }  // namespace
 
-PlaybackPump::PlaybackPump(RenderBlockFn renderBlock, FaultLogFn faultLog)
-    : render_block_(std::move(renderBlock)), fault_log_(std::move(faultLog)) {}
+PlaybackPump::PlaybackPump(RenderBlockFn renderBlock, FaultLogFn faultLog, std::chrono::milliseconds lead)
+    : render_block_(std::move(renderBlock)),
+      fault_log_(std::move(faultLog)),
+      lead_(std::chrono::duration_cast<std::chrono::nanoseconds>(lead)) {}
 
 PlaybackPump::~PlaybackPump() {
     Stop();
@@ -204,6 +208,22 @@ bool PlaybackPump::IsPaused() const {
 void PlaybackPump::Run() {
     BlockWaiter waiter;
 
+#if defined(_WIN32)
+    // Ask the multimedia scheduler for the audio class, so a busy machine still runs this thread on time. If the
+    // service is not available, raise the thread priority instead.
+    DWORD mmcssTask = 0;
+    HANDLE mmcss = AvSetMmThreadCharacteristicsW(L"Pro Audio", &mmcssTask);
+    if (mmcss == nullptr) {
+        SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST);
+    }
+    struct MmcssRelease {
+        HANDLE handle;
+        ~MmcssRelease() {
+            if (handle != nullptr) AvRevertMmThreadCharacteristics(handle);
+        }
+    } mmcssRelease{mmcss};
+#endif
+
     // Monotonic schedule: each iteration is due kBlockPeriod after the last.
     // When we wake late, the deficit is absorbed by not waiting on the next
     // iteration(s) rather than by drifting, so the long-run cadence is exactly
@@ -248,12 +268,20 @@ void PlaybackPump::Run() {
 
         const auto now = SteadyClock::now();
         if (!have_schedule) {
-            next_deadline = now + kBlockPeriod;
+            // The schedule runs `lead_` early: the blocks that fit into the lead are rendered back to back.
+            next_deadline = now + kBlockPeriod - lead_;
             have_schedule = true;
         } else {
             next_deadline += kBlockPeriod;
-            if (now - next_deadline > kMaxCatchUp) {
-                next_deadline = now + kBlockPeriod;  // drop the backlog
+            const auto lateness = now - (next_deadline + lead_);
+            if (lateness > kMaxCatchUp) {
+                dropped_blocks_.fetch_add(static_cast<std::uint64_t>(lateness / kBlockPeriod), std::memory_order_relaxed);
+                const std::uint64_t events = drop_events_.fetch_add(1, std::memory_order_relaxed) + 1;
+                if (fault_log_ && (events <= 3 || events % 100 == 0)) {
+                    fault_log_("playback fell behind real time: dropped about " + std::to_string(lateness / kBlockPeriod) +
+                               " blocks (event " + std::to_string(events) + ")");
+                }
+                next_deadline = now + kBlockPeriod - lead_;  // drop the backlog (and rebuild the lead)
             }
         }
 

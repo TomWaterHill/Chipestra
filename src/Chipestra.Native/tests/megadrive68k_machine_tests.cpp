@@ -119,6 +119,8 @@ void MegaDrive68kDriverConfigIsParsedAndChecked() {
     Check(config.init.size() == 2 && config.init[0] == 0x134C && config.init[1] == 0x200 && config.frames.size() == 1 && config.frames[0] == 0x71B4C && config.requestAddress == 0xFFF00B &&
               config.warmupFrames == 4 && config.region == MegaDriveRegion::Usa && config.cartridgeCrc32 == 0xAFE05EEEu,
           "the numbers are read as written");
+    Check(!ParseMegaDrive68kDriverConfig(DriverXml("m68k_frame=\"0x71B4C\" request=\"0xFFF00B\""), config, &error) && error.find("warmup_frames") != std::string::npos && error.find("required") != std::string::npos,
+          "without warmup_frames the driver is refused, and the error says that warmup_frames has to be written");
     Check(!ParseMegaDrive68kDriverConfig(DriverXml("m68k_init=\"0x134C\" request=\"0xFFF00B\" warmup_frames=\"4\""), config, &error) && error.find("m68k_frame") != std::string::npos,
           "m68k_frame is required, and the error names it");
     Check(!ParseMegaDrive68kDriverConfig(DriverXml("m68k_frame=\"0x71B4C\" request=\"0x1234\" warmup_frames=\"4\""), config, &error) && error.find("request") != std::string::npos,

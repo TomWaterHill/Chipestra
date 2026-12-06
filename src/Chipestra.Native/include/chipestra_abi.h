@@ -322,6 +322,7 @@ typedef struct ChipestraAudioOutputDiagnostics {
     uint64_t queued_frame_count;       // frames currently waiting in the bounded queue
     uint64_t buffer_frame_capacity;    // the endpoint's total buffer size, in frames
     uint64_t last_padding_frames;      // GetCurrentPadding() result from the most recent drain attempt
+    uint64_t underrun_count;           // times the endpoint buffer was found empty after playback had started (an audible gap)
 } ChipestraAudioOutputDiagnostics;
 
 // Writes `handle`'s currently selected audio output's diagnostic counters

@@ -167,3 +167,22 @@ void PlaybackFaultIsReportedThroughTheCAbi() {
     _putenv_s("CHIPESTRA_LOG_DIR", "");
 #endif
 }
+
+void PlaybackPumpWithALeadRendersAheadOfRealTime() {
+    std::printf("PlaybackPumpWithALeadRendersAheadOfRealTime\n");
+
+    // A block is 1.333 ms of audio: after 12 ms an in-step pump has made about 9 blocks, a pump with a 40 ms lead 30 or more.
+    auto blocksAfter = [](std::chrono::milliseconds lead) {
+        std::atomic<int> renders{0};
+        PlaybackPump pump([&] { ++renders; }, {}, lead);
+        pump.Start();
+        std::this_thread::sleep_for(std::chrono::milliseconds(12));
+        const int made = renders.load();
+        pump.Stop();
+        return made;
+    };
+    const int inStep = blocksAfter(std::chrono::milliseconds(0));
+    const int ahead = blocksAfter(std::chrono::milliseconds(40));
+    Check(ahead >= 28, "a pump with a 40 ms lead has rendered the lead at once");
+    Check(ahead > inStep + 15, "a pump without a lead renders in step with real time");
+}

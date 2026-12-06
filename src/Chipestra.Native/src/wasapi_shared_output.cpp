@@ -76,6 +76,8 @@ struct WasapiSharedOutput::Impl {
     std::uint64_t queue_drain_count = 0;
     std::uint64_t queue_overflow_count = 0;
     std::uint64_t last_padding_frames = 0;
+    std::uint64_t underrun_count = 0;
+    bool underrun_active = false;  // the buffer is currently empty (counted once per gap)
 
     ~Impl() {
         if (mix_format != nullptr) {
@@ -226,6 +228,11 @@ void WasapiSharedOutput::Initialize() {
 void WasapiSharedOutput::Start() {
     ThrowIfFailed(impl_->audio_client->Start(), "IAudioClient::Start failed");
     impl_->started = true;
+    {
+        // The empty buffer before the first block is not a gap.
+        std::lock_guard<std::mutex> lock(impl_->diagnostics_mutex);
+        impl_->underrun_active = true;
+    }
 }
 
 void WasapiSharedOutput::Stop() {
@@ -272,6 +279,17 @@ void WasapiSharedOutput::DrainIntoEndpoint() {
     }
     impl_->last_padding_frames = padding;
 
+    // An empty endpoint buffer after data has been written means the device played everything and had to
+    // output silence: an audible gap. Count each gap once.
+    if (padding == 0 && impl_->queue_drain_count > 0) {
+        if (!impl_->underrun_active) {
+            impl_->underrun_active = true;
+            ++impl_->underrun_count;
+        }
+    } else if (padding != 0) {
+        impl_->underrun_active = false;
+    }
+
     UINT32 available = impl_->buffer_frame_capacity - padding;
     std::size_t queued = impl_->queue->Size();
     std::size_t to_write = std::min<std::size_t>(available, queued);
@@ -311,6 +329,7 @@ ChipestraAudioOutputDiagnostics WasapiSharedOutput::GetDiagnostics() const {
     diagnostics.queued_frame_count = impl_->queue->Size();
     diagnostics.buffer_frame_capacity = impl_->buffer_frame_capacity;
     diagnostics.last_padding_frames = impl_->last_padding_frames;
+    diagnostics.underrun_count = impl_->underrun_count;
     return diagnostics;
 }
 

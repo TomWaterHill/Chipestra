@@ -42,7 +42,11 @@ struct Model1DriverConfig {
     std::uint32_t warmupMilliseconds = 400;
 };
 
-bool ParseModel1DriverConfig(std::string_view driverXml, Model1DriverConfig& out, std::string* error);
+// `defaultWarmupMilliseconds` is the warmup_ms of a driver that does not give one (400 for the Model 1 and Model 2 boards).
+bool ParseModel1DriverConfig(std::string_view driverXml, Model1DriverConfig& out, std::string* error, std::uint32_t defaultWarmupMilliseconds = 400);
+
+// The warmup_ms of a Model 3 game that does not give one: its sound boards take about three seconds to start up.
+inline constexpr std::uint32_t kModel3DefaultWarmupMilliseconds = 3000;
 
 // The Sega Model 1 sound board: a 68000 at 10MHz with 64KB of RAM, two MultiPCM sound chips (one each for music and sound
 // effects, each with a banked 4MB sample ROM), a YM3438 that the driver uses as its timer, and a serial port (an 8251 at

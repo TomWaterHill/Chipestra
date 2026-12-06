@@ -1,0 +1,400 @@
+<chipestra>
+  <game id="vf3" title="バーチャファイター3" manufacturer="Sega" machine="SEGA_MODEL3" variant="MODEL3_SCSP" archive="vf3" level_gain_db="4.9">
+    <resources>
+      <rom name="audiocpu" file="epr-19231.21" size="524288" crc32="b416fe96"/>
+      <rom name="smp0" file="mpr-19209.22" size="4194304" crc32="3715e38c"/>
+      <rom name="smp1" file="mpr-19210.24" size="4194304" crc32="c03d6502"/>
+    </resources>
+    <!-- The main processor sends "A0 <kind> <number>": kind 10 starts a song, the other kinds start effects, voices and sequences (the codes are the main program's sound test list). -->
+    <driver midi="A0 10 $S" midi1="A0 11 $S" midi2="A0 12 $S" midi3="A0 13 $S" midi4="A0 14 $S" midi5="A0 15 $S" midi6="A0 16 $S" midi7="$K $V $S" requests="1 2 3 4 5 6 7" warmup_ms="3000">
+      <set id="A0-17" status="A0" velocity="17"/>
+      <set id="A0-18" status="A0" velocity="18"/>
+      <set id="A0-19" status="A0" velocity="19"/>
+      <set id="A0-1A" status="A0" velocity="1A"/>
+      <set id="A0-1B" status="A0" velocity="1B"/>
+      <set id="A0-1C" status="A0" velocity="1C"/>
+      <set id="A0-1D" status="A0" velocity="1D"/>
+      <set id="A0-1E" status="A0" velocity="1E"/>
+      <set id="A0-1F" status="A0" velocity="1F"/>
+      <set id="A0-20" status="A0" velocity="20"/>
+      <set id="A0-21" status="A0" velocity="21"/>
+      <set id="A0-22" status="A0" velocity="22"/>
+      <set id="A0-23" status="A0" velocity="23"/>
+    </driver>
+    <tracks>
+      <track id="A00001" title="All Sound Off" command="0x01" type="control"/>
+      <track id="A01000" title="0" command="0x00"/>
+      <track id="A01001" title="Jacky" command="0x01"/>
+      <track id="A01002" title="Lion" command="0x02"/>
+      <track id="A01003" title="Sarah" command="0x03"/>
+      <track id="A01004" title="Aoi" command="0x04"/>
+      <track id="A01005" title="Lau" command="0x05"/>
+      <track id="A01006" title="Jeffry" command="0x06"/>
+      <track id="A01007" title="Jingle" command="0x07" loops="false"/>
+      <track id="A01008" title="Select" command="0x08"/>
+      <track id="A01009" title="Pai" command="0x09"/>
+      <track id="A0100A" title="Shun" command="0x0A"/>
+      <track id="A0100B" title="Continue" command="0x0B"/>
+      <track id="A0100C" title="Wolf" command="0x0C"/>
+      <track id="A0100D" title="Akira" command="0x0D"/>
+      <track id="A0100E" title="Taka" command="0x0E"/>
+      <track id="A0100F" title="Kage" command="0x0F"/>
+      <track id="A01010" title="Debug" command="0x10"/>
+      <track id="A01011" title="Dohyo" command="0x11"/>
+      <track id="A01012" title="Kui" command="0x12"/>
+      <track id="A01013" title="Casiopea" command="0x13"/>
+      <track id="A01014" title="Funk" command="0x14"/>
+      <track id="A01015" title="Itou" command="0x15"/>
+      <track id="A01016" title="Itou2" command="0x16"/>
+      <track id="A01017" title="Shotstar" command="0x17"/>
+      <track id="A01018" title="Itou3" command="0x18"/>
+      <track id="A01019" title="Itou4" command="0x19"/>
+      <track id="A0101A" title="Mask" command="0x1A"/>
+      <track id="A0101B" title="Adv van" command="0x1B"/>
+      <track id="A0101C" title="Adv ryt" command="0x1C"/>
+      <track id="A0101D" title="Ending" command="0x1D"/>
+      <track id="A0101E" title="Entry" command="0x1E"/>
+      <track id="A0101F" title="Itou5" command="0x1F"/>
+      <track id="A01020" title="Dural" command="0x20"/>
+      <track id="A01021" title="Itou6" command="0x21"/>
+      <track id="A01100" title="[SFX] ONE" command="0x00" request="1" loops="false"/>
+      <track id="A01101" title="[SFX] TWO" command="0x01" request="1" loops="false"/>
+      <track id="A01102" title="[SFX] THREE" command="0x02" request="1" loops="false"/>
+      <track id="A01103" title="[SFX] FOUR" command="0x03" request="1" loops="false"/>
+      <track id="A01104" title="[SFX] FIVE" command="0x04" request="1" loops="false"/>
+      <track id="A01105" title="[SFX] SIX" command="0x05" request="1" loops="false"/>
+      <track id="A01106" title="[SFX] SEVEN" command="0x06" request="1" loops="false"/>
+      <track id="A01107" title="[SFX] EIGHT" command="0x07" request="1" loops="false"/>
+      <track id="A01108" title="[SFX] NINE" command="0x08" request="1" loops="false"/>
+      <track id="A01109" title="[SFX] Congrati" command="0x09" request="1" loops="false"/>
+      <track id="A0110A" title="[SFX] Draw" command="0x0A" request="1" loops="false"/>
+      <track id="A0110B" title="[SFX] Excellent" command="0x0B" request="1" loops="false"/>
+      <track id="A0110C" title="[SFX] Fight" command="0x0C" request="1" loops="false"/>
+      <track id="A0110D" title="[SFX] Gameover" command="0x0D" request="1" loops="false"/>
+      <track id="A0110E" title="[SFX] Go" command="0x0E" request="1" loops="false"/>
+      <track id="A0110F" title="[SFX] KO" command="0x0F" request="1" loops="false"/>
+      <track id="A01110" title="[SFX] Challenger" command="0x10" request="1" loops="false"/>
+      <track id="A01111" title="[SFX] Ready" command="0x11" request="1" loops="false"/>
+      <track id="A01112" title="[SFX] Outofring" command="0x12" request="1" loops="false"/>
+      <track id="A01113" title="[SFX] Sudden" command="0x13" request="1" loops="false"/>
+      <track id="A01114" title="[SFX] Timeup" command="0x14" request="1" loops="false"/>
+      <track id="A01115" title="[SFX] Ringout" command="0x15" request="1" loops="false"/>
+      <track id="A01116" title="[SFX] Timeover" command="0x16" request="1" loops="false"/>
+      <track id="A01200" title="[SFX] damage kick s" command="0x00" request="2" loops="false"/>
+      <track id="A01201" title="[SFX] damage kick m" command="0x01" request="2" loops="false"/>
+      <track id="A01202" title="[SFX] damage kick" command="0x02" request="2" loops="false"/>
+      <track id="A01203" title="[SFX] damage punch s" command="0x03" request="2" loops="false"/>
+      <track id="A01204" title="[SFX] damage punch m" command="0x04" request="2" loops="false"/>
+      <track id="A01205" title="[SFX] damage punch" command="0x05" request="2" loops="false"/>
+      <track id="A01206" title="[SFX] somer sault" command="0x06" request="2" loops="false"/>
+      <track id="A01207" title="[SFX] sinkyaku" command="0x07" request="2" loops="false"/>
+      <track id="A01208" title="[SFX] multi guard / dam whip" command="0x08" request="2" loops="false"/>
+      <track id="A01209" title="[SFX] dam body" command="0x09" request="2" loops="false"/>
+      <track id="A0120A" title="[SFX] dam punch 0" command="0x0A" request="2" loops="false"/>
+      <track id="A0120B" title="[SFX] dam punch 1" command="0x0B" request="2" loops="false"/>
+      <track id="A0120C" title="[SFX] dam punch 2" command="0x0C" request="2" loops="false"/>
+      <track id="A0120D" title="[SFX] dam punch 4" command="0x0D" request="2" loops="false"/>
+      <track id="A0120E" title="[SFX] dam punch 5" command="0x0E" request="2" loops="false"/>
+      <track id="A0120F" title="[SFX] dam punch 6" command="0x0F" request="2" loops="false"/>
+      <track id="A01210" title="[SFX] dam downatk punch" command="0x10" request="2" loops="false"/>
+      <track id="A01211" title="[SFX] down atk / damage1 / damage2 / damage3 / damage4 / damage5 / dam downatk 0" command="0x11" request="2" loops="false"/>
+      <track id="A01212" title="[SFX] dam downatk 1" command="0x12" request="2" loops="false"/>
+      <track id="A01213" title="[SFX] dam downatk stamp" command="0x13" request="2" loops="false"/>
+      <track id="A01214" title="[SFX] hone ori 02" command="0x14" request="2" loops="false"/>
+      <track id="A01215" title="[SFX] submission 1" command="0x15" request="2" loops="false"/>
+      <track id="A01216" title="[SFX] submission 2" command="0x16" request="2" loops="false"/>
+      <track id="A01217" title="[SFX] dam downatk body" command="0x17" request="2" loops="false"/>
+      <track id="A01218" title="[SFX] down special / down wood" command="0x18" request="2" loops="false"/>
+      <track id="A01219" title="[SFX] nage down / wall hit / down wall" command="0x19" request="2" loops="false"/>
+      <track id="A0121A" title="[SFX] down tile" command="0x1A" request="2" loops="false"/>
+      <track id="A0121B" title="[SFX] down normal / down" command="0x1B" request="2" loops="false"/>
+      <track id="A0121C" title="[SFX] metaldown" command="0x1C" request="2" loops="false"/>
+      <track id="A0121D" title="[SFX] guard / guard punch" command="0x1D" request="2" loops="false"/>
+      <track id="A0121E" title="[SFX] guard kick" command="0x1E" request="2" loops="false"/>
+      <track id="A0121F" title="[SFX] metal punch" command="0x1F" request="2" loops="false"/>
+      <track id="A01220" title="[SFX] metal kick" command="0x20" request="2" loops="false"/>
+      <track id="A01221" title="[SFX] counter kick0" command="0x21" request="2" loops="false"/>
+      <track id="A01222" title="[SFX] counter kick1" command="0x22" request="2" loops="false"/>
+      <track id="A01223" title="[SFX] counter kick2" command="0x23" request="2" loops="false"/>
+      <track id="A01224" title="[SFX] dam kick l0" command="0x24" request="2" loops="false"/>
+      <track id="A01225" title="[SFX] dam kick l1" command="0x25" request="2" loops="false"/>
+      <track id="A01226" title="[SFX] dam kick l2" command="0x26" request="2" loops="false"/>
+      <track id="A01227" title="[SFX] dam kick h0" command="0x27" request="2" loops="false"/>
+      <track id="A01228" title="[SFX] dam kick h1" command="0x28" request="2" loops="false"/>
+      <track id="A01229" title="[SFX] dam kick h2" command="0x29" request="2" loops="false"/>
+      <track id="A0122A" title="[SFX] down 0" command="0x2A" request="2" loops="false"/>
+      <track id="A0122B" title="[SFX] down 1" command="0x2B" request="2" loops="false"/>
+      <track id="A0122C" title="[SFX] metal wall" command="0x2C" request="2" loops="false"/>
+      <track id="A01300" title="[SFX] back roll air" command="0x00" request="3" loops="false"/>
+      <track id="A01301" title="[SFX] swing1 / swing2 / jump / jump small" command="0x01" request="3" loops="false"/>
+      <track id="A01302" title="[SFX] karaburi kick3" command="0x02" request="3" loops="false"/>
+      <track id="A01303" title="[SFX] nage start" command="0x03" request="3" loops="false"/>
+      <track id="A01304" title="[SFX] karaburi kick / karaburi kick2 / karaburi hard" command="0x04" request="3" loops="false"/>
+      <track id="A01305" title="[SFX] karaburi punch / jump rise" command="0x05" request="3" loops="false"/>
+      <track id="A01306" title="[SFX] metalfoot2 / metalfoot1" command="0x06" request="3" loops="false"/>
+      <track id="A01307" title="[SFX] wooddown / woodfoot2 / woodfoot1" command="0x07" request="3" loops="false"/>
+      <track id="A01308" title="[SFX] snow foot" command="0x08" request="3" loops="false"/>
+      <track id="A01309" title="[SFX] water foot" command="0x09" request="3" loops="false"/>
+      <track id="A0130A" title="[SFX] land small / land te / land" command="0x0A" request="3" loops="false"/>
+      <track id="A0130B" title="[SFX] pass / sonic" command="0x0B" request="3" loops="false"/>
+      <track id="A0130E" title="[SFX] hedgehog / wire net / drill" command="0x0E" request="3" loops="false"/>
+      <track id="A0130F" title="[SFX] claps" command="0x0F" request="3" loops="false"/>
+      <track id="A01310" title="[SFX] karaburi power" command="0x10" request="3" loops="false"/>
+      <track id="A01311" title="[SFX] move" command="0x11" request="3" loops="false"/>
+      <track id="A01313" title="[SFX] water splash" command="0x13" request="3" loops="false"/>
+      <track id="A01314" title="[SFX] water foot 2" command="0x14" request="3" loops="false"/>
+      <track id="A01315" title="[SFX] water foot 3" command="0x15" request="3" loops="false"/>
+      <track id="A01316" title="[SFX] tamb 00" command="0x16" request="3" loops="false"/>
+      <track id="A01400" title="[SFX] craction00" command="0x00" request="4" loops="false"/>
+      <track id="A01401" title="[SFX] craction01" command="0x01" request="4" loops="false"/>
+      <track id="A01402" title="[SFX] siren00" command="0x02" request="4" loops="false"/>
+      <track id="A01403" title="[SFX] sea gull 2" command="0x03" request="4" loops="false"/>
+      <track id="A01404" title="[SFX] sea gull 3" command="0x04" request="4" loops="false"/>
+      <track id="A01405" title="[SFX] coin" command="0x05" request="4" loops="false"/>
+      <track id="A01406" title="[SFX] start press" command="0x06" request="4" loops="false"/>
+      <track id="A01407" title="[SFX] craction02" command="0x07" request="4" loops="false"/>
+      <track id="A01408" title="[SFX] craction03" command="0x08" request="4" loops="false"/>
+      <track id="A01409" title="[SFX] sea gull 4" command="0x09" request="4" loops="false"/>
+      <track id="A0140A" title="[SFX] sea gull 5" command="0x0A" request="4" loops="false"/>
+      <track id="A0140B" title="[SFX] wind right" command="0x0B" request="4" loops="false"/>
+      <track id="A0140C" title="[SFX] wind left" command="0x0C" request="4" loops="false"/>
+      <track id="A0140D" title="[SFX] glass crash" command="0x0D" request="4" loops="false"/>
+      <track id="A0140E" title="[SFX] creak 1 L" command="0x0E" request="4" loops="false"/>
+      <track id="A0140F" title="[SFX] creak 1 M" command="0x0F" request="4" loops="false"/>
+      <track id="A01410" title="[SFX] creak 1 R" command="0x10" request="4" loops="false"/>
+      <track id="A01411" title="[SFX] creak 2 L" command="0x11" request="4" loops="false"/>
+      <track id="A01412" title="[SFX] creak 2 M" command="0x12" request="4" loops="false"/>
+      <track id="A01413" title="[SFX] creak 2 R" command="0x13" request="4" loops="false"/>
+      <track id="A01414" title="[SFX] bird M" command="0x14" request="4" loops="false"/>
+      <track id="A01415" title="[SFX] hawk 1" command="0x15" request="4" loops="false"/>
+      <track id="A01416" title="[SFX] spark far" command="0x16" request="4" loops="false"/>
+      <track id="A01417" title="[SFX] spark near" command="0x17" request="4" loops="false"/>
+      <track id="A01418" title="[SFX] drop" command="0x18" request="4" loops="false"/>
+      <track id="A01419" title="[SFX] kanadarai" command="0x19" request="4" loops="false"/>
+      <track id="A0141A" title="[SFX] bird L" command="0x1A" request="4" loops="false"/>
+      <track id="A0141B" title="[SFX] bird R" command="0x1B" request="4" loops="false"/>
+      <track id="A0141C" title="[SFX] creak 3 L" command="0x1C" request="4" loops="false"/>
+      <track id="A0141D" title="[SFX] creak 3 M" command="0x1D" request="4" loops="false"/>
+      <track id="A0141E" title="[SFX] creak 3 R" command="0x1E" request="4" loops="false"/>
+      <track id="A0141F" title="[SFX] kanadarai 2" command="0x1F" request="4" loops="false"/>
+      <track id="A01420" title="[SFX] thunder 2" command="0x20" request="4" loops="false"/>
+      <track id="A01500" title="[SFX] wave" command="0x00" request="5"/>
+      <track id="A01502" title="[SFX] city" command="0x02" request="5"/>
+      <track id="A01504" title="[SFX] passing" command="0x04" request="5"/>
+      <track id="A01506" title="[SFX] river" command="0x06" request="5"/>
+      <track id="A01508" title="[SFX] passing far" command="0x08" request="5"/>
+      <track id="A01600" title="[SFX] Ak 01" command="0x00" request="6" loops="false"/>
+      <track id="A01601" title="[SFX] Ak 02" command="0x01" request="6" loops="false"/>
+      <track id="A01602" title="[SFX] Ak 07" command="0x02" request="6" loops="false"/>
+      <track id="A01604" title="[SFX] Ak 12" command="0x04" request="6" loops="false"/>
+      <track id="A01605" title="[SFX] Ak 14" command="0x05" request="6" loops="false"/>
+      <track id="A01606" title="[SFX] Ak 17" command="0x06" request="6" loops="false"/>
+      <track id="A01608" title="[SFX] Ak 19" command="0x08" request="6" loops="false"/>
+      <track id="A01609" title="[SFX] Ak 21" command="0x09" request="6" loops="false"/>
+      <track id="A0160A" title="[SFX] Ak 22" command="0x0A" request="6" loops="false"/>
+      <track id="A0160B" title="[SFX] Ak 23" command="0x0B" request="6" loops="false"/>
+      <track id="A0160C" title="[SFX] Ak 24" command="0x0C" request="6" loops="false"/>
+      <track id="A0160D" title="[SFX] Ak 27" command="0x0D" request="6" loops="false"/>
+      <track id="A0160E" title="[SFX] Ak 28" command="0x0E" request="6" loops="false"/>
+      <track id="A0160F" title="[SFX] Ak 29" command="0x0F" request="6" loops="false"/>
+      <track id="A01610" title="[SFX] Ak 30" command="0x10" request="6" loops="false"/>
+      <track id="A01611" title="[SFX] Ak 31" command="0x11" request="6" loops="false"/>
+      <track id="A01612" title="[SFX] Ak 32" command="0x12" request="6" loops="false"/>
+      <track id="A01613" title="[SFX] Ak 34" command="0x13" request="6" loops="false"/>
+      <track id="A01614" title="[SFX] Ak 35" command="0x14" request="6" loops="false"/>
+      <track id="A01615" title="[SFX] Ak 36" command="0x15" request="6" loops="false"/>
+      <track id="A01616" title="[SFX] Ak 37" command="0x16" request="6" loops="false"/>
+      <track id="A01617" title="[SFX] Ak 34b" command="0x17" request="6" loops="false"/>
+      <track id="A01700" title="[SFX] Ja 38" command="0x00" request="7" set="A0-17" loops="false"/>
+      <track id="A01701" title="[SFX] Ja 39" command="0x01" request="7" set="A0-17" loops="false"/>
+      <track id="A01702" title="[SFX] Ja 40" command="0x02" request="7" set="A0-17" loops="false"/>
+      <track id="A01703" title="[SFX] Ja 47" command="0x03" request="7" set="A0-17" loops="false"/>
+      <track id="A01704" title="[SFX] Ja 23" command="0x04" request="7" set="A0-17" loops="false"/>
+      <track id="A01705" title="[SFX] Ja 04" command="0x05" request="7" set="A0-17" loops="false"/>
+      <track id="A01707" title="[SFX] Ja 64" command="0x07" request="7" set="A0-17" loops="false"/>
+      <track id="A01708" title="[SFX] Ja 66" command="0x08" request="7" set="A0-17" loops="false"/>
+      <track id="A01709" title="[SFX] Ja 74" command="0x09" request="7" set="A0-17" loops="false"/>
+      <track id="A0170A" title="[SFX] Ja 83" command="0x0A" request="7" set="A0-17" loops="false"/>
+      <track id="A0170B" title="[SFX] Ja 84" command="0x0B" request="7" set="A0-17" loops="false"/>
+      <track id="A0170C" title="[SFX] Ja 60" command="0x0C" request="7" set="A0-17" loops="false"/>
+      <track id="A0170D" title="[SFX] Ja 86" command="0x0D" request="7" set="A0-17" loops="false"/>
+      <track id="A0170F" title="[SFX] Ja 60b" command="0x0F" request="7" set="A0-17" loops="false"/>
+      <track id="A01800" title="[SFX] Je 01" command="0x00" request="7" set="A0-18" loops="false"/>
+      <track id="A01802" title="[SFX] Je 03" command="0x02" request="7" set="A0-18" loops="false"/>
+      <track id="A01803" title="[SFX] Je 04" command="0x03" request="7" set="A0-18" loops="false"/>
+      <track id="A01804" title="[SFX] Je 05" command="0x04" request="7" set="A0-18" loops="false"/>
+      <track id="A01806" title="[SFX] Je 09" command="0x06" request="7" set="A0-18" loops="false"/>
+      <track id="A01807" title="[SFX] Je 11" command="0x07" request="7" set="A0-18" loops="false"/>
+      <track id="A01808" title="[SFX] Je 14" command="0x08" request="7" set="A0-18" loops="false"/>
+      <track id="A01809" title="[SFX] Je 15" command="0x09" request="7" set="A0-18" loops="false"/>
+      <track id="A0180A" title="[SFX] Je 17" command="0x0A" request="7" set="A0-18" loops="false"/>
+      <track id="A0180B" title="[SFX] Je 20" command="0x0B" request="7" set="A0-18" loops="false"/>
+      <track id="A0180C" title="[SFX] Je 21" command="0x0C" request="7" set="A0-18" loops="false"/>
+      <track id="A0180D" title="[SFX] Je 22" command="0x0D" request="7" set="A0-18" loops="false"/>
+      <track id="A0180E" title="[SFX] Je 23" command="0x0E" request="7" set="A0-18" loops="false"/>
+      <track id="A0180F" title="[SFX] Je 18" command="0x0F" request="7" set="A0-18" loops="false"/>
+      <track id="A01810" title="[SFX] Je ino" command="0x10" request="7" set="A0-18" loops="false"/>
+      <track id="A01811" title="[SFX] Je 18b" command="0x11" request="7" set="A0-18" loops="false"/>
+      <track id="A01900" title="[SFX] Ka 02" command="0x00" request="7" set="A0-19" loops="false"/>
+      <track id="A01901" title="[SFX] Ka 03" command="0x01" request="7" set="A0-19" loops="false"/>
+      <track id="A01902" title="[SFX] Ka 04" command="0x02" request="7" set="A0-19" loops="false"/>
+      <track id="A01903" title="[SFX] Ka 09" command="0x03" request="7" set="A0-19" loops="false"/>
+      <track id="A01904" title="[SFX] Ka 10" command="0x04" request="7" set="A0-19" loops="false"/>
+      <track id="A01906" title="[SFX] Ka 14" command="0x06" request="7" set="A0-19" loops="false"/>
+      <track id="A01907" title="[SFX] Ka 15" command="0x07" request="7" set="A0-19" loops="false"/>
+      <track id="A01908" title="[SFX] Ka 17" command="0x08" request="7" set="A0-19" loops="false"/>
+      <track id="A01909" title="[SFX] Ka 27" command="0x09" request="7" set="A0-19" loops="false"/>
+      <track id="A0190A" title="[SFX] Ka 28" command="0x0A" request="7" set="A0-19" loops="false"/>
+      <track id="A0190B" title="[SFX] Ka 32" command="0x0B" request="7" set="A0-19" loops="false"/>
+      <track id="A0190C" title="[SFX] Ka 33" command="0x0C" request="7" set="A0-19" loops="false"/>
+      <track id="A0190D" title="[SFX] Ka 30" command="0x0D" request="7" set="A0-19" loops="false"/>
+      <track id="A0190E" title="[SFX] Ka 35" command="0x0E" request="7" set="A0-19" loops="false"/>
+      <track id="A0190F" title="[SFX] Ka 37" command="0x0F" request="7" set="A0-19" loops="false"/>
+      <track id="A01910" title="[SFX] Ka 38" command="0x10" request="7" set="A0-19" loops="false"/>
+      <track id="A01911" title="[SFX] Ka 40" command="0x11" request="7" set="A0-19" loops="false"/>
+      <track id="A01912" title="[SFX] Ka 40b" command="0x12" request="7" set="A0-19" loops="false"/>
+      <track id="A01A00" title="[SFX] La18b" command="0x00" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A01" title="[SFX] La 02" command="0x01" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A02" title="[SFX] La 03" command="0x02" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A04" title="[SFX] La 12" command="0x04" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A05" title="[SFX] La 13" command="0x05" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A06" title="[SFX] La 14" command="0x06" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A08" title="[SFX] La 18" command="0x08" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A09" title="[SFX] La 20" command="0x09" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A0A" title="[SFX] La 21" command="0x0A" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A0D" title="[SFX] La 31" command="0x0D" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A0F" title="[SFX] La 34" command="0x0F" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A10" title="[SFX] La 37" command="0x10" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A11" title="[SFX] La 39" command="0x11" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A15" title="[SFX] La 92" command="0x15" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A16" title="[SFX] La 93" command="0x16" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A19" title="[SFX] La 96" command="0x19" request="7" set="A0-1A" loops="false"/>
+      <track id="A01A1A" title="[SFX] La 37b" command="0x1A" request="7" set="A0-1A" loops="false"/>
+      <track id="A01B00" title="[SFX] Li 01" command="0x00" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B01" title="[SFX] Li 02" command="0x01" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B02" title="[SFX] Li 03" command="0x02" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B03" title="[SFX] Li 04" command="0x03" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B04" title="[SFX] Li 05" command="0x04" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B05" title="[SFX] Li 06" command="0x05" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B07" title="[SFX] Li 22" command="0x07" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B08" title="[SFX] Li 08" command="0x08" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B09" title="[SFX] Li 11" command="0x09" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B0A" title="[SFX] Li 12" command="0x0A" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B0B" title="[SFX] Li 13" command="0x0B" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B0C" title="[SFX] Li 15" command="0x0C" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B0D" title="[SFX] Li 17" command="0x0D" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B0E" title="[SFX] Li 20" command="0x0E" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B0F" title="[SFX] Li 24" command="0x0F" request="7" set="A0-1B" loops="false"/>
+      <track id="A01B10" title="[SFX] Li 24b" command="0x10" request="7" set="A0-1B" loops="false"/>
+      <track id="A01C00" title="[SFX] Pa 01" command="0x00" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C01" title="[SFX] Pa 03b" command="0x01" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C03" title="[SFX] Pa 08a" command="0x03" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C04" title="[SFX] Pa 12b" command="0x04" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C06" title="[SFX] Pa 17h" command="0x06" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C07" title="[SFX] Pa 18d" command="0x07" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C08" title="[SFX] Pa 19" command="0x08" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C09" title="[SFX] Pa 20" command="0x09" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C0A" title="[SFX] Pa 21b" command="0x0A" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C0B" title="[SFX] Pa 22b" command="0x0B" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C0C" title="[SFX] Pa 25e" command="0x0C" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C0D" title="[SFX] Pa 26a" command="0x0D" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C0E" title="[SFX] Pa 27" command="0x0E" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C0F" title="[SFX] Pa 28" command="0x0F" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C10" title="[SFX] Pa 29" command="0x10" request="7" set="A0-1C" loops="false"/>
+      <track id="A01C11" title="[SFX] Pa 29b" command="0x11" request="7" set="A0-1C" loops="false"/>
+      <track id="A01D00" title="[SFX] Sa 01" command="0x00" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D01" title="[SFX] Sa 02" command="0x01" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D02" title="[SFX] Sa 03" command="0x02" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D04" title="[SFX] Sa 05" command="0x04" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D05" title="[SFX] Sa 06" command="0x05" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D07" title="[SFX] Sa 14" command="0x07" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D08" title="[SFX] Sa 17" command="0x08" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D09" title="[SFX] Sa 18a" command="0x09" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D0A" title="[SFX] Sa 19" command="0x0A" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D0B" title="[SFX] Sa 19c" command="0x0B" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D0C" title="[SFX] Sa 20" command="0x0C" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D0D" title="[SFX] Sa 20a" command="0x0D" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D0E" title="[SFX] Sa 22" command="0x0E" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D0F" title="[SFX] Sa 24" command="0x0F" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D10" title="[SFX] Sa 30" command="0x10" request="7" set="A0-1D" loops="false"/>
+      <track id="A01D11" title="[SFX] Sa 24b" command="0x11" request="7" set="A0-1D" loops="false"/>
+      <track id="A01E00" title="[SFX] Sh 01" command="0x00" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E01" title="[SFX] Sh 02a" command="0x01" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E02" title="[SFX] Sh 03a" command="0x02" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E04" title="[SFX] Sh 13" command="0x04" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E05" title="[SFX] Sh 15a" command="0x05" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E06" title="[SFX] Sh 03s" command="0x06" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E07" title="[SFX] Sh 10s" command="0x07" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E08" title="[SFX] Sh 02s" command="0x08" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E09" title="[SFX] Sh 07s" command="0x09" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E0A" title="[SFX] Sh 09s" command="0x0A" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E0B" title="[SFX] Sh 05s" command="0x0B" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E0C" title="[SFX] Sh 06s" command="0x0C" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E0D" title="[SFX] Sh 01s" command="0x0D" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E0E" title="[SFX] Sh 31" command="0x0E" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E0F" title="[SFX] Sh 31b" command="0x0F" request="7" set="A0-1E" loops="false"/>
+      <track id="A01E10" title="[SFX] Sh 06b" command="0x10" request="7" set="A0-1E" loops="false"/>
+      <track id="A01F00" title="[SFX] Wo 01a" command="0x00" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F01" title="[SFX] Wo 45" command="0x01" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F03" title="[SFX] Wo 07b" command="0x03" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F05" title="[SFX] Wo 23" command="0x05" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F06" title="[SFX] Wo 07" command="0x06" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F07" title="[SFX] Wo 07a" command="0x07" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F08" title="[SFX] Wo 08" command="0x08" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F09" title="[SFX] Wo 08a" command="0x09" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F0A" title="[SFX] Wo 10a" command="0x0A" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F0B" title="[SFX] Wo 38" command="0x0B" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F0C" title="[SFX] Wo 39" command="0x0C" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F0D" title="[SFX] Wo 40" command="0x0D" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F0E" title="[SFX] Wo 51" command="0x0E" request="7" set="A0-1F" loops="false"/>
+      <track id="A01F0F" title="[SFX] Wo 51b" command="0x0F" request="7" set="A0-1F" loops="false"/>
+      <track id="A02000" title="[SFX] Ao 306" command="0x00" request="7" set="A0-20" loops="false"/>
+      <track id="A02001" title="[SFX] Ao 04a" command="0x01" request="7" set="A0-20" loops="false"/>
+      <track id="A02002" title="[SFX] Ao 305" command="0x02" request="7" set="A0-20" loops="false"/>
+      <track id="A02003" title="[SFX] Ao 302a" command="0x03" request="7" set="A0-20" loops="false"/>
+      <track id="A02005" title="[SFX] Ao 112" command="0x05" request="7" set="A0-20" loops="false"/>
+      <track id="A02006" title="[SFX] Ao 113" command="0x06" request="7" set="A0-20" loops="false"/>
+      <track id="A02007" title="[SFX] Ao 117" command="0x07" request="7" set="A0-20" loops="false"/>
+      <track id="A02008" title="[SFX] Ao 119" command="0x08" request="7" set="A0-20" loops="false"/>
+      <track id="A02009" title="[SFX] Ao 120" command="0x09" request="7" set="A0-20" loops="false"/>
+      <track id="A0200A" title="[SFX] Ao 121" command="0x0A" request="7" set="A0-20" loops="false"/>
+      <track id="A0200B" title="[SFX] Ao 122" command="0x0B" request="7" set="A0-20" loops="false"/>
+      <track id="A0200C" title="[SFX] Ao 125" command="0x0C" request="7" set="A0-20" loops="false"/>
+      <track id="A0200D" title="[SFX] Ao 126" command="0x0D" request="7" set="A0-20" loops="false"/>
+      <track id="A0200E" title="[SFX] Ao 131" command="0x0E" request="7" set="A0-20" loops="false"/>
+      <track id="A0200F" title="[SFX] Ao 131b" command="0x0F" request="7" set="A0-20" loops="false"/>
+      <track id="A02200" title="[SFX] Ta 32" command="0x00" request="7" set="A0-22" loops="false"/>
+      <track id="A02201" title="[SFX] Ta 33" command="0x01" request="7" set="A0-22" loops="false"/>
+      <track id="A02202" title="[SFX] Ta 41" command="0x02" request="7" set="A0-22" loops="false"/>
+      <track id="A02203" title="[SFX] Ta 46" command="0x03" request="7" set="A0-22" loops="false"/>
+      <track id="A02204" title="[SFX] Ta 69" command="0x04" request="7" set="A0-22" loops="false"/>
+      <track id="A02206" title="[SFX] Ta 94" command="0x06" request="7" set="A0-22" loops="false"/>
+      <track id="A02207" title="[SFX] Ta 97" command="0x07" request="7" set="A0-22" loops="false"/>
+      <track id="A02208" title="[SFX] Ta 101" command="0x08" request="7" set="A0-22" loops="false"/>
+      <track id="A02209" title="[SFX] Ta 102" command="0x09" request="7" set="A0-22" loops="false"/>
+      <track id="A0220A" title="[SFX] Ta 103" command="0x0A" request="7" set="A0-22" loops="false"/>
+      <track id="A0220B" title="[SFX] Ta 104" command="0x0B" request="7" set="A0-22" loops="false"/>
+      <track id="A0220C" title="[SFX] Ta 113" command="0x0C" request="7" set="A0-22" loops="false"/>
+      <track id="A0220D" title="[SFX] Ta 116" command="0x0D" request="7" set="A0-22" loops="false"/>
+      <track id="A0220E" title="[SFX] Ta 134" command="0x0E" request="7" set="A0-22" loops="false"/>
+      <track id="A0220F" title="[SFX] Ta 134b" command="0x0F" request="7" set="A0-22" loops="false"/>
+      <track id="A02300" title="[SFX] 6kyuu" command="0x00" request="7" set="A0-23" loops="false"/>
+      <track id="A02301" title="[SFX] 5kyuu" command="0x01" request="7" set="A0-23" loops="false"/>
+      <track id="A02302" title="[SFX] 4kyuu" command="0x02" request="7" set="A0-23" loops="false"/>
+      <track id="A02303" title="[SFX] 3kyuu" command="0x03" request="7" set="A0-23" loops="false"/>
+      <track id="A02304" title="[SFX] 2kyuu" command="0x04" request="7" set="A0-23" loops="false"/>
+      <track id="A02305" title="[SFX] 1kyuu" command="0x05" request="7" set="A0-23" loops="false"/>
+      <track id="A02306" title="[SFX] shyodan" command="0x06" request="7" set="A0-23" loops="false"/>
+      <track id="A02307" title="[SFX] 2dan" command="0x07" request="7" set="A0-23" loops="false"/>
+      <track id="A02308" title="[SFX] 3dan" command="0x08" request="7" set="A0-23" loops="false"/>
+      <track id="A02309" title="[SFX] 4dan" command="0x09" request="7" set="A0-23" loops="false"/>
+      <track id="A0230A" title="[SFX] 5dan" command="0x0A" request="7" set="A0-23" loops="false"/>
+      <track id="A0230B" title="[SFX] 6dan" command="0x0B" request="7" set="A0-23" loops="false"/>
+      <track id="A0230C" title="[SFX] 7dan" command="0x0C" request="7" set="A0-23" loops="false"/>
+      <track id="A0230D" title="[SFX] 8dan" command="0x0D" request="7" set="A0-23" loops="false"/>
+      <track id="A0230E" title="[SFX] meijin" command="0x0E" request="7" set="A0-23" loops="false"/>
+      <track id="A0230F" title="[SFX] chyoujin" command="0x0F" request="7" set="A0-23" loops="false"/>
+      <track id="A02310" title="[SFX] sennin" command="0x10" request="7" set="A0-23" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

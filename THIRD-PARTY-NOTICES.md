@@ -107,6 +107,14 @@ All of the following come from MAME (https://github.com/mamedev/mame), tag mame0
 - Copyright holders (as listed in the original files): ElSemi, R. Belmont
 - Original implementation (path in mame0289): src/devices/sound/scsp.cpp, scsp.h, scspdsp.cpp, scspdsp.h
 
+#### MPEG audio layer 2 decoder
+- Copyright holders (as listed in the original files): Olivier Galibert
+- Original implementation (path in mame0289): src/devices/sound/mpeg_audio.cpp, mpeg_audio.h
+
+#### i8251 (uPD71051 serial interface)
+- Copyright holders (as listed in the original files): smf, Robbbert
+- Original implementation (path in mame0289): src/devices/machine/i8251.cpp, i8251.h
+
 #### MSM5205
 - Copyright holders (as listed in the original files): Aaron Giles
 - Original implementation (path in mame0289): src/devices/sound/msm5205.cpp, msm5205.h
@@ -220,6 +228,21 @@ The sources of the following MAME drivers were read, and the ROM layout, memory 
 - Copyright holders (as listed in the original files): R. Belmont, Olivier Galibert, ElSemi, Angelo Salese, Matthew Daniels
 - Board referenced: Model 2 (the sound boards: the Model 1 sound board of Daytona USA, and the 68000 and SCSP board of the later games)
 
+#### src/mame/sega/model3.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): R. Belmont, Ville Linde
+- Board referenced: Model 3 (the sound board: a 68000 with two SCSPs)
+
+#### src/mame/sega/dsbz80.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): R. Belmont, Olivier Galibert
+- Board referenced: the Sega Z80 digital sound board (MPEG music) of Scud Race
+
+#### src/mame/sega/dsb2.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): none listed
+- Board referenced: the Sega 68000 digital sound board (MPEG music) of Sega Rally 2 and Daytona USA 2
+
 #### src/mame/shared/segam1audio.cpp
 - License: BSD-3-Clause
 - Copyright holders (as listed in the original files): R. Belmont
@@ -233,6 +256,7 @@ Parts copied directly (notes):
 - The explanatory comments about ld1_w/ld2_w of the K005289 reuse the wording of the comments in k005289.cpp.
 - The memory map, the clocks and the routing gain values (YMW258-F 0.5, YM3438 0.30) of the Model 1 sound board are ported as-is from segam1audio.cpp.
 - The memory map, the clocks and the SCSP output routing of the Model 2 sound board are ported as-is from model2.cpp.
+- The memory map, the clocks, the sample-bank latch and the SCSP routing of the Model 3 sound board are ported as-is from model3.cpp; the Z80 board's I/O ports and the MPEG output stage from dsbz80.cpp; the 68000 board's memory map, command FIFO and timer interrupt from dsb2.cpp.
 
 ### ymfm, libsoxr, pffft, miniz, pugixml
 

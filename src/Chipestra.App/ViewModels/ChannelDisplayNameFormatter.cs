@@ -171,6 +171,9 @@ namespace Chipestra.App.ViewModels
                     return new Parsed("i8039", null, "DAC", 1);
                 case "315-5818":
                     return new Parsed("315-5818", null, "PWM " + channelName, 1);
+                case "DSB1":
+                case "DSB2":
+                    return new Parsed(deviceName, null, "MPEG " + channelName, 1);
                 case "315-5218":
                     return new Parsed("315-5218", null, "PCM", TrailingDigitOrOne(channelName));
                 case "SegaPCM (TTL)":
@@ -225,6 +228,15 @@ namespace Chipestra.App.ViewModels
                         if (chip.Success)
                         {
                             return new Parsed("YMW258-F", chip.Groups[1].Value, "PCM", TrailingDigitOrOne(channelName));
+                        }
+                    }
+                    if (deviceName.StartsWith("YMF292-F", System.StringComparison.Ordinal))
+                    {
+                        Match chip = OkiInstancePattern.Match(deviceName);
+                        if (chip.Success)
+                        {
+                            Parsed named = NamedByCategory("YMF292-F", channelName);
+                            return new Parsed("YMF292-F", chip.Groups[1].Value, named.Category, named.ChannelNumber);
                         }
                     }
                     Match msm = NumberedMsm5205Pattern.Match(deviceName);

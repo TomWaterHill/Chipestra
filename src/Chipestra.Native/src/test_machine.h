@@ -4,6 +4,7 @@
 
 #include "chipestra_abi.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <vector>
 
@@ -13,6 +14,11 @@
 // and writes a fixed, deterministic waveform into its one LogicalChannel.
 class TestMachine final : public IMachine {
 public:
+    // channelCount > 1 builds a many-channel fixture (used to exercise the Channel Meter UI with 66 / 130
+    // channels): channel 0 keeps the original pattern, and every further channel plays the same pattern at
+    // its own fixed amplitude. The default (1 channel) renders exactly as before.
+    explicit TestMachine(std::size_t channelCount = 1);
+
     // The ChannelId TestMachine registers with its sink in Initialize() and
     // writes to in Render(). Fixed since TestMachine only ever has one
     // channel (LogicalChannels().size() == 1).
@@ -35,5 +41,5 @@ public:
 
 private:
     std::uint64_t render_call_count_ = 0;
-    std::vector<LogicalChannel> channels_{LogicalChannel{kChannelId, "TEST_MACHINE", "Channel 0"}};
+    std::vector<LogicalChannel> channels_;
 };

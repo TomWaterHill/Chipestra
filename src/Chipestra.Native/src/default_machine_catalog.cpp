@@ -29,6 +29,7 @@
 #include "devices/capcom/sf/sf_rom_layout.h"
 #include "devices/sega/model1/model1_machine.h"
 #include "devices/sega/model2/model2_scsp_machine.h"
+#include "devices/sega/model3/model3_machine.h"
 #include "devices/taito/darius/darius_machine.h"
 #include "devices/taito/darius/darius_rom_layout.h"
 #include "devices/taito/metalblk/metalblack_rom_layout.h"
@@ -47,8 +48,17 @@ MachineRegistry BuildDefaultRegistry() {
     test_machine_def.Category = MachineCategory::Arcade;
     test_machine_def.Manufacturer = "Chipestra (synthetic)";
     test_machine_def.Variants.push_back(MachineVariant{VariantId("STANDARD"), "Standard"});
+    // Many-channel fixtures for the Channel Meter UI (the real boards have at most 33 channels today).
+    test_machine_def.Variants.push_back(MachineVariant{VariantId("CH66"), "66 channels"});
+    test_machine_def.Variants.push_back(MachineVariant{VariantId("CH130"), "130 channels"});
     // No RequiredResources: TestMachine needs no ROM by design.
-    test_machine_def.Factory = [](const VariantId&, const MachineResources&) -> std::unique_ptr<IMachine> {
+    test_machine_def.Factory = [](const VariantId& variant, const MachineResources&) -> std::unique_ptr<IMachine> {
+        if (variant.Value() == "CH66") {
+            return std::make_unique<TestMachine>(66);
+        }
+        if (variant.Value() == "CH130") {
+            return std::make_unique<TestMachine>(130);
+        }
         return std::make_unique<TestMachine>();
     };
     registry.Register(std::move(test_machine_def));
@@ -234,6 +244,25 @@ MachineRegistry BuildDefaultRegistry() {
         return machine;
     };
     registry.Register(std::move(model2_def));
+
+    // The Model 3 sound board (68000, two SCSP) and, for some games, a digital sound board with MPEG music.
+    MachineDefinition model3_def;
+    model3_def.Id = MachineId("SEGA_MODEL3");
+    model3_def.DisplayName = "Model 3";
+    model3_def.Category = MachineCategory::Arcade;
+    model3_def.Manufacturer = "Sega";
+    model3_def.Variants.push_back(MachineVariant{VariantId("MODEL3_SCSP"), "SCSP sound board"});
+    model3_def.Variants.push_back(MachineVariant{VariantId("MODEL3_DSB1"), "SCSP sound board with the Z80 digital sound board"});
+    model3_def.Variants.push_back(MachineVariant{VariantId("MODEL3_DSB2"), "SCSP sound board with the 68000 digital sound board"});
+    model3_def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        Model3Dsb dsb = Model3Dsb::None;
+        if (variant.Value() == "MODEL3_DSB1") dsb = Model3Dsb::Z80;
+        else if (variant.Value() == "MODEL3_DSB2") dsb = Model3Dsb::M68k;
+        Model3MachineInputs inputs = AssembleModel3MachineInputs(resources, dsb);
+        return std::make_unique<Model3Machine>(std::move(inputs.program), std::move(inputs.samples), std::move(inputs.driver), dsb,
+                                               std::move(inputs.dsbProgram), std::move(inputs.mpegRom));
+    };
+    registry.Register(std::move(model3_def));
 
     MachineDefinition ninjaw_def;
     ninjaw_def.Id = MachineId("TAITO_NINJAWARRIORS");

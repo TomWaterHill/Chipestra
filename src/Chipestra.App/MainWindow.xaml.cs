@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 using System;
+using System.Collections.Specialized;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Media;
 using Chipestra.App.Settings;
 using Chipestra.App.ViewModels;
 
@@ -23,6 +27,17 @@ namespace Chipestra.App
             DataContext = _viewModel;
             RestoreWindowBounds(_viewModel.CurrentSettings);
             RestoreLibraryColumnWidth(_viewModel.CurrentSettings);
+            // Rebind clears the strip list whenever a game is loaded or switched, so a Reset means a different game:
+            // go back to the first channel. Selecting another track of the loaded game never rebinds, so the
+            // scroll position stays.
+            _viewModel.ChannelMixer.Channels.CollectionChanged += (_, e) =>
+            {
+                if (e.Action == NotifyCollectionChangedAction.Reset)
+                {
+                    ChannelStripsScrollViewer.ScrollToHorizontalOffset(0);
+                }
+            };
+            SourceInitialized += (_, _) => (PresentationSource.FromVisual(this) as HwndSource)?.AddHook(WindowHook);
             Closed += (_, _) => _viewModel.Dispose();
             Closing += (_, _) =>
             {
@@ -93,6 +108,53 @@ namespace Chipestra.App
         private void LibraryTreeView_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
         {
             _viewModel.Library.SelectedNode = e.NewValue as LibraryTreeNode;
+        }
+
+        // Wheel over the strips scrolls the row sideways; the PAN knob keeps the plain wheel (it changes Pan), and
+        // Shift+wheel scrolls sideways even over a knob.
+        private void ChannelStrips_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+        {
+            bool shift = (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
+            if (!shift && IsOverPanKnob(e.OriginalSource as DependencyObject))
+            {
+                return;
+            }
+            // Wheel away from the user (positive) moves toward the first channel.
+            ScrollChannelStrips(e.Delta, towardEnd: false);
+            e.Handled = true;
+        }
+
+        private static bool IsOverPanKnob(DependencyObject? element)
+        {
+            while (element != null)
+            {
+                if (element is FrameworkElement { Tag: "PanKnob" })
+                {
+                    return true;
+                }
+                element = element is Visual
+                    ? VisualTreeHelper.GetParent(element)
+                    : LogicalTreeHelper.GetParent(element);
+            }
+            return false;
+        }
+
+        private void ScrollChannelStrips(int delta, bool towardEnd)
+        {
+            ScrollViewer viewer = ChannelStripsScrollViewer;
+            viewer.ScrollToHorizontalOffset(ChannelStripScrolling.NextOffset(
+                viewer.HorizontalOffset, delta, towardEnd, viewer.ExtentWidth, viewer.ViewportWidth));
+        }
+
+        // The tilt wheel sends WM_MOUSEHWHEEL, which WPF does not turn into an event.
+        private IntPtr WindowHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            if (msg == ChannelStripScrolling.WmMouseHWheel && ChannelStripsScrollViewer.IsMouseOver)
+            {
+                ScrollChannelStrips(ChannelStripScrolling.TiltDeltaFromWParam(wParam.ToInt64()), towardEnd: true);
+                handled = true;
+            }
+            return IntPtr.Zero;
         }
 
         // The PAN knob is changed only by mouse wheel. A grayed-out (inactive) strip is disabled and gets no input events,

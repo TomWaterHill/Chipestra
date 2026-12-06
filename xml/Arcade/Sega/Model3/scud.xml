@@ -1,0 +1,187 @@
+<chipestra>
+  <game id="scud" title="スカッドレース" manufacturer="Sega" machine="SEGA_MODEL3" variant="MODEL3_DSB1" archive="scud" level_gain_db="-1.0">
+    <resources>
+      <rom name="audiocpu" file="epr-19692.21" size="524288" crc32="a94f5521"/>
+      <rom name="smp0" file="mpr-19670.22" size="4194304" crc32="bd31cc06"/>
+      <rom name="smp1" file="mpr-19671.24" size="4194304" crc32="8e8526ab"/>
+      <rom name="dsbcpu" file="epr-19612.2" size="131072" crc32="13978fd4"/>
+      <rom name="mpeg0" file="mpr-19603.57" size="2097152" crc32="b1b1765f"/>
+      <rom name="mpeg1" file="mpr-19604.58" size="2097152" crc32="6ac85b49"/>
+      <rom name="mpeg2" file="mpr-19605.59" size="2097152" crc32="bec891eb"/>
+      <rom name="mpeg3" file="mpr-19606.60" size="2097152" crc32="adad46b2"/>
+    </resources>
+    <!-- The main processor starts a song of the digital sound board with "AF 6F <number>", a sound effect with "A0 <11 + number/256> <number mod 256>" (the numbers are the main program's sound test list and three more numbers the sound program accepts), and a song of the sound processor itself with "A0 10 <number>" (numbers 0 to 2). -->
+    <driver midi="AF 6F $S" midi1="A0 11 $S" midi2="A0 12 $S" midi3="A0 10 $S" requests="1 2 3" warmup_ms="3000"/>
+    <tracks>
+      <track id="MPEG_00" title="Music Stop" command="0x00" type="control"/>
+      <track id="SCSP_00" title="Advertize" command="0x00" request="3"/>
+      <track id="MPEG_06" title="Stage Select" command="0x06"/>
+      <track id="MPEG_03" title="Groovin' Daylight" command="0x03"/>
+      <track id="MPEG_02" title="Flight in the Dark" command="0x02"/>
+      <track id="MPEG_01" title="Ancient Voice" command="0x01"/>
+      <track id="MPEG_05" title="Breeze Of The Middle Ages" command="0x05"/>
+      <track id="MPEG_04" title="Merry Maze" command="0x04"/>
+      <track id="MPEG_08" title="Goal" command="0x08"/>
+      <track id="MPEG_07" title="Name Entry" command="0x07"/>
+      <track id="MPEG_09" title="Ending" command="0x09"/>
+      <track id="SCSP_01" title="Unknown 01" command="0x01" request="3"/>
+      <track id="SCSP_02" title="Unknown 02" command="0x02" request="3" loops="false"/>
+      <track id="SE_000" title="[SFX] engine start" command="0x00" request="1" loops="false"/>
+      <track id="SE_001" title="[SFX] 001" command="0x01" request="1"/>
+      <track id="SE_003" title="[SFX] engine brake" command="0x03" request="1" loops="false"/>
+      <track id="SE_004" title="[SFX] 004" command="0x04" request="1" loops="false"/>
+      <track id="SE_005" title="[SFX] engine shift" command="0x05" request="1" loops="false"/>
+      <track id="SE_006" title="[SFX] hit wall" command="0x06" request="1" loops="false"/>
+      <track id="SE_007" title="[SFX] hit wall1" command="0x07" request="1" loops="false"/>
+      <track id="SE_008" title="[SFX] hit wall2" command="0x08" request="1" loops="false"/>
+      <track id="SE_009" title="[SFX] rub wall on" command="0x09" request="1"/>
+      <track id="SE_00B" title="[SFX] mes go" command="0x0B" request="1" loops="false"/>
+      <track id="SE_00C" title="[SFX] mes 3" command="0x0C" request="1" loops="false"/>
+      <track id="SE_00D" title="[SFX] mes 2" command="0x0D" request="1" loops="false"/>
+      <track id="SE_00E" title="[SFX] mes 1" command="0x0E" request="1" loops="false"/>
+      <track id="SE_00F" title="[SFX] mes time extention" command="0x0F" request="1" loops="false"/>
+      <track id="SE_010" title="[SFX] jumbo jet center" command="0x10" request="1" loops="false"/>
+      <track id="SE_011" title="[SFX] jumbo jet left right" command="0x11" request="1" loops="false"/>
+      <track id="SE_012" title="[SFX] jumbo jet right left" command="0x12" request="1" loops="false"/>
+      <track id="SE_013" title="[SFX] brake pedal" command="0x13" request="1" loops="false"/>
+      <track id="SE_014" title="[SFX] shift1" command="0x14" request="1" loops="false"/>
+      <track id="SE_015" title="[SFX] shift2" command="0x15" request="1" loops="false"/>
+      <track id="SE_016" title="[SFX] shock2" command="0x16" request="1" loops="false"/>
+      <track id="SE_017" title="[SFX] pass1" command="0x17" request="1" loops="false"/>
+      <track id="SE_018" title="[SFX] pass2" command="0x18" request="1" loops="false"/>
+      <track id="SE_019" title="[SFX] pass left right 1" command="0x19" request="1" loops="false"/>
+      <track id="SE_01A" title="[SFX] pass left right 2" command="0x1A" request="1" loops="false"/>
+      <track id="SE_01B" title="[SFX] pass left right 3" command="0x1B" request="1" loops="false"/>
+      <track id="SE_01C" title="[SFX] pass right left 1" command="0x1C" request="1" loops="false"/>
+      <track id="SE_01D" title="[SFX] mes go2" command="0x1D" request="1" loops="false"/>
+      <track id="SE_01E" title="[SFX] passing horn1" command="0x1E" request="1" loops="false"/>
+      <track id="SE_01F" title="[SFX] passing horn2" command="0x1F" request="1" loops="false"/>
+      <track id="SE_020" title="[SFX] impact1" command="0x20" request="1" loops="false"/>
+      <track id="SE_021" title="[SFX] impact2" command="0x21" request="1" loops="false"/>
+      <track id="SE_022" title="[SFX] impact3" command="0x22" request="1" loops="false"/>
+      <track id="SE_023" title="[SFX] fall down" command="0x23" request="1" loops="false"/>
+      <track id="SE_024" title="[SFX] bd1" command="0x24" request="1" loops="false"/>
+      <track id="SE_025" title="[SFX] bd2" command="0x25" request="1" loops="false"/>
+      <track id="SE_026" title="[SFX] bd3" command="0x26" request="1" loops="false"/>
+      <track id="SE_027" title="[SFX] backfire1" command="0x27" request="1" loops="false"/>
+      <track id="SE_028" title="[SFX] backfire2" command="0x28" request="1" loops="false"/>
+      <track id="SE_029" title="[SFX] backfire" command="0x29" request="1" loops="false"/>
+      <track id="SE_02A" title="[SFX] bd" command="0x2A" request="1" loops="false"/>
+      <track id="SE_02B" title="[SFX] sel1" command="0x2B" request="1" loops="false"/>
+      <track id="SE_02C" title="[SFX] sel2" command="0x2C" request="1" loops="false"/>
+      <track id="SE_02D" title="[SFX] mes sel course" command="0x2D" request="1" loops="false"/>
+      <track id="SE_02E" title="[SFX] sel mes sprbeginner" command="0x2E" request="1" loops="false"/>
+      <track id="SE_02F" title="[SFX] sel mes beginner" command="0x2F" request="1" loops="false"/>
+      <track id="SE_030" title="[SFX] sel mes medium" command="0x30" request="1" loops="false"/>
+      <track id="SE_031" title="[SFX] sel mes expert" command="0x31" request="1" loops="false"/>
+      <track id="SE_032" title="[SFX] mes sel car" command="0x32" request="1" loops="false"/>
+      <track id="SE_033" title="[SFX] mes sel car ferrari" command="0x33" request="1" loops="false"/>
+      <track id="SE_034" title="[SFX] mes sel car viper" command="0x34" request="1" loops="false"/>
+      <track id="SE_035" title="[SFX] mes sel car porsche" command="0x35" request="1" loops="false"/>
+      <track id="SE_036" title="[SFX] mes sel car mclaren" command="0x36" request="1" loops="false"/>
+      <track id="SE_037" title="[SFX] mes sel mission" command="0x37" request="1" loops="false"/>
+      <track id="SE_038" title="[SFX] mes sel mis automa" command="0x38" request="1" loops="false"/>
+      <track id="SE_039" title="[SFX] mes sel mis manual" command="0x39" request="1" loops="false"/>
+      <track id="SE_03A" title="[SFX] mes goal" command="0x3A" request="1" loops="false"/>
+      <track id="SE_03B" title="[SFX] mes game over" command="0x3B" request="1" loops="false"/>
+      <track id="SE_03C" title="[SFX] pass lr1" command="0x3C" request="1" loops="false"/>
+      <track id="SE_03D" title="[SFX] pass rl1" command="0x3D" request="1" loops="false"/>
+      <track id="SE_03E" title="[SFX] pass lr2" command="0x3E" request="1" loops="false"/>
+      <track id="SE_03F" title="[SFX] pass rl2" command="0x3F" request="1" loops="false"/>
+      <track id="SE_040" title="[SFX] pass lr3" command="0x40" request="1" loops="false"/>
+      <track id="SE_041" title="[SFX] pass rl3" command="0x41" request="1" loops="false"/>
+      <track id="SE_042" title="[SFX] pass lr4" command="0x42" request="1" loops="false"/>
+      <track id="SE_043" title="[SFX] pass rl4" command="0x43" request="1" loops="false"/>
+      <track id="SE_044" title="[SFX] coin1" command="0x44" request="1" loops="false"/>
+      <track id="SE_045" title="[SFX] coin2" command="0x45" request="1" loops="false"/>
+      <track id="SE_046" title="[SFX] time1" command="0x46" request="1" loops="false"/>
+      <track id="SE_047" title="[SFX] time2" command="0x47" request="1" loops="false"/>
+      <track id="SE_048" title="[SFX] tire change" command="0x48" request="1" loops="false"/>
+      <track id="SE_049" title="[SFX] slip1" command="0x49" request="1" loops="false"/>
+      <track id="SE_04A" title="[SFX] slip2" command="0x4A" request="1" loops="false"/>
+      <track id="SE_04B" title="[SFX] slip3" command="0x4B" request="1" loops="false"/>
+      <track id="SE_04C" title="[SFX] slip4" command="0x4C" request="1" loops="false"/>
+      <track id="SE_04D" title="[SFX] crash1" command="0x4D" request="1" loops="false"/>
+      <track id="SE_04E" title="[SFX] crash2" command="0x4E" request="1" loops="false"/>
+      <track id="SE_04F" title="[SFX] cheer" command="0x4F" request="1"/>
+      <track id="SE_051" title="[SFX] 911 shift" command="0x51" request="1" loops="false"/>
+      <track id="SE_052" title="[SFX] mes time attack" command="0x52" request="1" loops="false"/>
+      <track id="SE_053" title="[SFX] mes time lap" command="0x53" request="1" loops="false"/>
+      <track id="SE_054" title="[SFX] ferrari run away" command="0x54" request="1" loops="false"/>
+      <track id="SE_055" title="[SFX] big crash" command="0x55" request="1" loops="false"/>
+      <track id="SE_056" title="[SFX] mes final lap" command="0x56" request="1" loops="false"/>
+      <track id="SE_057" title="[SFX] 911 shift2" command="0x57" request="1" loops="false"/>
+      <track id="SE_058" title="[SFX] 911 shift3" command="0x58" request="1" loops="false"/>
+      <track id="SE_059" title="[SFX] sel3" command="0x59" request="1" loops="false"/>
+      <track id="SE_05A" title="[SFX] sel4" command="0x5A" request="1" loops="false"/>
+      <track id="SE_05B" title="[SFX] sel5" command="0x5B" request="1" loops="false"/>
+      <track id="SE_05C" title="[SFX] sel6" command="0x5C" request="1" loops="false"/>
+      <track id="SE_05D" title="[SFX] coli1" command="0x5D" request="1" loops="false"/>
+      <track id="SE_05E" title="[SFX] coli2" command="0x5E" request="1" loops="false"/>
+      <track id="SE_05F" title="[SFX] coli light" command="0x5F" request="1" loops="false"/>
+      <track id="SE_060" title="[SFX] heavy crash1" command="0x60" request="1" loops="false"/>
+      <track id="SE_061" title="[SFX] heavy crash2" command="0x61" request="1" loops="false"/>
+      <track id="SE_062" title="[SFX] heavy crash3" command="0x62" request="1" loops="false"/>
+      <track id="SE_063" title="[SFX] pit work1" command="0x63" request="1" loops="false"/>
+      <track id="SE_064" title="[SFX] pit work2" command="0x64" request="1" loops="false"/>
+      <track id="SE_065" title="[SFX] pit work3" command="0x65" request="1" loops="false"/>
+      <track id="SE_066" title="[SFX] pit work4" command="0x66" request="1" loops="false"/>
+      <track id="SE_068" title="[SFX] coli3" command="0x68" request="1" loops="false"/>
+      <track id="SE_069" title="[SFX] 069" command="0x69" request="1" loops="false"/>
+      <track id="SE_06E" title="[SFX] coli2b" command="0x6E" request="1" loops="false"/>
+      <track id="SE_06C" title="[SFX] coli2c" command="0x6C" request="1" loops="false"/>
+      <track id="SE_067" title="[SFX] coli3b" command="0x67" request="1" loops="false"/>
+      <track id="SE_06B" title="[SFX] coli3c" command="0x6B" request="1" loops="false"/>
+      <track id="SE_06D" title="[SFX] coli4" command="0x6D" request="1" loops="false"/>
+      <track id="SE_06F" title="[SFX] coli4b" command="0x6F" request="1" loops="false"/>
+      <track id="SE_06A" title="[SFX] coli4c" command="0x6A" request="1" loops="false"/>
+      <track id="SE_070" title="[SFX] cat1" command="0x70" request="1" loops="false"/>
+      <track id="SE_071" title="[SFX] mouse1" command="0x71" request="1" loops="false"/>
+      <track id="SE_072" title="[SFX] mouse2" command="0x72" request="1" loops="false"/>
+      <track id="SE_073" title="[SFX] mouse3" command="0x73" request="1" loops="false"/>
+      <track id="SE_074" title="[SFX] bowling" command="0x74" request="1" loops="false"/>
+      <track id="SE_075" title="[SFX] mes tasya" command="0x75" request="1" loops="false"/>
+      <track id="SE_076" title="[SFX] mes entry" command="0x76" request="1" loops="false"/>
+      <track id="SE_077" title="[SFX] mes shibaraku" command="0x77" request="1" loops="false"/>
+      <track id="SE_078" title="[SFX] fukashi1 on" command="0x78" request="1"/>
+      <track id="SE_07A" title="[SFX] fukashi2 on" command="0x7A" request="1"/>
+      <track id="SE_07C" title="[SFX] mes shibaraku eng" command="0x7C" request="1" loops="false"/>
+      <track id="SE_07D" title="[SFX] mes tasya eng" command="0x7D" request="1" loops="false"/>
+      <track id="SE_07E" title="[SFX] mes entry eng" command="0x7E" request="1" loops="false"/>
+      <track id="SE_100" title="[SFX] mes congratulation" command="0x00" request="2" loops="false"/>
+      <track id="SE_101" title="[SFX] mes hyusyoudai" command="0x01" request="2" loops="false"/>
+      <track id="SE_102" title="[SFX] mes you won" command="0x02" request="2" loops="false"/>
+      <track id="SE_103" title="[SFX] mes you are winner" command="0x03" request="2" loops="false"/>
+      <track id="SE_104" title="[SFX] mes perfectrun" command="0x04" request="2" loops="false"/>
+      <track id="SE_105" title="[SFX] mes perfectrace" command="0x05" request="2" loops="false"/>
+      <track id="SE_106" title="[SFX] mes perfectdriving" command="0x06" request="2" loops="false"/>
+      <track id="SE_107" title="[SFX] mes your drive art" command="0x07" request="2" loops="false"/>
+      <track id="SE_108" title="[SFX] mes pit ready" command="0x08" request="2" loops="false"/>
+      <track id="SE_109" title="[SFX] mes tire ready" command="0x09" request="2" loops="false"/>
+      <track id="SE_10A" title="[SFX] mes pace up" command="0x0A" request="2" loops="false"/>
+      <track id="SE_10B" title="[SFX] mes sus trouble" command="0x0B" request="2" loops="false"/>
+      <track id="SE_10C" title="[SFX] mes engine temp" command="0x0C" request="2" loops="false"/>
+      <track id="SE_10D" title="[SFX] mes about overheat" command="0x0D" request="2" loops="false"/>
+      <track id="SE_10E" title="[SFX] mes slip" command="0x0E" request="2" loops="false"/>
+      <track id="SE_10F" title="[SFX] loco efc" command="0x0F" request="2" loops="false"/>
+      <track id="SE_110" title="[SFX] robot on" command="0x10" request="2"/>
+      <track id="SE_112" title="[SFX] scud race" command="0x12" request="2" loops="false"/>
+      <track id="SE_113" title="[SFX] superGT" command="0x13" request="2" loops="false"/>
+      <track id="SE_114" title="[SFX] player only" command="0x14" request="2" loops="false"/>
+      <track id="SE_115" title="[SFX] mouse4" command="0x15" request="2" loops="false"/>
+      <track id="SE_116" title="[SFX] mouse5" command="0x16" request="2" loops="false"/>
+      <track id="SE_117" title="[SFX] bass pass" command="0x17" request="2" loops="false"/>
+      <track id="SE_118" title="[SFX] bass horn1" command="0x18" request="2" loops="false"/>
+      <track id="SE_119" title="[SFX] bass horn2" command="0x19" request="2" loops="false"/>
+      <track id="SE_11A" title="[SFX] tank1" command="0x1A" request="2" loops="false"/>
+      <track id="SE_11B" title="[SFX] tank2" command="0x1B" request="2" loops="false"/>
+      <track id="SE_11C" title="[SFX] tank3" command="0x1C" request="2" loops="false"/>
+      <track id="SE_11D" title="[SFX] cat2" command="0x1D" request="2" loops="false"/>
+      <track id="SE_11E" title="[SFX] mes sel course jpn" command="0x1E" request="2" loops="false"/>
+      <track id="SE_11F" title="[SFX] mes sel car jpn" command="0x1F" request="2" loops="false"/>
+      <track id="SE_120" title="[SFX] mes sel mission jpn" command="0x20" request="2" loops="false"/>
+      <track id="SE_121" title="[SFX] mes sel decision jpn" command="0x21" request="2" loops="false"/>
+      <track id="SE_122" title="[SFX] mes sel start jpn" command="0x22" request="2" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

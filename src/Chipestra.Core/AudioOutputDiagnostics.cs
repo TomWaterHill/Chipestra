@@ -18,5 +18,6 @@ namespace Chipestra.Core
         public ulong QueuedFrameCount;
         public ulong BufferFrameCapacity;
         public ulong LastPaddingFrames;
+        public ulong UnderrunCount;
     }
 }

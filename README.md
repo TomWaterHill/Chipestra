@@ -13,12 +13,12 @@ It also plays the music of some Famicom / NES, Famicom Disk System and Mega Driv
 Chipestra is not a music composition tool, and it does not play VGM or other
 pre-recorded music files. No ROMs are included.
 
-Version: Ver 1.009.00
+Version: Ver 1.010.00
 
 ### Support history
 
 Chipestra is designed so that additional games on a supported board can be
-added by writing an XML definition file (see [docs/xml-format.md](docs/xml-format.md)).
+added by writing an XML definition file (see [docs/xml-format.md](docs/xml-format.md), or the Japanese version [docs/xml-format.ja.md](docs/xml-format.ja.md)).
 The titles listed below are the ones the author has checked, grouped by the
 version that added them. Other titles are not verified, even if they run on
 the same hardware family.
@@ -130,6 +130,19 @@ The sound board of Daytona USA (Model 2) is the Model 1 sound board (see Ver 1.0
 - Fixed a bug where the timing of the sound of some channels could be off by a very small amount (many titles).
 - Fixed a bug where the sound of Gyruss was interrupted in places.
 
+#### Ver 1.010.00
+
+| System | Verified titles |
+|---|---|
+| Sega Model 3 | Virtua Fighter 3 (バーチャファイター3), Scud Race (スカッドレース), Sega Rally 2 (セガラリー2) and Daytona USA 2 (デイトナUSA2): the music and sound effects of the sound board |
+
+The sound board of Model 3 is a 68000 with two YMF292-F (SCSP) chips. Scud Race, Sega Rally 2 and Daytona USA 2 also have a digital sound board that plays the music as MPEG audio (layer 2): a Z80 board for Scud Race and a 68000 board for the other two. As with Model 1 and Model 2, Chipestra runs the boards' own programs and gives them the MIDI messages that the game's main processor sends (one message per track), so the main processor is not needed. The ROM files are those of the games' ROM sets (vf3.zip, scud.zip, srally2.zip and daytona2.zip in MAME's naming), found in the ROM Root by their file names and CRC-32; the program of the main processor, the video ROMs and the other boards' ROMs are not used. The track lists of Virtua Fighter 3, Scud Race and Daytona USA 2 come from the sound test lists of the games' programs; Sega Rally 2 lists its 14 songs and the sound effects that were found by trying the codes (their names are numbers). The MPEG music of the digital sound boards is not compared with MAME's output.
+
+- The channel strips are narrower, so that a board of up to 68 channels (Model 3 with its digital sound board) fits on one screen without scrolling (a maximized window 1920 dots wide, at a display scale of 100%). Strips that do not fit are reached by scrolling sideways with the mouse wheel, Shift + the mouse wheel or the tilt wheel.
+- Added a Japanese version of the XML format manual ([docs/xml-format.ja.md](docs/xml-format.ja.md)).
+- Playback is now less likely to break up when other programs make the computer busy.
+- Fixed a bug where a little of the sound just before the loop point was lost in the MPEG music of Model 3 (Scud Race).
+
 ### Features
 
 - Per-channel level meters, pan, mute and solo
@@ -141,7 +154,7 @@ The sound board of Daytona USA (Model 2) is the Model 1 sound board (see Ver 1.0
 - WASAPI shared-mode output
 - Tracks that end by themselves stop automatically
 - Games and track lists are defined in XML files, so you can add or correct
-  them yourself (see [docs/xml-format.md](docs/xml-format.md))
+  them yourself (see [docs/xml-format.md](docs/xml-format.md), or the Japanese version [docs/xml-format.ja.md](docs/xml-format.ja.md))
 
 ### What you need
 
@@ -256,11 +269,11 @@ Chipestra（チップエストラ。「チップ」と「オーケストラ」�
 
 Chipestra は作曲用のソフトではなく、VGM などの録音済みの音楽ファイルを再生するソフトでもありません。ROM は含まれていません。
 
-バージョン: Ver 1.009.00
+バージョン: Ver 1.010.00
 
 ### 対応の履歴
 
-Chipestra は、対応している基板上のゲームを、XML 定義ファイルを書くことで追加できるように設計されています（[docs/xml-format.md](docs/xml-format.md) を参照。英語）。ここに挙げたタイトルは、作者が確認したもので、追加した版ごとに分けています。同じハードウェア系列でも、載っていないタイトルは、確認していません。
+Chipestra は、対応している基板上のゲームを、XML 定義ファイルを書くことで追加できるように設計されています（英語版は [docs/xml-format.md](docs/xml-format.md)、日本語版は [docs/xml-format.ja.md](docs/xml-format.ja.md) を参照）。ここに挙げたタイトルは、作者が確認したもので、追加した版ごとに分けています。同じハードウェア系列でも、載っていないタイトルは、確認していません。
 
 #### Ver 1.000.00
 
@@ -366,6 +379,19 @@ Daytona USA（Model 2）のサウンドボードは、Model 1 のサウンドボ
 - チャンネルごとの音のタイミングが、ごくわずかにずれることがある不具合を直しました（多くの作品）。
 - Gyruss の音が、ところどころ途切れる不具合を直しました。
 
+#### Ver 1.010.00
+
+| システム | 確認したタイトル |
+|---|---|
+| Sega Model 3 | Virtua Fighter 3（バーチャファイター3）、Scud Race（スカッドレース）、Sega Rally 2（セガラリー2）、Daytona USA 2（デイトナUSA2）: サウンドボードの BGM と効果音 |
+
+Model 3 のサウンドボードは、68000 に YMF292-F（SCSP）を2つ載せたものです。Scud Race、Sega Rally 2、Daytona USA 2 には、BGM を MPEG オーディオ（レイヤー2）で鳴らすデジタルサウンドボードもあります（Scud Race は Z80 のボード、ほかの2つは 68000 のボード）。Model 1、Model 2 と同じく、Chipestra は、ボードのプログラムをそのまま動かし、ゲームのメインプロセッサーが送る MIDI メッセージ（1トラックにつき1メッセージ）を与えるので、メインプロセッサーは要りません。使う ROM は、ゲームの ROM セット（MAME の名前では vf3.zip、scud.zip、srally2.zip、daytona2.zip）のファイルで、ROM Root の中から、ファイル名と CRC-32 で見つけます。メインプロセッサーのプログラム、映像の ROM、ほかのボードの ROM は使いません。Virtua Fighter 3、Scud Race、Daytona USA 2 のトラックの一覧は、ゲームのプログラムにあるサウンドテストの一覧から作りました。Sega Rally 2 は、曲の14本と、コードを試して見つけた効果音です（名前は番号です）。デジタルサウンドボードの MPEG の音楽は、MAME の出力とは比べていません。
+
+- チャンネルの欄を細くし、68ch の基板（デジタルサウンドボードのある Model 3）まで、スクロール無しで1画面（最大化した幅1920ドットのウィンドウ・倍率100%）に収まるようにしました。収まらない分は、ホイール・Shift＋ホイール・チルトで横にスクロールできます。
+- XML の書式マニュアルの日本語版（[docs/xml-format.ja.md](docs/xml-format.ja.md)）を追加しました。
+- ほかのプログラムでパソコンが忙しくなっても、再生中の音が途切れにくくなりました。
+- Model 3（Scud Race）の MPEG の曲で、ループの直前の音がわずかに欠ける不具合を直しました。
+
 ### 機能
 
 - チャンネルごとのレベルメーター、パン、ミュート、ソロ
@@ -375,7 +401,7 @@ Daytona USA（Model 2）のサウンドボードは、Model 1 のサウンドボ
 - 出力サンプルレートの選択（既定は自動。共有モードでは、Windows のサウンド設定が優先されます）
 - WASAPI 共有モードでの出力
 - 自然に終わる曲は、終わると自動で停止
-- ゲームと曲の一覧は XML ファイルで定義されているため、ご自身で追加や修正ができます（[docs/xml-format.md](docs/xml-format.md) を参照。英語）
+- ゲームと曲の一覧は XML ファイルで定義されているため、ご自身で追加や修正ができます（英語版は [docs/xml-format.md](docs/xml-format.md)、日本語版は [docs/xml-format.ja.md](docs/xml-format.ja.md) を参照）
 
 ### 必要なもの
 

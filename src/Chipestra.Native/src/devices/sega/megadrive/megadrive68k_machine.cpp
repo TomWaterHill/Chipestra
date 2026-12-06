@@ -164,6 +164,8 @@ bool ParseMegaDrive68kDriverConfig(std::string_view driverXml, MegaDrive68kDrive
             return Fail(error, "<driver request>: expected the 68000 address of the request byte in the game's RAM (0xE00000-0xFFFFFF)");
         out.requestAddress = static_cast<std::uint32_t>(value);
     }
+    if (!node.attribute("warmup_frames"))
+        return Fail(error, "<driver warmup_frames> is required: write how many frames the sound program runs before the game first writes a request (0-100000; 0 for a program that starts afresh at every request)");
     if (!ParseNumber(node.attribute("warmup_frames").as_string(""), value) || value > 100000)
         return Fail(error, "<driver warmup_frames>: expected a number of frames (0-100000)");
     out.warmupFrames = static_cast<std::uint32_t>(value);

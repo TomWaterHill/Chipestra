@@ -11,8 +11,8 @@ using Chipestra.Core;
 namespace Chipestra.App.ViewModels
 {
     /// <summary>
-    /// The Channel Meter panel's UI state: the Channel Strip list (up to 56; horizontal
-    /// scrolling beyond that is the View's job), bulk operations (ALL MUTE/ALL UNMUTE/ALL
+    /// The Channel Meter panel's UI state: the Channel Strip list (no upper limit; the View
+    /// scrolls it sideways when it does not fit), bulk operations (ALL MUTE/ALL UNMUTE/ALL
     /// RESET/SOLO OFF), and the master VOLUME/MUTE/L-R meter.
     ///
     /// Owned by <see cref="MainViewModel"/>, which calls <see cref="Rebind"/> whenever its
@@ -22,8 +22,9 @@ namespace Chipestra.App.ViewModels
     public sealed class ChannelMixerViewModel : ViewModelBase
     {
         // The Channel Meter is always shown, even before a Machine is loaded, and renders at
-        // least this many strips (more if the loaded Machine has more).
-        private const int MinDisplaySlots = 30;
+        // least this many strips (more if the loaded Machine has more): the 68 channels of a board with
+        // two SCSP chips (2 x 32 voices), two DSP outputs and the two outputs of a digital sound board. Unused strips are grayed out.
+        private const int MinDisplaySlots = 68;
 
         private Player? _player;
 

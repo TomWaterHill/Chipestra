@@ -1,5 +1,7 @@
 # Game definition XML format
 
+[English](xml-format.md) | [日本語](xml-format.ja.md)
+
 Chipestra reads its list of games, ROM requirements and tracks from small XML files. This document
 describes how to write or edit them.
 
@@ -41,34 +43,41 @@ Examples: `Arcade/Sega/XBoard/gprider.xml`, `Arcade/Taito/F2System/metalblk.xml`
 
 ## 2. File format
 
-- The file must be **UTF-8**. A byte order mark (BOM) is accepted but not needed.
+- The file should be **UTF-8**. A byte order mark (BOM) is accepted but not needed (a UTF-16 or UTF-32 file with its BOM is
+  also read). The encoding named in an XML declaration is ignored, and bytes that are not valid in the encoding are read as
+  the replacement character.
 - The root element must be `<chipestra>`. Any other root element is an error ("no `<chipestra><game>`
   element found").
 - An XML declaration (`<?xml version="1.0" encoding="UTF-8"?>`) is allowed but optional. Comments
   (`<!-- ... -->`) are allowed anywhere.
-- `<!DOCTYPE ...>` is **not allowed**; a file containing it is rejected.
+- `<!DOCTYPE ...>` is **not allowed**; a file containing the text `<!DOCTYPE` (upper case, anywhere in the file, also
+  inside a comment or a CDATA section) is rejected.
 - The file may not be larger than 4 MiB (4,194,304 bytes).
-- Only the first `<game>` element inside `<chipestra>` is used. Put one game in each file.
+- Only the first `<game>` element inside `<chipestra>` is used. Put one game in each file. Inside it, only the first
+  `<resources>`, the first `<driver>` and the first `<tracks>` are read.
 - Unknown elements and unknown attributes are ignored without any message. A misspelled optional
-  attribute (for example `loop="false"`) therefore has no effect and is not reported.
+  attribute (for example `loop="false"`) therefore has no effect and is not reported. An attribute that Chipestra
+  does read is checked, and a value it cannot use is an error of the whole file: `type`, `unit`, `command`, `set` and
+  `request` of a track; `size`, `crc32`, `crc_search`, `search_crc32` and `search_size` of a ROM; `level_gain_db`; and
+  the attributes of `<driver>` of each board (sections 4a to 4j).
 - Attribute names and values are case-sensitive.
 
 ## 3. The `<game>` element
 
 | Attribute | Required | Meaning |
 |---|---|---|
-| `id` | yes | Identifier of the game. Must be unique across all files. At most 63 bytes. |
+| `id` | yes | Identifier of the game. Must be unique across all files (upper and lower case are different). At most 63 bytes. |
 | `title` | yes | Name shown in the game list. At most 127 bytes of UTF-8. |
-| `machine` | yes | The board (sound hardware) the game runs on. See the table below. |
-| `variant` | yes | The variant of that board. See the table below. |
-| `manufacturer` | no | Arcade: informational only (the manufacturer in the game list comes from the board). Console: the **publisher** of the game, shown as its own level in the game list (see below). |
+| `machine` | yes | The board (sound hardware) the game runs on. See the table below. At most 63 bytes. |
+| `variant` | yes | The variant of that board. See the table below. At most 63 bytes. |
+| `manufacturer` | no | Arcade: informational only (the manufacturer in the game list comes from the board). Console: the **publisher** of the game, shown as its own level in the game list (see below). At most 63 bytes. |
 | `archive` | no | Name of the ROM set, used to find the ROM files (see section 4). At most 63 bytes. |
-| `level_gain_db` | no | The correction, in decibels, that brings the songs of this game to the common loudness (see below). A number between -30 and 30, for example `-7.5` or `+4.2`. Not written: 0. A value that is not a number, or outside that range, is an error in this file. |
+| `level_gain_db` | no | The correction, in decibels, that brings the songs of this game to the common loudness (see below). A number between -30 and 30 (both included), for example `-7.5` or `+4.2`; the whole text must be the number (`3dB`, `nan` and `inf` are not numbers). Not written or empty: 0. A value that is not a number, or outside that range, is an error in this file: `<game>: level_gain_db "..." is not a number of dB between -30 and 30`. |
 
 **Game list levels.** The list is `ARCADE` or `CONSOLE`, then the maker of the hardware, then the system, then the game. For a console game there is one more level between the system and the game, the publisher, taken from `manufacturer`: for example `CONSOLE > Nintendo > NES > Hudson > Star Soldier`. A console game without `manufacturer` (or with an empty one) is listed under a publisher named `Unknown`; it is not an error. Games of one publisher are listed together, publishers in alphabetical order. Arcade games are listed as before and ignore `manufacturer`.
 
 A required attribute that is missing or empty is an error. Values longer than the limits above are
-silently cut off.
+silently cut off (at the byte limit, which can split a multi-byte character).
 
 **Level matching (`level_gain_db`).** The games differ in loudness by more than 20 LU. The setting "Level matching"
 (Settings, off at first) multiplies the sound of the game by `level_gain_db` and sends the mix through a light
@@ -79,9 +88,10 @@ cut short so that the loudest measured sample of the game stays at or below -1 d
 -1 dBFS as it is. With the setting off, nothing is applied, and the sound is exactly the sound without the setting. The
 values are written into the files by a measuring tool, not by hand.
 
-`machine` and `variant` must match one of the following pairs **exactly** (they are not checked when
-the file is read; an unknown value makes the game fail to load when you select a track, with the
-message `Failed to load game: NotFound`):
+`machine` and `variant` must match one of the following pairs **exactly** (upper case, as written). They are not
+checked when the file is read, so the game is listed whatever they say; an unknown value makes the game fail to
+load when you select a track, with the message `Failed to load game: NotFound` (the ROM files are looked up first,
+see section 4):
 
 | `machine` | `variant` | Board |
 |---|---|---|
@@ -100,14 +110,29 @@ message `Failed to load game: NotFound`):
 | `CAPCOM_68000` | `SF_BASE` | Capcom 68000 Based (Street Fighter) |
 | `NINTENDO_NES` | `NES_BASE` | Nintendo Famicom / NES cartridge (Star Soldier); needs a `<driver>` element, see section 4a |
 | `NINTENDO_FDS` | `FDS_BASE` | Famicom Disk System (Metroid); needs a `<driver>` element with disk files, see sections 4a and 4b |
+| `SEGA_MEGADRIVE` | `MEGADRIVE_BASE` | Mega Drive / Genesis, music made by a Z80 program; needs a `<driver>`, see section 4c |
+| `SEGA_MEGADRIVE` | `MEGADRIVE_68K` | Mega Drive / Genesis, sound driver on the 68000; see section 4d |
+| `SEGA_MEGADRIVE` | `MEGADRIVE_32X_PWM` | Super 32X, sampled sounds of the SH-2 processors (PWM); see section 4e |
+| `SEGA_MEGADRIVE` | `MEGADRIVE_32X_MUSIC` | Super 32X, Mega Drive sound driver and PWM together; see section 4f |
+| `SEGA_MEGADRIVE` | `MEGADRIVE_32X_Z80` | Super 32X whose Z80 driver also drives the SH-2 synthesizer; see section 4g |
+| `SEGA_MODEL1` | `MODEL1_BASE` | Sega Model 1 sound board (Virtua Fighter, Virtua Racing); see section 4h |
+| `SEGA_MODEL2` | `MODEL2_M1AUDIO` | Sega Model 2 game with the Model 1 sound board (Daytona USA); see section 4h |
+| `SEGA_MODEL2` | `MODEL2_SCSP` | Sega Model 2A/2B/2C sound board with an SCSP; see section 4i |
+| `SEGA_MODEL3` | `MODEL3_SCSP`, `MODEL3_DSB1`, `MODEL3_DSB2` | Sega Model 3 sound board, without or with a digital sound board; see section 4j |
 
-A game whose `machine` is not in this list still appears in the game list, under the manufacturer
-"Unknown", but cannot be loaded.
+The boards that have no `<driver>` element are described in section 4k.
 
 **Duplicate game IDs.** If two files use the same `id`, the file that comes first in path order is
 used and the later file is reported as an error that names both files, for example
 `game id "gprider" is already defined by Arcade/Sega/XBoard/gprider.xml (My/gprider.xml is ignored)` (section 7).
-A file moved to another folder must not be left in its old place as well.
+A file moved to another folder must not be left in its old place as well. The comparison is on the whole `id`, with
+upper and lower case different; for a game with several regions (section 4c) it is on `<id>@<region>`, so only the
+region that clashes is left out. Only the game that clashes is dropped; the other games are loaded.
+
+**Games for more than one region** (Mega Drive boards). `region`, `warmup_frames` and `release_cycle` of `<driver>` may
+list values separated by `|`; the file then makes one game for each region (section 4c). The expansion does not depend
+on the board, the values are not trimmed (write `usa|europe`, not `usa | europe`), and `europe` is the only region that
+makes a 50 Hz game. A single region keeps the plain `id`.
 
 ## 4. ROM files: `<resources>` and `<rom>`
 
@@ -129,27 +154,32 @@ the ROM lists of the corresponding MAME sets.
 | `name` | yes | The role of the ROM on the board (for example `soundcpu`, `pcm1`). Use exactly the names the board expects (see below). |
 | `file` | yes | File name to look for. Several names separated by `\|` are alternatives (`a.smd\|a.bin`); a file that has any of them matches. |
 | `archive` | no | The ROM set this one file comes from, when it is not the game's own (`archive` of `<game>`). Used by a board that needs a file of another set, for example the sound chip's table of a VRC7 game. Same rules as `archive` of `<game>` (see below). |
-| `size` | no | Expected size in bytes (decimal). |
-| `crc32` | no | Expected CRC-32, as hexadecimal digits (for example `d777fc6d`). Several values separated by `\|` (`94e80fce\|2477d0bc`) are alternatives, for example the same disk image with and without a file header; a file that matches any of them is accepted. |
-| `sha1` | no | Expected SHA-1, as hexadecimal digits. |
+| `size` | no | Expected size in bytes (decimal, or hexadecimal with `0x`). A value that is not a number counts as 0, which means "any size"; it is not reported. |
+| `crc32` | no | Expected CRC-32, as hexadecimal digits (for example `d777fc6d`). Up to 16 characters of digits (no `0x`); a value longer than 8 digits is cut to its last 8. Several values separated by `\|` (`94e80fce\|2477d0bc`) are alternatives, for example the same disk image with and without a file header; a file that matches any of them is accepted. An empty part (`a||b`) is an error. |
+| `sha1` | no | Expected SHA-1, as hexadecimal digits (upper and lower case are the same). The text is not checked: a value that is not a SHA-1 matches no file. |
 | `crc_search` | no | `true` or `false` (default `false`). If `true`, a `.zip` entry is searched for by its CRC-32 when no file has a name from `file` (see "Finding a ROM by its CRC-32" below). Used by the console games, whose files people name in many ways. |
 | `search_crc32` | no | CRC-32 values (hexadecimal, separated by `\|`) that only this search uses. They do not restrict a file found by its name. |
-| `search_size` | no | Entry sizes in bytes (decimal, separated by `\|`) that only this search uses, when no entry had one of the CRC-32 values. |
+| `search_size` | no | Entry sizes in bytes (decimal, up to 16 digits, separated by `\|`) that only this search uses, when no entry had one of the CRC-32 values. |
 
-All listed ROMs are required. A `size`, `crc32`, `search_crc32` or `search_size` value that is not a
-valid number, and a `crc_search` that is neither `true` nor `false`, makes the file unreadable (the
-message names the attribute). A `sha1` that is not a valid hash will not match anything.
+All listed ROMs are required (there is no optional `<rom>`; to leave a ROM out, do not list it, if the board allows it, see
+the table below). A `crc32`, `search_crc32` or `search_size` value that is not a valid number, and a `crc_search` that
+is neither `true` nor `false`, makes the file unreadable (the message names the attribute). A `size` that is not a
+number is read as 0 and does not make the file unreadable.
+
+Lengths: `name` and `archive` are cut at 63 bytes, `file` at 259 bytes, `sha1` at 63 characters, and the `crc32` list
+together with `search_crc32` at 63 characters of the list as Chipestra writes it.
 
 **How a ROM is found.** When you select a track, Chipestra looks under the ROM Root folder, including
 all sub-folders, in loose files and in `.zip` files (stored or deflate-compressed entries):
 
-1. If `archive` is given, only a `.zip` file with that name (without the extension) or files inside a
-   folder with that name are considered. Names are compared without regard to upper/lower case. The
+1. If `archive` is given, only a `.zip` file with that name (without the extension) or files lying directly in a
+   folder with that name (the folder that holds the file) are considered. Names are compared without regard to upper/lower case. The
    `archive` of the `<rom>` is used if it has one, otherwise the `archive` of the `<game>`. When the
    archive does not exist, the message names it (for example `ds1001.zip`).
 2. The file name must equal `file`, or one of its alternatives (without regard to case; for a `.zip`, the name of the entry
    without its folder).
-3. If `size`, `crc32` or `sha1` is given, the candidate must match it.
+3. If `size`, `crc32` or `sha1` is given, the candidate must match it. A candidate that cannot be read is dropped; when
+   every candidate is dropped the result is `Unsupported`.
 4. If more than one candidate is left, Chipestra does not choose one: the ROM is reported as
    ambiguous. Use `archive`, `size` or `crc32` to tell the candidates apart, or remove the duplicate
    files.
@@ -189,7 +219,9 @@ before selecting a track.`
 The ROM files are looked up before the board is created, so a wrong `machine` or `variant` is only
 reported (as `Failed to load game: NotFound`) once all ROMs have been found.
 
-A `name` that the board does not expect is **not reported**. On the X-Board, for example, a ROM with
+A `name` that the board does not expect is **not reported**. A ROM that the board needs and that is not listed makes the
+load fail when you select a track, with a message that names the missing `name` (the boards of section 4k list what
+they need). On the X-Board, for example, a ROM with
 a wrong name is simply ignored and that ROM socket stays empty, so the game loads but part of the
 sound is missing; some other boards refuse to load. Always use the names in the table below.
 
@@ -208,8 +240,14 @@ sound is missing; some other boards refuse to load. Always use the names in the 
 | `TAITO_F2SYSTEM` | `soundcpu`, `adpcma`, `adpcmb` |
 | `DATAEAST_VAPORTRAIL` | `soundcpu`, `oki1`, `oki2` |
 | `NAMCO_SYSTEM1` | `soundcpu0`, `soundcpu1`, `mcu`, `voice0` to `voice4` |
-| `NINTENDO_NES` | `cart` (the whole `.nes` file) |
+| `CAPCOM_68000` | `soundcpu`, `samples0`, `samples1` |
+| `KONAMI_BUBBLESYSTEM_GRADIUS` (with the cartridge) | `soundcpu`, `wave0`, `wave1`, `bootcode`, `bubblememory` |
+| `NINTENDO_NES` | `cart` (the whole `.nes` file); a VRC7 game also `instruments` |
 | `NINTENDO_FDS` | `disk` (the whole `.fds` file, with or without the 16-byte header) |
+| `SEGA_MEGADRIVE` | `rom` (the cartridge) |
+| `SEGA_MODEL1`, `MODEL2_M1AUDIO` | `sndcpu0` (required), `sndcpu1`, `pcm1_0`, `pcm1_1`, `pcm2_0`, `pcm2_1` (section 4h) |
+| `MODEL2_SCSP` | `audiocpu` (required), `smp0` to `smp3` (section 4i) |
+| `SEGA_MODEL3` | `audiocpu`, `smp0` to `smp3`, `dsbcpu`, `mpeg0` to `mpeg3` (section 4j) |
 
 ## 4a. Sound routines: `<driver>` (NES and Famicom Disk System)
 
@@ -228,12 +266,12 @@ variable. The game's program is never changed. `<driver>` goes between `<resourc
 
 | Attribute | Required | Meaning |
 |---|---|---|
-| `ram_clear` | no | The part of the console's 2 KB of RAM (`first-last`, inside `0x0000-0x1FFF`) the game clears to zero when it starts. The rest of the RAM starts as `0xFF`. |
+| `ram_clear` | no | The part of the console's 2 KB of RAM (`first-last`, inside `0x0000-0x1FFF`, `first` not above `last`; anything else is an error) the game clears to zero when it starts. The rest of the RAM starts as `0xFF`. |
 | `init` | no | Addresses of the routines the game calls once when it starts (after the RAM is cleared), in order. |
 | `frame` | no | Addresses of the routines the game calls once for every video frame (60 times a second), in order. |
 | `bgm` | no | RAM address of the variable the game reads to start a song. Needed for ordinary tracks. |
 | `sfx` | no | RAM address of the variable the game reads to start a sound effect. Needed for `type="sfx"` tracks. |
-| `prg_crc32` | no | CRC-32 (hexadecimal) of the program data in the `.nes` file. If given, a cartridge with other data is rejected. |
+| `prg_crc32` | no | CRC-32 (1 to 8 hexadecimal digits, no `0x`) of the program data in the `.nes` file. If given, a cartridge with other data is rejected. |
 | `chr_crc32` | no | The same for the graphics data. |
 | `ram_set` | no | Bytes written to the console's RAM after `ram_clear` and before `init`, as `address=value` pairs separated by spaces (for example `0x0028=0x7C 0x0680=0x01`). The address must be below `0x2000`. |
 | `warmup_frames` | no | Number of frames the `frame` routines run at start-up, before the first request (1 to 600; default 1). |
@@ -248,8 +286,10 @@ variable. The game's program is never changed. `<driver>` goes between `<resourc
 | `n163_channels`, `n163_volume` | Namco 163 only | The number of sound channels shown in the meters (1-8) and the volume number of the board (0-5). Both are required for a Namco 163 cartridge and refused for any other. See "Namco 163 cartridges" below. |
 | `frame_counter` | no | RAM address (below `0x2000`) of a byte the generated frame code adds 1 to at the end of every frame, after the `frame` routines and the request. For a driver that reads a counter the game itself keeps in its own frame code. The byte is cleared by `ram_clear` like any other. |
 
-Addresses are hexadecimal with a `0x` prefix or decimal, separated by spaces or commas; there can be at most
-60 routines in a list. The `cart` resource is the whole `.nes` file (an iNES header, mapper 0, 3, 4, 19, 24, 26, 69 or 85; mapper 0
+Addresses are hexadecimal with a `0x` prefix or decimal, separated by spaces, commas, tabs or line breaks; there can be at most
+60 routines in a list. The bank numbers of `prg_banks_call` and `prg_banks_idle` are 0 to 255. The `NINTENDO_NES` and
+`NINTENDO_FDS` boards read the same `<driver>` attributes and ignore the ones that do not concern them. A `set` on an NES track is
+not accepted. The `cart` resource is the whole `.nes` file (an iNES header, mapper 0, 3, 4, 19, 24, 26, 69 or 85; mapper 0
 and 3 have 16 or 32 KB of program data, mapper 4 has 16 KB times a power of two, up to 512 KB, mapper 24 and 26 have 32, 64, 128 or 256 KB, mapper 85, mapper 69 and mapper 19 have 32, 64, 128, 256 or 512 KB); the resource name must be `cart`. The routines must not need the picture chip or the
 controllers to finish; Chipestra answers reads of them with fixed values (no button pressed, and the vertical-blank flag set at the start of every frame).
 **The `command` of a song track is the song number written to the `bgm` variable; the `command` of an
@@ -415,6 +455,10 @@ whose save data differs is still accepted):
 | `<set id="..." files="..." ram_set="..."/>` | A combination of files loaded on top of the base files, in the order listed (a later file overwrites an earlier one where they overlap), and optionally bytes written to RAM for the tracks that use it (`ram_set`, the same `address=value` pairs as the `<driver>` attribute, applied after it). `files` may be empty, so a set can be only a few RAM values (a sound the driver plays differently depending on a variable). At most 15 sets; each `id` must be unique. |
 | `requests` | The RAM addresses (below `0x2000`, at most 7) a track may write its value to. The sound driver reads its requests from these. |
 
+A name in `base` or in `files` that no `<file>` declares, two `<file>` elements with the same name and two `<set>` elements with the
+same `id` are errors. A file name longer than 8 characters is accepted but matches no file of a disk. A `<file>` may not be
+picture data and may not lie outside `0x6000` to `0xDFFF` (an error that names the file).
+
 A track chooses a set and a request address with two attributes (section 5): `set` (the `id` of a `<set>`;
 omit it to use the base files alone; the files and the RAM values come with the set, because the track's
 settings travel to the Machine as one byte) and `request` (one of the addresses of `requests`). **The `command` of such
@@ -453,27 +497,28 @@ listed); the layout is then recognised and `cart_crc32` decides whether it is th
 
 | Attribute | Required | Meaning |
 |---|---|---|
-| `music` | yes | `offset:size`: where the sound program is in the cartridge (a byte offset in the deinterleaved image) and how long it is (at most `0x2000`). It is copied to Z80 address 0. |
+| `music` | yes | `offset:size`: where the sound program is in the cartridge (a byte offset in the deinterleaved image) and how long it is (more than 0 and at most `0x2000`; the range must lie inside the cartridge). It is copied to Z80 address 0. |
 | `music` (compressed) | - | `offset:lzss` instead of `offset:size`: the program is stored compressed (an LZ77 stream with a 4 KB window: a big-endian 16-bit count, then groups of eight items led by a flag byte whose set bits mean a literal byte and whose clear bits a 16-bit pair of a 12-bit window position and a length of 3-18). Its length comes from the stream. |
-| `music_data` | no | `offset:size@address`, several separated by spaces: bytes of the cartridge that the game's 68000 copies to the Z80's RAM besides the program (constants the program reads). |
+| `music_data` | no | `offset:size@address` (the size is more than 0 and not compressed; the data must end by `0x2000`), several separated by spaces: bytes of the cartridge that the game's 68000 copies to the Z80's RAM besides the program (constants the program reads). |
 | `song_table` | no | The offset of a table of songs in the cartridge for a game whose 68000 loads the data of each song into the Z80's RAM before it writes the request: big-endian 16-bit offsets from the start of the table, each to a compressed block as above; the first offset is twice the number of songs. A request from `song_first` on loads the block of its song; any other request loads the first block. |
-| `song_first` | no | The request number of the first song of `song_table`. Default `0x81`. |
-| `song_address` | no | The Z80 RAM address the songs are copied to. Default `0x1000`. |
+| `song_first` | no | The request number of the first song of `song_table` (`1` to `0xFF`). Default `0x81`. |
+| `song_address` | no | The Z80 RAM address the songs are copied to (`0` to `0x1FFF`; every song must fit from there). Default `0x1000`. `song_table` is at most `0xFFFFFF` and must name 1 to 255 songs. |
 | `queue` | no | `base:read:write:mask`: the program takes its requests from a ring of two-byte entries (a value, then a command code) in the Z80's RAM instead of from one request byte. `base` is the address of the ring, `read` and `write` the addresses of the bytes that hold the read position (moved by the program) and the write position (moved by whoever writes a request), `mask` wraps both after each entry of two. A request writes its value and `queue_code` at the write position and moves it on. |
-| `queue_code` | no | The command code written with a request. Default `0`. |
-| `queue_init` | no | Entries already in the ring when the Z80 starts, as `value:code` in hexadecimal separated by spaces (the game's 68000 writes them at once). |
-| `stop_request` | no | A request number that means "silence everything": the Machine starts again and writes no request. For a program that has no request of its own for it, and none that is safe to send. |
+| `queue_code` | no | The command code written with a request. Default `0`. Read only with `queue`. |
+| `queue_init` | no | Entries already in the ring when the Z80 starts, as `value:code` in hexadecimal separated by spaces (the game's 68000 writes them at once). Read only with `queue`; twice the number of entries must not exceed `mask` + 1. `base`, `read` and `write` are at most `0x1FFF`, `mask` at most `0xFF`, and `base` + `mask` + 2 at most `0x2000`. |
+| `stop_request` | no | `0` to `0xFF`. A request number that means "silence everything": the Machine starts again and writes no request. For a program that has no request of its own for it, and none that is safe to send. |
 | `request` | no | The address in the Z80's RAM (`0`-`0x1FFF`) of the request byte. Default `0x1804`. |
+| `cart_window`, `cart_window_bank` | no | `cart_window="32x"` (the only value): the Z80 reads the cartridge through the Super 32X windows; `cart_window_bank` (`0` to `3`, default `0`, only with `cart_window`) is the megabyte of the second window. |
 | `region` | no | The console the game is played on: `japan` (Mega Drive, NTSC; the default), `usa` (Genesis, NTSC) or `europe` (Mega Drive, PAL). It sets the master clock (53,693,175 Hz NTSC, 53,203,424 Hz PAL) and with it the clocks of the Z80 and the PSG (the master clock divided by 15: 3,579,545 or 3,546,894 Hz) and of the YM2612 (divided by 7: 7,670,453 or 7,600,489 Hz), and the length of a frame (262 or 313 scanlines of 228 Z80 cycles: 59,736 or 71,364 cycles, 60 or 50 frames a second), so the Z80's vertical-blank interrupt comes 60 or 50 times a second. The game list shows the system as `Mega Drive (Japan)`, `Genesis (North America)` or `Mega Drive (Europe)`. The region bits of the console's version register (`$A10001`: bit 7 set outside Japan, bit 6 set in a PAL console) are kept for a 68000 that may be run one day; the sound program does not read them. Any other value is an error. The times of `release_cycle` and `warmup_frames` are those of the region's console. The region is always given in the XML: the region field of the cartridge header is not used (many cartridges leave it blank or allow every region). A game that can be played on more than one console lists them separated by `|` (`region="usa|europe"`): see "Games for more than one region" below. |
 | `region` (list) | - | `a|b`: see "Games for more than one region" below. |
 | `frame_counter` | no | A Z80 RAM address (up to `0x1FFF`) of a byte that the game's 68000 adds one to once a frame (in its vertical-blank handler) and that the driver counts frames with. The Machine adds one to it at the Z80's vertical-blank interrupt. After Burner Complete needs it (`0x16FF`). |
-| `frame_counter_extra` | no | With `frame_counter`: a fraction of a frame, above 0 and below 1. The game's 68000 handler also runs a second time that long after the vertical blank (the byte is added to, and the driver steps, twice a frame). After Burner Complete uses `0.575`. |
+| `frame_counter_extra` | no | Needs `frame_counter`: a fraction of a frame, above 0 and below 1. The game's 68000 handler also runs a second time that long after the vertical blank (the byte is added to, and the driver steps, twice a frame). After Burner Complete uses `0.575`. |
 | `release_cycle` | yes | When the Z80 starts running after the game's 68000 has loaded the program, in Z80 cycles of the region's clock (3,579,545 per second in the NTSC consoles) since power-on. Only its position in the video frame (59,736 cycles NTSC, 71,364 PAL) matters: it decides where in a frame the Z80's vertical-blank interrupts fall. |
 | `cart_crc32` | no | CRC-32 (hexadecimal) of the cartridge in plain 68000 order, whichever file layout was found. A file with another CRC-32 is refused, and the message gives both numbers. |
-| `warmup_frames` | yes | How long the sound program runs before the game first writes a request, in frames: the request is written at the start of the frame that is this many frames after the frame the Z80 was released in (0-100000). |
-| `<set id image>` | no | Another Z80 program of the cartridge that the game loads in place of the sound program (for example one that plays a spoken phrase). `image` is `offset:size` as for `music`. |
+| `warmup_frames` | yes | How long the sound program runs before the game first writes a request, in frames: the request is written at the start of the frame that is this many frames after the frame the Z80 was released in (0-100000). It must be given: a file without it is not loaded (the message says the attribute has to be written). |
+| `<set id image>` | no | Another Z80 program of the cartridge that the game loads in place of the sound program (for example one that plays a spoken phrase). `image` is `offset:size` or `offset:lzss` as for `music`. `id` may be left out (the set then cannot be named); a repeated `id` is not reported. |
 
-**Games for more than one region.** When the region of a game is not known, or the game was sold on both kinds of console, list the regions in `region` separated by `|`, for example `region="usa|europe"`. `warmup_frames` and `release_cycle` may then give one value for each region in the same order (`warmup_frames="784|782"`); a single value serves every region. The game list shows one game for each region, with the same tracks (the XML is written once): the id is `<id>@<region>` (`timetrax_proto@usa`), the title has `(60Hz)` added for a game of an NTSC region (`japan`, `usa`) and `(50Hz)` for `europe` (`Time Trax (prototype) (60Hz)`, `Time Trax (prototype) (50Hz)`), and the system is the region's (`Genesis (North America)`, `Mega Drive (Europe)`). Each of them is a Machine of its own with its own warm-up and saved state. A list whose number of values does not match the number of regions is an error of the whole file.
+**Games for more than one region.** When the region of a game is not known, or the game was sold on both kinds of console, list the regions in `region` separated by `|`, for example `region="usa|europe"`. `warmup_frames` and `release_cycle` may then give one value for each region in the same order (`warmup_frames="784|782"`); a single value serves every region. The game list shows one game for each region, with the same tracks (the XML is written once): the id is `<id>@<region>` (`timetrax_proto@usa`), the title has `(60Hz)` added for a game of an NTSC region (`japan`, `usa`) and `(50Hz)` for `europe` (`Time Trax (prototype) (60Hz)`, `Time Trax (prototype) (50Hz)`), and the system is the region's (`Genesis (North America)`, `Mega Drive (Europe)`). Each of them is a Machine of its own with its own warm-up and saved state. A list that has more than one value but not as many values as there are regions is an error of the whole file. Only the Z80 board and the other Mega Drive boards read `region`; the others in this section use the same rules.
 
 **Warm-up, saved state.** After the Z80 is released the sound program starts itself (it sets up both chips and
 waits for a request). Chipestra runs it for `warmup_frames` once, when the game is loaded, and keeps the whole
@@ -513,25 +558,25 @@ an effect is written into the game's RAM by Chipestra, as the game's main loop w
 
 | Attribute | Meaning |
 |---|---|
-| `m68k_init` | The addresses of the game's subroutines that run once after the reset, in this order, separated by spaces (each ends with `RTS`): the game's routines that load the Z80's program and set up the sound driver. |
+| `m68k_init` | Optional. The addresses of the game's subroutines that run once after the reset, in this order, separated by spaces (each ends with `RTS`): the game's routines that load the Z80's program and set up the sound driver. |
 | `m68k_frame` | The address of the subroutine that runs the sound driver, called at every vertical-blank interrupt (it ends with `RTS`). A driver that has several routines to run every frame (one for the FM channels, one for the PSG) lists their addresses separated by spaces; they are called in this order. Not needed with `vblank_handler="game"`. |
 | `vblank_handler` | `game`: the game's own vertical-blank handler (the level 6 vector of the cartridge) runs as it is, instead of a generated one that calls the `m68k_frame` routines. For a game whose sound code is part of its interrupt handlers. The handler does its other work too, with no video chip and a RAM that holds only what the sound code and `m68k_ram_words` put there; the controller ports read as ports with no button pressed. |
-| `hblank_lines` | `1`-`256`: the horizontal-blank interrupt (level 4) is raised every this many scanlines, which is the value of the video chip's register 10 plus one, and runs the game's own handler (the level 4 vector of the cartridge). The first one comes after that many lines of the frame, and the last one before line 224 (with 53, on the lines 52, 105, 158 and 211 of every frame). Without it the interrupt is never raised. |
+| `hblank_lines` | `1`-`256` (another value is an error): the horizontal-blank interrupt (level 4) is raised every this many scanlines, which is the value of the video chip's register 10 plus one, and runs the game's own handler (the level 4 vector of the cartridge). The first one comes after that many lines of the frame, and the last one before line 224 (with 53, on the lines 52, 105, 158 and 211 of every frame). Without it the interrupt is never raised. |
 | `m68k_a6` | The address (`0xE00000`-`0xFFFFFF`) that register A6 holds from the start. For a game whose handlers and routines take it for granted that A6 is the base of the variables of the game. |
 | `m68k_ram_words` | Words that Chipestra writes into the game's RAM before it calls the initialization routines, as `address=value` pairs separated by spaces (an even address in `0xE00000`-`0xFFFFFF`, a value up to `0xFFFF`): settings that the game's own start-up code leaves for the sound driver. |
 | `m68k_ram_words_after_init` | The same, but the words are written after the initialization routines have run: a setting that the game's own start-up code makes after it has called the sound driver's initialization (which clears it). |
-| `request` | The 68000 address (`0xFF0000`-`0xFFFFFF`) of the byte of the game's RAM in which the game puts the number of a song or an effect for the driver to take at its next frame. A track's `command` is written there. |
-| `requests` | For a driver that the game does not hand its requests in a byte of RAM but by calling a subroutine with the number in a register: the addresses of these subroutines (1 to 7, separated by spaces; each ends with `RTS`). It replaces `request`. A track names the subroutine that takes its number with `request="0x..."` (the same address as in this list); the number (`command`) is given to it in both `D0` and `D1` (or, with `request_arg="pointer"`, in a word on the stack that `A0` points at), and the subroutine is called as soon as possible, as the game's main program would. An entry may also be the address of a byte of the game's RAM (`0xE00000`-`0xFFFFFF`) instead of a subroutine: the number is then written into that byte, for a request that the game makes through a variable of its own. |
-| `m68k_ram_load` | For a game whose sound driver the game copies from the cartridge into its RAM before it runs: blocks to copy, as `cartridge_address:ram_address:size` separated by space (the RAM address in `0xFF0000`-`0xFFFFFF`, the block inside it). The copy is made when the Machine starts, before `m68k_ram_words` and the initialization routines. `m68k_init` and `m68k_frame` may then name addresses in the RAM (`0xE00000`-`0xFFFFFF`). |
-| `request_d0` | `0`-`127`: the subroutines of `requests` get this number in `D0` (a function number of the driver) and the request number in `D1`, instead of the request number in both. With it, an entry of `requests` in the RAM is a subroutine there, not a byte to write to. |
+| `request` | The 68000 address (`0xE00000`-`0xFFFFFF`) of the byte of the game's RAM in which the game puts the number of a song or an effect for the driver to take at its next frame. A track's `command` is written there. |
+| `requests` | For a driver that the game does not hand its requests in a byte of RAM but by calling a subroutine with the number in a register: the addresses of these subroutines (1 to 7, separated by spaces; each ends with `RTS`; a cartridge address is at most `0x3FFFFF`). It replaces `request`. A track names the subroutine that takes its number with `request="0x..."` (the same address as in this list); the number (`command`) is given to it in both `D0` and `D1` (or, with `request_arg="pointer"`, in a word on the stack that `A0` points at), and the subroutine is called as soon as possible, as the game's main program would. An entry may also be the address of a byte of the game's RAM (`0xE00000`-`0xFFFFFF`) instead of a subroutine: the number is then written into that byte, for a request that the game makes through a variable of its own. |
+| `m68k_ram_load` | For a game whose sound driver the game copies from the cartridge into its RAM before it runs: blocks to copy, as `cartridge_address:ram_address:size` separated by space (the cartridge address at most `0x3FFFFF`, the size more than 0, the RAM address in `0xFF0000`-`0xFFFFFF` and the block inside it). The copy is made when the Machine starts, before `m68k_ram_words` and the initialization routines. `m68k_init` and `m68k_frame` may then name addresses in the RAM (`0xE00000`-`0xFFFFFF`). |
+| `request_d0` | `0`-`127`: the subroutines of `requests` get this number in `D0` (a function number of the driver) and the request number in `D1`, instead of the request number in both. With it, an entry of `requests` in the RAM is a subroutine there, not a byte to write to, and its address must be even. |
 | `request_arg` | `pointer`: the subroutines of `requests` get the number in a word that register `A0` points at (on the stack) and not in `D0` and `D1`. |
 | `z80_bus` | `instruction_end` (the default): a change of the Z80's bus request takes effect at the end of the 68000 instruction that makes it. The Z80 runs on to that time before it stops, and takes up again from that time when the bus is given back; a driver that asks for the bus for every write it makes to the sound chip has its Z80 play the sampled sounds at the pace of the original only this way. `instruction_start`: the change takes effect at the start of that instruction. |
 | `z80_reset` | `released`: the Z80 is already running (not held in reset) when the initialization begins, as the game's own start-up code leaves it; the initialization of such a game asks for the Z80's bus and waits for it, which a Z80 held in reset never grants. Without it the reset is held until the game releases it. |
 | `cart_window` | `32x`: the cartridge is seen through the Super 32X's window as well: 0x880000-0x8FFFFF is the start of the cartridge and 0x900000-0x9FFFFF its second megabyte (the bank the 32X game leaves selected), as the 68000 reads it with the 32X adapter on. For a Super 32X game whose sound driver is on the Mega Drive side and keeps absolute addresses of its data in that window. The 32X's own processors and its PWM sound are not run. |
 | `cart_window_bank` | `0` to `3` (with `cart_window`): which megabyte of the cartridge the second window (0x900000-0x9FFFFF) shows. Default `1`. A game that leaves another bank selected names it, so the absolute addresses the driver keeps there point at the data. |
-| `cart_adapter` | `idle` (with `cart_window`): the 32X adapter registers (0xA15100-0xA1513F) read as zero, as if the master SH-2 had already answered every command the game's 68000 gave it. For a game whose sound driver calls routines that hand a command to the master processor and wait until it is done. |
-| `warmup_frames` | How many frames the sound routine runs before the first request. The state after them is kept and restored at every switch. |
-| `region`, `cart_crc32` | As in section 4c (a list of regions in `region` makes one game for each). |
+| `cart_adapter` | `idle` (needs `cart_window`): the 32X adapter registers (0xA15100-0xA1513F) read as zero, as if the master SH-2 had already answered every command the game's 68000 gave it. For a game whose sound driver calls routines that hand a command to the master processor and wait until it is done. |
+| `warmup_frames` | Required, as in section 4c: how many frames the sound routine runs before the first request. The state after them is kept and restored at every switch. |
+| `region`, `cart_crc32` | As in section 4c (a list of regions in `region` makes one game for each; there are three values at most). `release_cycle` is not read on this board. |
 
 ```xml
 <driver m68k_init="0x134C" m68k_frame="0x71B4C" request="0xFFF00B" warmup_frames="4" region="japan" cart_crc32="afe05eee"/>
@@ -605,9 +650,9 @@ of the Mega Drive side (YM2612 and PSG) is a different set of tracks: see `cart_
 
 | Attribute | Meaning |
 |---|---|
-| `sh2_queue` | The SH-2 address of the game's queue of sound requests: a 16-bit count of the bytes that follow, then one 16-bit number for each sound (the game's own sample number). |
+| `sh2_queue` | (At most `0xFFFFFFFF`.) The SH-2 address of the game's queue of sound requests: a 16-bit count of the bytes that follow, then one 16-bit number for each sound (the game's own sample number). |
 | `sh2_command_address` | The SH-2 address of the byte through which the game's master processor tells the slave what to do next. |
-| `sh2_command` | The value that makes the slave start the sounds in the queue. |
+| `sh2_command` | The value (`0` to `0xFF`) that makes the slave start the sounds in the queue. `sh2_queue`, `sh2_command_address` and `sh2_command` must all be given together. |
 | `sh2_warmup_ms` | Optional, 50 to 5000 (default 300): the time the two processors run after the start before the first request, so that they have set the PWM unit up and are idle. The state is rebuilt this way at every switch. |
 | `sh2_comm_word` | Optional, an even offset from `0x00` to `0x2E`: instead of `sh2_queue`, `sh2_command_address` and `sh2_command`, the 68000 asks the master processor for a sound by writing the communication word at this offset (the word is `sh2_comm_base`, default 0, or-ed with the track's `command`). The master plays the sound through the PWM unit by itself. Virtua Racing Deluxe has two such start-up jingles (`sh2_comm_base="0x0100"`, commands 6 and 7). |
 | `sh2_sample_table` | Optional, a file offset: instead of the attributes above, the sounds are the entries of a table in the cartridge, 8 bytes each (the SH-2 address of the sound's descriptor, then its priority), and the track's `command` is the entry's number. A request does what the game's 68000 does: the descriptor address goes into the communication words 0x24 and 0x26, the priority into 0x28, command `sh2_sample_command` (default `0x3C`) into the first word and the command interrupt is raised; then command 0x08 with the argument 12 tells the master to start the sound. `sh2_sample_stop` (default `0x40`) is the command that stops it. Star Wars Arcade. |
@@ -616,7 +661,9 @@ of the Mega Drive side (YM2612 and PSG) is a different set of tracks: see `cart_
 | `sh2_halt_master` | Optional, `true` or `false` (default `false`): `true` stops the master processor after that start-up, for a game whose master program only idles once the sounds are requested through the queue. It makes the sounds much cheaper to produce. |
 | `sh2_script` | Optional: the start-up sound of the game (the SEGA logo of Space Harrier) as the messages that the game's 68000 sends to the processors while it plays. Steps are separated by spaces; a step is `<frame>[/<interrupt>]:<offset>=<value>[,<offset>=<value>...]`: `<frame>` counts video frames (59.92 Hz) from the request, the offsets are communication words (`0x20` to `0x2E`, 16-bit values), and `<interrupt>` is the command interrupt that follows the words (1 the master, 2 the slave, 3 both; default 2). A track of the PWM unit (`unit="pwm"`, any `command`) plays the script. Space Harrier: the slave is told the sounds `0x89`, `0x8A`, `0x8B` (in the word at `0x28`, both bytes), five times `0x80` and, at the end, `0xA2`. After Burner Complete: the slave is told `0x0204` (in the word at `0x22`, with the frame counter in the word at `0x2A`), then `0x0205` five times and `0x01FF`, followed by frame ends `0x0200`; while a PWM-unit track plays, the Machine does not tell the slave the frame ends of the Z80 driver (the game's 68000 is not in its frame loop during the logo). |
 | `sh2_mailbox` | Optional, with `sh2_queue`, a 68000 RAM address (the combined variant `MEGADRIVE_32X_MUSIC`): two words in which the game's sound driver leaves the numbers of sampled sounds that belong to its music (the drums; the low byte of each word, 0 is none). The game's own code takes the two numbers once a frame, hands them to the master processor and clears the words; the Machine does the same, so the drums sound with the song. Virtua Fighter: `0xFF5D1A` (the driver's work area plus 4). |
-| `cart_crc32` | The CRC-32 of the cartridge image. |
+| `cart_crc32` | The CRC-32 of the cartridge image as it is in the file (not rearranged). |
+
+Only one family of attributes is used, the first that is given in this order: `sh2_event_ring` (4g), `sh2_request_word` (4g), `sh2_sample_table`, `sh2_comm_word`, then `sh2_queue` with `sh2_command_address` and `sh2_command`. `sh2_comm_base` is read only with `sh2_comm_word` (at most `0xFFFF`); `sh2_mailbox` (at most `0xFFFFFF`) only with `sh2_queue`; `sh2_sample_table` is at most `0xFFFFFF` and `sh2_sample_command` and `sh2_sample_stop` at most `0xFF`; the frame of a step of `sh2_script` is at most 100000.
 
 A track's `command` is the number of the sample (what the master puts into the queue). A track of `type="control"` is
 "Music Stop": it only restarts the processors, so the output is silent afterwards. The output of the PWM unit is not passed
@@ -628,7 +675,7 @@ A Super 32X game may have the music and effects of the Mega Drive side (4d) and 
 `<driver>` element carries the attributes of both, and the Machine runs the two on the same cartridge. A track with `unit="pwm"` is played by the
 PWM unit (its `command` is the game's own sample number, as in 4e); every other track is a request of the Mega Drive's sound driver. A request for
 one unit silences the other. The Mega Drive's analog low-pass setting applies to the YM2612 and the PSG channels only; the PWM channels never pass it.
-With the Mega Drive part, `requests` must name one subroutine (a track's request number then does not collide with the unit bit).
+With the Mega Drive part, `requests` is as in 4d (1 to 7 entries).
 
 ## 4g. A Super 32X game whose Z80 sound driver also drives the SH-2's synthesizer (Mega Drive, variant `MEGADRIVE_32X_Z80`)
 
@@ -640,7 +687,7 @@ the slave through the communication words; the Machine does that. The `<driver>`
 
 | Attribute | Meaning |
 |---|---|
-| `cart_window` | `32x` (as in 4d): the Z80 reads the cartridge through the 32X windows; `cart_window_bank` is the megabyte of the second window (default `0`). |
+| `cart_window` | `32x` (as in 4d): the Z80 reads the cartridge through the 32X windows; `cart_window_bank` is the megabyte of the second window (`0` to `3`; the default is `0` here, `1` in 4d). |
 | `sh2_event_ring` | The Z80 RAM address (up to `0x1FFE`) of the ring buffer's write index. An event is one to three bytes: the command, then its parameters (`0x7F` one parameter, `0x70` to `0x75` two). |
 
 Every track is a request of the Z80 driver (`command` is the request byte). A request starts the slave afresh and then makes the request; "Music Stop"
@@ -654,7 +701,7 @@ tells the slave `0x0200`. The slave stores the requests and plays the PWM sounds
 | Attribute | Meaning |
 |---|---|
 | `sh2_request_word` | Instead of `sh2_event_ring`: the offset (`0x20` to `0x2E`, from the adapter registers at `0xA15100`) of the communication word that the request goes into. After Burner Complete: `0x22`. |
-| `sh2_request_flag` | The Z80 RAM address (up to `0x1FFF`) of the byte that the Z80 driver sets when it has taken a request. After Burner Complete: `0x16FD`. |
+| `sh2_request_flag` | Optional, with `sh2_request_word` (default 0): the Z80 RAM address (up to `0x1FFF`) of the byte that the Z80 driver sets when it has taken a request. After Burner Complete: `0x16FD`. |
 
 ## 4h. Sound boards that take MIDI messages: `<driver>` (Model 1, `SEGA_MODEL1`)
 
@@ -669,11 +716,11 @@ A game with less sample ROM leaves the halves it does not have out.
 
 | Attribute of `<driver>` | Meaning |
 |---|---|
-| `midi` | The bytes (hexadecimal, separated by spaces) that start a track. `$S` stands for the track's `command`. Required. |
-| `midi1` ... `midi7` | Other messages. A track names one with `request`: the n-th number of `requests` selects `midiN`. |
-| `requests` | The numbers the tracks' `request` can name (any numbers; their position in the list gives the message number). |
-| `warmup_ms` | How many milliseconds of the board's time the Machine lets the 68000 start up before it sends the first byte (default 400). |
-| `$V`, `$K` (in a message) | The velocity and the status byte of the track's `set`. A track names a `set` with `set="..."`, the id of a `<set id="..." status="9D" velocity="4F"/>` child of `<driver>` (at most 15); a track without a `set`, and a `set` that gives none of them, has status `9E` and velocity `7F`. |
+| `midi` | The bytes that start a track, separated by spaces. Each is one or two hexadecimal digits (`0x` is allowed), or `$S` (the track's `command`), `$V` (the velocity of its `set`) or `$K` (its status byte); `$S`, `$V` and `$K` are written in capitals. Required: without it the message is `<driver midi> is required (the bytes that start a track)`. |
+| `midi1` ... `midi7` | Other messages, written like `midi` (there is no `midi0`). A track names one with `request`: the n-th number of `requests` selects `midiN`. A `midiN` that is empty or not given falls back to `midi`. A bad token is an error: `<driver midiN>: expected hexadecimal bytes, $S, $V and $K separated by spaces`. |
+| `requests` | The numbers the tracks' `request` can name (at most 7, separated by spaces or commas; their position in the list gives the message number). A track's `request` is compared as a number (`0x04` and `4` are the same). |
+| `warmup_ms` | How many milliseconds of the board's time the Machine lets the 68000 start up before it sends the first byte: a decimal number from 0 to 10000 (anything else is an error: `<driver warmup_ms>: expected a number of milliseconds (0-10000)`). Default 400 for Model 1 and Model 2, 3000 for Model 3. |
+| `$V`, `$K` (in a message) | The velocity and the status byte of the track's `set`. A track names a `set` with `set="..."`, the id of a `<set id="..." status="9D" velocity="4F"/>` child of `<driver>` (at most 15); a track without a `set`, and a `set` that gives none of them, has status `9E` and velocity `7F`; a `<set>` that gives only one of them keeps the default of the other. A `set` needs no `id` unless a track names it. At most 15 sets and 7 request numbers can be selected (checked when a track is chosen). |
 
 Example (the music is started by a three-byte message with the song number as the last byte, an effect by a note-on):
 
@@ -683,7 +730,8 @@ Example (the music is started by a three-byte message with the song number as th
 <track id="2" title="[SFX] 11" command="0x11" request="2" loops="false"/>
 ```
 
-Every track starts the sound board from power-on (the driver has no command that silences every voice); "Music Stop" (`type="control"`) only does that.
+Every track starts the sound board from power-on (the driver has no command that silences every voice); "Music Stop" (`type="control"`) only does that, and sends no bytes. The Machine runs `warmup_ms` of board time before the first byte and for every later track too, throws that output away, and then sends the bytes one every 320 microseconds. `type="wsg"` and `type="sfx"` are not supported on a Model board (section 8).
+A missing required ROM, or a ROM of the wrong size, is reported when a track is chosen, with a message that starts with `Model 1:` (`Model 2:`, `Model 3:` for the boards of 4i and 4j). The second program ROM `sndcpu1`, when it is given, is also seen at `0x80000`.
 The bytes of a track are the whole of the track's definition: which message starts a song or an effect is a property of the game's sound driver.
 
 ### Model 2 games with the Model 1 sound board (`SEGA_MODEL2`, variant `MODEL2_M1AUDIO`)
@@ -692,12 +740,57 @@ The first Model 2 games (Daytona USA) carry the Model 1 sound board, so their de
 
 ## 4i. Model 2 sound board with an SCSP: `<driver>` (`SEGA_MODEL2`, variant `MODEL2_SCSP`)
 
-The sound board of a Sega Model 2A, 2B or 2C game has a 68000 (11.2896 MHz) with 512 KB of sound RAM that is shared with a YMF292-F (SCSP), a 512 KB program ROM, up to 8 MB of sample ROM that the 68000 reads and the program copies into the RAM, and a MIDI input that receives the same kind of messages as the Model 1 board takes. `<driver>` is the same as in 4h (`midi`, `midi1` ... `midi7`, `requests`, `warmup_ms`, `<set>`).  `warmup_ms` is the time the board's own start-up takes: a message that comes earlier waits for the end of it, so it has to be at least as long as that (the start-up is not played, so a longer value costs only the time the Machine needs to run it when a track is chosen).
+The sound board of a Sega Model 2A, 2B or 2C game has a 68000 (11.2896 MHz) with 512 KB of sound RAM that is shared with a YMF292-F (SCSP), a 512 KB program ROM, up to 8 MB of sample ROM that the 68000 reads and the program copies into the RAM, and a MIDI input that receives the same kind of messages as the Model 1 board takes. `<driver>` is the same as in 4h (`midi`, `midi1` ... `midi7`, `requests`, `warmup_ms`, `<set>`).  `warmup_ms` is the time the board's own start-up takes: the Machine runs the board for that long (without playing it) before it sends the first byte, so it has to be at least as long as the start-up or the first message is lost; a longer value costs only the time the Machine needs to run it when a track is chosen. The default for Model 2 is 400 ms, but the games differ widely: give it for every game.
 
 | ROM name | Content |
 |---|---|
-| `audiocpu` | the 68000's program ROM (the 16-bit-word-swapped dump as it comes from the game's ROM set) |
+| `audiocpu` | the 68000's program ROM (the 16-bit-word-swapped dump as it comes from the game's ROM set); required |
 | `smp0`, `smp1`, `smp2`, `smp3` | the sample ROMs of 2 MB at 0, 0x200000, 0x400000 and 0x600000 of the sample space (word-swapped); a game that has fewer leaves the others out |
+
+## 4j. Model 3 sound board: `<driver>` (`SEGA_MODEL3`, variants `MODEL3_SCSP`, `MODEL3_DSB1`, `MODEL3_DSB2`)
+
+The sound board of a Sega Model 3 game has a 68000 (11.2896 MHz), two YMF292-F (SCSP) chips with 512 KB of sound RAM each, a 512 KB program ROM and up to 16 MB of sample ROM. The first SCSP's MIDI input receives the messages of the game's main processor, the same kind of messages as the Model 1 and Model 2 boards take; `<driver>` is the same as in 4h and 4i (`midi`, `midi1` ... `midi7`, `requests`, `warmup_ms`, `<set>`); a game that does not give `warmup_ms` waits 3000 ms (the Model 1 and Model 2 boards wait 400 ms). Some games add a digital sound board (DSB) that plays MPEG audio layer 2 music from its own ROMs; it listens to the same serial line, so a message can be meant for the SCSP board, for the DSB, or for both.
+
+| Variant | Board |
+|---|---|
+| `MODEL3_SCSP` | the two SCSPs only (Virtua Fighter 3) |
+| `MODEL3_DSB1` | with the Z80 digital sound board (Scud Race) |
+| `MODEL3_DSB2` | with the 68000 digital sound board (Sega Rally 2, Daytona USA 2) |
+
+| ROM name | Content |
+|---|---|
+| `audiocpu` | the sound 68000's program ROM (the 16-bit-word-swapped dump as it comes from the game's ROM set) |
+| `smp0`, `smp1`, `smp2`, `smp3` | the sample ROMs of 4 MB at 0, 0x400000, 0x800000 and 0xC00000 of the sample space (word-swapped); a game with 8 MB of samples leaves the last two out |
+| `dsbcpu` | the digital sound board's program ROM (word-swapped for the 68000 board, as it comes for the Z80 board) |
+| `mpeg0` ... `mpeg3` | the digital sound board's MPEG ROMs, one after the other |
+
+Every track starts the board from power-on. The messages are the game's own: the Z80 digital sound board starts a song with `AF 6F <number>`, the 68000 one with `AE 10 <number>`, and the SCSP boards start a sound effect with `A0 <kind> <number>`.
+
+## 4k. Boards without a `<driver>` element
+
+These boards run a sound CPU program and need only the ROM files, so their XML has `<resources>` and `<tracks>` and no `<driver>`. The ROM sizes are
+those of the dumps of the game's own ROM set; a size that differs from the one below is an error shown when you select a track. Every ROM listed is required
+unless the table says otherwise. Names are exact (section 4).
+
+| `machine` / `variant` | ROM `name` values (size) | Notes |
+|---|---|---|
+| `SEGA_XBOARD` / `XBOARD_BASE` | `soundcpu`, `pcm1`, `pcm2`, `pcm3` | A ROM with a wrong name is ignored and its socket stays empty. |
+| `SEGA_OUTRUN` / `OUTRUN_BASE` | `soundcpu`, `pcm1` to `pcm6` (32 KB each, mirrored) | |
+| `SEGA_SPACEHARRIER` / `SPACEHARRIER_BASE` | `soundcpu0`, `soundcpu1` (16 KB each), `pcm1`, `pcm2` (32 KB each) | |
+| `KONAMI_GRADIUS_BUBBLESYSTEM` / `GRADIUS_BASE` | `soundcpu`, `wave0`, `wave1`, `maincpu_hi`, `maincpu_lo`, `maindata_hi`, `maindata_lo` | |
+| `KONAMI_BUBBLESYSTEM_GRADIUS` / `BUBBLESYSTEM_BIOS_BASE` | `soundcpu`, `wave0`, `wave1` | The `BUBBLESYSTEM_GRADIUS_BASE` variant also needs `bootcode` and `bubblememory`. |
+| `KONAMI_GYRUSS` / `GYRUSS_BASE` | `soundcpu_lo`, `soundcpu_hi`, `audio2` | |
+| `TAITO_DARIUS` / `DARIUS_BASE` | `soundcpu`, `adpcm` | |
+| `CAPCOM_68000` / `SF_BASE` | `soundcpu`, `samples0`, `samples1` | |
+| `TAITO_NINJAWARRIORS` / `NINJAWARRIORS_BASE` | `soundcpu`, `adpcma1`, `adpcma2`, `adpcma3`, `adpcmb` | |
+| `TAITO_F2SYSTEM` / `METALBLACK_BASE` | `soundcpu`, `adpcma` (one 1 MB file), `adpcmb` | |
+| `DATAEAST_VAPORTRAIL` / `VAPORTRAIL_BASE` | `soundcpu`, `oki1`, `oki2` | All three are required as soon as ROMs are given. |
+| `NAMCO_SYSTEM1` / `SYSTEM1_BASE` | `soundcpu0`, `soundcpu1`, `mcu`, `voice0` to `voice4` | All are required. |
+
+For these boards a track needs only `id`, `title` and `command` (section 5); the `command` is the request number of the game's sound program, taken
+from its sound test or from a shipped file. `type="control"` is the Music Stop: for the boards that cannot silence the sound program (Dragon Spirit, Street
+Fighter and the others whose driver has no stop request) the Machine starts again from power-on and sends no request, so the sound ends. Dragon Spirit is the one
+board that plays `type="wsg"` tracks, with the numbers `0x00` to `0x24`; it also starts again whenever you choose another track.
 
 ## 5. Tracks: `<tracks>` and `<track>`
 
@@ -715,16 +808,16 @@ The sound board of a Sega Model 2A, 2B or 2C game has a 68000 (11.2896 MHz) with
 | `command` | yes | The value sent to the game's sound program. |
 | `type` | no | `control`, `wsg` or `sfx`. Omit it for an ordinary track. |
 | `loops` | no | `false` for a track that ends by itself. |
-| `unit` | no | `pwm`: the track is played by the 32X's PWM sound unit (4f). |
-| `set` | no | Famicom Disk System and Mega Drive: the `id` of the `<driver><set>` used for this track (sections 4b and 4c). |
-| `request` | no | NES and Famicom Disk System: the address, from `<driver requests>`, the `command` is written to (sections 4a and 4b). |
+| `unit` | no | `pwm`: the track is played by the 32X's PWM sound unit (4f). Any other value is an error of the whole file. |
+| `set` | no | Famicom Disk System, Mega Drive and the Model boards: the `id` of the `<driver><set>` used for this track (sections 4b, 4c and 4h to 4j). |
+| `request` | no | NES, Famicom Disk System, Mega Drive and the Model boards: the address (NES, FDS, Mega Drive) or number (Model boards) from `<driver requests>` that the `command` is written to or that selects the message (sections 4a, 4b, 4d and 4h). |
 
-**`set` and `request`.** They are read for every game, but only the NES (`request`), the Famicom Disk System and the Mega Drive (`set`) use them. A `set` that no
-`<driver><set>` declares, or a `request` that is not in `<driver requests>`, is an error and the whole file is not
-loaded.
+**`set` and `request`.** They are read for every game, but only the boards that have a `<driver>` with sets or request lists use them (NES, Famicom Disk System, Mega Drive, Model 1, 2 and 3); the others ignore them. A `request` is compared as a number (`0x04F5` and `1269` name the same address; a leading `0` makes it octal). A `set` that no
+`<driver><set>` declares, or a `request` that is not in `<driver requests>`, is an error; on an NES, Disk System or Mega Drive board the whole file is not
+loaded, on a Model board the error is shown when the track is chosen.
 
 **`id`.** Duplicate ids inside one file are not detected. Selecting either of two tracks with the same
-`id` plays the first one. Values longer than 63 bytes are silently cut off, which can turn two
+`id` plays the first one. An `id` must be there and not empty. Values longer than 63 bytes are silently cut off, which can turn two
 different ids into the same one.
 
 **`title`.** At most 127 bytes of UTF-8. ASCII uses 1 byte per character; Japanese characters use 3
@@ -732,7 +825,7 @@ bytes, so about 42 Japanese characters fit. Anything longer is cut off at the by
 cut falls inside a character, that last character is shown as a replacement character.
 
 **`command`.** The value sent to the sound hardware for this track. Write it as hexadecimal with a
-`0x` prefix (`0x92`), or as a decimal number (`146`). The value must be between 0 and 255.
+`0x` prefix (`0x92`, `0X92` also works), or as a decimal number (`146`). The value must be between 0 and 255.
 Hexadecimal digits without the `0x` prefix (`ff`), values above 255, negative values, and text that is
 not a number are errors. What a value means is decided by each game's sound program, so this document
 does not list values; take them from the game's own sound test or from existing files.
@@ -745,7 +838,7 @@ does not list values; take them from the game's own sound test or from existing 
   the freshly initialized state for it and makes no request (section 4a, "Control tracks").
 - `wsg`: a request for a **WSG sound effect**. `command` is the effect number from the game's own
   sound test (the game's test screen labels it "PSG NUMBER"). Only Dragon Spirit (`NAMCO_SYSTEM1`)
-  supports it; the numbers are `0x00` to `0x24`. Numbers `0x02`, `0x06`, `0x10`, `0x11`, `0x12` and
+  supports it (see section 4k); the numbers are `0x00` to `0x24`. Numbers `0x02`, `0x06`, `0x10`, `0x11`, `0x12` and
   `0x13` currently produce no sound in Chipestra, so they are not listed in the shipped file.
 - `sfx`: a request for a **sound effect of the game's own sound program** (the NES games and the Mega Drive). `command` is
   the effect number the game itself uses. It is played like a song (the game starts the effect through its
@@ -785,9 +878,10 @@ Numeric character references such as `&#x3042;` also work. Example: `title="Rock
 
 ## 7. Mistakes and what happens
 
-A file with an error is **not loaded**, but all other files are. After Chipestra starts, one message
+A file with an error is
+**not loaded**, but all other files are. After Chipestra starts, one message
 box titled "Chipestra - XML Load Errors" lists the files that failed and why (at most 10 files are
-listed, followed by a count of the rest), and the other games remain usable:
+listed, followed by a count of the rest; one file is announced as "1 game definition file could not be loaded"), and the other games remain usable. The text after the file name is the name of the error and its message. If the `xml` folder is missing or cannot be read, that is one error and the list of games is empty:
 
 ```
 2 game definition files could not be loaded:
@@ -811,16 +905,18 @@ Typical causes and the text shown after the file name:
 | Required attribute missing or empty | `game definition xml: <track> is missing required attribute 'id'` (also `<game>`, `<rom>`) |
 | Unknown `type` | `game definition xml: <track id="a">: unknown type "psg" (expected "control", "wsg" or "sfx", or no type attribute)` |
 | `command` not a valid number from 0 to 255 | `OverflowException` or `FormatException` with a short description of the value |
+| A bad value in `<rom>` or `<driver>` (not a number, out of range, an unknown word) | A message that names the attribute, for example `<driver warmup_ms>: expected a number of milliseconds (0-10000)` or the `level_gain_db` message of section 3 |
+| Unknown `unit`, `crc_search` that is neither `true` nor `false` | A message that names the attribute |
 | Same game `id` as an earlier file | `game id "gprider" is already defined by Arcade/Sega/XBoard/gprider.xml (My/gprider.xml is ignored)` |
 
 Mistakes that do **not** produce a message when Chipestra starts: a wrong `machine` or `variant`
 (reported when you select a track, see section 3), wrong ROM file names, sizes or checksums (reported
-when you select a track, see section 4), a wrong ROM `name` (not reported at all, see section 4),
-duplicate track ids, and misspelled optional attributes.
+when you select a track, see section 4), a ROM that a board needs and the file does not list (reported when you select a track), a wrong ROM `name` (not reported at all, see section 4),
+duplicate track ids, a `<set>` or `request` error of a Model board (reported when you select a track), and misspelled optional attributes.
 
 ## 8. Requests the game does not support
 
-`type="wsg"` and `type="sfx"` are accepted by the XML reader for any game, but only some games can play them (`wsg`: Dragon Spirit; `sfx`: the NES games and the Mega Drive). In any
+`type="wsg"` and `type="sfx"` are accepted by the XML reader for any game, but only some games can play them (`wsg`: Dragon Spirit; `sfx`: the NES games and the Mega Drive; the Model boards play neither). In any
 other game, selecting such a track shows the message `Cannot play "<title>": this game's sound driver
 does not support this kind of track.` and nothing is played. The same message appears in Dragon Spirit
 for a number above `0x24`.
@@ -847,3 +943,40 @@ for a number above `0x24`.
 ```
 
 Save it as, for example, `xml/Arcade/Sega/XBoard/afterburn2.xml` (any folder below `xml` works), set the ROM Root in Settings to a folder that contains `aburner2.zip` (or a folder named `aburner2`), directly or in a sub-folder, and restart Chipestra.
+
+## 10. Notes for adding a game with an XML file only
+
+Things that most often go wrong when a game is added by writing its XML (a checklist; each is explained in the section named):
+
+1. **Waiting for the sound program to start (`warmup_ms`, `warmup_frames`).** Every sound program needs some time
+   after the power-on before it takes its first request, and a request that comes earlier is lost: the first seconds
+   of a song are missing or the song does not start. What is waited for, and how it is written, depends on the board:
+   - Mega Drive (sections 4c to 4g): `warmup_frames` is **required**; leaving it out is a loading error. It is the
+     number of frames after which the game itself first writes a request, so it is a property of the game, not of the
+     board (the shipped games use 0, 4, 20, 24, 104 and 784). For a game whose sound program waits for a long
+     initialisation use 20 or more; do not copy 4 from another game. Record the original to find the value.
+   - Model 1, 2 and 3 (sections 4h to 4j): `warmup_ms`. The defaults are 400 ms (Model 1, Model 2) and 3000 ms
+     (Model 3). Model 2 games differ widely (700 to 4100 ms in the shipped files), so give it for every Model 2 game
+     and check that a song chosen right after the game is loaded starts from its first note.
+   - NES and Famicom Disk System (section 4a): `warmup_frames` (default 1).
+   - Super 32X (section 4e): `sh2_warmup_ms` (default 300).
+2. **Loudness (`level_gain_db`, section 3).** Without it the game is not corrected (0 dB) when Level matching is
+   turned on, so it stays much louder or quieter than the others. Measure the songs and write the value after the
+   tracks are final; a track added later changes the median.
+3. **Songs that end (`loops="false"`, section 5).** A song that plays once and then falls silent needs
+   `loops="false"`; without it the player keeps waiting for the next note and never stops by itself. Do not put it on
+   a song that has quiet parts but goes on.
+4. **Stop and effects (`type="control"`, `type="wsg"`, section 5).** A request that silences the game is a track with
+   `type="control"`, otherwise the play time keeps running. `type="wsg"` is for the sound effects of a game whose
+   driver supports them; a game that does not support them answers "this game's sound driver does not support this kind of track" when the track is chosen.
+5. **The game ID is unique over all the files (section 3).** When a second file uses an ID that is already taken,
+   the later file (in path order) is the one with the error. Upper and lower case count as different, and a game with
+   several regions is compared as `<id>@<region>`. The same title on another board needs another ID
+   (for example `<id>_arcade`).
+6. **Where the file is.** Any folder below `xml` works for your own files. The shipped files follow the folder rule
+   in section 1 and the repository's tests check it.
+7. **ROMs (section 4).** A ROM that is not found, or whose `size` or `crc32` does not match, makes that game fail to load;
+   the message appears when you choose a track, not at start-up. Give `crc32` for the ROMs of a game that exists in more than one version, and `cart_crc32` where the driver
+   section asks for it, so that the wrong version is not used with the right numbers.
+8. **Restart.** The files are read once at start-up. After a change, restart Chipestra; a file with an error is
+   listed in the "XML Load Errors" message and the other games still load.

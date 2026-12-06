@@ -91,6 +91,8 @@ namespace Chipestra.App.Tests
             Add("315-5218", "PCM 1", "PCM 16");
             Add("SegaPCM (TTL)", "PCM 1", "PCM 8");
             Add("YMF292-F", "PCM 1", "PCM 32", "DSP");
+            Add("YMF292-F #1", "PCM 1", "PCM 32", "DSP"); Add("YMF292-F #2", "PCM 1", "PCM 32", "DSP");
+            Add("DSB1", "Left", "Right"); Add("DSB2", "Left", "Right");
             Add("YM2610", "FM 1", "SSG 1", "ADPCM-A 1", "ADPCM-A 6", "ADPCM-B");
             foreach ((string device, string channel) in pairs)
             {
@@ -147,6 +149,22 @@ namespace Chipestra.App.Tests
             Assert.Equal("MSM5205-2", shown[1].DeviceDisplay);
             Assert.Equal("ADPCM 1ch", shown[0].ChannelDisplay);
             Assert.Equal("ADPCM 1ch", shown[1].ChannelDisplay);
+        }
+
+        [Fact]
+        public void Format_TwoScspsAndTheMpegDecoder_AreNumberedAndNamedByKind()
+        {
+            var shown = ChannelDisplayNameFormatter.Format(new List<(string, string)>
+            {
+                ("YMF292-F #1", "PCM 1"), ("YMF292-F #2", "PCM 32"), ("YMF292-F #1", "DSP"), ("DSB2", "Left"), ("DSB2", "Right"),
+            });
+
+            Assert.Equal("YMF292-F-1", shown[0].DeviceDisplay);
+            Assert.Equal("YMF292-F-2", shown[1].DeviceDisplay);
+            Assert.Equal("PCM 32ch", shown[1].ChannelDisplay);
+            Assert.Equal("DSP 1ch", shown[2].ChannelDisplay);
+            Assert.Equal("MPEG Left 1ch", shown[3].ChannelDisplay);
+            Assert.Equal("MPEG Right 1ch", shown[4].ChannelDisplay);
         }
 
         [Fact]

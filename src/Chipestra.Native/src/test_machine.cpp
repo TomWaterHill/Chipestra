@@ -4,10 +4,21 @@
 
 #include <atomic>
 #include <stdexcept>
+#include <string>
 
 namespace {
 std::atomic<std::int64_t> g_failAfterBlocks{-1};
 }  // namespace
+
+TestMachine::TestMachine(std::size_t channelCount) {
+    if (channelCount == 0) {
+        channelCount = 1;
+    }
+    channels_.reserve(channelCount);
+    for (std::size_t i = 0; i < channelCount; ++i) {
+        channels_.push_back(LogicalChannel{static_cast<ChannelId>(i), "TEST_MACHINE", "Channel " + std::to_string(i)});
+    }
+}
 
 void TestMachine::SetRenderFailureAfterBlocksForTest(std::int64_t blocks) {
     g_failAfterBlocks.store(blocks);
@@ -41,8 +52,10 @@ void TestMachine::Render(EmuDuration duration, LogicalChannelSink* sink) {
     if (sink == nullptr) {
         return;
     }
-    if (!sink->HasChannel(kChannelId)) {
-        sink->RegisterChannel(kChannelId);
+    for (const LogicalChannel& channel : channels_) {
+        if (!sink->HasChannel(channel.Id)) {
+            sink->RegisterChannel(channel.Id);
+        }
     }
 
     // Fixed, deterministic pattern (amplitude/shape are arbitrary; only
@@ -50,8 +63,13 @@ void TestMachine::Render(EmuDuration duration, LogicalChannelSink* sink) {
     static constexpr float kPattern[4] = {0.5f, -0.5f, 0.25f, -0.25f};
 
     for (EmuTick i = 0; i < duration.ticks; ++i) {
-        float sample = kPattern[i % 4];
+        const float base = kPattern[i % 4];
+        float sample = base;
         sink->WriteSamples(kChannelId, &sample, 1);
+        for (std::size_t c = 1; c < channels_.size(); ++c) {
+            sample = base * (static_cast<float>(c % 8 + 1) / 8.0f);
+            sink->WriteSamples(channels_[c].Id, &sample, 1);
+        }
     }
 }
 

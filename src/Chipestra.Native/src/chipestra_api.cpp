@@ -548,7 +548,7 @@ extern "C" ChipestraResult chipestra_start_playback(ChipestraHandle handle) noex
 
             handle->output->SubmitStereo(out.data(), out.size());
             },
-            [](const std::string& line) { AppendNativeLog(line); });
+            [](const std::string& line) { AppendNativeLog(line); }, std::chrono::milliseconds(20));
         handle->pump->Start();
         handle->state = ChipestraInstanceOpaque::State::Playing;
         return CHIPESTRA_OK;

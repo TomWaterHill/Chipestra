@@ -169,6 +169,9 @@ void Model1DriverConfigIsParsedAndChecked() {
     Check(config.messages[2].size() == 3 && config.messages[2][0] == "0x9E" && config.messages[1].empty(), "midi2 is the second message and midi1 is empty");
     Check(config.warmupMilliseconds == 250, "warmup_ms is 250");
     Check(!ParseModel1DriverConfig(DriverXml("warmup_ms=\"250\""), config, &error), "the default message is required");
+    Check(ParseModel1DriverConfig(DriverXml("midi=\"AE 10 $S\""), config, &error) && config.warmupMilliseconds == 400, "without warmup_ms the Model 1 and Model 2 boards wait 400 ms");
+    Check(ParseModel1DriverConfig(DriverXml("midi=\"AE 10 $S\""), config, &error, kModel3DefaultWarmupMilliseconds) && config.warmupMilliseconds == 3000, "without warmup_ms a Model 3 game waits 3000 ms");
+    Check(ParseModel1DriverConfig(DriverXml("midi=\"AE 10 $S\" warmup_ms=\"700\""), config, &error, kModel3DefaultWarmupMilliseconds) && config.warmupMilliseconds == 700, "warmup_ms in the XML replaces the default");
     Check(!ParseModel1DriverConfig(DriverXml("midi=\"AE 1G $S\""), config, &error), "a message byte must be hexadecimal");
     Check(!ParseModel1DriverConfig(DriverXml("midi=\"AE 123 $S\""), config, &error), "a message byte has at most two digits");
     Check(!ParseModel1DriverConfig(DriverXml("midi=\"AE 10 $S\" midi3=\"zz\""), config, &error), "every message is checked");
