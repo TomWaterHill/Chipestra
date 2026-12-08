@@ -1,6 +1,6 @@
 <chipestra>
   <game id="gradius" title="Gradius" manufacturer="Konami"
-        machine="KONAMI_GRADIUS_BUBBLESYSTEM" variant="GRADIUS_BASE"
+        machine="KONAMI_GX400" variant="GX400_BASE"
         archive="gradius" level_gain_db="-8.8">
     <resources>
       <rom name="soundcpu"    file="400-e03.5l"  size="8192"  crc32="a5a8e57d"/>

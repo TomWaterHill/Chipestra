@@ -1,5 +1,5 @@
 <chipestra>
-  <game id="vf3" title="バーチャファイター3" manufacturer="Sega" machine="SEGA_MODEL3" variant="MODEL3_SCSP" archive="vf3" level_gain_db="4.9">
+  <game id="vf3" title="バーチャファイター3" manufacturer="Sega" machine="SEGA_MODEL3" variant="MODEL3_SCSP" archive="vf3" level_gain_db="5.4">
     <resources>
       <rom name="audiocpu" file="epr-19231.21" size="524288" crc32="b416fe96"/>
       <rom name="smp0" file="mpr-19209.22" size="4194304" crc32="3715e38c"/>

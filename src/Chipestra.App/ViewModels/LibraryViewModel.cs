@@ -11,41 +11,18 @@ namespace Chipestra.App.ViewModels
     /// <summary>
     /// Library screen state: builds the hierarchical Category-&gt;Manufacturer-&gt;System-&gt;Game
     /// tree from a game definition catalog once at construction (console systems have one more level,
-    /// the publisher, between the system and its games), and switches
-    /// <see cref="DisplayNodes"/> between that tree and a flat, <see cref="LibrarySearchFilter"/>-filtered
-    /// list of matching games while <see cref="SearchText"/> has text.
+    /// the publisher, between the system and its games).
     /// </summary>
     public sealed class LibraryViewModel : ViewModelBase
     {
         private readonly List<LibraryTreeNode> _hierarchyRoots;
-        private readonly List<(string Title, LibraryTreeNode Node)> _allGameNodes;
 
         public IReadOnlyDictionary<string, GameDefinition> Catalog { get; }
 
         /// <summary>
-        /// What <c>LibraryTreeView</c> should currently show - either
-        /// <see cref="_hierarchyRoots"/> (SearchText empty) or a flat list of
-        /// matching Game nodes (SearchText non-empty). Mutated in place (Clear +
-        /// re-Add) rather than replaced, so a plain <c>ItemsSource="{Binding
-        /// DisplayNodes}"</c> binding picks up changes via
-        /// <see cref="ObservableCollection{T}"/>'s own change notifications.
+        /// What <c>LibraryTreeView</c> shows: the hierarchy roots.
         /// </summary>
         public ObservableCollection<LibraryTreeNode> DisplayNodes { get; } = new();
-
-        private string _searchText = string.Empty;
-
-        /// <summary>SEARCH box text - hierarchy-ignoring title filter, see <see cref="LibrarySearchFilter"/>.</summary>
-        public string SearchText
-        {
-            get => _searchText;
-            set
-            {
-                if (SetField(ref _searchText, value))
-                {
-                    RefreshDisplayNodes();
-                }
-            }
-        }
 
         private LibraryTreeNode? _selectedNode;
 
@@ -90,11 +67,14 @@ namespace Chipestra.App.ViewModels
         public LibraryViewModel(IReadOnlyDictionary<string, GameDefinition> catalog, MachineCatalogLookup machines)
         {
             Catalog = catalog;
-            (_hierarchyRoots, _allGameNodes) = BuildTree(catalog, machines);
-            RefreshDisplayNodes();
+            _hierarchyRoots = BuildTree(catalog, machines);
+            foreach (LibraryTreeNode root in _hierarchyRoots)
+            {
+                DisplayNodes.Add(root);
+            }
         }
 
-        private static (List<LibraryTreeNode> Roots, List<(string Title, LibraryTreeNode Node)> GameNodes) BuildTree(
+        private static List<LibraryTreeNode> BuildTree(
             IReadOnlyDictionary<string, GameDefinition> catalog, MachineCatalogLookup machines)
         {
             // Category -> Manufacturer -> System, each level built up as we walk
@@ -179,28 +159,7 @@ namespace Chipestra.App.ViewModels
                 roots.Add(categoryNode);
             }
 
-            return (roots, gameNodes);
-        }
-
-        private void RefreshDisplayNodes()
-        {
-            DisplayNodes.Clear();
-            if (string.IsNullOrWhiteSpace(SearchText))
-            {
-                foreach (LibraryTreeNode root in _hierarchyRoots)
-                {
-                    DisplayNodes.Add(root);
-                }
-                return;
-            }
-
-            foreach ((string title, LibraryTreeNode node) in _allGameNodes)
-            {
-                if (LibrarySearchFilter.Matches(title, SearchText))
-                {
-                    DisplayNodes.Add(node);
-                }
-            }
+            return roots;
         }
 
         private void OnSelectedNodeChanged()

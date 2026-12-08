@@ -115,6 +115,17 @@ void Sega32xPwmMixerFiltersAreTheBoardsCircuit() {
     Check(std::fabs(Sega32xPwmMachine::kCircuitGainLeft - 0.2679 * 47.0 / 15.0) < 1e-4 && std::fabs(Sega32xPwmMachine::kCircuitGainRight - 0.2679 * 47.0 / 15.0) < 1e-4, "the PWM-to-Mega Drive gain ratio is the input network times 47k over the 15k FM resistor, the same for both channels");
 }
 
+// The PWM's two outputs are the left and the right of the board: they start there, and ALL RESET returns them there.
+void Sega32xPwmChannelsKeepTheirSides() {
+    std::printf("Sega32xPwmChannelsKeepTheirSides\n");
+    Sega32xPwmMachine machine(std::vector<std::uint8_t>(), Sega32xPwmDriverConfig{});
+    const std::vector<LogicalChannel>& channels = machine.LogicalChannels();
+    Check(channels.size() == 2, "the PWM has two output channels");
+    if (channels.size() != 2) return;
+    Check(channels[0].Pan == -1.0f && channels[0].DefaultPan == -1.0f, "the left output starts hard left, and that is its default Pan");
+    Check(channels[1].Pan == 1.0f && channels[1].DefaultPan == 1.0f, "the right output starts hard right, and that is its default Pan");
+}
+
 void Sega32xPwmDriverConfigIsParsedAndChecked() {
     std::printf("Sega32xPwmDriverConfigIsParsedAndChecked\n");
     Sega32xPwmDriverConfig config;

@@ -178,6 +178,28 @@ void Model3DigitalSoundBoardsStartTheirMusicSoonAfterTheRequest() {
     }
 }
 
+// The two output channels of a digital sound board are wired to one side each: they start left and right and their default
+// Pan (what ALL RESET returns to) is the same.
+void Model3MpegChannelsKeepTheirSides() {
+    std::printf("Model3MpegChannelsKeepTheirSides\n");
+    Model1DriverConfig config;
+    std::string error;
+    Check(ParseModel1DriverConfig("<driver midi=\"A0 10 $S\" requests=\"1\" warmup_ms=\"0\"/>", config, &error), "the driver parses");
+    for (const Model3Dsb kind : {Model3Dsb::Z80, Model3Dsb::M68k}) {
+        Model3Machine machine(std::vector<std::uint8_t>(0x80000, 0), std::vector<std::uint8_t>(0x1000, 0), config, kind, std::vector<std::uint8_t>(0x20000, 0), std::vector<std::uint8_t>(0x1000, 0));
+        machine.Initialize();
+        std::size_t found = 0;
+        for (const LogicalChannel& channel : machine.LogicalChannels()) {
+            if (channel.ChannelName != "Left" && channel.ChannelName != "Right") continue;
+            if (channel.DeviceName != "DSB1" && channel.DeviceName != "DSB2") continue;
+            ++found;
+            const float expected = channel.ChannelName == "Left" ? -1.0f : 1.0f;
+            Check(channel.Pan == expected && channel.DefaultPan == expected, "an output channel of the sound board starts on its own side, and that is its default Pan");
+        }
+        Check(found == 2, "the sound board has a left and a right output channel");
+    }
+}
+
 void Model3MachineIsRegisteredAndBuildsTheMessageOfATrack() {
     std::printf("Model3MachineIsRegisteredAndBuildsTheMessageOfATrack\n");
     const MachineDefinition* definition = DefaultMachineRegistry().Find(MachineId("SEGA_MODEL3"));

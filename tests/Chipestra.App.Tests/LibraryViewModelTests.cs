@@ -9,7 +9,7 @@ using Xunit;
 
 namespace Chipestra.App.Tests
 {
-    // LibraryViewModel's tree-building and SEARCH-filter switching logic, against
+    // LibraryViewModel's tree-building logic, against
     // TEST_MACHINE (always registered, no ROM or real audio device needed).
     public class LibraryViewModelTests
     {
@@ -142,54 +142,6 @@ namespace Chipestra.App.Tests
 
             LibraryTreeNode system = library.DisplayNodes[0].Children[0].Children[0];
             Assert.True(Assert.Single(system.Children).IsGame);
-        }
-
-        [Fact]
-        public void SearchText_FindsAConsoleGameAcrossThePublisherLevel()
-        {
-            var catalog = new Dictionary<string, GameDefinition>(StringComparer.Ordinal)
-            {
-                { "G1", MakeConsoleGame("G1", "Star Soldier", "Hudson") },
-            };
-            var library = new LibraryViewModel(catalog, new MachineCatalogLookup());
-
-            library.SearchText = "soldier";
-
-            Assert.True(Assert.Single(library.DisplayNodes).IsGame);
-        }
-
-        [Fact]
-        public void SearchText_FiltersToMatchingGamesOnly_IgnoringHierarchy()
-        {
-            var catalog = new Dictionary<string, GameDefinition>(StringComparer.Ordinal)
-            {
-                { "G1", MakeGame("G1", "After Burner II") },
-                { "G2", MakeGame("G2", "Out Run") },
-            };
-            var library = new LibraryViewModel(catalog, new MachineCatalogLookup());
-
-            library.SearchText = "burner";
-
-            LibraryTreeNode onlyMatch = Assert.Single(library.DisplayNodes);
-            Assert.True(onlyMatch.IsGame);
-            Assert.Equal("After Burner II", onlyMatch.Header);
-        }
-
-        [Fact]
-        public void SearchText_ClearedAfterFiltering_RestoresFullHierarchy()
-        {
-            var catalog = new Dictionary<string, GameDefinition>(StringComparer.Ordinal)
-            {
-                { "G1", MakeGame("G1", "After Burner II") },
-            };
-            var library = new LibraryViewModel(catalog, new MachineCatalogLookup());
-
-            library.SearchText = "burner";
-            Assert.Single(library.DisplayNodes);
-
-            library.SearchText = string.Empty;
-            Assert.Single(library.DisplayNodes);
-            Assert.False(library.DisplayNodes[0].IsGame);
         }
 
         [Fact]

@@ -370,11 +370,31 @@ find_library(SOXR_LIBRARY NAMES soxr REQUIRED)
 include_directories(${SOXR_INCLUDE_DIR})
 link_libraries(${SOXR_LIBRARY})
 
+set(CHIPESTRA_NATIVE_VERSION_RESOURCE "")
+if (WIN32)
+    # File information (VERSIONINFO) of the DLL: the numbers come from version.props, the one place
+    # the application version is written.
+    set(CHIPESTRA_VERSION_PROPS "${CMAKE_CURRENT_LIST_DIR}/../../version.props")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CHIPESTRA_VERSION_PROPS}")
+    file(READ "${CHIPESTRA_VERSION_PROPS}" CHIPESTRA_VERSION_PROPS_TEXT)
+    foreach (part Major Minor Patch)
+        string(REGEX MATCH "<Chipestra${part}>[ \t]*([0-9]+)[ \t]*</Chipestra${part}>" _m "${CHIPESTRA_VERSION_PROPS_TEXT}")
+        if (NOT _m)
+            message(FATAL_ERROR "version.props has no <Chipestra${part}> number")
+        endif()
+        string(TOUPPER "${part}" part_upper)
+        set(CHIPESTRA_VERSION_${part_upper} "${CMAKE_MATCH_1}")
+    endforeach()
+    configure_file(src/chipestra_native.rc.in "${CMAKE_CURRENT_BINARY_DIR}/chipestra_native.rc" @ONLY)
+    set(CHIPESTRA_NATIVE_VERSION_RESOURCE "${CMAKE_CURRENT_BINARY_DIR}/chipestra_native.rc")
+endif()
+
 add_library(chipestra_native SHARED
     include/chipestra_abi.h
     src/chipestra_api.cpp
     ${CHIPESTRA_CORE_SOURCES}
     ${CHIPESTRA_THIRDPARTY_SOURCES}
+    ${CHIPESTRA_NATIVE_VERSION_RESOURCE}
 )
 
 target_include_directories(chipestra_native PUBLIC include)

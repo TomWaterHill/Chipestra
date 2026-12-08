@@ -8,6 +8,7 @@
 
 namespace {
 std::atomic<std::int64_t> g_failAfterBlocks{-1};
+std::atomic<float> g_firstChannelPan{0.0f};
 }  // namespace
 
 TestMachine::TestMachine(std::size_t channelCount) {
@@ -18,6 +19,12 @@ TestMachine::TestMachine(std::size_t channelCount) {
     for (std::size_t i = 0; i < channelCount; ++i) {
         channels_.push_back(LogicalChannel{static_cast<ChannelId>(i), "TEST_MACHINE", "Channel " + std::to_string(i)});
     }
+    channels_[0].Pan = g_firstChannelPan.load();
+    channels_[0].DefaultPan = channels_[0].Pan;
+}
+
+void TestMachine::SetFirstChannelPanForTest(float pan) {
+    g_firstChannelPan.store(pan);
 }
 
 void TestMachine::SetRenderFailureAfterBlocksForTest(std::int64_t blocks) {

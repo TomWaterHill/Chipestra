@@ -98,7 +98,7 @@ public:
 
     // ---- test and diagnostic observation points ----
     MameDerivedM68000Adapter& CpuForTest() { return *cpu_; }
-    // Before Initialize(): the 68000's JSR and JMP take the published times (the Model 2 games' driver uses them in its hot loops).
+    // Before Initialize(): whether the 68000's JSR and JMP take the published times (on by default; the drivers use them in their hot loops).
     void SetExactJumpTimings(bool enabled) { exactJumpTimings_ = enabled; }
     // true: the time spent in warmup_ms is not rendered (the first Render() starts where the warmup ended). Off by default: the boards
     // that already play keep the silence of their first warmup_ms.
@@ -127,7 +127,7 @@ public:
     void SetMidiReadObserverForTest(MidiReadObserver observer) { midi_observer_ = std::move(observer); }
 
 private:
-    bool exactJumpTimings_ = false;
+    bool exactJumpTimings_ = true;
     bool alignTimeAfterWarmup_ = false;
     // A one-pole DC blocker (about 30 Hz at the chip's stream rate). The YM3438 adds a constant to every channel even when it is
     // silent (the output stage's discontinuity); the board's analog output stage does not pass DC.

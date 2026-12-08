@@ -445,6 +445,18 @@ void M68000StandardTimingsMatchThePublishedTimes() {
         {"MOVEM.L D0/D4,-(A7)", {0x48E7, 0x8800}, 0, 24},
         {"MOVEM.L (A7)+,D0/D4", {0x4CDF, 0x0011}, 0, 28},
         {"RTS", {0x4E75}, 0, 16},
+        {"NBCD D0 (register form: 6)", {0x4800}, 0, 6},
+        {"NBCD (A0) (memory form: 8 + the address time)", {0x4810}, 0, 12},
+        {"BTST #20,D1 (the bit number does not add time)", {0x0801, 0x0014}, 0, 10},
+        {"BSET #3,D1", {0x08C1, 0x0003}, 0, 10},
+        {"BSET #20,D1 (bit number above 15: 2 more)", {0x08C1, 0x0014}, 0, 12},
+        {"BCHG #20,D1 (bit number above 15: 2 more)", {0x0841, 0x0014}, 0, 12},
+        {"BCLR #20,D1 (bit number above 15: 2 more)", {0x0881, 0x0014}, 0, 14},
+        {"TAS (A0) (14, the time of the original chip's microcode)", {0x4AD0}, 0, 14},
+        {"illegal instruction exception", {0x4AFC}, 0, 34},
+        {"line-A exception", {0xA000}, 0, 34},
+        {"line-F exception", {0xF000}, 0, 34},
+        {"privilege violation (STOP in user mode)", {0x027C, 0xDFFF, 0x4E72, 0x2000}, 1, 34},
     };
     for (const Case& c : cases) {
         FlatMemoryHarness h;

@@ -39,6 +39,10 @@ public:
     // (process-wide, applies to every TestMachine). A negative value (the default) switches it off.
     static void SetRenderFailureAfterBlocksForTest(std::int64_t blocks);
 
+    // Test-only: the Pan (and DefaultPan) the first channel of every TestMachine built afterwards starts with
+    // (process-wide; 0, the default, is the centre).
+    static void SetFirstChannelPanForTest(float pan);
+
 private:
     std::uint64_t render_call_count_ = 0;
     std::vector<LogicalChannel> channels_;

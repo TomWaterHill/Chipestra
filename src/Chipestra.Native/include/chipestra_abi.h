@@ -935,6 +935,9 @@ struct LogicalChannel {
     // RoutingGain); set when the UI sets Pan, cleared by
     // chipestra_clear_logical_channel_pan_override.
     bool PanOverridden{false};
+    // The Pan this channel has when the UI has not touched it and the sound driver does not steer it (a channel
+    // the board's wiring fixes to one side). Set by a Machine next to Pan; ALL RESET returns Pan to it.
+    float DefaultPan{0.0f};
     // Which analog output-stage filter group this channel belongs to (see
     // chipestra_set_analog_filter_mode). Set by a Machine whose board has such a stage; None = the
     // channel is never filtered.

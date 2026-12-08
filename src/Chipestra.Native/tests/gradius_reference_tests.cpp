@@ -339,8 +339,8 @@ void GradiusDefinitionXmlIsValid() {
     }
 
     const GameDefinition& def = parsed.Definition;
-    Check(def.Machine == "KONAMI_GRADIUS_BUBBLESYSTEM", "definition xml: machine == KONAMI_GRADIUS_BUBBLESYSTEM");
-    Check(def.Variant == "GRADIUS_BASE", "definition xml: variant == GRADIUS_BASE");
+    Check(def.Machine == "KONAMI_GX400", "definition xml: machine == KONAMI_GX400");
+    Check(def.Variant == "GX400_BASE", "definition xml: variant == GX400_BASE");
     // GradiusMachine needs the main 68000 CPU's four ROM resources; without
     // them the machine would get an all-zero main-CPU ROM that never
     // completes its shared-RAM boot handshake. So 7: soundcpu/wave0/wave1 +
@@ -377,12 +377,12 @@ void GradiusDefinitionXmlIsValid() {
     Check(!def.Tracks.empty(), "definition xml: at least one <track> is declared");
 
     const MachineDefinition* machineDef = DefaultMachineRegistry().Find(MachineId(def.Machine));
-    Check(machineDef != nullptr, "definition xml: the referenced machine (KONAMI_GRADIUS_BUBBLESYSTEM) is in the catalog");
+    Check(machineDef != nullptr, "definition xml: the referenced machine (KONAMI_GX400) is in the catalog");
     if (machineDef != nullptr) {
         const bool variantOk = std::any_of(
             machineDef->Variants.begin(), machineDef->Variants.end(),
             [&](const MachineVariant& v) { return v.Id.Value() == def.Variant; });
-        Check(variantOk, "definition xml: the referenced variant (GRADIUS_BASE) exists on that machine");
+        Check(variantOk, "definition xml: the referenced variant (GX400_BASE) exists on that machine");
     }
 }
 

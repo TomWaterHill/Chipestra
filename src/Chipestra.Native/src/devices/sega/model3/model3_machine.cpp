@@ -140,6 +140,7 @@ void Model3Machine::Initialize() {
             mpeg.NativeSampleRate = DsbUnit::kOutputRate;
             mpeg.RoutingGain = kRoutingGain;
             mpeg.Pan = side == 0 ? -1.0f : 1.0f;
+            mpeg.DefaultPan = mpeg.Pan;
             channels_.push_back(std::move(mpeg));
         }
     }

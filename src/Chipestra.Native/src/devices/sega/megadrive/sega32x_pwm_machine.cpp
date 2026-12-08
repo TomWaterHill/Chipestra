@@ -196,6 +196,7 @@ Sega32xPwmMachine::Sega32xPwmMachine(std::vector<std::uint8_t> cartridge, Sega32
         channel.NativeSampleRate = kOutputRate;
         channel.RoutingGain = kRoutingGain;
         channel.Pan = side == 0 ? -1.0f : 1.0f;
+        channel.DefaultPan = channel.Pan;
         // not in an analog filter group: the 32X's PWM output does not pass the Mega Drive's own low-pass stage
         channels_.push_back(std::move(channel));
     }

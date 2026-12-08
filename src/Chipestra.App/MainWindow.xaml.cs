@@ -168,12 +168,6 @@ namespace Chipestra.App
             }
         }
 
-        // Empty SearchText shows the full Library hierarchy again.
-        private void ClearSearchButton_Click(object sender, RoutedEventArgs e)
-        {
-            _viewModel.Library.SearchText = string.Empty;
-        }
-
         private void SettingsButton_Click(object sender, RoutedEventArgs e)
         {
             var settingsViewModel = new SettingsViewModel(_viewModel.CurrentSettings);

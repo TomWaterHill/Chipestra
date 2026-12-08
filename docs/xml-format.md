@@ -98,7 +98,7 @@ see section 4):
 | `SEGA_XBOARD` | `XBOARD_BASE` | Sega X-Board (for example After Burner II, GP Rider, Thunder Blade) |
 | `SEGA_OUTRUN` | `OUTRUN_BASE` | Sega Out Run hardware |
 | `SEGA_SPACEHARRIER` | `SPACEHARRIER_BASE` | Sega Space Harrier hardware (the arcade game) |
-| `KONAMI_GRADIUS_BUBBLESYSTEM` | `GRADIUS_BASE` | Konami GX400 hardware (Gradius) |
+| `KONAMI_GX400` | `GX400_BASE` | Konami GX400 hardware (Gradius) |
 | `KONAMI_BUBBLESYSTEM_GRADIUS` | `BUBBLESYSTEM_BIOS_BASE` | Konami Bubble System, BIOS only (no game cartridge) |
 | `KONAMI_BUBBLESYSTEM_GRADIUS` | `BUBBLESYSTEM_GRADIUS_BASE` | Konami Bubble System with the Gradius cartridge (no shipped file uses it) |
 | `KONAMI_GYRUSS` | `GYRUSS_BASE` | Konami Gyruss hardware |
@@ -232,7 +232,7 @@ sound is missing; some other boards refuse to load. Always use the names in the 
 | `SEGA_XBOARD` | `soundcpu`, `pcm1`, `pcm2`, `pcm3` |
 | `SEGA_OUTRUN` | `soundcpu`, `pcm1` to `pcm6` |
 | `SEGA_SPACEHARRIER` | `soundcpu0` (the Z80's program from 0x0000), `soundcpu1` (from 0x4000), `pcm1` (the sample ROM from 0x0000), `pcm2` (from 0x8000) |
-| `KONAMI_GRADIUS_BUBBLESYSTEM` | `soundcpu`, `wave0`, `wave1`, `maincpu_hi`, `maincpu_lo`, `maindata_hi`, `maindata_lo` |
+| `KONAMI_GX400` | `soundcpu`, `wave0`, `wave1`, `maincpu_hi`, `maincpu_lo`, `maindata_hi`, `maindata_lo` |
 | `KONAMI_BUBBLESYSTEM_GRADIUS` (BIOS only) | `soundcpu`, `wave0`, `wave1` |
 | `KONAMI_GYRUSS` | `soundcpu_lo`, `soundcpu_hi`, `audio2` |
 | `TAITO_DARIUS` | `soundcpu`, `adpcm` |
@@ -777,7 +777,7 @@ unless the table says otherwise. Names are exact (section 4).
 | `SEGA_XBOARD` / `XBOARD_BASE` | `soundcpu`, `pcm1`, `pcm2`, `pcm3` | A ROM with a wrong name is ignored and its socket stays empty. |
 | `SEGA_OUTRUN` / `OUTRUN_BASE` | `soundcpu`, `pcm1` to `pcm6` (32 KB each, mirrored) | |
 | `SEGA_SPACEHARRIER` / `SPACEHARRIER_BASE` | `soundcpu0`, `soundcpu1` (16 KB each), `pcm1`, `pcm2` (32 KB each) | |
-| `KONAMI_GRADIUS_BUBBLESYSTEM` / `GRADIUS_BASE` | `soundcpu`, `wave0`, `wave1`, `maincpu_hi`, `maincpu_lo`, `maindata_hi`, `maindata_lo` | |
+| `KONAMI_GX400` / `GX400_BASE` | `soundcpu`, `wave0`, `wave1`, `maincpu_hi`, `maincpu_lo`, `maindata_hi`, `maindata_lo` | |
 | `KONAMI_BUBBLESYSTEM_GRADIUS` / `BUBBLESYSTEM_BIOS_BASE` | `soundcpu`, `wave0`, `wave1` | The `BUBBLESYSTEM_GRADIUS_BASE` variant also needs `bootcode` and `bubblememory`. |
 | `KONAMI_GYRUSS` / `GYRUSS_BASE` | `soundcpu_lo`, `soundcpu_hi`, `audio2` | |
 | `TAITO_DARIUS` / `DARIUS_BASE` | `soundcpu`, `adpcm` | |

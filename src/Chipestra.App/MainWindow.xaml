@@ -451,20 +451,6 @@
                     <TextBlock Text="Play Time: " FontWeight="SemiBold" VerticalAlignment="Center" Margin="20,0,4,0" FontSize="16" />
                     <TextBlock Text="{Binding TimeText}" VerticalAlignment="Center" FontFamily="Consolas" FontSize="26" FontWeight="Bold" />
                 </StackPanel>
-                <!-- SEARCH + Clear, hidden for now: after searching, playing a result and clearing, the track list stops
-                     showing tracks (LibraryViewModel state is left inconsistent). Kept in the XAML until that is fixed. -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Visibility="Collapsed">
-                    <TextBlock Text="SEARCH" VerticalAlignment="Center" Margin="0,0,8,0" />
-                    <TextBox x:Name="SearchTextBox"
-                             Width="220"
-                             VerticalContentAlignment="Center"
-                             Text="{Binding Library.SearchText, UpdateSourceTrigger=PropertyChanged}" />
-                    <Button x:Name="ClearSearchButton"
-                            Content="Clear"
-                            Width="60"
-                            Margin="6,0,0,0"
-                            Click="ClearSearchButton_Click" />
-                </StackPanel>
             </Grid>
 
             <Grid Grid.Row="2">

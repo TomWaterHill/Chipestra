@@ -4,6 +4,7 @@
 
 #include "bounded_frame_queue.h"
 #include "endpoint_resampler.h"
+#include "endpoint_sample_format.h"
 #include "mixer.h"
 
 // NOMINMAX: <windows.h> (pulled in below) otherwise defines min/max macros
@@ -88,48 +89,13 @@ struct WasapiSharedOutput::Impl {
         }
     }
 
+    // Sample layout of mix_format, decided once in Initialize().
+    EndpointSampleKind sample_kind = EndpointSampleKind::Unsupported;
+
     // Writes `frames` into `data` (a buffer from GetBuffer(), sized for
     // `frames.size()` frames of mix_format) in the endpoint's sample format.
-    // The int16 path clamps as a final safety net; the float32 path does not,
-    // relying on Mixer::MixBlock's own clamp.
     void WriteFrames(BYTE* data, const std::vector<StereoFrame>& frames) const {
-        bool is_float = mix_format->wFormatTag == WAVE_FORMAT_IEEE_FLOAT;
-        if (mix_format->wFormatTag == WAVE_FORMAT_EXTENSIBLE) {
-            const auto* ext = reinterpret_cast<const WAVEFORMATEXTENSIBLE*>(mix_format);
-            is_float = IsIeeeFloatSubFormat(ext->SubFormat);
-        }
-        UINT16 channels = mix_format->nChannels;
-
-        if (is_float && mix_format->wBitsPerSample == 32) {
-            auto* out = reinterpret_cast<float*>(data);
-            for (const StereoFrame& frame : frames) {
-                for (UINT16 ch = 0; ch < channels; ++ch) {
-                    *out++ = (ch == 0) ? frame.left : (ch == 1 ? frame.right : 0.0f);
-                }
-            }
-            return;
-        }
-
-        if (!is_float && mix_format->wBitsPerSample == 16) {
-            auto clamp16 = [](float v) -> std::int16_t {
-                float scaled = v * 32767.0f;
-                scaled = std::min(scaled, 32767.0f);
-                scaled = std::max(scaled, -32768.0f);
-                return static_cast<std::int16_t>(scaled);
-            };
-            auto* out = reinterpret_cast<std::int16_t*>(data);
-            for (const StereoFrame& frame : frames) {
-                for (UINT16 ch = 0; ch < channels; ++ch) {
-                    *out++ = (ch == 0) ? clamp16(frame.left) : (ch == 1 ? clamp16(frame.right) : std::int16_t{0});
-                }
-            }
-            return;
-        }
-
-        // Unsupported endpoint sample format (e.g. 24-bit packed): write silence
-        // rather than garbage. Initialize() only accepts float32/int16, so this
-        // should not be reachable.
-        std::memset(data, 0, static_cast<std::size_t>(frames.size()) * channels * (mix_format->wBitsPerSample / 8));
+        WriteEndpointFrames(sample_kind, data, frames, mix_format->nChannels, mix_format->wBitsPerSample / 8);
     }
 };
 
@@ -201,9 +167,18 @@ void WasapiSharedOutput::Initialize() {
         impl_->format_known = true;
     }
 
-    bool format_ok = (impl_->mix_format->wBitsPerSample == 32 && is_float_format) ||
-                      (impl_->mix_format->wBitsPerSample == 16 && impl_->mix_format->wFormatTag == WAVE_FORMAT_PCM);
-    if (!format_ok) {
+    {
+        const WAVEFORMATEX* f = impl_->mix_format;
+        bool sub_float = false;
+        bool sub_pcm = false;
+        if (f->wFormatTag == WAVE_FORMAT_EXTENSIBLE) {
+            const auto* ext = reinterpret_cast<const WAVEFORMATEXTENSIBLE*>(f);
+            sub_float = IsIeeeFloatSubFormat(ext->SubFormat);
+            sub_pcm = IsEqualGUID(ext->SubFormat, kSubTypePcm) != 0;
+        }
+        impl_->sample_kind = ClassifyEndpointFormat(f->wFormatTag, f->wBitsPerSample, sub_float, sub_pcm);
+    }
+    if (impl_->sample_kind == EndpointSampleKind::Unsupported) {
         throw UnsupportedEndpointFormatError(impl_->format_info);
     }
 

@@ -269,11 +269,11 @@ void GradiusMachineMainCpuSoundlatchAndOutlatchReachZ80Irq() {
 }
 
 void GradiusMachineRegisteredInDefaultCatalog() {
-    const MachineDefinition* def = DefaultMachineRegistry().Find(MachineId("KONAMI_GRADIUS_BUBBLESYSTEM"));
-    Check(def != nullptr, "catalog: KONAMI_GRADIUS_BUBBLESYSTEM is registered in the default MachineRegistry");
+    const MachineDefinition* def = DefaultMachineRegistry().Find(MachineId("KONAMI_GX400"));
+    Check(def != nullptr, "catalog: KONAMI_GX400 is registered in the default MachineRegistry");
     if (def != nullptr) {
-        Check(def->Category == MachineCategory::Arcade, "catalog: KONAMI_GRADIUS_BUBBLESYSTEM Category == Arcade");
-        Check(def->Manufacturer == "Konami", "catalog: KONAMI_GRADIUS_BUBBLESYSTEM Manufacturer == Konami");
-        Check(!def->Variants.empty(), "catalog: KONAMI_GRADIUS_BUBBLESYSTEM has at least one Variant");
+        Check(def->Category == MachineCategory::Arcade, "catalog: KONAMI_GX400 Category == Arcade");
+        Check(def->Manufacturer == "Konami", "catalog: KONAMI_GX400 Manufacturer == Konami");
+        Check(!def->Variants.empty(), "catalog: KONAMI_GX400 has at least one Variant");
     }
 }

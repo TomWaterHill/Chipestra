@@ -108,13 +108,13 @@ MachineRegistry BuildDefaultRegistry() {
     registry.Register(std::move(spaceharrier_def));
 
     MachineDefinition gradius_def;
-    gradius_def.Id = MachineId("KONAMI_GRADIUS_BUBBLESYSTEM");
+    gradius_def.Id = MachineId("KONAMI_GX400");
     // "GX400" names the Mask ROM/GX400 revision this Machine targets, as opposed to the
     // original Bubble System revision. The MachineId is kept as is.
     gradius_def.DisplayName = "GX400";
     gradius_def.Category = MachineCategory::Arcade;
     gradius_def.Manufacturer = "Konami";
-    gradius_def.Variants.push_back(MachineVariant{VariantId("GRADIUS_BASE"), "Base"});
+    gradius_def.Variants.push_back(MachineVariant{VariantId("GX400_BASE"), "Base"});
     // The game XML declares "soundcpu"/"wave0"/"wave1" and the main 68000 ROMs
     // ("maincpu_hi"/"maincpu_lo"/"maindata_hi"/"maindata_lo"). An entirely empty
     // `resources` constructs a not-yet-playable GradiusMachine. A non-empty `resources`
@@ -131,7 +131,7 @@ MachineRegistry BuildDefaultRegistry() {
 
     MachineDefinition bubblesystem_def;
     bubblesystem_def.Id = MachineId("KONAMI_BUBBLESYSTEM_GRADIUS");
-    // Distinct from KONAMI_GRADIUS_BUBBLESYSTEM (the GX400/Mask ROM revision): this is the
+    // Distinct from KONAMI_GX400 (the GX400/Mask ROM revision): this is the
     // real Bubble System mainboard (BubbleSystemMachine). The display name is the board
     // itself (K005297 bubble memory controller; many game cartridges share it), not a game.
     bubblesystem_def.DisplayName = "Bubble System";
@@ -239,7 +239,6 @@ MachineRegistry BuildDefaultRegistry() {
         Model1MachineInputs inputs = AssembleModel1MachineInputs(resources);
         auto machine = std::make_unique<Model1Machine>(std::move(inputs.program), std::move(inputs.pcm1), std::move(inputs.pcm2),
                                                        std::move(inputs.driver));
-        machine->SetExactJumpTimings(true);
         machine->SetAlignTimeAfterWarmup(true);
         return machine;
     };

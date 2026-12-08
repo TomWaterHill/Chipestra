@@ -1,5 +1,5 @@
 <chipestra>
-  <game id="daytona2" title="デイトナUSA2" manufacturer="Sega" machine="SEGA_MODEL3" variant="MODEL3_DSB2" archive="daytona2" level_gain_db="-7.0">
+  <game id="daytona2" title="デイトナUSA2" manufacturer="Sega" machine="SEGA_MODEL3" variant="MODEL3_DSB2" archive="daytona2" level_gain_db="-8.2">
     <resources>
       <rom name="audiocpu" file="epr-20865.21" size="131072" crc32="b70c2699"/>
       <rom name="smp0" file="mpr-20866.22" size="4194304" crc32="91f40c1c"/>

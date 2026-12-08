@@ -744,11 +744,10 @@ extern "C" ChipestraResult chipestra_clear_logical_channel_pan_override(Chipestr
         if (index >= channels.size()) {
             return CHIPESTRA_E_NOT_FOUND;
         }
-        // ALL RESET: returns this channel to song-sync mode. Pan itself resets to center
-        // immediately as an interim value - a board with a live auto-sync mechanism overwrites
-        // it with the driver's real value on the next rendered block, and a board without one
-        // has no other way to reach a defined "un-overridden" Pan.
-        channels[index].Pan = 0.0f;
+        // ALL RESET: returns this channel to song-sync mode. Pan itself returns to the channel's
+        // default (center unless the Machine set one) as an interim value - a board with a live
+        // auto-sync mechanism overwrites it with the driver's real value on the next rendered block.
+        channels[index].Pan = channels[index].DefaultPan;
         channels[index].PanOverridden = false;
         // IMachine::OnPanOverrideCleared's header comment: the interim Pan=0 above is only
         // correct for a board with no better answer - event-driven or fixed-at-Initialize

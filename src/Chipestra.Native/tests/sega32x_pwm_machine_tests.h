@@ -15,6 +15,7 @@ void Sega32xMusicMachineMatchesTheGamesSongWrites();
 void Sega32xMusicMachinePlaysTheStartJinglesOfTheMaster();
 void Sega32xZ80MachineSendsTheEventsOfTheOriginal();
 void Sega32xMusicMachineHandsTheDriversSamplesToThePwmUnit();
+void Sega32xPwmChannelsKeepTheirSides();
 void Sega32xMusicMachineTellsTheSlaveTheZ80DriversRequests();
 void Sega32xZ80DriverTempoMatchesTheOriginal();
 void Sega32xStarWarsArcadeMatchesTheOriginal();

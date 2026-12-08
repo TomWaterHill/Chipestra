@@ -1,5 +1,5 @@
 <chipestra>
-  <game id="scud" title="スカッドレース" manufacturer="Sega" machine="SEGA_MODEL3" variant="MODEL3_DSB1" archive="scud" level_gain_db="-1.0">
+  <game id="scud" title="スカッドレース" manufacturer="Sega" machine="SEGA_MODEL3" variant="MODEL3_DSB1" archive="scud" level_gain_db="-0.6">
     <resources>
       <rom name="audiocpu" file="epr-19692.21" size="524288" crc32="a94f5521"/>
       <rom name="smp0" file="mpr-19670.22" size="4194304" crc32="bd31cc06"/>

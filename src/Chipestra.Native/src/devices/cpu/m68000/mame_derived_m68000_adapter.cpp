@@ -1339,7 +1339,11 @@ void MameDerivedM68000Adapter::ExecuteOneInstruction() {
             cycles = 4;
             break;
     }
-    if (standardTimings_ && illegalInstructionCount_ == illegalBefore && lineExceptionCount_ == lineBefore) cycles = StandardCycles(op, cycles);
+    if (standardTimings_) {
+        // Illegal instruction, privilege violation and line-A/line-F traps take the published exception time.
+        if (illegalInstructionCount_ != illegalBefore || lineExceptionCount_ != lineBefore) cycles = 34;
+        else cycles = StandardCycles(op, cycles);
+    }
     if (instructionEnd_) instructionEnd_(cycles);
     cyclesConsumedThisCall_ += static_cast<std::uint64_t>(cycles);
 }
@@ -1382,6 +1386,7 @@ int MameDerivedM68000Adapter::StandardCycles(std::uint16_t op, int handlerCycles
             }
             if ((op & 0xFFC0) == 0x4840 && mode >= 2) return ea(2) + ((mode == 6 || (mode == 7 && reg == 3)) ? 2 : 0) + 8;   // PEA
             if ((op & 0xFFC0) == 0x4AC0) return mode == 0 ? 4 : 10 + ea(1);                          // TAS
+            if ((op & 0xFFC0) == 0x4800) return mode == 0 ? 6 : 8 + ea(1);                           // NBCD
             return handlerCycles;
         }
         case 0x5: {
@@ -1634,12 +1639,12 @@ int MameDerivedM68000Adapter::ExecuteBitOp(std::uint16_t op, int bitNumber, bool
         case 3: value |= mask; WriteOperand(dst, size, value); break;  // BSET
         default: break;
     }
-    // Times: a register destination 6 (BCLR 8; dynamic BCHG/BCLR/BSET +2 when the bit number is above 15), 10 (BCLR 12) with
-    // an immediate bit number; a memory destination 8 + the address time (BTST 4), 4 more with an immediate bit number.
+    // Times: a register destination 6 (BCLR 8), 10 (BCLR 12) with an immediate bit number; BCHG/BCLR/BSET +2 when the
+    // bit number is above 15; a memory destination 8 + the address time (BTST 4), 4 more with an immediate bit number.
     if (!standardTimings_) return 4 + EaExtraCycles(static_cast<std::uint8_t>(mode), static_cast<std::uint8_t>(reg), size);
     if (isDataReg) {
         if (dynamicBitNumber) return (opSel == 2 ? 8 : 6) + ((opSel != 0 && bitNumber >= 16) ? 2 : 0);
-        return opSel == 2 ? 12 : 10;
+        return (opSel == 2 ? 12 : 10) + ((opSel != 0 && bitNumber >= 16) ? 2 : 0);
     }
     return (opSel == 0 ? 4 : 8) + (dynamicBitNumber ? 0 : 4) + EaExtraCycles(static_cast<std::uint8_t>(mode), static_cast<std::uint8_t>(reg), size);
 }

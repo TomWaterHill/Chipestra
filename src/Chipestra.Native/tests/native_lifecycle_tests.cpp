@@ -20,6 +20,7 @@
 #include "memory_region.h"
 #include "mixer.h"
 #include "endpoint_resampler.h"
+#include "endpoint_sample_format.h"
 #include "null_audio_output.h"
 #include "resource_resolver.h"
 #include "scheduler.h"
@@ -573,6 +574,58 @@ void MixerPipelineDeterminism() {
         }
         Check(matches, "run reproduces the first run's output exactly");
     }
+}
+
+// Which sample layouts the shared-mode output accepts, and how it writes them (no device needed).
+void EndpointSampleFormatClassifiesAndConverts() {
+    std::printf("EndpointSampleFormatClassifiesAndConverts\n");
+    // tag: 1 = PCM, 3 = float, 0xFFFE = extensible.
+    Check(ClassifyEndpointFormat(3, 32, false, false) == EndpointSampleKind::Float32, "float32 tag");
+    Check(ClassifyEndpointFormat(0xFFFE, 32, true, false) == EndpointSampleKind::Float32, "extensible float32");
+    Check(ClassifyEndpointFormat(1, 16, false, false) == EndpointSampleKind::Pcm16, "PCM16 tag");
+    Check(ClassifyEndpointFormat(0xFFFE, 16, false, true) == EndpointSampleKind::Pcm16, "extensible PCM16 is accepted");
+    Check(ClassifyEndpointFormat(0xFFFE, 24, false, true) == EndpointSampleKind::Pcm24, "extensible PCM24");
+    Check(ClassifyEndpointFormat(1, 24, false, false) == EndpointSampleKind::Pcm24, "PCM24 tag");
+    Check(ClassifyEndpointFormat(0xFFFE, 32, false, true) == EndpointSampleKind::Pcm32, "extensible PCM in a 32-bit container");
+    Check(ClassifyEndpointFormat(3, 64, false, false) == EndpointSampleKind::Unsupported, "float64 is not supported");
+    Check(ClassifyEndpointFormat(0xFFFE, 16, false, false) == EndpointSampleKind::Unsupported, "extensible with another sub-format");
+    Check(ClassifyEndpointFormat(1, 8, false, false) == EndpointSampleKind::Unsupported, "8-bit PCM is not supported");
+
+    std::vector<StereoFrame> frames(3);
+    frames[0].left = 1.0f;   frames[0].right = -1.0f;
+    frames[1].left = 0.5f;   frames[1].right = 0.0f;
+    frames[2].left = 2.0f;   frames[2].right = -2.0f;  // over full scale: clamped by the integer layouts
+
+    std::uint8_t buf[3 * 3 * 4] = {};  // 3 frames, 3 channels, up to 4 bytes
+    WriteEndpointFrames(EndpointSampleKind::Pcm16, buf, frames, 3, 2);
+    const auto* s16 = reinterpret_cast<const std::int16_t*>(buf);
+    Check(s16[0] == 32767 && s16[1] == -32767 && s16[2] == 0, "PCM16: full scale, silent third channel");
+    Check(s16[3] == 16383 && s16[4] == 0, "PCM16: half scale truncates toward zero as before");
+    Check(s16[6] == 32767 && s16[7] == -32768, "PCM16: clamped");
+
+    WriteEndpointFrames(EndpointSampleKind::Pcm24, buf, frames, 3, 3);
+    auto s24 = [&](int i) {
+        std::int32_t v = buf[i * 3] | (buf[i * 3 + 1] << 8) | (buf[i * 3 + 2] << 16);
+        return (v & 0x800000) ? v - 0x1000000 : v;
+    };
+    Check(s24(0) == 8388607 && s24(1) == -8388607 && s24(2) == 0, "PCM24: full scale, silent third channel");
+    Check(s24(3) == 4194303 && s24(4) == 0, "PCM24: half scale");
+    Check(s24(6) == 8388607 && s24(7) == -8388608, "PCM24: clamped");
+
+    WriteEndpointFrames(EndpointSampleKind::Pcm32, buf, frames, 3, 4);
+    const auto* s32 = reinterpret_cast<const std::int32_t*>(buf);
+    Check(s32[0] == 2147483647 && s32[1] == -2147483647 && s32[2] == 0, "PCM32: full scale, silent third channel");
+    Check(s32[6] == 2147483647 && s32[7] == INT32_MIN, "PCM32: clamped");
+
+    WriteEndpointFrames(EndpointSampleKind::Float32, buf, frames, 2, 4);
+    const auto* f32 = reinterpret_cast<const float*>(buf);
+    Check(f32[0] == 1.0f && f32[1] == -1.0f && f32[2] == 0.5f && f32[3] == 0.0f, "float32: written as is");
+
+    std::memset(buf, 0xAB, sizeof(buf));
+    WriteEndpointFrames(EndpointSampleKind::Unsupported, buf, frames, 2, 2);
+    bool silent = true;
+    for (int i = 0; i < 3 * 2 * 2; ++i) silent = silent && buf[i] == 0;
+    Check(silent, "an unsupported layout writes silence");
 }
 
 // EndpointResampler - the canonical 192kHz -> endpoint-rate SRC used inside
@@ -1159,6 +1212,26 @@ void MachineRegistryAbi() {
     chipestra_destroy_instance(handle);
 }
 
+// ALL RESET returns a channel to the Pan its Machine gave it (a channel the board wires to one side), not to the
+// centre, and the Pan is still that after the Machine is reset (a track change).
+void AllResetReturnsAChannelToItsDefaultPan() {
+    std::printf("AllResetReturnsAChannelToItsDefaultPan\n");
+    TestMachine::SetFirstChannelPanForTest(-1.0f);
+    ChipestraHandle handle = nullptr;
+    Check(chipestra_create_instance(&handle) == CHIPESTRA_OK, "setup: chipestra_create_instance() == CHIPESTRA_OK");
+    Check(chipestra_load_machine(handle, "TEST_MACHINE", "STANDARD", nullptr, 0) == CHIPESTRA_OK, "chipestra_load_machine(TEST_MACHINE) == CHIPESTRA_OK");
+    TestMachine::SetFirstChannelPanForTest(0.0f);
+    ChipestraLogicalChannelInfo info{};
+    Check(chipestra_get_logical_channel_info(handle, 0, &info) == CHIPESTRA_OK && info.pan == -1.0f, "the channel starts hard left");
+    Check(chipestra_set_logical_channel_pan(handle, 0, 0.5f) == CHIPESTRA_OK, "the pan is set to 0.5");
+    Check(chipestra_clear_logical_channel_pan_override(handle, 0) == CHIPESTRA_OK, "ALL RESET succeeds");
+    Check(chipestra_get_logical_channel_info(handle, 0, &info) == CHIPESTRA_OK && info.pan == -1.0f, "after ALL RESET the channel is hard left again, not centred");
+    Check(chipestra_reset_machine(handle) == CHIPESTRA_OK, "the Machine is reset (a track change)");
+    Check(chipestra_get_logical_channel_info(handle, 0, &info) == CHIPESTRA_OK && info.pan == -1.0f, "after the reset the channel is still hard left");
+    Check(chipestra_unload_machine(handle) == CHIPESTRA_OK, "the Machine is unloaded");
+    chipestra_destroy_instance(handle);
+}
+
 // Part V: Channel Meter group's get/set round-trip, index bounds, state gating,
 // and null-argument safety - the plumbing itself, independent of whether the
 // values actually reach the Mixer (Part W; the Mixer's own math is covered by
@@ -1587,6 +1660,7 @@ int main() {
     RUN_TEST(TestMachineToMixerIntegration);
     RUN_TEST(MixerPipelineDeterminism);
     RUN_TEST(EndpointResamplerBehavior);
+    RUN_TEST(EndpointSampleFormatClassifiesAndConverts);
     RUN_TEST(NullAudioOutputBehavior);
     RUN_TEST(PlaybackStateMachine);
     RUN_TEST(SendCommandAbi);
@@ -1600,6 +1674,7 @@ int main() {
     RUN_TEST(MachineRegistryBehavior);
     RUN_TEST(MachineRegistryAbi);
     RUN_TEST(ChannelMeterInfoAndSettersRoundTrip);
+    RUN_TEST(AllResetReturnsAChannelToItsDefaultPan);
     RUN_TEST(SendCommandClearsChannelLevelReadings);
     RUN_TEST(ChannelMeterAndMasterAffectMixedOutput);
 
@@ -2034,6 +2109,8 @@ int main() {
     RUN_TEST(Model2ScspMachineBuildsTheMessageOfATrackAndItsSet);
     RUN_TEST(Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal);
     RUN_TEST(Model3MachineIsRegisteredAndBuildsTheMessageOfATrack);
+    RUN_TEST(Model3MpegChannelsKeepTheirSides);
+    RUN_TEST(Sega32xPwmChannelsKeepTheirSides);
     RUN_TEST(Model3ViaDefinitionXmlRealRomMatchesTheOriginal);
     RUN_TEST(Model3DigitalSoundBoardsStartTheirMusicSoonAfterTheRequest);
     RUN_TEST(SfMachineRegisteredInDefaultCatalog);

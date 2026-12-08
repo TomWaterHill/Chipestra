@@ -13,7 +13,7 @@ It also plays the music of some Famicom / NES, Famicom Disk System and Mega Driv
 Chipestra is not a music composition tool, and it does not play VGM or other
 pre-recorded music files. No ROMs are included.
 
-Version: Ver 1.010.00
+Version: Ver 1.011.00
 
 ### Support history
 
@@ -143,6 +143,16 @@ The sound board of Model 3 is a 68000 with two YMF292-F (SCSP) chips. Scud Race,
 - Playback is now less likely to break up when other programs make the computer busy.
 - Fixed a bug where a little of the sound just before the loop point was lost in the MPEG music of Model 3 (Scud Race).
 
+#### Ver 1.011.00
+
+- Fixed a bug where the progress of a song drifted slightly away from the original (Model 1).
+- The timing of the 68000 instructions now follows the official documentation, so the progress of a song is more accurate (Model 2 and Model 3).
+- Fixed a bug where ALL RESET put the pan of the MPEG channels of the Sega digital sound boards and of the 32X PWM channels in the centre instead of left and right.
+- Changed the `machine` name of the Gradius board to `KONAMI_GX400` (and its `variant` to `GX400_BASE`). An XML file that still uses the old name `KONAMI_GRADIUS_BUBBLESYSTEM` cannot be loaded, so it has to be rewritten.
+- Audio devices whose shared-mode format is 16, 24 or 32-bit integer (including the extensible form) can now be used; before, only 32-bit float and plain 16-bit were accepted.
+- `chipestra_native.dll` now carries file information (version, product name) in its file properties.
+- Removed the SEARCH box of the library.
+
 ### Features
 
 - Per-channel level meters, pan, mute and solo
@@ -269,7 +279,7 @@ Chipestra（チップエストラ。「チップ」と「オーケストラ」�
 
 Chipestra は作曲用のソフトではなく、VGM などの録音済みの音楽ファイルを再生するソフトでもありません。ROM は含まれていません。
 
-バージョン: Ver 1.010.00
+バージョン: Ver 1.011.00
 
 ### 対応の履歴
 
@@ -391,6 +401,16 @@ Model 3 のサウンドボードは、68000 に YMF292-F（SCSP）を2つ載せ�
 - XML の書式マニュアルの日本語版（[docs/xml-format.ja.md](docs/xml-format.ja.md)）を追加しました。
 - ほかのプログラムでパソコンが忙しくなっても、再生中の音が途切れにくくなりました。
 - Model 3（Scud Race）の MPEG の曲で、ループの直前の音がわずかに欠ける不具合を直しました。
+
+#### Ver 1.011.00
+
+- 曲の進み方が、元のゲームからわずかにずれていく不具合を直しました（Model 1）。
+- 68000 の命令の時間を公式の資料に合わせ、曲の進み方がより正確になりました（Model 2、Model 3）。
+- ALL RESET を押すと、セガのデジタルサウンドボード（Model 3）の MPEG のチャンネルと 32X の PWM のチャンネルの PAN が、左右ではなく中央になる不具合を直しました。
+- Gradius の基板の `machine` の名前を `KONAMI_GX400`（`variant` は `GX400_BASE`）に変えました。古い名前（`KONAMI_GRADIUS_BUBBLESYSTEM`）を書いた XML は読み込めないので、書き直す必要があります。
+- 共有モードの形式が 16・24・32bit 整数（拡張形式を含む）のオーディオ機器でも使えるようにしました。以前は、32bit 浮動小数点と、拡張でない16bit だけを受け付けていました。
+- `chipestra_native.dll` のファイルのプロパティに、版の番号と製品名を入れました。
+- ライブラリの SEARCH の欄を外しました。
 
 ### 機能
 
