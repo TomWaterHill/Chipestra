@@ -64,3 +64,5 @@ src/Chipestra.Native/vcpkg_installed/
 # Same MAME-runtime-artifact class as /cfg/ above (default -nvram_directory),
 # not Chipestra repo content.
 /nvram/
+
+__pycache__/

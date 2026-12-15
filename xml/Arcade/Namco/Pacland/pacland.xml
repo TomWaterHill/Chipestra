@@ -1,0 +1,44 @@
+<chipestra>
+  <game id="pacland" title="パックランド" manufacturer="Namco"
+        machine="NAMCO_PACLAND" variant="PACLAND_BASE" archive="pacland" level_gain_db="-8.4">
+    <resources>
+      <rom name="mcu" file="cus60-60a1.mcu" size="4096" crc32="076ea82a"/>
+      <rom name="mcusub" file="pl1_7.3e" size="8192" crc32="8c5becae"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="05" title="Credit" command="0x05" loops="false"/>
+      <track id="06" title="Round Start" command="0x06" loops="false"/>
+      <track id="09" title="Outward Journey BGM" command="0x09" repeat="true"/>
+      <track id="0C" title="Round Clear" command="0x0C" loops="false"/>
+      <track id="22" title="Fairy" command="0x22" loops="false"/>
+      <track id="16" title="Extend" command="0x16" loops="false"/>
+      <track id="0A" title="Return Trip BGM" command="0x0A" repeat="true"/>
+      <track id="0B" title="Monster House" command="0x0B" repeat="true"/>
+      <track id="1E" title="Miss" command="0x1E" loops="false"/>
+      <track id="21" title="Game Over" command="0x21" loops="false"/>
+      <track id="07" title="Name Entry" command="0x07" repeat="true"/>
+      <track id="08" title="[SFX] Sound 0x08" command="0x08" loops="false"/>
+      <track id="0D" title="[SFX] Sound 0x0D" command="0x0D" loops="false"/>
+      <track id="0E" title="[SFX] Sound 0x0E" command="0x0E" loops="false"/>
+      <track id="0F" title="[SFX] Sound 0x0F" command="0x0F" loops="false"/>
+      <track id="10" title="[SFX] Sound 0x10" command="0x10" loops="false"/>
+      <track id="11" title="[SFX] Sound 0x11" command="0x11" loops="false"/>
+      <track id="12" title="[SFX] Sound 0x12" command="0x12" loops="false"/>
+      <track id="13" title="[SFX] Sound 0x13" command="0x13" loops="false"/>
+      <track id="14" title="[SFX] Sound 0x14" command="0x14" loops="false"/>
+      <track id="15" title="[SFX] Sound 0x15" command="0x15" loops="false"/>
+      <track id="17" title="[SFX] Sound 0x17" command="0x17" loops="false"/>
+      <track id="18" title="[SFX] Sound 0x18" command="0x18" loops="false"/>
+      <track id="19" title="[SFX] Sound 0x19" command="0x19" loops="false"/>
+      <track id="1A" title="[SFX] Sound 0x1A" command="0x1A" loops="false"/>
+      <track id="1B" title="[SFX] Sound 0x1B" command="0x1B" loops="false"/>
+      <track id="1C" title="[SFX] Sound 0x1C" command="0x1C" loops="false"/>
+      <track id="1D" title="[SFX] Sound 0x1D" command="0x1D" loops="false"/>
+      <track id="1F" title="[SFX] Sound 0x1F" command="0x1F" loops="false"/>
+      <track id="20" title="[SFX] Sound 0x20" command="0x20" loops="false"/>
+      <track id="23" title="[SFX] Sound 0x23" command="0x23" loops="false"/>
+      <track id="24" title="[SFX] Sound 0x24" command="0x24" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

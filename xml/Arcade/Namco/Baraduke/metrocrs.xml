@@ -1,0 +1,30 @@
+﻿<chipestra>
+  <game id="metrocrs" title="メトロクロス" manufacturer="Namco"
+        machine="NAMCO_BARADUKE" variant="BARADUKE_BASE" archive="metrocrs" level_gain_db="-6.6">
+    <resources>
+      <rom name="mcu" file="cus60-60a1.mcu" size="4096" crc32="076ea82a"/>
+      <rom name="mcusub" file="mc1-4.3b" size="8192" crc32="9c88f898"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="05" title="Credit" command="0x05" loops="false"/>
+      <track id="06" title="Main BGM - intro -" command="0x06" loops="false"/>
+      <track id="07" title="Main BGM" command="0x07" repeat="true"/>
+      <track id="08" title="Round Clear" command="0x08" loops="false"/>
+      <track id="09" title="Time Bonus" command="0x09" loops="false"/>
+      <track id="0A" title="Time Up" command="0x0A" loops="false"/>
+      <track id="0C" title="All Clear" command="0x0C" loops="false"/>
+      <track id="0B" title="Game Over" command="0x0B" loops="false"/>
+      <track id="0D" title="Name Entry" command="0x0D" repeat="true"/>
+      <track id="0E" title="[SFX] Sound 0x0E" command="0x0E" loops="false"/>
+      <track id="0F" title="[SFX] Sound 0x0F" command="0x0F" loops="false"/>
+      <track id="10" title="[SFX] Sound 0x10" command="0x10" loops="false"/>
+      <track id="11" title="[SFX] Sound 0x11" command="0x11" loops="false"/>
+      <track id="12" title="[SFX] Sound 0x12" command="0x12" loops="false"/>
+      <track id="13" title="[SFX] Sound 0x13" command="0x13" loops="false"/>
+      <track id="14" title="[SFX] Sound 0x14" command="0x14" loops="false"/>
+      <track id="15" title="[SFX] Sound 0x15" command="0x15" loops="false"/>
+      <track id="16" title="[SFX] Sound 0x16" command="0x16" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

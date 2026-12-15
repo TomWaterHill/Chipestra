@@ -252,7 +252,7 @@ void MameDerivedZ80Adapter::OpRlca() {
     f_.yxValue = a;
     f_.hValue = 0;
     f_.n = false;
-    f_.c = (af_.high & 0x01) != 0;
+    f_.c = (a & 0x01) != 0;  // the bit rotated out of bit 7 lands in bit 0
     af_.high = a;
 }
 
@@ -557,7 +557,7 @@ void MameDerivedZ80Adapter::ServiceNmi() {
     ++nmiServiceCount_;
     nmiPending_ = false;
     halted_ = false;
-    iff2_ = iff1_;
+    // As in MAME (take_nmi), only IFF1 is reset: IFF2 keeps the state a nested NMI must restore with RETN.
     iff1_ = false;
     PushWord(pc_.Word());
     pc_ = 0x0066;

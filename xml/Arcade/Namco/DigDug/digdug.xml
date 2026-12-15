@@ -1,0 +1,42 @@
+<chipestra>
+  <game id="digdug" title="ディグダグ" manufacturer="Namco"
+        machine="NAMCO_DIGDUG" variant="DIGDUG_BASE" archive="digdug" level_gain_db="-3.2">
+    <resources>
+      <rom name="sub2" file="dd1.7" archive="digdug" size="4096" crc32="a41bce72"/>
+      <rom name="namco" file="136007.110" archive="digdug" size="256" crc32="7a2815b4"/>
+    </resources>
+    <driver ram_base="0x9A00">
+      <ram addr="0x8657" value="0x00"/>
+      <ram addr="0x87CF" value="0x24"/>
+      <request command="0x91"><ram addr="0x9A91" value="0x01"/><ram addr="0x9B1B" value="0x10"/></request>
+      <request command="0x96"><ram addr="0x9A91" value="0x01"/><ram addr="0x9B1B" value="0x0C"/></request>
+      <request command="0x95"><ram addr="0x9A91" value="0x01"/><ram addr="0x9B1B" value="0x0A"/></request>
+      <request command="0x93"><ram addr="0x9A93" value="0x01"/><ram addr="0x8401" value="0x20"/></request>
+    </driver>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="80" title="Credit" command="0x80" loops="false"/>
+      <track id="81" title="Game Start" command="0x81" loops="false"/>
+      <track id="91" title="DigDug Walking (walking tune)" command="0x91" repeat="true"/>
+      <track id="86" title="Moster Bye-Bye" command="0x86" loops="false"/>
+      <track id="95" title="Sound 17 (walking tune, hurry up)" command="0x95" repeat="true"/>
+      <track id="84" title="Player Damage" command="0x84" loops="false"/>
+      <track id="85" title="Player Dead" command="0x85" loops="false"/>
+      <track id="87" title="Extend" command="0x87" loops="false"/>
+      <track id="88" title="Round Clear" command="0x88" loops="false"/>
+      <track id="83" title="Game Over" command="0x83" loops="false"/>
+      <track id="82" title="High Score Music" command="0x82" loops="false"/>
+      <track id="94" title="Name Entry" command="0x94" loops="false"/>
+      <track id="89" title="[SFX] Sound 89" command="0x89" loops="false"/>
+      <track id="8A" title="[SFX] Sound 8A" command="0x8A" loops="false"/>
+      <track id="8B" title="[SFX] Sound 8B" command="0x8B" loops="false"/>
+      <track id="8C" title="[SFX] Sound 8C" command="0x8C" loops="false"/>
+      <track id="8D" title="[SFX] Sound 8D" command="0x8D" loops="false"/>
+      <track id="8E" title="[SFX] Sound 8E" command="0x8E" loops="false"/>
+      <track id="8F" title="[SFX] Sound 8F" command="0x8F" loops="false"/>
+      <track id="90" title="[SFX] Sound 90" command="0x90" loops="false"/>
+      <track id="92" title="[SFX] Sound 92 (standing still)" command="0x92" repeat="true"/>
+      <track id="93" title="[SFX] Sound 93" command="0x93" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

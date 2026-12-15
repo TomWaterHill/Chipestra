@@ -76,6 +76,8 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/cpu/i8039/i8039_core.h
     src/devices/cpu/i8039/mame_derived_i8039_adapter.h
     src/devices/cpu/i8039/mame_derived_i8039_adapter.cpp
+    src/devices/cpu/mb88xx/mame_derived_mb88xx_adapter.h
+    src/devices/cpu/mb88xx/mame_derived_mb88xx_adapter.cpp
     src/devices/cpu/h6280/ih6280_core.h
     src/devices/cpu/h6280/mame_derived_h6280_adapter.h
     src/devices/cpu/h6280/mame_derived_h6280_adapter.cpp
@@ -208,6 +210,8 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/sound/okim6295/okim6295_device_adapter.cpp
     src/devices/sound/cus30/cus30_device_adapter.h
     src/devices/sound/cus30/cus30_device_adapter.cpp
+    src/devices/sound/namco_wsg/namco_wsg_device_adapter.h
+    src/devices/sound/namco_wsg/namco_wsg_device_adapter.cpp
     src/devices/sound/dac8bitr2r/dac8bitr2r_device_adapter.h
     src/devices/sound/dac8bitr2r/dac8bitr2r_device_adapter.cpp
     src/devices/namco/dragonspirit/dragon_spirit_mcu_memory_map.h
@@ -272,6 +276,20 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/namco/dragonspirit/dragon_spirit_machine.cpp
     src/devices/namco/dragonspirit/dragon_spirit_rom_layout.h
     src/devices/namco/dragonspirit/dragon_spirit_rom_layout.cpp
+    src/devices/namco/cus60/namco_cus60_machine.h
+    src/devices/namco/cus60/namco_cus60_machine.cpp
+    src/devices/namco/galaga/namco_galaga_machine.h
+    src/devices/namco/galaga/namco_galaga_machine.cpp
+    src/devices/namco/pacman/namco_pacman_machine.h
+    src/devices/namco/pacman/namco_pacman_machine.cpp
+    src/devices/namco/custom/namco_custom_mcus.h
+    src/devices/namco/custom/namco_custom_mcus.cpp
+    src/devices/namco/polepos/namco_polepos_machine.h
+    src/devices/namco/polepos/namco_polepos_machine.cpp
+    src/devices/sound/polepos/polepos_sound_circuits.h
+    src/devices/sound/polepos/polepos_sound_circuits.cpp
+    src/devices/namco/mappy/namco_mappy_machine.h
+    src/devices/namco/mappy/namco_mappy_machine.cpp
 )
 
 # Vendored miniz tinfl module (thirdparty/miniz) - raw DEFLATE
@@ -503,6 +521,11 @@ add_executable(chipestra_native_tests
     tests/cus30_adapter_tests.cpp
     tests/dac8bitr2r_adapter_tests.cpp
     tests/dragon_spirit_machine_tests.cpp
+    tests/cus60_machine_tests.cpp
+    tests/namco_galaga_machine_tests.cpp
+    tests/namco_mappy_machine_tests.cpp
+    tests/namco_pacman_machine_tests.cpp
+    tests/namco_polepos_machine_tests.cpp
     tests/vlm5030_adapter_tests.cpp
     tests/gradius_reference_tests.cpp
     tests/sample_rate_converter_tests.cpp

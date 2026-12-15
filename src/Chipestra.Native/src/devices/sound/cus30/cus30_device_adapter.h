@@ -36,7 +36,7 @@
 // Noise mode (per-voice `noise_sw`, set as a side effect of writing the NEXT voice's
 // volume-right register): MAME's hold-time formula (`1 << (m_f_fracbits - 16)`) is undefined at
 // the native-rate fracbits of 15. A voice in noise mode therefore runs
-// kNoiseInnerTicksPerOutputSample (16, MAME's actual oversample factor for the 12,000Hz clock)
+// noiseInnerTicksPerOutputSample_ (16 for the default 12,000Hz clock, MAME's actual oversample factor)
 // internal-rate sub-ticks per output sample, which keeps the LFSR advance rate exact. The noise
 // magnitude (kNoiseMagnitude) is a close but not bit-exact approximation of MAME's
 // `0x07*(vol>>1)` per-channel formula.
@@ -70,6 +70,18 @@ public:
     std::uint8_t VoiceVolumeLeft(std::uint32_t voice) const { return voices_[voice].volumeLeft; }
     std::uint8_t VoiceVolumeRight(std::uint32_t voice) const { return voices_[voice].volumeRight; }
 
+    // Selects the board wiring. `clockHz` is the chip clock (it decides the noise generator's rate: MAME runs the chip
+    // at an internal rate of at least 192kHz, doubling the clock until it gets there). `mono` is the single-speaker
+    // wiring: only the left volume register of a voice is used, a voice whose left volume is 0 makes no sound and its
+    // waveform position stands still, and the noise level is that of the left volume. The default (12kHz, stereo) is
+    // the Namco System 1 wiring.
+    void Configure(std::uint32_t clockHz, bool mono);
+
+    // Output samples Render() makes per input clock: 1 by default (one sample at the chip clock); after Configure() with
+    // `mono`, the chip runs at MAME's internal rate (the clock doubled until it reaches 192kHz), so a Machine sets the
+    // channels' native sample rate to clock * OutputSamplesPerClock().
+    std::uint32_t OutputSamplesPerClock() const { return outputSamplesPerClock_; }
+
     // Test-only observation points.
     std::uint32_t FrequencyForTest(std::uint32_t voice) const { return voices_[voice].frequency; }
     std::uint32_t CounterForTest(std::uint32_t voice) const { return voices_[voice].counter; }
@@ -97,10 +109,12 @@ private:
 
     // One MAME-internal-rate (192kHz-equivalent) tick of the noise hold/accumulate/LFSR-shift logic
     // (the per-tick output is handled by the caller). kNoiseFracBits=19 (4 oversample doublings +
-    // 15) fixes kNoiseHoldTime = 1 << (19-16) = 8.
-    static constexpr int kNoiseFracBits = 19;
-    static constexpr int kNoiseHoldTime = 1 << (kNoiseFracBits - 16);
-    static constexpr int kNoiseInnerTicksPerOutputSample = 1 << (kNoiseFracBits - 15);  // 16
+    // 15) fixes noiseHoldTime_ = 1 << (19-16) = 8.
+    int noiseHoldTime_ = 8;                // 1 << (fracbits - 16)
+    int noiseInnerTicksPerOutputSample_ = 16;  // 1 << (fracbits - 15)
+    bool mono_ = false;
+    std::uint32_t outputSamplesPerClock_ = 1;
+    int positionShift_ = 15;  // counter bits below the waveform position (MAME's fractional bits)
     void AdvanceNoiseOneInnerTick(Voice& voice) const;
 
     std::array<std::uint8_t, kWaveRamSize> waveRam_{};

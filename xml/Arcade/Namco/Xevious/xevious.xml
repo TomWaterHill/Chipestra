@@ -1,0 +1,36 @@
+<chipestra>
+  <game id="xevious" title="ゼビウス" manufacturer="Namco"
+        machine="NAMCO_XEVIOUS" variant="XEVIOUS_BASE" archive="xevious" level_gain_db="-4.7">
+    <resources>
+      <rom name="sub2" file="xvi_7.2c" archive="xevious" size="4096" crc32="dd35cf1c"/>
+      <rom name="namco" file="xvi-2.7n" archive="xevious" size="256" crc32="550f06bc"/>
+      <rom name="mcu54" file="54xx.bin" archive="namco54" size="1024" crc32="ee7357e0"/>
+    </resources>
+    <driver ram_base="0xA000">
+      <request command="32"><mcu chip="54" bytes="0x30 0x10 0x00 0x80 0xFF 0x00 0x10"/></request>
+      <request command="33"><mcu chip="54" bytes="0x30 0x40 0x00 0x02 0xDF 0x00 0x10"/></request>
+      <request command="34"><mcu chip="54" bytes="0x40 0x40 0x40 0x01 0xFF 0x00 0x20"/></request>
+    </driver>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="00" title="Credit" command="0x00" loops="false"/>
+      <track id="01" title="Game Start" command="0x01" loops="false"/>
+      <track id="0E" title="BGM" command="0x0E" repeat="true"/>
+      <track id="04" title="Extend" command="0x04" loops="false"/>
+      <track id="02" title="Name Entry (1st)" command="0x02" loops="false"/>
+      <track id="03" title="Name Entry (2nd to 5th)" command="0x03" loops="false"/>
+      <track id="05" title="[SFX] Sound 05" command="0x05" loops="false"/>
+      <track id="06" title="[SFX] Sound 06" command="0x06" loops="false"/>
+      <track id="07" title="[SFX] Sound 07" command="0x07" loops="false"/>
+      <track id="08" title="[SFX] Sound 08" command="0x08" loops="false"/>
+      <track id="09" title="[SFX] Sound 09" command="0x09" loops="false"/>
+      <track id="0A" title="[SFX] Sound 0A" command="0x0A" loops="false"/>
+      <track id="0B" title="[SFX] Sound 0B" command="0x0B" loops="false"/>
+      <track id="0C" title="[SFX] Sound 0C" command="0x0C" loops="false"/>
+      <track id="0D" title="[SFX] Sound 0D" command="0x0D" loops="false"/>
+      <track id="N1" title="54XX noise 1" command="32" loops="false"/>
+      <track id="N2" title="54XX noise 2" command="33" loops="false"/>
+      <track id="N3" title="54XX noise 3" command="34" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

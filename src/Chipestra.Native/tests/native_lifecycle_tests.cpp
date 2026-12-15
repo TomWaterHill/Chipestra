@@ -97,6 +97,11 @@
 #include "cus30_adapter_tests.h"
 #include "dac8bitr2r_adapter_tests.h"
 #include "dragon_spirit_machine_tests.h"
+#include "cus60_machine_tests.h"
+#include "namco_galaga_machine_tests.h"
+#include "namco_mappy_machine_tests.h"
+#include "namco_pacman_machine_tests.h"
+#include "namco_polepos_machine_tests.h"
 #include "sf_machine_tests.h"
 #include "model1_machine_tests.h"
 #include "level_matching_tests.h"
@@ -1555,6 +1560,68 @@ int main() {
         std::printf(g_failures == 0 ? "native lifecycle tests (Ninja Warriors only): all checks passed\n" : "native lifecycle tests (Ninja Warriors only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
+    // CHIPESTRA_TEST_GROUP=mappy runs only the Namco Mappy-family board tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "mappy") {
+        NamcoMappyMachinesAreRegistered();
+        NamcoMappyRealRomRequestsSoundAtOnce();
+        NamcoMappyRealRomSwitchingRequestsMatchesAFreshMachine();
+        NamcoMappyToypopMatchesTheOriginalSoundTest();
+        NamcoMappyLibbleRabbleMatchesTheOriginalSoundTest();
+        NamcoMappyMappyMatchesTheOriginalSoundTest();
+        NamcoMappyTowerOfDruagaMatchesTheOriginalSoundTest();
+        NamcoMappyGrobdaMatchesTheOriginalSoundTest();
+        NamcoMappyGaplusMatchesTheOriginalSoundTest();
+        NamcoRequestHoldEndsARepeatingTune();
+        std::printf(g_failures == 0 ? "native lifecycle tests (Mappy only): all checks passed\n" : "native lifecycle tests (Mappy only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=polepos runs only the Namco Pole Position board tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "polepos") {
+        NamcoPoleposMb88xxExecutesTheBasicInstructions();
+        NamcoPoleposMb88xxTakesTheExternalInterruptOnTheRisingEdge();
+        NamcoPoleposMachinesAreRegistered();
+        NamcoPoleposRealRomRequestsSoundAtOnce();
+        NamcoPoleposRealRomSwitchingRequestsMatchesAFreshMachine();
+        NamcoPoleposRealRomMatchesTheOriginalWrites();
+        std::printf(g_failures == 0 ? "native lifecycle tests (Pole Position only): all checks passed\n" : "native lifecycle tests (Pole Position only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=pacman runs only the Namco Pac-Man-family board tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "pacman") {
+        NamcoPacmanMachinesAreRegistered();
+        NamcoPacmanRealRomRequestsSoundAtOnce();
+        NamcoPacmanRealRomSwitchingRequestsMatchesAFreshMachine();
+        NamcoPacmanTunesMatchTheOriginalGame();
+        return 0;
+    }
+
+    // CHIPESTRA_TEST_GROUP=galaga runs only the Namco Galaga-family board tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "galaga") {
+        NamcoGalagaMachineIsRegistered();
+        NamcoGalagaDriverConfigIsChecked();
+        NamcoGalagaRealRomRequestsSoundAtOnce();
+        NamcoGalagaRealRomSwitchingRequestsMatchesAFreshMachine();
+        NamcoGalagaDigDugMatchesTheOriginalWrites();
+        NamcoGalagaXeviousMatchesTheOriginalWrites();
+        NamcoGalagaXeviousRepeatedTuneMatchesTheOriginalWrites();
+        NamcoGalagaDigDugWalkingTuneAndHurryUpMatchTheOriginalSoundTest();
+        NamcoGalagaBosconianMatchesTheOriginalWrites();
+        NamcoGalagaBosconianMatchesTheOriginalLevels();
+        NamcoGalagaXeviousNoiseMatchesTheOriginalLevels();
+        std::printf(g_failures == 0 ? "native lifecycle tests (Galaga only): all checks passed\n" : "native lifecycle tests (Galaga only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=cus60 runs only the Namco CUS60 board tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "cus60") {
+        NamcoCus60MachinesAreRegistered();
+        NamcoCus60RealRomSongsSoundAtOnce();
+        NamcoCus60RealRomSwitchingSongsMatchesAFreshMachine();
+        NamcoCus60RealRomChannelsFollowTheLeftVolumeOnly();
+        NamcoCus60RealRomRepeatedRequestKeepsTheSongLooping();
+        NamcoCus60PacLandMatchesTheOriginalWrites();
+        std::printf(g_failures == 0 ? "native lifecycle tests (CUS60 only): all checks passed\n" : "native lifecycle tests (CUS60 only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
     // CHIPESTRA_TEST_GROUP=playbackfault runs only the playback thread's exception record tests.
     if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "playbackfault") {
         PlaybackPumpStopsRenderingAfterThreeExceptionsInARow();
@@ -1577,6 +1644,7 @@ int main() {
     // CHIPESTRA_TEST_GROUP=playerswitch runs only the all-machines player-order test.
     if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "playerswitch") {
         EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset();
+        ManyGameSwitchesOverTheEndpointKeepTheOverflowAndTheResourcesFlat();
         std::printf(g_failures == 0 ? "native lifecycle tests (player switch only): all checks passed\n" : "native lifecycle tests (player switch only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
@@ -2074,6 +2142,7 @@ int main() {
     RUN_TEST(Cus30RenderIsSilentWhenBothVolumesZero);
     RUN_TEST(Cus30RenderCounterFreezesWhileSilent);
     RUN_TEST(Cus30RenderProducesNonzeroSampleWhenActive);
+    RUN_TEST(Cus30MonoWiringRunsAtTheInternalRateAndUsesOnlyTheLeftVolume);
     RUN_TEST(Cus30ResetClearsVoiceStateAndMemory);
 
     RUN_TEST(Dac8BitR2RSingleWriteHoldsForRestOfBlock);
@@ -2128,6 +2197,44 @@ int main() {
     RUN_TEST(SfViaDefinitionXmlRealRomBringUp);
     RUN_TEST(SfRealRomSwitchAndStopMatchAFreshMachine);
     RUN_TEST(SfResamplingFeedCompensatesYm2151AndMsm5205GroupDelay);
+    RUN_TEST(NamcoCus60MachinesAreRegistered);
+    RUN_TEST(NamcoCus60RealRomSongsSoundAtOnce);
+    RUN_TEST(NamcoCus60RealRomSwitchingSongsMatchesAFreshMachine);
+    RUN_TEST(NamcoCus60RealRomChannelsFollowTheLeftVolumeOnly);
+    RUN_TEST(NamcoCus60RealRomRepeatedRequestKeepsTheSongLooping);
+    RUN_TEST(NamcoCus60PacLandMatchesTheOriginalWrites);
+    RUN_TEST(NamcoMappyMachinesAreRegistered);
+    RUN_TEST(NamcoMappyRealRomRequestsSoundAtOnce);
+    RUN_TEST(NamcoMappyRealRomSwitchingRequestsMatchesAFreshMachine);
+    RUN_TEST(NamcoMappyToypopMatchesTheOriginalSoundTest);
+    RUN_TEST(NamcoMappyLibbleRabbleMatchesTheOriginalSoundTest);
+    RUN_TEST(NamcoMappyMappyMatchesTheOriginalSoundTest);
+    RUN_TEST(NamcoMappyTowerOfDruagaMatchesTheOriginalSoundTest);
+    RUN_TEST(NamcoMappyGrobdaMatchesTheOriginalSoundTest);
+    RUN_TEST(NamcoMappyGaplusMatchesTheOriginalSoundTest);
+    RUN_TEST(NamcoMusicStopSilencesTheBoardAndTheNextTunePlays);
+    RUN_TEST(NamcoRequestHoldEndsARepeatingTune);
+    RUN_TEST(NamcoPoleposMb88xxExecutesTheBasicInstructions);
+    RUN_TEST(NamcoPoleposMb88xxTakesTheExternalInterruptOnTheRisingEdge);
+    RUN_TEST(NamcoPoleposMachinesAreRegistered);
+    RUN_TEST(NamcoPoleposRealRomRequestsSoundAtOnce);
+    RUN_TEST(NamcoPoleposRealRomSwitchingRequestsMatchesAFreshMachine);
+    RUN_TEST(NamcoPoleposRealRomMatchesTheOriginalWrites);
+    RUN_TEST(NamcoPacmanMachinesAreRegistered);
+    RUN_TEST(NamcoPacmanRealRomRequestsSoundAtOnce);
+    RUN_TEST(NamcoPacmanRealRomSwitchingRequestsMatchesAFreshMachine);
+    RUN_TEST(NamcoPacmanTunesMatchTheOriginalGame);
+    RUN_TEST(NamcoGalagaMachineIsRegistered);
+    RUN_TEST(NamcoGalagaDriverConfigIsChecked);
+    RUN_TEST(NamcoGalagaRealRomRequestsSoundAtOnce);
+    RUN_TEST(NamcoGalagaRealRomSwitchingRequestsMatchesAFreshMachine);
+    RUN_TEST(NamcoGalagaDigDugMatchesTheOriginalWrites);
+    RUN_TEST(NamcoGalagaXeviousMatchesTheOriginalWrites);
+    RUN_TEST(NamcoGalagaXeviousRepeatedTuneMatchesTheOriginalWrites);
+    RUN_TEST(NamcoGalagaDigDugWalkingTuneAndHurryUpMatchTheOriginalSoundTest);
+    RUN_TEST(NamcoGalagaBosconianMatchesTheOriginalWrites);
+    RUN_TEST(NamcoGalagaBosconianMatchesTheOriginalLevels);
+    RUN_TEST(NamcoGalagaXeviousNoiseMatchesTheOriginalLevels);
     RUN_TEST(DragonSpiritMachineRegisteredInDefaultCatalog);
     RUN_TEST(DragonSpiritMachineExposes18LogicalChannels);
     RUN_TEST(DragonSpiritMachineSendCommandWritesTriRam);
@@ -2206,6 +2313,7 @@ int main() {
     RUN_TEST(SpaceHarrierReplayMatchesTheOriginalBoard);
     RUN_TEST(SpaceHarrierSongSwitchThroughTheCAbiKeepsPlaying);
     RUN_TEST(EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset);
+    RUN_TEST(ManyGameSwitchesOverTheEndpointKeepTheOverflowAndTheResourcesFlat);
     RUN_TEST(PlaybackPumpStopsRenderingAfterThreeExceptionsInARow);
     RUN_TEST(PlaybackFaultIsReportedThroughTheCAbi);
     RUN_TEST(PlaybackPumpWithALeadRendersAheadOfRealTime);

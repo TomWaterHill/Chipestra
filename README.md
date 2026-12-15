@@ -13,7 +13,7 @@ It also plays the music of some Famicom / NES, Famicom Disk System and Mega Driv
 Chipestra is not a music composition tool, and it does not play VGM or other
 pre-recorded music files. No ROMs are included.
 
-Version: Ver 1.011.00
+Version: Ver 1.012.00
 
 ### Support history
 
@@ -153,6 +153,41 @@ The sound board of Model 3 is a 68000 with two YMF292-F (SCSP) chips. Scud Race,
 - `chipestra_native.dll` now carries file information (version, product name) in its file properties.
 - Removed the SEARCH box of the library.
 
+#### Ver 1.012.00
+
+| System | Verified titles |
+|---|---|
+| Namco Pac-Land hardware | Pac-Land (パックランド) |
+| Namco Sky Kid hardware | Dragon Buster (ドラゴンバスター) |
+| Namco Baraduke hardware | Metro-Cross (メトロクロス) |
+| Namco Mappy hardware | Mappy (マッピー), The Tower of Druaga (ドルアーガの塔), Grobda (グロブダー) |
+| Namco Toypop hardware | Toypop (トイポップ) |
+| Namco Libble Rabble hardware | Libble Rabble (リブルラブル) |
+| Namco Gaplus hardware | Gaplus (ギャプラス) |
+| Namco Dig Dug hardware | Dig Dug (ディグダグ) |
+| Namco Xevious hardware | Xevious (ゼビウス) |
+| Namco Bosconian hardware | Bosconian (ボスコニアン) |
+| Namco Pac-Man hardware | Pac-Man (パックマン) |
+| Namco Rally-X hardware | New Rally-X (ニューラリーX) |
+| Namco Pole Position hardware | Pole Position (ポールポジション), Pole Position II (ポールポジションII) |
+
+These three boards have a sound processor (an HD63701 with the CUS60 program and a CUS30 sound generator, mono) that plays the songs and sound effects by itself; the game's main processor only sets request flags. Chipestra runs the sound processor's own programs and sets the request flag for each track, so the main processor is not needed. The ROM files are those of the games' ROM sets (pacland.zip, drgnbstr.zip and metrocrs.zip in MAME's naming). The track lists are every request number that makes a sound (their names are numbers; those marked [SFX] are short sounds). The output was compared with MAME's output while replaying the main processor's writes of the games' demos: the levels agree within about 2% for Pac-Land and Dragon Buster and, for Metro-Cross, within about 4% in most seconds. The long songs that the game keeps requesting while they play are marked to repeat, so they start over when they have played through.
+
+The Mappy board has a second 6809 as sound processor with a 15XX sound generator (eight voices, mono) that plays the songs by itself from request bytes in a shared RAM; Chipestra runs that program and writes the request byte for each track. The files are those of mappy.zip with mappyj.zip (Mappy, Japan version), todruaga.zip and grobda.zip. The track names are numbers (the request positions). Over the first 55 seconds of the demos, the sound processor's writes to the sound generator are identical to MAME's for both games and the levels agree within about 5%. Grobda (a Super Pac-Man board) plays its seven songs and thirteen sound effects, and its register writes over the first 40 seconds of its demo are identical to MAME's. Toypop, Libble Rabble and Gaplus use the same sound generator with their own sound programs (the files are those of toypop.zip, liblrabl.zip and gaplus.zip); their tracks are every request position that makes a sound, and the sound processor's writes to the sound generator are identical to MAME's over the first 44 seconds (Toypop), 70 seconds (Libble Rabble) and 13 seconds (Gaplus) of the games' demos. The sampled sound effects of Gaplus are not played, because they come from sample files that are not part of the ROM set. Dig Dug runs its sound program on the third Z80 of the board and plays the same requests the game makes; the sound processor's writes to the three-voice sound generator are identical to MAME's over the first 11 seconds of the game's demo. The board's only sound hardware is that sound generator, so everything the game makes is played. Xevious uses the same board design and plays 15 sounds (the files are those of xevious.zip; the track names are the numbers of the game's sound test); the sound processor's writes to the sound generator are identical to MAME's over the first 15 seconds of the game's demo and play. The noise of the 54XX chip (explosions) is played too: its mask ROM runs as the original chip does, and the three byte sequences the game sends it (recorded from the real game) are tracks; over the recording, the noise is about 1 dB louder than the original game's. Bosconian uses the same board design with two more custom chips: the 54XX noise and the 52XX speech chip (its voice ROMs hold five voices). It plays the 13 sounds of the sound program that make sound, 3 noises and the 5 voices; over a 62-second recording of the real game (sounds, noise and speech together), the output is as loud as the original's within about 1 dB (every second within 3 dB), the sound program's writes to the sound generator are identical, and the speech waveform of the first voice is the original's. The names of the tracks are numbers, because the game has no names for them.
+
+The Pac-Man and New Rally-X boards have no sound processor: the game's own Z80 writes the three-voice sound generator, so Chipestra runs the game's program and writes the bytes that its sound routine looks for (the game's own sound variables in RAM) to make a track start. The games have no sound test, so the tracks are named by the byte and bit they set (the long tunes are "Music" or "Tune", the short sounds are [SFX]); they were found by setting each bit in turn and by recording the games in MAME. The sound generator's writes after a request were compared with MAME's: New Rally-X's agree with MAME's in whole stretches (one effect completely over 1500 writes), and Pac-Man's agree in 2500 of 2500 writes at a fixed 2.8 ms offset; the level of a Pac-Man effect agrees with MAME's within 1%. New Rally-X's sound passes through a power amplifier on the board; its gain and its 4.4 kHz low-pass are taken from the circuit that MAME models, and its level was not compared with MAME's recording. The explosion sound of New Rally-X (a noise circuit on the board, not the sound generator) is not played. The ROM files are those of puckman.zip and nrallyx.zip.
+
+The Pole Position board has the same arrangement as the Pac-Man board, with much more around the game's Z80: the 06XX bus controller and four Fujitsu MB88xx microcontrollers (51XX, 52XX, 53XX, 54XX), each running its own mask ROM, an eight-voice waveform generator, the engine-sound circuit and the filters behind the 54XX (noise) and the 52XX (voice). Chipestra runs the game's Z80 program and the four microcontroller ROMs, and writes the game's own sound variables to start a track. The games have no sound test, so the tracks are named by the variable they set: 16 waveform-generator effects (W00 to W15), one 54XX one-shot sound (N1), 15 continuous 54XX sounds (C01 to C15, the level of the game's noise setting), 3 voices (V1 to V3) and 4 engine pitches (E0 to E3). The writes of the waveform generator, of the 06XX window and of the engine latches after a request were compared with MAME's: for one effect, the one-shot sound and one voice, the first 600 writes are identical in value and order and keep MAME's spacing to within 0.6 ms. The 54XX one-shot level and the 52XX voice level agree with MAME's; the 54XX is a statistical match only after about 11000 instructions of the microcontroller (an interrupt phase difference). The engine level was not compared with MAME's recording. Pole Position uses the files of polepos.zip and Pole Position II those of polepos2.zip; the microcontroller ROMs are those of the namco51 to namco54 sets.
+
+- Fixed a bug where the output queue kept growing when games were switched quickly, so that the delay grew and the output could overflow.
+- New Rally-X: added the tune of the challenging stage, the car-engine track (round tune with the engine) and a corrected start tune of the challenging stage; the sound generator writes match the original game.
+- Grobda: added sound test number 0C (the speech sample).
+- Namco games: every game now has a Music Stop track that silences the board; songs now loop by default and only the songs that end by themselves are marked as not looping (including the name entry tunes of Pole Position, which keep sounding until the game ends them).
+- Added the XML attribute `hold_frames` to a request (the request ends after the given number of frames); the coffee-break tune of Pac-Man now plays two passes (640 frames) and stops at the end of the tune.
+- The sound generators of Pac-Man, New Rally-X, Dig Dug, Xevious, Bosconian and Pole Position are shown as "WSG (TTL)" (they are built from logic ICs and a PROM and have no chip number); the Mappy-family generator remains "15XX".
+- Fixed a bug where a little of the sound of the previous playback was mixed into the start of the next playback.
+- Fixed the Z80 instruction RLCA, which set the carry flag from the wrong bit (a sound program of Darius that uses it changes), and the Z80 non-maskable interrupt, which also overwrote the saved interrupt-enable state (IFF2) as MAME does not.
+
 ### Features
 
 - Per-channel level meters, pan, mute and solo
@@ -279,7 +314,7 @@ Chipestra（チップエストラ。「チップ」と「オーケストラ」�
 
 Chipestra は作曲用のソフトではなく、VGM などの録音済みの音楽ファイルを再生するソフトでもありません。ROM は含まれていません。
 
-バージョン: Ver 1.011.00
+バージョン: Ver 1.012.00
 
 ### 対応の履歴
 
@@ -411,6 +446,41 @@ Model 3 のサウンドボードは、68000 に YMF292-F（SCSP）を2つ載せ�
 - 共有モードの形式が 16・24・32bit 整数（拡張形式を含む）のオーディオ機器でも使えるようにしました。以前は、32bit 浮動小数点と、拡張でない16bit だけを受け付けていました。
 - `chipestra_native.dll` のファイルのプロパティに、版の番号と製品名を入れました。
 - ライブラリの SEARCH の欄を外しました。
+
+#### Ver 1.012.00
+
+| システム | 確認したタイトル |
+|---|---|
+| ナムコ パックランドのハードウェア | パックランド（Pac-Land） |
+| ナムコ スカイキッドのハードウェア | ドラゴンバスター（Dragon Buster） |
+| ナムコ バラデュークのハードウェア | メトロクロス（Metro-Cross） |
+| ナムコ マッピーのハードウェア | マッピー（Mappy）、ドルアーガの塔（The Tower of Druaga）、グロブダー（Grobda） |
+| ナムコ トイポップのハードウェア | トイポップ（Toypop） |
+| ナムコ リブルラブルのハードウェア | リブルラブル（Libble Rabble） |
+| ナムコ ギャプラスのハードウェア | ギャプラス（Gaplus） |
+| ナムコ ディグダグのハードウェア | ディグダグ（Dig Dug） |
+| ナムコ ゼビウスのハードウェア | ゼビウス（Xevious） |
+| ナムコ ボスコニアンのハードウェア | ボスコニアン（Bosconian） |
+| ナムコ パックマンのハードウェア | パックマン（Pac-Man） |
+| ナムコ ラリーXのハードウェア | ニューラリーX（New Rally-X） |
+| ナムコ ポールポジションのハードウェア | ポールポジション（Pole Position）、ポールポジションII（Pole Position II） |
+
+この3つの基板は、BGM と効果音を自分で鳴らすサウンドプロセッサー（CUS60 のプログラムを持つ HD63701 と、モノラルの CUS30 音源）を持ち、ゲームのメインプロセッサーは要求のフラグを立てるだけです。Chipestra は、サウンドプロセッサーのプログラムをそのまま動かし、トラックごとに要求のフラグを立てるので、メインプロセッサーは要りません。使う ROM は、ゲームの ROM セット（MAME の名前では pacland.zip、drgnbstr.zip、metrocrs.zip）のファイルです。トラックの一覧は、音が出る要求番号のすべてです（名前は番号で、[SFX] が付いたものは短い音です）。ゲームのデモでメインプロセッサーが書き込む値を再現して MAME の出力と比べ、音量は、パックランドとドラゴンバスターが約2%以内、メトロクロスはほとんどの秒で約4%以内で合っています。ゲームが演奏中に要求し続ける長い曲は、鳴り終わると最初からやり直すようにしてあります。
+
+マッピーの基板は、15XX 音源（8ボイス、モノラル）を鳴らす2つ目の6809をサウンドプロセッサーに持ち、共有 RAM の要求のバイトを見て BGM を自分で鳴らします。Chipestra はそのプログラムをそのまま動かし、トラックごとに要求のバイトを書きます。使う ROM は、mappy.zip と mappyj.zip（マッピー、日本版）、todruaga.zip、grobda.zip のファイルです。トラックの名前は番号（要求の位置）です。デモの最初の55秒で、サウンドプロセッサーが音源へ書き込む値は2作品とも MAME と完全に一致し、音量は約5%以内で合っています。グロブダー（スーパーパックマンの基板）は7曲と13個の効果音を鳴らし、デモの最初の40秒の書き込みは MAME と完全に一致します。トイポップ、リブルラブル、ギャプラスは、同じ音源を、それぞれのサウンドプログラムで鳴らします（使う ROM は toypop.zip、liblrabl.zip、gaplus.zip のファイル）。トラックは、音が出る要求の位置のすべてで、デモの最初の44秒（トイポップ）、70秒（リブルラブル）、13秒（ギャプラス）で、サウンドプロセッサーが音源へ書き込む値は MAME と完全に一致しています。ギャプラスのサンプリングの効果音は、ROM セットに無いサンプルのファイルを使うので、鳴らしません。ディグダグは、基板の3つ目の Z80 でサウンドプログラムを動かし、ゲームが出す要求をそのまま鳴らします。サウンドプロセッサーが3ボイスの音源へ書き込む値は、デモの最初の11秒で MAME と完全に一致しています。この基板の音のハードウェアはこの音源だけなので、ゲームが出す音はすべて鳴ります。ゼビウスは同じ基板の設計で、15個の音を鳴らします（使う ROM は xevious.zip のファイル、トラックの名前はゲームのサウンドテストの番号です）。サウンドプロセッサーが音源へ書き込む値は、ゲームのデモとプレイの最初の15秒で MAME と完全に一致しています。54XX チップのノイズ（爆発音）も鳴らします。チップのマスク ROM を本物と同じように動かし、ゲームがチップへ送る3つのバイト列（本物のゲームから記録したもの）をトラックにしています。録音との比較では、ノイズの音量は本物より約1 dB 大きくなっています。ボスコニアンは同じ基板の設計に、カスタムチップを2つ足したものです: 54XX（ノイズ）と 52XX（音声チップ。音声 ROM には5つの声があります）。サウンドプログラムの音のうち音が出る13個と、ノイズ3個、声5個を鳴らします。本物のゲームの62秒の録音（効果音、ノイズ、音声をあわせたもの）との比較で、音量は約1 dB 以内（どの1秒も3 dB 以内）で合い、サウンドプログラムが音源へ書き込む値は一致し、最初の声の波形は本物と同じです。トラックの名前は番号です（ゲームに名前が無いため）。
+
+パックマンとニューラリーXの基板には、サウンドプロセッサーがありません。3ボイスの音源は、ゲーム自身の Z80 が直接鳴らします。そこで Chipestra はゲームのプログラムを動かし、ゲームのサウンドのルーチンが見る RAM のバイト（ゲーム自身の音の変数）を書いて、曲を始めます。この2作品にはサウンドテストがないので、トラックの名前は書くバイトとビットで付けています（長い曲は「Music」か「Tune」、短い音は [SFX]）。曲の一覧は、ビットを1つずつ立てて鳴らすことと、MAME でゲームを動かして記録することで求めました。要求のあとに音源へ書き込む値は、MAME と比べました。ニューラリーXは、長い区間で一致します（1つの効果音は1500回の書き込みがすべて一致）。パックマンは、4つの要求の最初の2500回の書き込みがすべて、2.8 ミリ秒の一定のずれで一致し、効果音1つの音量は MAME と1%以内で合います。ニューラリーXの音は、基板の上のパワーアンプを通ります。そのゲインと 4.4 kHz のローパスは、MAME が模擬する回路から求めたもので、音量は MAME の録音とは比べていません。ニューラリーXの爆発音（音源ではなく、基板の上のノイズの回路）は鳴らしません。使う ROM は puckman.zip と nrallyx.zip のファイルです。
+
+ポールポジションの基板は、パックマンの基板と同じ構成ですが、ゲームの Z80 の周りに多くの部品があります。06XX（バスのコントローラー）、それぞれ自分のマスク ROM を動かす4つの富士通 MB88xx マイクロコントローラー（51XX、52XX、53XX、54XX）、8ボイスの波形音源、エンジン音の回路、54XX（ノイズ）と 52XX（声）の後ろのフィルターです。Chipestra は、ゲームの Z80 のプログラムと4つのマイクロコントローラーの ROM を動かし、ゲーム自身の音の変数を書いて曲を始めます。このゲームにサウンドテストはないので、トラックの名前は書く変数で付けています: 波形音源の効果音16個（W00〜W15）、54XX のワンショット音1個（N1）、54XX の連続音15個（C01〜C15。ゲームのノイズの設定の段階）、声3個（V1〜V3）、エンジンの高さ4つ（E0〜E3）です。要求のあとの波形音源・06XX の窓・エンジンのラッチへの書き込みは、MAME と比べました。効果音1つ、ワンショット音、声1つについて、最初の600回の書き込みが値も順序も一致し、間隔は MAME と 0.6 ミリ秒以内で合います。54XX のワンショット音と 52XX の声の音量は MAME と合います。54XX は、マイクロコントローラーの約11000命令のあとで割り込みの位相がずれるため、統計的な一致です。エンジン音の音量は MAME の録音とは比べていません。ポールポジションは polepos.zip、ポールポジションIIは polepos2.zip のファイルを使い、マイクロコントローラーの ROM は namco51〜namco54 のセットのものです。
+
+- ゲームを素早く切り替えると、出力の待ち行列が増え続けて遅れが大きくなり、あふれることがある不具合を直しました。
+- ニューラリーX: チャレンジングステージの曲、車のエンジン音入りのトラック（ラウンドの曲とエンジン）を足し、チャレンジングステージ開始の曲を直しました。音源への書き込みは元のゲームと一致します。
+- グロブダー: サウンドテストの 0C（しゃべる音）を足しました。
+- ナムコの全作品に、基板を無音にする Music Stop のトラックを足し、曲は既定でループするようにして、自分で鳴り終わる曲だけをループしない曲にしました（ポールポジションの名前入力の曲は、ゲームが止めるまで鳴り続けます）。
+- 要求に XML の属性 `hold_frames`（指定したフレーム数のあとで要求を終える）を足しました。パックマンのコーヒーブレイクの曲は、2回分（640 フレーム）鳴らして、曲の切れ目で止まります。
+- パックマン、ニューラリーX、ディグダグ、ゼビウス、ボスコニアン、ポールポジションの音源の表示を「WSG (TTL)」にしました（標準ロジックと PROM でできていて型番がありません）。マッピー系の音源は「15XX」のままです。
+- 前の再生の音が、次の再生の始まりに少し混ざる不具合を直しました。
+- Z80 の命令 RLCA がキャリーフラグを違うビットから作っていた不具合（これを使うダライアスのサウンドプログラムの音が変わります）と、ノンマスカブル割り込みが保存してある割り込み許可の状態（IFF2）まで上書きしていた不具合（MAME は上書きしません）を直しました。
 
 ### 機能
 

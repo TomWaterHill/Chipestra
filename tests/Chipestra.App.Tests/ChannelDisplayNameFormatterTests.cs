@@ -80,7 +80,7 @@ namespace Chipestra.App.Tests
             Add("OKIM6295 #1", "Voice1", "Voice4"); Add("OKIM6295 #2", "Voice1", "Voice4");
             Add("AY8910", "AY1 1", "AY1 3", "AY2 1", "AY2 3", "AY5 3");
             Add("K005289", "K005289 1", "K005289 2"); Add("VLM5030", "VLM5030");
-            Add("i8039", "DAC"); Add("CUS30", "Voice1", "Voice8"); Add("DAC1", "Output"); Add("DAC2", "Output");
+            Add("i8039", "DAC"); Add("CUS30", "Voice1", "Voice8"); Add("15XX", "Voice1", "Voice8"); Add("WSG (TTL)", "Voice1", "Voice3"); Add("54XX", "Noise1", "Noise3"); Add("52XX", "Voice"); Add("Engine", "Engine"); Add("DAC1", "Output"); Add("DAC2", "Output");
             Add("RP2A03", "Pulse 1", "Pulse 2", "Triangle", "Noise", "DMC");
             Add("RP2C33", "Wave");
             Add("VRC6", "Pulse 1", "Pulse 2", "Saw"); Add("VRC7", "FM1", "FM6"); Add("N163", "Wave 1", "Wave 8"); Add("5B", "Tone 1", "Tone 3");

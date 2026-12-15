@@ -53,6 +53,7 @@ public:
     void Initialize() override;
     void Start() override;
     void Stop() override;
+    void Flush() override;
     void SubmitStereo(const StereoFrame* frames, std::size_t frameCount) override;
     std::uint64_t SubmittedFrameCount() const override;
 

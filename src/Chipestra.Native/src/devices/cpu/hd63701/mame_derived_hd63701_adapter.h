@@ -130,6 +130,9 @@ public:
     // Zeroes the 128-byte on-chip RAM (power-on state). Reset() deliberately leaves it alone (a real
     // /RESET does not clear RAM); a Machine calls this to make a mid-session reset equal to a fresh start.
     void ClearInternalRam() { for (auto& b : internalRam_) b = 0; }
+    // Takes the state that Reset() leaves alone back to a power-on value: A, B, X, S and the RAM control register (its
+    // standby bit tells the internal program that the RAM still holds data, which selects a warm-start path).
+    void ClearPowerOnState() { a_ = 0; b_ = 0; x_ = 0; s_ = 0; ramControl_ = 0; }
     std::uint8_t InternalRamForTest(std::uint16_t offsetFrom0x80) const { return internalRam_[offsetFrom0x80]; }
 
 private:

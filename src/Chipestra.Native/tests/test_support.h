@@ -42,6 +42,7 @@ inline bool ShouldRunTest(const char* name) {
         {"AkumajouViaDefinitionXmlRealRomMatchesTheRealGame", 49},
         {"MegaDriveTimeTraxMatchesTheOriginalsChipWrites", 49},
         {"EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset", 36},
+        {"ManyGameSwitchesOverTheEndpointKeepTheOverflowAndTheResourcesFlat", 14},
         {"LagrangeViaDefinitionXmlRealRomMatchesTheRealGame", 34},
         {"AkumajouDmcReadsDependOnTheBankOnlyForTheVoices", 31},
         {"GimmickViaDefinitionXmlRealRomMatchesTheRealGame", 26},

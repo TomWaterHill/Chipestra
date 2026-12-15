@@ -14,4 +14,5 @@ void Cus30Register5ReturnsLiveCounterPosition();
 void Cus30RenderIsSilentWhenBothVolumesZero();
 void Cus30RenderCounterFreezesWhileSilent();
 void Cus30RenderProducesNonzeroSampleWhenActive();
+void Cus30MonoWiringRunsAtTheInternalRateAndUsesOnlyTheLeftVolume();
 void Cus30ResetClearsVoiceStateAndMemory();

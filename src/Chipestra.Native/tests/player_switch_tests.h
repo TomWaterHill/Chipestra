@@ -10,3 +10,8 @@
 // keep being submitted after every step (a Machine that registers its channels a second time into the sink
 // the application keeps for the loaded game throws at every block, so nothing is submitted).
 void EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset();
+
+// Switches between two games ten times the way the application does (a new instance and a new endpoint stream per game,
+// a track playing for a moment, then teardown). The endpoint queue must not overflow, and the thread count and the working
+// set must not keep growing. Skipped without a render device or the ROMs.
+void ManyGameSwitchesOverTheEndpointKeepTheOverflowAndTheResourcesFlat();

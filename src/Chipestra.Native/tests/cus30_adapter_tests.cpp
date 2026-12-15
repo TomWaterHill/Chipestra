@@ -93,6 +93,22 @@ void Cus30RenderProducesNonzeroSampleWhenActive() {
           "an active voice's first sample reads waveram byte 0's high nibble (15-8=7, normalized 7/8=0.875)");
 }
 
+void Cus30MonoWiringRunsAtTheInternalRateAndUsesOnlyTheLeftVolume() {
+    Cus30DeviceAdapter cus30;
+    cus30.Configure(24000, true);
+    Check(cus30.OutputSamplesPerClock() == 8, "a 24kHz sample clock is rendered at eight times the rate (192kHz)");
+    cus30.Write8(0x000, 0xF0);
+    cus30.Write8(0x100 + 0, 0x00);  // left volume 0 ...
+    cus30.Write8(0x100 + 4, 0x0F);  // ... right volume 15
+    cus30.Write8(0x100 + 3, 0xFF);
+    std::vector<std::vector<float>> samples;
+    const std::size_t count = cus30.Render(2, samples);
+    Check(count == 16 && cus30.CounterForTest(0) == 0, "a voice whose left volume is 0 stays silent and its counter stands still");
+    cus30.Write8(0x100 + 0, 0x0F);
+    cus30.Render(2, samples);
+    Check(cus30.CounterForTest(0) == 16u * 0xFF, "with the left volume set the counter advances once per internal sample");
+}
+
 void Cus30ResetClearsVoiceStateAndMemory() {
     Cus30DeviceAdapter cus30;
     cus30.Write8(0x000, 0xAB);

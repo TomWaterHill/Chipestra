@@ -1,0 +1,46 @@
+<chipestra>
+  <game id="liblrabl" title="リブルラブル" manufacturer="Namco"
+        machine="NAMCO_LIBLRABL" variant="LIBLRABL_BASE" archive="liblrabl" level_gain_db="-0.4">
+    <resources>
+      <rom name="sub" file="2c.rom" size="8192" crc32="7c09e50a"/>
+      <rom name="namco" file="lr1-4.3d" size="256" crc32="16a9166a"/>
+    </resources>
+    <driver>
+      <set id="n1"/><set id="n2"/><set id="n3"/><set id="n4"/><set id="n5"/><set id="n6"/><set id="n7"/><set id="n8"/>
+    </driver>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="E0" title="Credit" command="0xE0" loops="false"/>
+      <track id="49" title="Round Start" command="0x49" loops="false"/>
+      <track id="43" title="Main BGM - Intro -" command="0x43" loops="false"/>
+      <track id="44" title="Main BGM" command="0x44" repeat="true"/>
+      <track id="52" title="Energy Chage" command="0x52" loops="false"/>
+      <track id="41" title="Energy Over Charge" command="0x41" loops="false"/>
+      <track id="42" title="Flower" command="0x42" loops="false"/>
+      <track id="53" title="Bridal Music" command="0x53" loops="false"/>
+      <track id="4F" title="Add Bonus" command="0x4F" loops="false"/>
+      <track id="4A" title="Miss" command="0x4A" loops="false"/>
+      <track id="4C" title="Game Over" command="0x4C" loops="false"/>
+      <track id="4B" title="Name Entry" command="0x4B" loops="false"/>
+      <track id="40_1" title="[SFX] Sound 0x40 #1" command="0x40" set="n1" loops="false"/>
+      <track id="40_2" title="[SFX] Sound 0x40 #2" command="0x40" set="n2" loops="false"/>
+      <track id="40_3" title="[SFX] Sound 0x40 #3" command="0x40" set="n3" loops="false"/>
+      <track id="40_4" title="[SFX] Sound 0x40 #4" command="0x40" set="n4" loops="false"/>
+      <track id="40_5" title="[SFX] Sound 0x40 #5" command="0x40" set="n5" loops="false"/>
+      <track id="40_6" title="[SFX] Sound 0x40 #6" command="0x40" set="n6" loops="false"/>
+      <track id="40_7" title="[SFX] Sound 0x40 #7" command="0x40" set="n7" loops="false"/>
+      <track id="45" title="[SFX] Sound 0x45" command="0x45" loops="false"/>
+      <track id="46" title="[SFX] Sound 0x46" command="0x46" loops="false"/>
+      <track id="46_4" title="[SFX] Sound 0x46 #4" command="0x46" set="n4" loops="false"/>
+      <track id="46_6" title="[SFX] Sound 0x46 #6" command="0x46" set="n6" loops="false"/>
+      <track id="46_8" title="[SFX] Sound 0x46 #8" command="0x46" set="n8" loops="false"/>
+      <track id="47" title="[SFX] Sound 0x47" command="0x47" loops="false"/>
+      <track id="47_4" title="[SFX] Sound 0x47 #4" command="0x47" set="n4" loops="false"/>
+      <track id="48" title="[SFX] Sound 0x48" command="0x48" loops="false"/>
+      <track id="4D" title="[SFX] Sound 0x4D" command="0x4D" loops="false"/>
+      <track id="4E" title="[SFX] Sound 0x4E" command="0x4E" loops="false"/>
+      <track id="50" title="[SFX] Sound 0x50" command="0x50" loops="false"/>
+      <track id="51" title="[SFX] Sound 0x51" command="0x51" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

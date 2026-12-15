@@ -156,6 +156,16 @@ namespace Chipestra.App.ViewModels
                     return new Parsed("YM3012", "2", "DAC", 1);
                 case "CUS30":
                     return new Parsed("CUS30", null, "WSG", TrailingDigitOrOne(channelName));
+                case "15XX":
+                    return new Parsed("15XX", null, "WSG", TrailingDigitOrOne(channelName));
+                case "WSG (TTL)":
+                    return new Parsed("WSG (TTL)", null, "WSG", TrailingDigitOrOne(channelName));
+                case "54XX":
+                    return new Parsed("54XX", null, "Noise", TrailingDigitOrOne(channelName));
+                case "52XX":
+                    return new Parsed("52XX", null, "Voice", 1);
+                case "Engine":
+                    return new Parsed("Engine", null, "Engine", 1);
                 case "VLM5030":
                     return new Parsed("VLM5030", null, "VLM", 1);
                 case "K005289":

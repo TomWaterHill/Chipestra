@@ -10,7 +10,12 @@
 #include "devices/konami/gradius/gradius_rom_layout.h"
 #include "devices/konami/gyruss/gyruss_machine.h"
 #include "devices/konami/gyruss/gyruss_rom_layout.h"
+#include "devices/namco/cus60/namco_cus60_machine.h"
 #include "devices/namco/dragonspirit/dragon_spirit_machine.h"
+#include "devices/namco/galaga/namco_galaga_machine.h"
+#include "devices/namco/pacman/namco_pacman_machine.h"
+#include "devices/namco/polepos/namco_polepos_machine.h"
+#include "devices/namco/mappy/namco_mappy_machine.h"
 #include "devices/nintendo/fds/fds_machine.h"
 #include "devices/sega/megadrive/megadrive_machine.h"
 #include "devices/sega/megadrive/megadrive68k_machine.h"
@@ -36,6 +41,8 @@
 #include "devices/taito/ninjaw/ninja_warriors_machine.h"
 #include "devices/taito/ninjaw/ninja_warriors_rom_layout.h"
 #include "test_machine.h"
+
+#include <tuple>
 
 namespace {
 
@@ -330,6 +337,249 @@ MachineRegistry BuildDefaultRegistry() {
                                                       std::move(roms.VoiceRom));
     };
     registry.Register(std::move(dragonspirit_def));
+
+    // The Namco boards whose sound is one HD63701V0 (CUS60) and one CUS30: each XML declares "mcu" (the MCU's
+    // internal ROM) and "mcusub" (its sub-program ROM); an empty `resources` constructs a not-yet-playable Machine.
+    struct Cus60Board {
+        const char* id;
+        const char* display_name;
+        const char* variant;
+        NamcoCus60Machine::Board board;
+    };
+    static constexpr Cus60Board kCus60Boards[] = {
+        {"NAMCO_PACLAND", "Pac-Land", "PACLAND_BASE", NamcoCus60Machine::Board::PacLand},
+        {"NAMCO_SKYKID", "Sky Kid", "SKYKID_BASE", NamcoCus60Machine::Board::SkyKid},
+        {"NAMCO_BARADUKE", "Baraduke", "BARADUKE_BASE", NamcoCus60Machine::Board::Baraduke},
+    };
+    for (const Cus60Board& entry : kCus60Boards) {
+        MachineDefinition def;
+        def.Id = MachineId(entry.id);
+        def.DisplayName = entry.display_name;
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        def.Variants.push_back(MachineVariant{VariantId(entry.variant), "Base"});
+        const NamcoCus60Machine::Board board = entry.board;
+        def.Factory = [board](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            std::vector<std::uint8_t> internal_rom;
+            std::vector<std::uint8_t> sub_rom;
+            if (const ResolvedResource* mcu = resources.Find("mcu")) internal_rom.assign(mcu->Data(), mcu->Data() + mcu->Size());
+            if (const ResolvedResource* sub = resources.Find("mcusub")) sub_rom.assign(sub->Data(), sub->Data() + sub->Size());
+            return std::make_unique<NamcoCus60Machine>(board, std::move(internal_rom), std::move(sub_rom));
+        };
+        registry.Register(std::move(def));
+    }
+
+    // The Namco boards of the Super Pac-Man / Mappy family: the second MC6809E runs the sound program and drives a 15XX; each
+    // XML declares "sub" (that CPU's program ROM) and "namco" (the 256 byte waveform PROM).
+    struct MappyBoard {
+        const char* id;
+        const char* display_name;
+        const char* variant;
+        NamcoMappyMachine::Board board;
+    };
+    static constexpr MappyBoard kMappyBoards[] = {
+        {"NAMCO_SUPERPAC", "Super Pac-Man", "SUPERPAC_BASE", NamcoMappyMachine::Board::Mappy},
+        {"NAMCO_MAPPY", "Mappy", "MAPPY_BASE", NamcoMappyMachine::Board::Mappy},
+        {"NAMCO_GAPLUS", "Gaplus", "GAPLUS_BASE", NamcoMappyMachine::Board::Gaplus},
+        {"NAMCO_TOYPOP", "Toypop", "TOYPOP_BASE", NamcoMappyMachine::Board::Toypop},
+        {"NAMCO_LIBLRABL", "Libble Rabble", "LIBLRABL_BASE", NamcoMappyMachine::Board::Liblrabl},
+    };
+    for (const MappyBoard& entry : kMappyBoards) {
+        MachineDefinition def;
+        def.Id = MachineId(entry.id);
+        def.DisplayName = entry.display_name;
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        def.Variants.push_back(MachineVariant{VariantId(entry.variant), "Base"});
+        const NamcoMappyMachine::Board board = entry.board;
+        def.Factory = [board](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            std::vector<std::uint8_t> sub_rom;
+            std::vector<std::uint8_t> wave_rom;
+            if (const ResolvedResource* sub = resources.Find("sub")) sub_rom.assign(sub->Data(), sub->Data() + sub->Size());
+            if (const ResolvedResource* namco = resources.Find("namco")) wave_rom.assign(namco->Data(), namco->Data() + namco->Size());
+            NamcoMappyMachine::DriverConfig driver;
+            if (const ResolvedResource* xml = resources.Find("driver_xml")) {
+                std::string error;
+                if (!NamcoMappyMachine::ParseDriverConfig(std::string(reinterpret_cast<const char*>(xml->Data()), xml->Size()), driver, &error))
+                    throw std::runtime_error("Namco Mappy board: " + error);
+            }
+            return std::make_unique<NamcoMappyMachine>(std::move(sub_rom), std::move(wave_rom), driver, board);
+        };
+        registry.Register(std::move(def));
+    }
+
+    // The Namco boards of the Galaga family: the third Z80 runs the sound program and drives a 3-voice waveform generator;
+    // each XML declares "sub2" (that CPU's program ROM) and "namco" (the 256 byte waveform PROM).
+    {
+        MachineDefinition def;
+        def.Id = MachineId("NAMCO_DIGDUG");
+        def.DisplayName = "Dig Dug";
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        def.Variants.push_back(MachineVariant{VariantId("DIGDUG_BASE"), "Base"});
+        def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            std::vector<std::uint8_t> sub_rom;
+            std::vector<std::uint8_t> wave_rom;
+            if (const ResolvedResource* sub = resources.Find("sub2")) sub_rom.assign(sub->Data(), sub->Data() + sub->Size());
+            if (const ResolvedResource* namco = resources.Find("namco")) wave_rom.assign(namco->Data(), namco->Data() + namco->Size());
+            NamcoGalagaMachine::DriverConfig driver;
+            driver.ramBase = NamcoGalagaMachine::kRamBase;
+            if (const ResolvedResource* xml = resources.Find("driver_xml")) {
+                std::string error;
+                if (!NamcoGalagaMachine::ParseDriverConfig(std::string(reinterpret_cast<const char*>(xml->Data()), xml->Size()), driver, &error))
+                    throw std::runtime_error("Namco Galaga board: " + error);
+            }
+            return std::make_unique<NamcoGalagaMachine>(std::move(sub_rom), std::move(wave_rom), driver);
+        };
+        registry.Register(std::move(def));
+    }
+
+    {
+        MachineDefinition def;
+        def.Id = MachineId("NAMCO_BOSCO");
+        def.DisplayName = "Bosconian";
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        def.Variants.push_back(MachineVariant{VariantId("BOSCO_BASE"), "Base"});
+        def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            std::vector<std::uint8_t> sub_rom;
+            std::vector<std::uint8_t> wave_rom;
+            if (const ResolvedResource* sub = resources.Find("sub2")) sub_rom.assign(sub->Data(), sub->Data() + sub->Size());
+            if (const ResolvedResource* namco = resources.Find("namco")) wave_rom.assign(namco->Data(), namco->Data() + namco->Size());
+            NamcoGalagaMachine::DriverConfig driver;
+            driver.ramBase = NamcoGalagaMachine::RamStartOf(NamcoGalagaMachine::Board::Bosco);
+            if (const ResolvedResource* xml = resources.Find("driver_xml")) {
+                std::string error;
+                if (!NamcoGalagaMachine::ParseDriverConfig(std::string(reinterpret_cast<const char*>(xml->Data()), xml->Size()), driver, &error, NamcoGalagaMachine::Board::Bosco))
+                    throw std::runtime_error("Namco Galaga board: " + error);
+            }
+            // The 54XX noise generator and the 52XX voice player ("mcu54", "mcu52", "voice1" to "voice3") are optional.
+            NamcoGalagaMachine::McuRoms mcus;
+            auto get = [&resources](const std::string& name, std::vector<std::uint8_t>& out, std::size_t at = 0) {
+                if (const ResolvedResource* r = resources.Find(name)) {
+                    if (out.size() < at + r->Size()) out.resize(at + r->Size(), 0);
+                    std::copy(r->Data(), r->Data() + r->Size(), out.begin() + static_cast<std::ptrdiff_t>(at));
+                }
+            };
+            get("mcu54", mcus.mcu54);
+            get("mcu52", mcus.mcu52);
+            get("voice1", mcus.voice, 0);
+            get("voice2", mcus.voice, 0x1000);
+            get("voice3", mcus.voice, 0x2000);
+            return std::make_unique<NamcoGalagaMachine>(std::move(sub_rom), std::move(wave_rom), driver, NamcoGalagaMachine::Board::Bosco, std::move(mcus));
+        };
+        registry.Register(std::move(def));
+    }
+
+    {
+        MachineDefinition def;
+        def.Id = MachineId("NAMCO_XEVIOUS");
+        def.DisplayName = "Xevious";
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        def.Variants.push_back(MachineVariant{VariantId("XEVIOUS_BASE"), "Base"});
+        def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            std::vector<std::uint8_t> sub_rom;
+            std::vector<std::uint8_t> wave_rom;
+            if (const ResolvedResource* sub = resources.Find("sub2")) sub_rom.assign(sub->Data(), sub->Data() + sub->Size());
+            if (const ResolvedResource* namco = resources.Find("namco")) wave_rom.assign(namco->Data(), namco->Data() + namco->Size());
+            NamcoGalagaMachine::DriverConfig driver;
+            driver.ramBase = NamcoGalagaMachine::RamStartOf(NamcoGalagaMachine::Board::Xevious);
+            if (const ResolvedResource* xml = resources.Find("driver_xml")) {
+                std::string error;
+                if (!NamcoGalagaMachine::ParseDriverConfig(std::string(reinterpret_cast<const char*>(xml->Data()), xml->Size()), driver, &error, NamcoGalagaMachine::Board::Xevious))
+                    throw std::runtime_error("Namco Galaga board: " + error);
+            }
+            // The 54XX noise generator ("mcu54") are optional.
+            NamcoGalagaMachine::McuRoms mcus;
+            auto get = [&resources](const std::string& name, std::vector<std::uint8_t>& out, std::size_t at = 0) {
+                if (const ResolvedResource* r = resources.Find(name)) {
+                    if (out.size() < at + r->Size()) out.resize(at + r->Size(), 0);
+                    std::copy(r->Data(), r->Data() + r->Size(), out.begin() + static_cast<std::ptrdiff_t>(at));
+                }
+            };
+            get("mcu54", mcus.mcu54);
+            get("mcu52", mcus.mcu52);
+            get("voice1", mcus.voice, 0);
+            get("voice2", mcus.voice, 0x1000);
+            get("voice3", mcus.voice, 0x2000);
+            return std::make_unique<NamcoGalagaMachine>(std::move(sub_rom), std::move(wave_rom), driver, NamcoGalagaMachine::Board::Xevious, std::move(mcus));
+        };
+        registry.Register(std::move(def));
+    }
+
+    // The early Namco boards whose only processor is the game's Z80 (Pac-Man, New Rally-X): the program files are
+    // "prg1", "prg2", ... and "namco" is the 256-byte waveform PROM.
+    for (const auto& [id, variant, name, board] : {std::tuple{"NAMCO_PACMAN", "PACMAN_BASE", "Pac-Man", NamcoPacmanMachine::Board::Pacman},
+                                                  std::tuple{"NAMCO_RALLYX", "RALLYX_BASE", "Rally-X", NamcoPacmanMachine::Board::Rallyx}}) {
+        MachineDefinition def;
+        def.Id = MachineId(id);
+        def.DisplayName = name;
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        def.Variants.push_back(MachineVariant{VariantId(variant), "Base"});
+        def.Factory = [b = board](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            NamcoPacmanMachine::DriverConfig driver;
+            if (const ResolvedResource* xml = resources.Find("driver_xml")) {
+                std::string error;
+                if (!NamcoPacmanMachine::ParseDriverConfig(std::string(reinterpret_cast<const char*>(xml->Data()), xml->Size()), driver, &error))
+                    throw std::runtime_error("Namco main-CPU board: " + error);
+            }
+            std::vector<std::vector<std::uint8_t>> files;
+            for (int index = 1;; ++index) {
+                const ResolvedResource* file = resources.Find("prg" + std::to_string(index));
+                if (file == nullptr) break;
+                files.emplace_back(file->Data(), file->Data() + file->Size());
+            }
+            std::vector<std::uint8_t> wave_rom;
+            if (const ResolvedResource* namco = resources.Find("namco")) wave_rom.assign(namco->Data(), namco->Data() + namco->Size());
+            return std::make_unique<NamcoPacmanMachine>(NamcoPacmanMachine::LayOutProgram(files, driver.splitLayout), std::move(wave_rom), driver, b);
+        };
+        registry.Register(std::move(def));
+    }
+
+    // Pole Position and Pole Position II: the game's Z80 with the 06XX and the custom chips' own mask ROMs ("mcu51" ..
+    // "mcu54"), the engine sound ROM ("engine1", "engine2") and the 52XX's voice ROM ("voice1" .. "voice3").
+    {
+        MachineDefinition def;
+        def.Id = MachineId("NAMCO_POLEPOS");
+        def.DisplayName = "Pole Position";
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        def.Variants.push_back(MachineVariant{VariantId("POLEPOS_BASE"), "Base"});
+        def.Variants.push_back(MachineVariant{VariantId("POLEPOS2_BASE"), "Pole Position II"});
+        def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            NamcoPoleposMachine::DriverConfig driver;
+            if (const ResolvedResource* xml = resources.Find("driver_xml")) {
+                std::string error;
+                if (!NamcoPacmanMachine::ParseDriverConfig(std::string(reinterpret_cast<const char*>(xml->Data()), xml->Size()), driver, &error))
+                    throw std::runtime_error("Namco Pole Position board: " + error);
+            }
+            auto get = [&resources](const std::string& name, std::vector<std::uint8_t>& out, std::size_t at = 0) {
+                if (const ResolvedResource* r = resources.Find(name)) {
+                    if (out.size() < at + r->Size()) out.resize(at + r->Size(), 0);
+                    std::copy(r->Data(), r->Data() + r->Size(), out.begin() + static_cast<std::ptrdiff_t>(at));
+                }
+            };
+            NamcoPoleposMachine::Roms roms;
+            get("prg1", roms.program, 0);
+            get("prg2", roms.program, 0x2000);
+            get("engine1", roms.engine, 0);
+            get("engine2", roms.engine, 0x2000);
+            get("voice1", roms.voice, 0);
+            get("voice2", roms.voice, 0x2000);
+            get("voice3", roms.voice, 0x4000);
+            get("voice4", roms.voice, 0x6000);
+            get("namco", roms.wave);
+            get("mcu51", roms.mcu51);
+            get("mcu52", roms.mcu52);
+            get("mcu53", roms.mcu53);
+            get("mcu54", roms.mcu54);
+            const auto board = variant.Value() == "POLEPOS2_BASE" ? NamcoPoleposMachine::Board::Polepos2 : NamcoPoleposMachine::Board::Polepos;
+            return std::make_unique<NamcoPoleposMachine>(std::move(roms), std::move(driver), board);
+        };
+        registry.Register(std::move(def));
+    }
 
     MachineDefinition nes_def;
     // One variant for the cartridges whose program ROM the CPU sees fixed (NROM and CNROM): the iNES header

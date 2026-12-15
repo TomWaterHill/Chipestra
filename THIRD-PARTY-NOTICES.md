@@ -115,6 +115,18 @@ All of the following come from MAME (https://github.com/mamedev/mame), tag mame0
 - Copyright holders (as listed in the original files): smf, Robbbert
 - Original implementation (path in mame0289): src/devices/machine/i8251.cpp, i8251.h
 
+#### MB88xx (Fujitsu MB8843/MB8844 microcontroller, used by the Namco 51XX, 52XX, 53XX and 54XX chips)
+- Copyright holders (as listed in the original files): Ernesto Corvi
+- Original implementation (path in mame0289): src/devices/cpu/mb88xx/mb88xx.cpp, mb88xx.h
+
+#### Namco 06XX, 51XX, 52XX, 53XX and 54XX (the custom chips of the Pole Position board: the bus controller and the four microcontrollers that run their own mask ROMs)
+- Copyright holders (as listed in the original files): Mike Harris, Aaron Giles
+- Original implementation (path in mame0289): src/mame/namco/namco06.cpp, namco51.cpp, namco52.cpp, namco53.cpp, namco54.cpp
+
+#### Pole Position sound circuits (the engine sound and the discrete filters behind the 54XX and 52XX)
+- Copyright holders (as listed in the original files): Derrick Renaud (polepos_a.cpp), K.Wilkins, Derrick Renaud (the discrete nodes in disc_flt.hxx, disc_wav.hxx and disc_mth.hxx)
+- Original implementation (path in mame0289): src/mame/namco/polepos_a.cpp, src/devices/sound/disc_flt.hxx, disc_wav.hxx, disc_mth.hxx
+
 #### MSM5205
 - Copyright holders (as listed in the original files): Aaron Giles
 - Original implementation (path in mame0289): src/devices/sound/msm5205.cpp, msm5205.h
@@ -124,6 +136,14 @@ All of the following come from MAME (https://github.com/mamedev/mame), tag mame0
 - Original implementation (path in mame0289): src/devices/sound/okim6295.cpp, okiadpcm.cpp
 
 #### CUS30 (Namco)
+- Copyright holders (as listed in the original files): Nicola Salmoria, Aaron Giles
+- Original implementation (path in mame0289): src/devices/sound/namco.cpp
+
+#### WSG (TTL) (Namco 3-voice and 8-voice wavetable sound made of logic ICs and PROMs)
+- Copyright holders (as listed in the original files): Nicola Salmoria, Aaron Giles
+- Original implementation (path in mame0289): src/devices/sound/namco.cpp
+
+#### 15XX (Namco)
 - Copyright holders (as listed in the original files): Nicola Salmoria, Aaron Giles
 - Original implementation (path in mame0289): src/devices/sound/namco.cpp
 
@@ -192,6 +212,66 @@ The sources of the following MAME drivers were read, and the ROM layout, memory 
 - License: BSD-3-Clause
 - Copyright holders (as listed in the original files): Ernesto Corvi
 - Board referenced: System 1 (Dragon Spirit)
+
+#### src/mame/pacman/pacman.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Nicola Salmoria, Stephane Humbert
+- Board referenced: Pac-Man
+
+#### src/mame/namco/rallyx.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Nicola Salmoria
+- Board referenced: New Rally-X
+
+#### src/mame/namco/polepos.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Ernesto Corvi, Juergen Buchmueller, Alex Pasadyn, Aaron Giles, Nicola Salmoria
+- Board referenced: Pole Position and Pole Position II
+
+#### src/mame/namco/pacland.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Ernesto Corvi
+- Board referenced: Pac-Land
+
+#### src/mame/namco/skykid.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Manuel Abadia
+- Board referenced: Sky Kid hardware (Dragon Buster)
+
+#### src/mame/namco/baraduke.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Manuel Abadia
+- Board referenced: Baraduke hardware (Metro-Cross)
+
+#### src/mame/namco/mappy.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Nicola Salmoria
+- Board referenced: Mappy hardware (Mappy, The Tower of Druaga) and Super Pac-Man hardware (Grobda)
+
+#### src/mame/namco/toypop.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Angelo Salese
+- Board referenced: Toypop and Libble Rabble
+
+#### src/mame/namco/gaplus.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Manuel Abadia, Ernesto Corvi, Nicola Salmoria
+- Board referenced: Gaplus
+
+#### src/mame/namco/digdug.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Nicola Salmoria
+- Board referenced: Dig Dug
+
+#### src/mame/namco/xevious.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Nicola Salmoria
+- Board referenced: Xevious
+
+#### src/mame/namco/bosco.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Nicola Salmoria
+- Board referenced: Bosconian
 
 #### src/mame/taito/darius.cpp
 - License: GPL-2.0+

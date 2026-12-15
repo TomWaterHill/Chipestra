@@ -1,0 +1,37 @@
+<chipestra>
+  <game id="grobda" title="グロブダー" manufacturer="Namco"
+        machine="NAMCO_SUPERPAC" variant="SUPERPAC_BASE" archive="grobda" level_gain_db="-2.2">
+    <resources>
+      <rom name="sub" file="gr1-4.1k" size="8192" crc32="3fe78c08"/>
+      <rom name="namco" file="gr1-3.3m" size="256" crc32="66eb1467"/>
+    </resources>
+    <driver handshake="true" requests="0x7F">
+      <set id="n1"/><set id="n2"/><set id="n3"/><set id="n4"/><set id="n5"/><set id="n6"/><set id="n7"/><set id="n8"/><set id="n9"/><set id="n10"/><set id="n11"/><set id="n12"/><set id="n13"/><set id="n14"/>
+    </driver>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="40" title="Credit" command="0x40" loops="false"/>
+      <track id="41" title="[Voice] Get Ready" command="0x41" loops="false"/>
+      <track id="46" title="Miss" command="0x46" loops="false"/>
+      <track id="4B" title="Game Over" command="0x4B" loops="false"/>
+      <track id="4A" title="Name Entry" command="0x4A" repeat="true" loops="true"/>
+      <track id="43" title="[SFX] Sound 0x43" command="0x43" loops="false"/>
+      <track id="44" title="[SFX] Sound 0x44" command="0x44" loops="false"/>
+      <track id="45" title="[SFX] Sound 0x45" command="0x45" loops="false"/>
+      <track id="47" title="[SFX] Sound 0x47" command="0x47" loops="false"/>
+      <track id="48" title="[SFX] Sound 0x48" command="0x48" loops="false"/>
+      <track id="49" title="[SFX] Sound 0x49" command="0x49" loops="false"/>
+      <track id="4C" title="[SFX] Sound 0x4C" command="0x4C" request="0x7F" loops="false"/>
+      <track id="4D" title="[SFX] Sound 0x4D" command="0x4D" loops="false"/>
+      <track id="4E" title="[SFX] Sound 0x4E" command="0x4E" loops="false"/>
+      <track id="4F" title="[SFX] Sound 0x4F" command="0x4F" loops="false"/>
+      <track id="42_02" title="[SFX] Driving Noise 1" command="0x42" set="n2"/>
+      <track id="42_04" title="[SFX] Driving Noise 2" command="0x42" set="n4"/>
+      <track id="42_06" title="[SFX] Driving Noise 3" command="0x42" set="n6"/>
+      <track id="42_08" title="[SFX] Driving Noise 4" command="0x42" set="n8"/>
+      <track id="42_0A" title="[SFX] Driving Noise 5" command="0x42" set="n10"/>
+      <track id="42_0C" title="[SFX] Driving Noise 6" command="0x42" set="n12"/>
+      <track id="42_0E" title="[SFX] Driving Noise 7" command="0x42" set="n14"/>
+    </tracks>
+  </game>
+</chipestra>

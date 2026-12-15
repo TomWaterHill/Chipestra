@@ -214,6 +214,17 @@ XmlParseResult ParseGameDefinition(std::string_view xml, std::size_t maxXmlSizeB
             }
             pwmUnit = true;
         }
+        // repeat (optional): "true" marks a track whose request the Machine writes again every frame (see TrackDefinition::Auxiliary).
+        bool repeatRequest = false;
+        if (pugi::xml_attribute repeatAttr = trackNode.attribute("repeat")) {
+            const std::string_view value = repeatAttr.value();
+            if (value != "true" && value != "false") {
+                result.Status = XmlParseStatus::InvalidAttributeValue;
+                result.Detail = "<track id=\"" + track.Id + "\">: unknown repeat \"" + std::string(value) + "\" (expected \"true\" or \"false\")";
+                return result;
+            }
+            repeatRequest = value == "true";
+        }
         // set / request (optional): see TrackDefinition::Auxiliary.
         const pugi::xml_attribute setAttr = trackNode.attribute("set");
         const pugi::xml_attribute requestAttr = trackNode.attribute("request");
@@ -249,6 +260,7 @@ XmlParseResult ParseGameDefinition(std::string_view xml, std::size_t maxXmlSizeB
         // Bit 7 marks a control track (see TrackDefinition::Auxiliary).
         if (track.IsControlCommand) track.Auxiliary |= 0x80;
         if (pwmUnit) track.Auxiliary |= 0x40;
+        if (repeatRequest) track.Auxiliary |= 0x20;
         def.Tracks.push_back(std::move(track));
     }
 

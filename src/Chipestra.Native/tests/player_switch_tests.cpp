@@ -27,6 +27,14 @@
 #include <thread>
 #include <vector>
 
+#if defined(_WIN32)
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+#include <tlhelp32.h>
+#include <psapi.h>
+#endif
+
 namespace {
 
 const char* RomRoot() {
@@ -222,6 +230,76 @@ int RunOne(const Pick& pick, const char* romRoot) {
     return ok ? 1 : -1;
 }
 
+#if defined(_WIN32)
+std::size_t ThreadCountOfThisProcess() {
+    std::size_t count = 0;
+    HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+    if (snapshot == INVALID_HANDLE_VALUE) return 0;
+    THREADENTRY32 entry{};
+    entry.dwSize = sizeof(entry);
+    const DWORD pid = GetCurrentProcessId();
+    for (BOOL ok = Thread32First(snapshot, &entry); ok; ok = Thread32Next(snapshot, &entry)) {
+        if (entry.th32OwnerProcessID == pid) ++count;
+    }
+    CloseHandle(snapshot);
+    return count;
+}
+
+std::size_t WorkingSetBytes() {
+    PROCESS_MEMORY_COUNTERS counters{};
+    return GetProcessMemoryInfo(GetCurrentProcess(), &counters, sizeof(counters)) ? counters.WorkingSetSize : 0;
+}
+#endif
+
+// Loads the game of `xml` into a new instance (as RunOne does) and returns it with the first selectable command.
+ChipestraHandle LoadInstance(const std::filesystem::path& xml, const char* romRoot, std::pair<std::uint8_t, std::uint8_t>* firstCommand) {
+    const auto text = ReadText(xml);
+    if (!text) return nullptr;
+    const XmlParseResult parsed = ParseGameDefinition(*text);
+    if (parsed.Status != XmlParseStatus::Ok) return nullptr;
+    const auto commands = SelectableCommands(parsed.Definition);
+    if (commands.empty()) return nullptr;
+    *firstCommand = commands[0];
+    ChipestraGameDefinitionHandle gameHandle = nullptr;
+    char detail[256] = {0};
+    if (chipestra_parse_game_definition(text->c_str(), static_cast<std::uint32_t>(text->size()), &gameHandle, detail, sizeof(detail)) != CHIPESTRA_OK) return nullptr;
+    ChipestraGameInfo gameInfo{};
+    chipestra_game_definition_get_info(gameHandle, &gameInfo);
+    std::vector<ChipestraRequiredResourceInfo> resources(gameInfo.resource_count);
+    for (std::uint32_t i = 0; i < gameInfo.resource_count; ++i) {
+        chipestra_game_definition_get_resource(gameHandle, i, &resources[i]);
+        std::snprintf(resources[i].archive, sizeof(resources[i].archive), "%s", gameInfo.archive);
+    }
+    ChipestraResourceResolutionHandle resolutionHandle = nullptr;
+    chipestra_resolve_resources(romRoot, resources.empty() ? nullptr : resources.data(), static_cast<std::uint32_t>(resources.size()), &resolutionHandle);
+    ChipestraResolutionSummary summary{};
+    if (resolutionHandle == nullptr || chipestra_resource_resolution_get_summary(resolutionHandle, &summary) != CHIPESTRA_OK || summary.ok == 0) {
+        if (resolutionHandle != nullptr) chipestra_free_resource_resolution(resolutionHandle);
+        chipestra_free_game_definition(gameHandle);
+        return nullptr;
+    }
+    std::vector<ChipestraResolvedResource> resolved(summary.resolved_count);
+    for (std::uint32_t i = 0; i < summary.resolved_count; ++i) chipestra_resource_resolution_get_resolved(resolutionHandle, i, &resolved[i]);
+    const std::string driverXml = DriverElementText(*text, 0);
+    if (!driverXml.empty()) {
+        ChipestraResolvedResource driver{};
+        std::snprintf(driver.logical_name, sizeof(driver.logical_name), "%s", "driver_xml");
+        driver.data = reinterpret_cast<const std::uint8_t*>(driverXml.data());
+        driver.size = driverXml.size();
+        resolved.push_back(driver);
+    }
+    ChipestraHandle handle = nullptr;
+    chipestra_create_instance(&handle);
+    const bool loaded = chipestra_load_machine(handle, gameInfo.machine_id, gameInfo.variant_id, resolved.data(), static_cast<std::uint32_t>(resolved.size())) == CHIPESTRA_OK;
+    chipestra_free_resource_resolution(resolutionHandle);
+    chipestra_free_game_definition(gameHandle);
+    if (!loaded) {
+        chipestra_destroy_instance(handle);
+        return nullptr;
+    }
+    return handle;
+}
+
 }  // namespace
 
 void EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset() {
@@ -273,4 +351,70 @@ void EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset() {
     }
     std::printf("  %d machine variants exercised\n", exercised);
     Check(allOk, "every machine keeps submitting audio after switches, a re-selection, a Stop and a machine reset");
+}
+
+void ManyGameSwitchesOverTheEndpointKeepTheOverflowAndTheResourcesFlat() {
+    std::printf("ManyGameSwitchesOverTheEndpointKeepTheOverflowAndTheResourcesFlat\n");
+#if !defined(_WIN32)
+    std::printf("  SKIP: needs the Windows audio endpoint\n");
+    return;
+#else
+    const char* romRoot = RomRoot();
+    if (romRoot == nullptr || romRoot[0] == '\0') {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT is not set\n");
+        return;
+    }
+    const auto first = FindDefinitionXml("puckman.xml");
+    const auto second = FindDefinitionXml("sf.xml");
+    if (!first || !second) {
+        std::printf("  SKIP: the xml folder was not found\n");
+        return;
+    }
+    const std::filesystem::path games[2] = {*first, *second};
+    std::uint64_t worstOverflow = 0;
+    std::uint64_t totalUnderruns = 0;
+    std::size_t baseThreads = 0, lastThreads = 0, baseMemory = 0, lastMemory = 0;
+    int cycles = 0;
+    const int kCycles = 10;
+    const std::uint32_t kRates[5] = {0, 44100, 96000, 192000, 48000};
+    for (int i = 0; i < kCycles; ++i) {
+        std::pair<std::uint8_t, std::uint8_t> command{};
+        ChipestraHandle handle = LoadInstance(games[i % 2], romRoot, &command);
+        if (handle == nullptr) { std::printf("  SKIP: the ROMs of the two games are not here\n"); return; }
+        if (chipestra_select_wasapi_shared_output(handle, kRates[i % 5]) != CHIPESTRA_OK) {
+            chipestra_destroy_instance(handle);
+            std::printf("  SKIP: no usable WASAPI render device\n");
+            return;
+        }
+        chipestra_start_audio_output(handle);
+        chipestra_send_command(handle, command.first, command.second, 0);
+        chipestra_start_playback(handle);
+        std::this_thread::sleep_for(std::chrono::milliseconds(300));
+        for (int again = 0; again < 6; ++again) {   // selecting tracks in quick succession
+            chipestra_stop_playback(handle);
+            chipestra_send_command(handle, command.first, command.second, 0);
+            chipestra_start_playback(handle);
+            std::this_thread::sleep_for(std::chrono::milliseconds(40));
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(300));
+        ChipestraAudioOutputDiagnostics d{};
+        chipestra_get_audio_output_diagnostics(handle, &d);
+        worstOverflow = std::max<std::uint64_t>(worstOverflow, d.queue_overflow_count);
+        totalUnderruns += d.underrun_count;
+        std::printf("  switch %2d (rate %u): overflow %llu underruns %llu\n", i, kRates[i % 5], static_cast<unsigned long long>(d.queue_overflow_count), static_cast<unsigned long long>(d.underrun_count));
+        chipestra_stop_playback(handle);
+        chipestra_stop_audio_output(handle);
+        chipestra_unload_machine(handle);
+        chipestra_destroy_instance(handle);
+        ++cycles;
+        if (i == 1) { baseThreads = ThreadCountOfThisProcess(); baseMemory = WorkingSetBytes(); }
+        lastThreads = ThreadCountOfThisProcess();
+        lastMemory = WorkingSetBytes();
+    }
+    std::printf("  threads %zu -> %zu, working set %zu -> %zu MB\n", baseThreads, lastThreads, baseMemory >> 20, lastMemory >> 20);
+    Check(cycles == kCycles, "the game was switched ten times over the audio endpoint");
+    Check(worstOverflow == 0, "no switch overflows the endpoint queue");
+    Check(lastThreads <= baseThreads, "the thread count does not grow with the switches");
+    Check(lastMemory < baseMemory + (48u << 20), "the working set does not keep growing with the switches");
+#endif
 }

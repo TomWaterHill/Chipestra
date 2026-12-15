@@ -1,0 +1,104 @@
+<chipestra>
+  <game id="polepos2" title="ポールポジションII" manufacturer="Namco"
+        machine="NAMCO_POLEPOS" variant="POLEPOS2_BASE" archive="polepos2" level_gain_db="-8.5">
+    <resources>
+      <rom name="prg1" file="pp4_9.6h" size="8192" crc32="bcf87004"/>
+      <rom name="prg2" file="pp4_10.5h" size="4096" crc32="a9d4c380"/>
+      <rom name="namco" file="pp1-5.3b" size="256" crc32="8568decc"/>
+      <rom name="engine1" file="pp4_15.6a" size="8192" crc32="7d93bc1c"/>
+      <rom name="engine2" file="pp4_16.5a" size="8192" crc32="7d93bc1c"/>
+      <rom name="voice1" file="pp1_11.2e" size="8192" crc32="45b9bfeb"/>
+      <rom name="voice2" file="pp1_13.1e" size="8192" crc32="a4237466"/>
+      <rom name="voice3" file="pp1_12.2f" size="8192" crc32="a31b4be5"/>
+      <rom name="voice4" file="pp1_14.1f" size="8192" crc32="944580f9"/>
+      <rom name="mcu51" file="51xx.bin" archive="namco51" size="1024" crc32="c2f57ef8"/>
+      <rom name="mcu52" file="52xx.bin" archive="namco52" size="1024" crc32="3257d11e"/>
+      <rom name="mcu53" file="53xx.bin" archive="namco53" size="1024" crc32="b326fecb"/>
+      <rom name="mcu54" file="54xx.bin" archive="namco54" size="1024" crc32="ee7357e0"/>
+    </resources>
+    <driver warmup_ms="6000">
+      <ram addr="0x4071" value="0x01"/>
+      <request command="1"><ram addr="0x4071" value="0x01"/><ram addr="0x4076" value="0x80"/></request>
+      <request command="2"><ram addr="0x4071" value="0x01"/><ram addr="0x4076" value="0x40"/></request>
+      <request command="3"><ram addr="0x4071" value="0x01"/><ram addr="0x4076" value="0x20"/></request>
+      <request command="4"><ram addr="0x4071" value="0x01"/><ram addr="0x4076" value="0x10"/></request>
+      <request command="5"><ram addr="0x4071" value="0x01"/><ram addr="0x4076" value="0x08"/></request>
+      <request command="6"><ram addr="0x4071" value="0x01"/><ram addr="0x4076" value="0x04"/></request>
+      <request command="7"><ram addr="0x4071" value="0x01"/><ram addr="0x4076" value="0x02"/></request>
+      <request command="8"><ram addr="0x4071" value="0x01"/><ram addr="0x4076" value="0x01"/></request>
+      <request command="9"><ram addr="0x4071" value="0x01"/><ram addr="0x4077" value="0x80"/></request>
+      <request command="10"><ram addr="0x4071" value="0x01"/><ram addr="0x4077" value="0x40"/></request>
+      <request command="11"><ram addr="0x4071" value="0x01"/><ram addr="0x4077" value="0x20"/></request>
+      <request command="12"><ram addr="0x4071" value="0x01"/><ram addr="0x4077" value="0x10"/></request>
+      <request command="13"><ram addr="0x4071" value="0x01"/><ram addr="0x4077" value="0x08"/></request>
+      <request command="14"><ram addr="0x4071" value="0x01"/><ram addr="0x4077" value="0x04"/></request>
+      <request command="15"><ram addr="0x4071" value="0x01"/><ram addr="0x4077" value="0x02"/></request>
+      <request command="16"><ram addr="0x4071" value="0x01"/><ram addr="0x4077" value="0x01"/></request>
+      <request command="17"><ram addr="0x4071" value="0x05"/></request>
+      <request command="18"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x01"/></request>
+      <request command="19"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x02"/></request>
+      <request command="20"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x03"/></request>
+      <request command="21"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x04"/></request>
+      <request command="22"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x05"/></request>
+      <request command="23"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x06"/></request>
+      <request command="24"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x07"/></request>
+      <request command="25"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x08"/></request>
+      <request command="26"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x09"/></request>
+      <request command="27"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x0A"/></request>
+      <request command="28"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x0B"/></request>
+      <request command="29"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x0C"/></request>
+      <request command="30"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x0D"/></request>
+      <request command="31"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x0E"/></request>
+      <request command="32"><ram addr="0x4071" value="0x01"/><ram addr="0x4074" value="0x0F"/></request>
+      <request command="33"><ram addr="0x4071" value="0x01"/><ram addr="0x4164" value="0x01"/></request>
+      <request command="34"><ram addr="0x4071" value="0x01"/><ram addr="0x4165" value="0x01"/></request>
+      <request command="35"><ram addr="0x4071" value="0x01"/><ram addr="0x4166" value="0x01"/></request>
+      <request command="36"><ram addr="0x4071" value="0x01"/><ram addr="0x4078" value="0x01"/><ram addr="0x4079" value="0x01"/><ram addr="0x407A" value="0x0D"/></request>
+      <request command="37"><ram addr="0x4071" value="0x01"/><ram addr="0x4078" value="0x01"/><ram addr="0x4079" value="0x03"/><ram addr="0x407A" value="0x19"/></request>
+      <request command="38"><ram addr="0x4071" value="0x01"/><ram addr="0x4078" value="0x01"/><ram addr="0x4079" value="0x05"/><ram addr="0x407A" value="0x29"/></request>
+      <request command="39"><ram addr="0x4071" value="0x01"/><ram addr="0x4078" value="0x01"/><ram addr="0x4079" value="0x3F"/><ram addr="0x407A" value="0x3F"/></request>
+    </driver>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="W07" title="Credit" command="8" loops="false"/>
+      <track id="W05" title="Qualifying Start" command="6" loops="false"/>
+      <track id="W04" title="Qualifying Goal(not Pole Position)" command="5" loops="false"/>
+      <track id="W03" title="Qualifying Goal(Pole Position)" command="4" loops="false"/>
+      <track id="W01" title="Grand Prix Goal" command="2" loops="false"/>
+      <track id="W10" title="Name Entry(1st)" command="11"/>
+      <track id="W09" title="Name Entry(2nd to 6th)" command="10"/>
+      <track id="W15" title="Name Entry(7th to 100th)" command="16"/>
+      <track id="W00" title="Game Over" command="1" loops="false"/>
+      <track id="W02" title="[SFX] WSG effect 02" command="3" loops="false"/>
+      <track id="W06" title="[SFX] WSG effect 06" command="7" loops="false"/>
+      <track id="W08" title="[SFX] WSG effect 08" command="9" loops="false"/>
+      <track id="W11" title="[SFX] WSG effect 11" command="12" loops="false"/>
+      <track id="W12" title="[SFX] WSG effect 12" command="13" loops="false"/>
+      <track id="W13" title="[SFX] WSG effect 13" command="14" loops="false"/>
+      <track id="W14" title="[SFX] WSG effect 14" command="15" loops="false"/>
+      <track id="N1" title="[SFX] 54XX one-shot" command="17" loops="false"/>
+      <track id="C01" title="[SFX] 54XX sound 01" command="18" repeat="true"/>
+      <track id="C02" title="[SFX] 54XX sound 02" command="19" repeat="true"/>
+      <track id="C03" title="[SFX] 54XX sound 03" command="20" repeat="true"/>
+      <track id="C04" title="[SFX] 54XX sound 04" command="21" repeat="true"/>
+      <track id="C05" title="[SFX] 54XX sound 05" command="22" repeat="true"/>
+      <track id="C06" title="[SFX] 54XX sound 06" command="23" repeat="true"/>
+      <track id="C07" title="[SFX] 54XX sound 07" command="24" repeat="true"/>
+      <track id="C08" title="[SFX] 54XX sound 08" command="25" repeat="true"/>
+      <track id="C09" title="[SFX] 54XX sound 09" command="26" repeat="true"/>
+      <track id="C10" title="[SFX] 54XX sound 10" command="27" repeat="true"/>
+      <track id="C11" title="[SFX] 54XX sound 11" command="28" repeat="true"/>
+      <track id="C12" title="[SFX] 54XX sound 12" command="29" repeat="true"/>
+      <track id="C13" title="[SFX] 54XX sound 13" command="30" repeat="true"/>
+      <track id="C14" title="[SFX] 54XX sound 14" command="31" repeat="true"/>
+      <track id="C15" title="[SFX] 54XX sound 15" command="32" repeat="true"/>
+      <track id="E0" title="[SFX] Engine 1" command="36" repeat="true"/>
+      <track id="E1" title="[SFX] Engine 2" command="37" repeat="true"/>
+      <track id="E2" title="[SFX] Engine 3" command="38" repeat="true"/>
+      <track id="E3" title="[SFX] Engine 4" command="39" repeat="true"/>
+      <track id="V1" title="Voice 1" command="33" loops="false"/>
+      <track id="V2" title="Voice 2" command="34" loops="false"/>
+      <track id="V3" title="Voice 3" command="35" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

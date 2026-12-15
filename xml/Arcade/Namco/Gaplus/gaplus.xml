@@ -1,0 +1,38 @@
+<chipestra>
+  <game id="gaplus" title="ギャプラス" manufacturer="Namco"
+        machine="NAMCO_GAPLUS" variant="GAPLUS_BASE" archive="gaplus" level_gain_db="-3.9">
+    <resources>
+      <rom name="sub" file="gp2-1.4b" size="8192" crc32="ed8aa206"/>
+      <rom name="namco" file="gp2-4.3f" size="256" crc32="2d9fbdd8"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="56" title="Credit" command="0x56" loops="false"/>
+      <track id="40" title="Game Start" command="0x40" loops="false"/>
+      <track id="45" title="Round Start" command="0x45" loops="false"/>
+      <track id="42" title="Bonus Stage Start" command="0x42" loops="false"/>
+      <track id="58" title="Return Stella" command="0x58" loops="false"/>
+      <track id="44" title="Name Entry (2nd to 5th)" command="0x44" loops="false"/>
+      <track id="43" title="Name Entry (1st)" command="0x43" repeat="true"/>
+      <track id="54" title="Game Over" command="0x54" loops="false"/>
+      <track id="41" title="[SFX] Sound 0x41" command="0x41" loops="false"/>
+      <track id="46" title="[SFX] Sound 0x46" command="0x46" loops="false"/>
+      <track id="47" title="[SFX] Sound 0x47" command="0x47" loops="false"/>
+      <track id="48" title="[SFX] Sound 0x48" command="0x48" loops="false"/>
+      <track id="49" title="[SFX] Sound 0x49" command="0x49" repeat="true"/>
+      <track id="4A" title="[SFX] Sound 0x4A" command="0x4A" loops="false"/>
+      <track id="4B" title="[SFX] Sound 0x4B" command="0x4B" loops="false"/>
+      <track id="4C" title="[SFX] Sound 0x4C" command="0x4C" loops="false"/>
+      <track id="4D" title="[SFX] Sound 0x4D" command="0x4D" loops="false"/>
+      <track id="4E" title="[SFX] Sound 0x4E" command="0x4E" loops="false"/>
+      <track id="4F" title="[SFX] Sound 0x4F" command="0x4F" loops="false"/>
+      <track id="50" title="[SFX] Sound 0x50" command="0x50" loops="false"/>
+      <track id="51" title="[SFX] Sound 0x51" command="0x51" loops="false"/>
+      <track id="52" title="[SFX] Sound 0x52" command="0x52" loops="false"/>
+      <track id="53" title="[SFX] Sound 0x53" command="0x53" loops="false"/>
+      <track id="55" title="[SFX] Sound 0x55" command="0x55" loops="false"/>
+      <track id="57" title="[SFX] Sound 0x57" command="0x57" loops="false"/>
+      <track id="59" title="[SFX] Sound 0x59" command="0x59" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

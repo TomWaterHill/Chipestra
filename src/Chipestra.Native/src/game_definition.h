@@ -133,7 +133,8 @@ struct TrackDefinition {
     // Famicom Disk System game). Resolved at parse time to one byte, (request number << 4) | set number (| 0x80 for a control track): the set
     // number counts the <driver><set> elements from 1 (0 = the base files alone), the request number counts the
     // addresses of <driver requests="..."> from 1 (0 = none; at most 7). Bit 7 is set for a control track
-    // (<track type="control">). Native carries it as MusicCommand::Auxiliary and never interprets it.
+    // (<track type="control">), bit 6 for a track of the 32X PWM unit, bit 5 for <track repeat="true"> (the Namco CUS60
+    // boards write the request again every frame). Native carries it as MusicCommand::Auxiliary and never interprets it.
     std::uint8_t Auxiliary = 0;
 };
 

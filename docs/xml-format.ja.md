@@ -72,6 +72,20 @@ xml/Console/<maker of the console>/<console>/<publisher>/<file>.xml
 | `TAITO_F2SYSTEM` | `METALBLACK_BASE` | タイトー F2 システム（メタルブラック） |
 | `DATAEAST_VAPORTRAIL` | `VAPORTRAIL_BASE` | データイースト Caveman Ninja のハードウェア（Vapor Trail） |
 | `NAMCO_SYSTEM1` | `SYSTEM1_BASE` | ナムコ システム1（ドラゴンスピリット） |
+| `NAMCO_PACLAND` | `PACLAND_BASE` | ナムコ パックランドのハードウェア（パックランド） |
+| `NAMCO_MAPPY` | `MAPPY_BASE` | ナムコ マッピーのハードウェア（マッピー、ドルアーガの塔） |
+| `NAMCO_SUPERPAC` | `SUPERPAC_BASE` | ナムコ スーパーパックマンのハードウェア |
+| `NAMCO_TOYPOP` | `TOYPOP_BASE` | ナムコ トイポップのハードウェア |
+| `NAMCO_LIBLRABL` | `LIBLRABL_BASE` | ナムコ リブルラブルのハードウェア |
+| `NAMCO_GAPLUS` | `GAPLUS_BASE` | ナムコ ギャプラスのハードウェア |
+| `NAMCO_DIGDUG` | `DIGDUG_BASE` | ナムコ ディグダグのハードウェア（ディグダグ） |
+| `NAMCO_XEVIOUS` | `XEVIOUS_BASE` | ナムコ ゼビウスのハードウェア（ゼビウス） |
+| `NAMCO_BOSCO` | `BOSCO_BASE` | ナムコ ボスコニアンのハードウェア（ボスコニアン） |
+| `NAMCO_PACMAN` | `PACMAN_BASE` | ナムコ パックマンのハードウェア（パックマン） |
+| `NAMCO_RALLYX` | `RALLYX_BASE` | ナムコ ラリーXのハードウェア（ニューラリーX） |
+| `NAMCO_POLEPOS` | `POLEPOS_BASE`、`POLEPOS2_BASE` | ナムコ ポールポジションのハードウェア（ポールポジション、ポールポジションII） |
+| `NAMCO_SKYKID` | `SKYKID_BASE` | ナムコ スカイキッドのハードウェア（ドラゴンバスター） |
+| `NAMCO_BARADUKE` | `BARADUKE_BASE` | ナムコ バラデューク のハードウェア（メトロクロス） |
 | `CAPCOM_68000` | `SF_BASE` | カプコン 68000 ベース（ストリートファイター） |
 | `NINTENDO_NES` | `NES_BASE` | 任天堂 ファミコン / NES のカートリッジ（スターソルジャー）。`<driver>` 要素が必要です。4a 章を見てください |
 | `NINTENDO_FDS` | `FDS_BASE` | ファミコン ディスクシステム（メトロイド）。ディスクのファイルを指定する `<driver>` 要素が必要です。4a 章と 4b 章を見てください |
@@ -164,6 +178,13 @@ ROM ファイルは、基板が作られる前に探されます。そのため�
 | `TAITO_F2SYSTEM` | `soundcpu`, `adpcma`, `adpcmb` |
 | `DATAEAST_VAPORTRAIL` | `soundcpu`, `oki1`, `oki2` |
 | `NAMCO_SYSTEM1` | `soundcpu0`, `soundcpu1`, `mcu`, `voice0` to `voice4` |
+| `NAMCO_PACLAND`, `NAMCO_SKYKID`, `NAMCO_BARADUKE` | `mcu`, `mcusub` |
+| `NAMCO_MAPPY`, `NAMCO_SUPERPAC`, `NAMCO_TOYPOP`, `NAMCO_LIBLRABL`, `NAMCO_GAPLUS` | `sub`, `namco` |
+| `NAMCO_DIGDUG` | `sub2`, `namco` |
+| `NAMCO_XEVIOUS` | `sub2`, `namco` |
+| `NAMCO_BOSCO` | `sub2`, `namco`, `mcu52`, `mcu54`, `voice1`〜`voice3` |
+| `NAMCO_PACMAN`, `NAMCO_RALLYX` | `prg1`, `prg2`, ...（プログラム ROM のファイル、順に）、`namco` |
+| `NAMCO_POLEPOS` | `prg1`, `prg2`, `engine1`, `engine2`, `voice1`〜`voice4`, `namco`, `mcu51`〜`mcu54` |
 | `CAPCOM_68000` | `soundcpu`, `samples0`, `samples1` |
 | `KONAMI_BUBBLESYSTEM_GRADIUS`（カートリッジあり） | `soundcpu`, `wave0`, `wave1`, `bootcode`, `bubblememory` |
 | `NINTENDO_NES` | `cart`（`.nes` ファイル全体）。VRC7 のゲームは `instruments` も |
@@ -555,6 +576,13 @@ Super 32X のゲームの一部(スペースハリアー)では、Z80 のサウ�
 | `TAITO_F2SYSTEM` / `METALBLACK_BASE` | `soundcpu`, `adpcma`（1 MB の 1 ファイル）, `adpcmb` | |
 | `DATAEAST_VAPORTRAIL` / `VAPORTRAIL_BASE` | `soundcpu`, `oki1`, `oki2` | ROM を指定したら、3 つとも必須です。 |
 | `NAMCO_SYSTEM1` / `SYSTEM1_BASE` | `soundcpu0`, `soundcpu1`, `mcu`, `voice0` から `voice4` | すべて必須です。 |
+| `NAMCO_PACLAND` / `PACLAND_BASE`、`NAMCO_SKYKID` / `SKYKID_BASE`、`NAMCO_BARADUKE` / `BARADUKE_BASE` | `mcu`（サウンドプロセッサーの内蔵 ROM、4 KB）、`mcusub`（そのプログラム ROM、8 KB） | 両方とも必須です。トラックの `command` はリクエスト番号です（ゲームのメインプロセッサーが、サウンドプロセッサーの共有 RAM の 0x280 ＋番号のバイトに書きます）。 |
+| `NAMCO_MAPPY` / `MAPPY_BASE`、`NAMCO_SUPERPAC` / `SUPERPAC_BASE`、`NAMCO_TOYPOP` / `TOYPOP_BASE`、`NAMCO_LIBLRABL` / `LIBLRABL_BASE`、`NAMCO_GAPLUS` / `GAPLUS_BASE` | `sub`（サウンドプロセッサーの 8 KB のプログラム ROM）、`namco`（256 バイトの波形 PROM） | 両方とも必須です。トラックの `command` は、サウンドプロセッサーの共有 RAM の中の要求のバイトの位置（0x40〜0x3FF。ゲームのメインプロセッサーが基板ごとの先頭アドレス＋位置に書く。マッピーとグロブダーは 0x4000、トイポップは 0x6800、リブルラブルとギャプラスは 0x6000）です。そこに書く数は 1 で、トラックに `set` があるときは、その番号の下位4ビットです。`<driver sub_reset_ms=".." sub_release_ms=".."/>`（省略可）は、ゲームのメインプロセッサーが電源投入のすぐあとにサウンドプロセッサーをもう一度リセットするときの、そのリセットと、続くリセット解除の時刻（最初の解除からのミリ秒）です。`handshake="true"`（省略可、グロブダー）は、サウンドプログラムがメインプロセッサーとの起動時のやり取り（オフセット 0x40 と 0x41 に2つのワードを書き、0x42 と 0x43 で答える）を待つ作品の指定で、Machine が自分で行います。書く数は、`<driver><set id=".."/>` で宣言した set の位置（1から数える）です。`repeat="true"` は、毎フレーム同じ数を書き直します。`<driver requests="0x7F"/>`（省略可、グロブダー）は、共有 RAM のもう1つの場所を宣言し、`request="0x7F"` を付けたトラックは、自分の要求と一緒にそこへ 1 を書きます（ゲームのサウンドテストの 0C がこうします）。 |
+| `NAMCO_DIGDUG` / `DIGDUG_BASE` | `sub2`（サウンド用 Z80 の 4 KB のプログラム ROM）、`namco`（256バイトの波形 PROM） | どちらも必須です。トラックの `command` は、共有 RAM の中の、`ram_base` から要求のバイトまでのオフセットです（メインプロセッサーがそのアドレスに要求を書きます）。そこへ書く数は 1、または、トラックに `set` の番号があるときはその下位4ビットです。`<driver ram_base="0x9A00">` は必須です（0x8000〜0x9F00）。その子の `<ram addr=".." value=".."/>`（省略可、アドレスは 0x8000〜0x9FFF）は、メインプロセッサーがサウンドプログラムのために共有 RAM に置いておくバイトで、電源投入のときに設定します。`repeat="true"` は、毎フレーム同じ数を書き直します。 |
+| `NAMCO_PACMAN` / `PACMAN_BASE`、`NAMCO_RALLYX` / `RALLYX_BASE` | `prg1`、`prg2`、...（ゲームのプログラム ROM のファイル。ROM セットの順。パックマンは各2 KB、ニューラリーXは各4 KB）、`namco`（256バイトの波形 PROM） | すべて必須です。この基板のプロセッサーは、3ボイスの音源を自分で鳴らすゲームの Z80 だけで、Chipestra はゲームのプログラムを動かし、トラックの要求を、プログラムのサウンドのルーチンが見るゲームの RAM へ書くバイトの並びで表します。`<driver warmup_ms="..">` は最初の要求の前にゲームを動かす時間です（ニューラリーXの起動時の検査は約11秒かかります）。`<driver layout="split">` は、4 KB の各ファイルがプログラムの2 KB の半分を2つ持つ ROM セット（ニューラリーX）用です（既定は `sequential`、ファイルを順に並べます）。`<driver><ram addr=".." value=".."/>`（省略可）は、起動の最後の1秒前に書くバイトです（パックマン: ゲームの状態 `0x4E00` を 2 にして、クレジットが入った状態でサウンドのルーチンを動かします）。`<request command="N"><ram addr=".." value=".."/>...</request>` は、`command` が N のトラック（0〜255 の数、1回ずつ）の要求です。バイトはトラックを選んだときに書かれ、`repeat="true"` のトラックでは毎フレーム書き直されます。`<request>` の `hold_frames="F"`（省略可、1〜1000000）は、要求を F フレームで終わらせます: バイトは `<driver><ram>` の一覧にある値（無ければ 0）に戻ります。ゲームのプログラムが、場面の終わりに要求を消すのと同じです。サウンドのルーチンが、要求が残っている間は曲をくり返すときに使います（パックマンのコーヒーブレイクの曲は、曲の2回分の長さの 640 フレームのあいだ要求されます）。そのうえで `loops="false"` を付けると、無音になったところでトラックが止まります。 |
+| `NAMCO_POLEPOS` / `POLEPOS_BASE`、`POLEPOS2_BASE` | `prg1`、`prg2`（ゲームのプログラム ROM、8 KB と 4 KB）、`engine1`、`engine2`（エンジン音の ROM、各8 KB）、`voice1`〜`voice4`（52XX の声の ROM、各8 KB。ポールポジションは3つ）、`namco`（256バイトの波形 PROM）、`mcu51`、`mcu52`、`mcu53`、`mcu54`（専用チップの1 KB のマスク ROM。`archive="namco51"` など） | 使わない声の ROM 以外はすべて必須です。ゲームの Z80 が自分のサウンドのルーチンを動かします。`<request command>` の要素に、曲を始める RAM のバイト（`<ram addr value>`）を並べます（パックマンと同じ）。トラックの `repeat="true"` は、要求を毎フレーム書き直します（54XX の連続音とエンジン）。`<driver warmup_ms="6000">` はゲームの起動にかかる時間です。ポールポジションIIは、エンジンの高さを 0x4079 と 0x407A に直接書きます。 |
+| `NAMCO_XEVIOUS` / `XEVIOUS_BASE` | `sub2`（サウンド用 Z80 の 4 KB のプログラム ROM）、`namco`（256バイトの波形 PROM） | どちらも必須です。ディグダグと同じですが、共有 RAM は 0xA7FF まで届きます: `<driver ram_base="0xA000">`（0x8000〜0xA700）、`<ram addr>` は 0xA7FF まで。サウンドプログラムに、起動時のやり取りはありません。 `mcu54`（54XX のマスク ROM、`archive="namco54"`）は省略できます。あると、`<request command="N"><mcu chip="54" bytes="..."/></request>` で、ゲームのメインプロセッサーがチップに頼むノイズを鳴らせます。 |
+| `NAMCO_BOSCO` / `BOSCO_BASE` | `sub2`、`namco`（ゼビウスと同じ）、`mcu54` と `mcu52`（ノイズと音声のチップの1 KB のマスク ROM。`archive="namco54"`、`archive="namco52"`）、`voice1`〜`voice3`（4 KB の音声 ROM） | すべて必須です。共有 RAM は 0x7800 から始まります（`<driver ram_base="0x8A00">`）。トラックの `command` は、`<request command="N">` 要素が定義する番号です（1回だけ使えます）。要素には、設定する RAM のバイト（`<ram addr value>`、サウンドプログラムの音を始めるフラグのバイト）と、54XX（ノイズ）または 52XX（音声）に送るバイト（`<mcu chip="54" bytes="0x10 0x10"/>`、chip は 52 か 54。ゲームのメインプロセッサーが 06XX を通して送るもの）を並べます。要求の外の `<driver><mcu chip bytes/></driver>` は、電源投入のときにチップへ送るバイト列です。 |
 
 これらの基板のトラックに必要なのは、`id`、`title`、`command` だけです（5章）。`command` はゲームのサウンドプログラムのリクエスト番号で、そのゲームのサウンドテストか、同梱のファイルから取ります。`type="control"` は Music Stop です。サウンドプログラムを無音にできない基板（ドラゴンスピリット、ストリートファイターなど、ドライバーに停止のリクエストがないもの）では、Machine が電源投入からやり直し、リクエストは送りません。これで音が止まります。`type="wsg"` のトラックを鳴らせるのはドラゴンスピリットだけで、番号は `0x00` から `0x24` です。ドラゴンスピリットは、別のトラックを選ぶたびにやり直します。
 
@@ -575,6 +603,7 @@ Super 32X のゲームの一部(スペースハリアー)では、Z80 のサウ�
 | `type` | いいえ | `control`、`wsg`、`sfx` のどれかです。通常のトラックでは省略します。 |
 | `loops` | いいえ | 自分で終わるトラックには `false` を書きます。 |
 | `unit` | いいえ | `pwm`: そのトラックを 32X の PWM 音源で鳴らします（4f）。ほかの値はファイル全体のエラーになります。 |
+| `repeat` | いいえ | ゲームが演奏中に要求し続ける曲（パックランド、ドラゴンバスター、メトロクロスのステージの曲）には `true` を書きます。要求のフラグを毎フレーム書き直すので、曲は鳴り終わると最初からやり直します。`false` または省略: 要求は1回だけ書きます。ほかの値はファイル全体のエラーになります。 |
 | `set` | いいえ | ファミリーコンピュータ ディスクシステム、メガドライブ、Model 系の基板: このトラックに使う `<driver><set>` の `id` です（4b、4c、4h から 4j 章）。 |
 | `request` | いいえ | NES、ファミリーコンピュータ ディスクシステム、メガドライブ、Model 系の基板: `<driver requests>` の中から、`command` の書き込み先、またはメッセージを選ぶ値です。NES、FDS、メガドライブではアドレス、Model 系では番号です（4a、4b、4d、4h 章）。 |
 
@@ -594,7 +623,7 @@ Super 32X のゲームの一部(スペースハリアー)では、Z80 のサウ�
 - `sfx`: **ゲームのサウンドプログラム自身の効果音**のリクエストです（NES のゲームとメガドライブ）。`command` は、ゲーム自身が使う効果音の番号です。曲と同じように再生されます（ゲームが自分の効果音リクエストで効果音を始めます）。この方法で効果音を始められるゲームだけが鳴らせます。対象は、`<driver>` で `sfx` 変数を指定している NES のゲーム（4a 章）と、メガドライブ（4c 章と 4d 章。通常のリクエスト番号です）です。
 - それ以外の値（`Control`、`psg`、空の値など）はエラーで、ファイル全体が読み込まれません。
 
-**`loops`。** トラックは永遠にループすると見なされ、自動では止まりません。自分で終わるトラック（エンディング、ジングル、効果音）には `loops="false"` を書きます。このようなトラックは、最初に音が聞こえたあと、約 4 秒間無音が続くと自動で止まります。トラックの先頭の無音は数えません。一度も音が出ないトラックは止まりません。効果があるのは、小文字の `false` という文字列だけです。ほかの値（`False`、`0`、`no`）は、ループするトラックとして扱われます。
+**`loops`。** トラックは永遠にループすると見なされ、自動では止まりません。自分で終わるトラック（エンディング、ジングル、効果音）には `loops="false"` を書きます。このようなトラックは、最初に音が聞こえたあと、約 4 秒間無音が続くと自動で止まります。トラックの先頭の無音は数えません。一度も音が出ないトラックは止まりません。効果があるのは、小文字の `false` という文字列だけです。ほかの値（`False`、`0`、`no`）は、ループするトラックとして扱われます。`loops="false"` はプレーヤーの「無音を検出して止める」機能だけで、音を止めはしません。ゲームのサウンドのルーチンが、要求が残っている間は曲をくり返すものは、自分では無音にならないので、`<request>` に `hold_frames`（元のゲームで測った、ゲームが要求を保つフレーム数）を付けて、要求を終わらせます。
 
 同梱のファイルからの例です。
 

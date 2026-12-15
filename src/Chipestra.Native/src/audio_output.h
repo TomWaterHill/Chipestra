@@ -27,6 +27,11 @@ public:
     // call once Initialize() has run.
     virtual void Stop() = 0;
 
+    // Throws away the audio that is submitted but not yet played (the queue, the endpoint buffer and the resampler's
+    // state), so that the next playback starts clean instead of after the tail of the previous one. Called while nothing
+    // is submitting. The default does nothing.
+    virtual void Flush() {}
+
     // Submits `frameCount` StereoFrames of the canonical mix, in order.
     virtual void SubmitStereo(const StereoFrame* frames, std::size_t frameCount) = 0;
 

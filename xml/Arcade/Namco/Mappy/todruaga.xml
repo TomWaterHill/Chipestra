@@ -1,0 +1,44 @@
+<chipestra>
+  <game id="todruaga" title="ドルアーガの塔" manufacturer="Namco"
+        machine="NAMCO_MAPPY" variant="MAPPY_BASE" archive="todruaga" level_gain_db="-3.6">
+    <resources>
+      <rom name="sub" file="td1_4.1k" size="8192" crc32="ae9d06d9"/>
+      <rom name="namco" file="td1-3.3m" size="256" crc32="07104c40"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="5F" title="Credit" command="0x5F" loops="false"/>
+      <track id="40" title="Round Start" command="0x40" loops="false"/>
+      <track id="45" title="Main BGM" command="0x45" repeat="true"/>
+      <track id="55" title="Open Door" command="0x55" loops="false"/>
+      <track id="41" title="Round Clear" command="0x41" loops="false"/>
+      <track id="5E" title="Extend" command="0x5E" loops="false"/>
+      <track id="46" title="Dragon" command="0x46" repeat="true"/>
+      <track id="47" title="Druaga" command="0x47" repeat="true"/>
+      <track id="5B" title="Miss" command="0x5B" loops="false"/>
+      <track id="44" title="Princess" command="0x44" repeat="true"/>
+      <track id="42" title="All Round Clear" command="0x42" loops="false"/>
+      <track id="5D" title="Name Entry" command="0x5D" loops="false"/>
+      <track id="5C" title="Game Over" command="0x5C" loops="false"/>
+      <track id="43" title="Zap..." command="0x43" loops="false"/>
+      <track id="48" title="[SFX] Sound 0x48" command="0x48" loops="false"/>
+      <track id="49" title="[SFX] Sound 0x49" command="0x49" loops="false"/>
+      <track id="4A" title="[SFX] Sound 0x4A" command="0x4A" loops="false"/>
+      <track id="4B" title="[SFX] Sound 0x4B" command="0x4B" loops="false"/>
+      <track id="4C" title="[SFX] Sound 0x4C" command="0x4C" loops="false"/>
+      <track id="4D" title="[SFX] Sound 0x4D" command="0x4D" loops="false"/>
+      <track id="4E" title="[SFX] Sound 0x4E" command="0x4E" loops="false"/>
+      <track id="4F" title="[SFX] Sound 0x4F" command="0x4F" loops="false"/>
+      <track id="50" title="[SFX] Sound 0x50" command="0x50" loops="false"/>
+      <track id="51" title="[SFX] Sound 0x51" command="0x51" loops="false"/>
+      <track id="52" title="[SFX] Sound 0x52" command="0x52" loops="false"/>
+      <track id="53" title="[SFX] Sound 0x53" command="0x53" loops="false"/>
+      <track id="54" title="[SFX] Sound 0x54" command="0x54" loops="false"/>
+      <track id="56" title="[SFX] Sound 0x56" command="0x56" loops="false"/>
+      <track id="57" title="[SFX] Sound 0x57" command="0x57" loops="false"/>
+      <track id="58" title="[SFX] Sound 0x58" command="0x58" loops="false"/>
+      <track id="59" title="[SFX] Sound 0x59" command="0x59" loops="false"/>
+      <track id="5A" title="[SFX] Sound 0x5A" command="0x5A" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

@@ -19,6 +19,23 @@ void Cus30DeviceAdapter::Reset() {
     }
 }
 
+void Cus30DeviceAdapter::Configure(std::uint32_t clockHz, bool mono) {
+    int multiple = 0;
+    std::uint64_t internal = clockHz;
+    while (internal < 192000) {
+        internal *= 2;
+        ++multiple;
+    }
+    const int fracBits = multiple + 15;
+    noiseHoldTime_ = 1 << (fracBits - 16);
+    noiseInnerTicksPerOutputSample_ = 1 << (fracBits - 15);
+    mono_ = mono;
+    // The mono boards are rendered at the internal rate, as MAME does, so that the noise and the waveform's steps reach
+    // the output resampler the way they do there.
+    outputSamplesPerClock_ = mono ? (1u << multiple) : 1u;
+    positionShift_ = mono ? fracBits : 15;
+}
+
 std::uint8_t Cus30DeviceAdapter::Read8(std::uint16_t offset) const {
     if (offset < kWaveRamSize) {
         return waveRam_[offset];
@@ -29,7 +46,7 @@ std::uint8_t Cus30DeviceAdapter::Read8(std::uint16_t offset) const {
         // Register+5 returns the live waveform position (as in MAME's cus30_r). The Machine's
         // bus-access-granularity sync has already brought the counter up to the current cycle.
         if ((reg & 7) == 5 && ch < kVoiceCount) {
-            return static_cast<std::uint8_t>((voices_[ch].counter >> 15) & 0x1F);
+            return static_cast<std::uint8_t>((voices_[ch].counter >> positionShift_) & 0x1F);
         }
         return registers_[reg];
     }
@@ -87,7 +104,7 @@ void Cus30DeviceAdapter::Write8(std::uint16_t offset, std::uint8_t value) {
 }
 
 std::int32_t Cus30DeviceAdapter::WaveformSample(std::uint8_t select, std::uint32_t counter) const {
-    const std::uint32_t position = (counter >> 15) & 0x1F;                              // 0..31
+    const std::uint32_t position = (counter >> positionShift_) & 0x1F;                              // 0..31
     const std::uint32_t pos = (static_cast<std::uint32_t>(select) << 5) + position;     // 0..511
     const std::uint8_t byteVal = waveRam_[(pos >> 1) & 0xFF];
     const bool highNibble = (pos & 1) == 0;  // as MAME's waveform_r: BIT(~pos,0)
@@ -100,7 +117,7 @@ void Cus30DeviceAdapter::AdvanceNoiseOneInnerTick(Voice& voice) const {
         --voice.noiseHold;
         return;
     }
-    voice.noiseHold = kNoiseHoldTime;
+    voice.noiseHold = noiseHoldTime_;
     const std::uint32_t f = voice.frequency & 0xFF;
     const std::uint32_t delta = f << 4;
     voice.noiseCounter += delta;
@@ -119,6 +136,37 @@ std::size_t Cus30DeviceAdapter::Render(std::uint64_t inputClocks, std::vector<st
     constexpr float kNoiseMagnitude = 3.5f / 8.0f;
 
     voiceSamples.resize(kVoiceCount);
+    if (mono_) {
+        // MAME's internal-rate loop: a voice whose left volume is 0 stands still; the noise voice runs while either
+        // volume is not 0 and its level follows the left volume (0x07 * (left volume >> 1) against the waveform's
+        // nibble * left volume, seen through the machine's gain of left volume / 15).
+        const std::uint64_t samples = inputClocks * outputSamplesPerClock_;
+        for (std::uint32_t v = 0; v < kVoiceCount; ++v) {
+            Voice& voice = voices_[v];
+            std::vector<float>& out = voiceSamples[v];
+            const int lv = voice.volumeLeft;
+            if (voice.noiseSw) {
+                const bool active = (voice.volumeLeft + voice.volumeRight) > 0;
+                const float level = lv > 0 ? 7.0f * static_cast<float>(lv >> 1) / (8.0f * static_cast<float>(lv)) : 0.0f;
+                for (std::uint64_t i = 0; i < samples; ++i) {
+                    if (!active) {
+                        out.push_back(0.0f);
+                        continue;
+                    }
+                    out.push_back(voice.noiseState ? level : -level);
+                    AdvanceNoiseOneInnerTick(voice);
+                }
+            } else if (lv > 0) {
+                for (std::uint64_t i = 0; i < samples; ++i) {
+                    out.push_back(static_cast<float>(WaveformSample(voice.waveformSelect, voice.counter)) / 8.0f);
+                    voice.counter += voice.frequency;
+                }
+            } else {
+                out.insert(out.end(), static_cast<std::size_t>(samples), 0.0f);
+            }
+        }
+        return static_cast<std::size_t>(samples);
+    }
     for (std::uint32_t v = 0; v < kVoiceCount; ++v) {
         Voice& voice = voices_[v];
         std::vector<float>& out = voiceSamples[v];
@@ -128,7 +176,7 @@ std::size_t Cus30DeviceAdapter::Render(std::uint64_t inputClocks, std::vector<st
             if (voice.noiseSw) {
                 // The LFSR freezes while silent too (as in MAME).
                 if (active) {
-                    for (int t = 0; t < kNoiseInnerTicksPerOutputSample; ++t) {
+                    for (int t = 0; t < noiseInnerTicksPerOutputSample_; ++t) {
                         AdvanceNoiseOneInnerTick(voice);
                     }
                     sample = voice.noiseState ? kNoiseMagnitude : -kNoiseMagnitude;

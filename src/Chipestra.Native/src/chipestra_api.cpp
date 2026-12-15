@@ -603,6 +603,12 @@ extern "C" ChipestraResult chipestra_stop_playback(ChipestraHandle handle) noexc
 
     handle->pump->Stop();
     handle->pump.reset();
+    // Nothing submits any more: drop what is still queued, so that the next playback does not start after the tail of this
+    // one (and a quick succession of selections does not pile up queued audio until the queue overflows).
+    try {
+        handle->output->Flush();
+    } catch (...) {
+    }
     handle->state = ChipestraInstanceOpaque::State::Ready;
     return CHIPESTRA_OK;
 }

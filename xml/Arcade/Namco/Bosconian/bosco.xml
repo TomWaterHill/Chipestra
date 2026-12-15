@@ -1,0 +1,62 @@
+<chipestra>
+  <game id="bosco" title="ボスコニアン" manufacturer="Namco"
+        machine="NAMCO_BOSCO" variant="BOSCO_BASE" archive="bosco" level_gain_db="-3.3">
+    <resources>
+      <rom name="sub2" file="bos1_7.2c" archive="bosco" size="4096" crc32="d45a4911"/>
+      <rom name="namco" file="bos1-1.1d" archive="bosco" size="256" crc32="de2316c6"/>
+      <rom name="voice1" file="bos1_9.5n" archive="bosco" size="4096" crc32="09acc978"/>
+      <rom name="voice2" file="bos1_10.5m" archive="bosco" size="4096" crc32="e571e959"/>
+      <rom name="voice3" file="bos1_11.5k" archive="bosco" size="4096" crc32="17ac9511"/>
+      <rom name="mcu52" file="52xx.bin" archive="namco52" size="1024" crc32="3257d11e"/>
+      <rom name="mcu54" file="54xx.bin" archive="namco54" size="1024" crc32="ee7357e0"/>
+    </resources>
+    <driver ram_base="0x8A00">
+      <mcu chip="54" bytes="0x30 0x40 0x00 0x02 0xDF 0x40 0x30 0x30 0x03 0xDF 0x60 0x08 0x04 0x21 0x00 0xF1 0x00"/>
+      <request command="8"><ram addr="0x8A08" value="0x01"/></request>
+      <request command="9"><ram addr="0x8A09" value="0x01"/></request>
+      <request command="10"><ram addr="0x8A0A" value="0x01"/></request>
+      <request command="12"><ram addr="0x8A0C" value="0x01"/></request>
+      <request command="13"><ram addr="0x8A0D" value="0x01"/></request>
+      <request command="14"><ram addr="0x8A0E" value="0x01"/></request>
+      <request command="15"><ram addr="0x8A0F" value="0x01"/></request>
+      <request command="16"><ram addr="0x8A10" value="0x01"/></request>
+      <request command="17"><ram addr="0x8A11" value="0x01"/></request>
+      <request command="18"><ram addr="0x8A12" value="0x01"/></request>
+      <request command="19"><ram addr="0x8A13" value="0x01"/></request>
+      <request command="20"><ram addr="0x8A14" value="0x01"/></request>
+      <request command="22"><ram addr="0x8A16" value="0x01"/></request>
+      <request command="65"><mcu chip="54" bytes="0x10 0x10"/></request>
+      <request command="66"><mcu chip="54" bytes="0x20 0x20"/></request>
+      <request command="69"><mcu chip="54" bytes="0x50 0x50"/></request>
+      <request command="97"><mcu chip="52" bytes="0x01 0x00"/></request>
+      <request command="98"><mcu chip="52" bytes="0x02 0x00"/></request>
+      <request command="99"><mcu chip="52" bytes="0x03 0x00"/></request>
+      <request command="100"><mcu chip="52" bytes="0x04 0x00"/></request>
+      <request command="101"><mcu chip="52" bytes="0x05 0x00"/></request>
+    </driver>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="F0D" title="Credit" command="13" loops="false"/>
+      <track id="F09" title="Game Start" command="9" loops="false"/>
+      <track id="F0E" title="Extend" command="14" loops="false"/>
+      <track id="F0C" title="Round Clear" command="12" loops="false"/>
+      <track id="F0A" title="High Score Music" command="10" loops="false"/>
+      <track id="F08" title="[SFX] Sound 08" command="8"/>
+      <track id="F0F" title="[SFX] Sound 0F" command="15" loops="false"/>
+      <track id="F10" title="[SFX] Sound 10" command="16" loops="false"/>
+      <track id="F11" title="[SFX] Sound 11" command="17" loops="false"/>
+      <track id="F12" title="[SFX] Sound 12" command="18" loops="false"/>
+      <track id="F13" title="[SFX] Sound 13" command="19" loops="false"/>
+      <track id="F14" title="[SFX] Sound 14" command="20"/>
+      <track id="F16" title="[SFX] Sound 16" command="22" loops="false"/>
+      <track id="N10" title="Noise 10" command="65" loops="false"/>
+      <track id="N20" title="Noise 20" command="66" loops="false"/>
+      <track id="N50" title="Noise 50" command="69" loops="false"/>
+      <track id="V01" title="Voice 1" command="97" loops="false"/>
+      <track id="V02" title="Voice 2" command="98" loops="false"/>
+      <track id="V03" title="Voice 3" command="99" loops="false"/>
+      <track id="V04" title="Voice 4" command="100" loops="false"/>
+      <track id="V05" title="Voice 5" command="101" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

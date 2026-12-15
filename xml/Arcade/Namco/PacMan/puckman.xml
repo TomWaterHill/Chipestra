@@ -1,0 +1,72 @@
+<chipestra>
+  <game id="puckman" title="パックマン" manufacturer="Namco"
+        machine="NAMCO_PACMAN" variant="PACMAN_BASE" archive="puckman" level_gain_db="-4.6">
+    <resources>
+      <rom name="prg1" file="pm1_prg1.6e" size="2048" crc32="f36e88ab"/>
+      <rom name="prg2" file="pm1_prg2.6k" size="2048" crc32="618bd9b3"/>
+      <rom name="prg3" file="pm1_prg3.6f" size="2048" crc32="7d177853"/>
+      <rom name="prg4" file="pm1_prg4.6m" size="2048" crc32="d3e8914c"/>
+      <rom name="prg5" file="pm1_prg5.6h" size="2048" crc32="6bf4f625"/>
+      <rom name="prg6" file="pm1_prg6.6n" size="2048" crc32="a948ce83"/>
+      <rom name="prg7" file="pm1_prg7.6j" size="2048" crc32="b6289b26"/>
+      <rom name="prg8" file="pm1_prg8.6p" size="2048" crc32="17a88c13"/>
+      <rom name="namco" file="pm1-3.1m" size="256" crc32="a9cc86bf"/>
+    </resources>
+    <driver warmup_ms="6000">
+      <ram addr="0x4E00" value="0x02"/>
+      <request command="1"><ram addr="0x4ECC" value="0x01"/><ram addr="0x4EDC" value="0x01"/></request>
+      <request command="2" hold_frames="640"><ram addr="0x4ECC" value="0x02"/><ram addr="0x4EDC" value="0x02"/></request>
+      <request command="5"><ram addr="0x4E9C" value="0x01"/></request>
+      <request command="6"><ram addr="0x4E9C" value="0x02"/></request>
+      <request command="7"><ram addr="0x4E9C" value="0x04"/></request>
+      <request command="8"><ram addr="0x4E9C" value="0x08"/></request>
+      <request command="9"><ram addr="0x4E9C" value="0x10"/></request>
+      <request command="10"><ram addr="0x4E9C" value="0x20"/></request>
+      <request command="11"><ram addr="0x4E9C" value="0x40"/></request>
+      <request command="12"><ram addr="0x4E9C" value="0x80"/></request>
+      <request command="13"><ram addr="0x4EAC" value="0x01"/></request>
+      <request command="14"><ram addr="0x4EAC" value="0x02"/></request>
+      <request command="15"><ram addr="0x4EAC" value="0x04"/></request>
+      <request command="16"><ram addr="0x4EAC" value="0x08"/></request>
+      <request command="17"><ram addr="0x4EAC" value="0x10"/></request>
+      <request command="18"><ram addr="0x4EAC" value="0x20"/></request>
+      <request command="19"><ram addr="0x4EAC" value="0x40"/></request>
+      <request command="20"><ram addr="0x4EAC" value="0x80"/></request>
+      <request command="21"><ram addr="0x4EBC" value="0x01"/></request>
+      <request command="22"><ram addr="0x4EBC" value="0x02"/></request>
+      <request command="23"><ram addr="0x4EBC" value="0x04"/></request>
+      <request command="24"><ram addr="0x4EBC" value="0x08"/></request>
+      <request command="25"><ram addr="0x4EBC" value="0x10"/></request>
+      <request command="26"><ram addr="0x4EBC" value="0x20"/></request>
+      <request command="27"><ram addr="0x4EBC" value="0x80"/></request>
+    </driver>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="E1_02" title="Credit" command="6" loops="false"/>
+      <track id="M01" title="Music 1 (intro tune)" command="1" loops="false"/>
+      <track id="M02" title="Music 2 (coffee break tune)" command="2" loops="false"/>
+      <track id="E1_01" title="[SFX] Effect 1-01" command="5" loops="false"/>
+      <track id="E1_04" title="[SFX] Effect 1-04" command="7"/>
+      <track id="E1_08" title="[SFX] Effect 1-08" command="8"/>
+      <track id="E1_10" title="[SFX] Effect 1-10" command="9"/>
+      <track id="E1_20" title="[SFX] Effect 1-20" command="10"/>
+      <track id="E1_40" title="[SFX] Effect 1-40" command="11"/>
+      <track id="E1_80" title="[SFX] Effect 1-80" command="12"/>
+      <track id="E2_01" title="[SFX] Effect 2-01" command="13"/>
+      <track id="E2_02" title="[SFX] Effect 2-02" command="14"/>
+      <track id="E2_04" title="[SFX] Effect 2-04" command="15"/>
+      <track id="E2_08" title="[SFX] Effect 2-08" command="16"/>
+      <track id="E2_10" title="[SFX] Effect 2-10" command="17"/>
+      <track id="E2_20" title="[SFX] Effect 2-20" command="18"/>
+      <track id="E2_40" title="[SFX] Effect 2-40" command="19"/>
+      <track id="E2_80" title="[SFX] Effect 2-80" command="20"/>
+      <track id="E3_01" title="[SFX] Effect 3-01 (dot A)" command="21" loops="false"/>
+      <track id="E3_02" title="[SFX] Effect 3-02 (dot B)" command="22" loops="false"/>
+      <track id="E3_04" title="[SFX] Effect 3-04" command="23" loops="false"/>
+      <track id="E3_08" title="[SFX] Effect 3-08" command="24" loops="false"/>
+      <track id="E3_10" title="[SFX] Effect 3-10" command="25" loops="false"/>
+      <track id="E3_20" title="[SFX] Effect 3-20" command="26" loops="false"/>
+      <track id="E3_80" title="[SFX] Effect 3-80" command="27"/>
+    </tracks>
+  </game>
+</chipestra>

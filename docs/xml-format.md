@@ -107,6 +107,20 @@ see section 4):
 | `TAITO_F2SYSTEM` | `METALBLACK_BASE` | Taito F2 System (Metal Black) |
 | `DATAEAST_VAPORTRAIL` | `VAPORTRAIL_BASE` | Data East Caveman Ninja hardware (Vapor Trail) |
 | `NAMCO_SYSTEM1` | `SYSTEM1_BASE` | Namco System 1 (Dragon Spirit) |
+| `NAMCO_PACLAND` | `PACLAND_BASE` | Namco Pac-Land hardware (Pac-Land) |
+| `NAMCO_MAPPY` | `MAPPY_BASE` | Namco Mappy hardware (Mappy, The Tower of Druaga) |
+| `NAMCO_SUPERPAC` | `SUPERPAC_BASE` | Namco Super Pac-Man hardware |
+| `NAMCO_TOYPOP` | `TOYPOP_BASE` | Namco Toypop hardware |
+| `NAMCO_LIBLRABL` | `LIBLRABL_BASE` | Namco Libble Rabble hardware |
+| `NAMCO_GAPLUS` | `GAPLUS_BASE` | Namco Gaplus hardware |
+| `NAMCO_DIGDUG` | `DIGDUG_BASE` | Namco Dig Dug hardware (Dig Dug) |
+| `NAMCO_XEVIOUS` | `XEVIOUS_BASE` | Namco Xevious hardware (Xevious) |
+| `NAMCO_BOSCO` | `BOSCO_BASE` | Namco Bosconian hardware (Bosconian) |
+| `NAMCO_PACMAN` | `PACMAN_BASE` | Namco Pac-Man hardware (Pac-Man) |
+| `NAMCO_RALLYX` | `RALLYX_BASE` | Namco Rally-X hardware (New Rally-X) |
+| `NAMCO_POLEPOS` | `POLEPOS_BASE`, `POLEPOS2_BASE` | Namco Pole Position hardware (Pole Position, Pole Position II) |
+| `NAMCO_SKYKID` | `SKYKID_BASE` | Namco Sky Kid hardware (Dragon Buster) |
+| `NAMCO_BARADUKE` | `BARADUKE_BASE` | Namco Baraduke hardware (Metro-Cross) |
 | `CAPCOM_68000` | `SF_BASE` | Capcom 68000 Based (Street Fighter) |
 | `NINTENDO_NES` | `NES_BASE` | Nintendo Famicom / NES cartridge (Star Soldier); needs a `<driver>` element, see section 4a |
 | `NINTENDO_FDS` | `FDS_BASE` | Famicom Disk System (Metroid); needs a `<driver>` element with disk files, see sections 4a and 4b |
@@ -240,6 +254,13 @@ sound is missing; some other boards refuse to load. Always use the names in the 
 | `TAITO_F2SYSTEM` | `soundcpu`, `adpcma`, `adpcmb` |
 | `DATAEAST_VAPORTRAIL` | `soundcpu`, `oki1`, `oki2` |
 | `NAMCO_SYSTEM1` | `soundcpu0`, `soundcpu1`, `mcu`, `voice0` to `voice4` |
+| `NAMCO_PACLAND`, `NAMCO_SKYKID`, `NAMCO_BARADUKE` | `mcu`, `mcusub` |
+| `NAMCO_MAPPY`, `NAMCO_SUPERPAC`, `NAMCO_TOYPOP`, `NAMCO_LIBLRABL`, `NAMCO_GAPLUS` | `sub`, `namco` |
+| `NAMCO_DIGDUG` | `sub2`, `namco` |
+| `NAMCO_XEVIOUS` | `sub2`, `namco` |
+| `NAMCO_BOSCO` | `sub2`, `namco`, `mcu52`, `mcu54`, `voice1` to `voice3` |
+| `NAMCO_PACMAN`, `NAMCO_RALLYX` | `prg1`, `prg2`, ... (the program ROM files, in order), `namco` |
+| `NAMCO_POLEPOS` | `prg1`, `prg2`, `engine1`, `engine2`, `voice1` to `voice4`, `namco`, `mcu51` to `mcu54` |
 | `CAPCOM_68000` | `soundcpu`, `samples0`, `samples1` |
 | `KONAMI_BUBBLESYSTEM_GRADIUS` (with the cartridge) | `soundcpu`, `wave0`, `wave1`, `bootcode`, `bubblememory` |
 | `NINTENDO_NES` | `cart` (the whole `.nes` file); a VRC7 game also `instruments` |
@@ -786,6 +807,13 @@ unless the table says otherwise. Names are exact (section 4).
 | `TAITO_F2SYSTEM` / `METALBLACK_BASE` | `soundcpu`, `adpcma` (one 1 MB file), `adpcmb` | |
 | `DATAEAST_VAPORTRAIL` / `VAPORTRAIL_BASE` | `soundcpu`, `oki1`, `oki2` | All three are required as soon as ROMs are given. |
 | `NAMCO_SYSTEM1` / `SYSTEM1_BASE` | `soundcpu0`, `soundcpu1`, `mcu`, `voice0` to `voice4` | All are required. |
+| `NAMCO_PACLAND` / `PACLAND_BASE`, `NAMCO_SKYKID` / `SKYKID_BASE`, `NAMCO_BARADUKE` / `BARADUKE_BASE` | `mcu` (the 4 KB internal ROM of the sound processor), `mcusub` (its 8 KB program ROM) | Both are required. The track `command` is the request number (the game's main processor sets the byte at offset 0x280 + the number of the sound processor's shared RAM). |
+| `NAMCO_MAPPY` / `MAPPY_BASE`, `NAMCO_SUPERPAC` / `SUPERPAC_BASE`, `NAMCO_TOYPOP` / `TOYPOP_BASE`, `NAMCO_LIBLRABL` / `LIBLRABL_BASE`, `NAMCO_GAPLUS` / `GAPLUS_BASE` | `sub` (the sound processor's 8 KB program ROM), `namco` (the 256-byte waveform PROM) | Both are required. The track `command` is the byte offset (0x40 to 0x3FF) of the request in the shared RAM of the sound processor (the offset the game's main processor writes at the board's base address + the offset: 0x4000 for Mappy and Grobda, 0x6800 for Toypop, 0x6000 for Libble Rabble and Gaplus); the number written there is 1, or the low four bits of the track's `set` number when it has one. `<driver sub_reset_ms=".." sub_release_ms=".."/>` (optional): the game's main processor resets the sound processor once more shortly after releasing it at power-on; the two values are the times (in milliseconds after the first release) of that reset and of the release that follows. `handshake="true"` (optional, Grobda): the sound program waits for a start-up exchange with the main processor (two words written to offsets 0x40 and 0x41, answered at 0x42 and 0x43), which the Machine performs itself; the sets declared by `<driver><set id=".."/>` give the number written (the position of the set, counted from 1). `repeat="true"` writes the number again at every frame. `<driver requests="0x7F"/>` (optional, Grobda) names one more slot of the shared RAM, and a track with `request="0x7F"` writes 1 to it together with its own request (the game's sound test does this for number 0C). |
+| `NAMCO_DIGDUG` / `DIGDUG_BASE` | `sub2` (the sound Z80's 4 KB program ROM), `namco` (the 256-byte waveform PROM) | Both are required. The track `command` is the offset of the request byte from `ram_base` in the shared RAM (the main processor writes the request at that address); the number written there is 1, or the low four bits of the track's `set` number when it has one. `<driver ram_base="0x9A00">` is required (0x8000 to 0x9F00). Its `<ram addr=".." value=".."/>` children (optional, addresses 0x8000 to 0x9FFF) are the bytes the main processor keeps in the shared RAM for the sound program; they are set at power-on. `repeat="true"` writes the number again at every frame. |
+| `NAMCO_PACMAN` / `PACMAN_BASE`, `NAMCO_RALLYX` / `RALLYX_BASE` | `prg1`, `prg2`, ... (the files of the game's program ROM, in the order of the ROM set; 2 KB each for Pac-Man, 4 KB each for New Rally-X), `namco` (the 256-byte waveform PROM) | All are required. The only processor of these boards is the game's own Z80, which writes the three-voice sound generator itself; Chipestra runs the game's program, and a track's request is a list of bytes written into the game's RAM, where the program's sound routine looks for them. `<driver warmup_ms="..">` is the time the game is run before the first request (the start-up checks of New Rally-X take about 11 seconds); `<driver layout="split">` is for a ROM set whose 4 KB files each hold two 2 KB halves of the program (New Rally-X; the default is `sequential`, the files one after another). `<driver><ram addr=".." value=".."/>` (optional) writes bytes one second before the end of the start-up run (Pac-Man: the game state `0x4E00` = 2, so that the program runs its sound routine in the state of a credit). `<request command="N"><ram addr=".." value=".."/>...</request>` defines the request of the tracks whose `command` is N (a number 0 to 255, used once); the bytes are written when the track is chosen and, for a track with `repeat="true"`, again at every frame. `hold_frames="F"` on a `<request>` (optional, 1 to 1000000) makes the request end after F frames: the bytes go back to the value the `<driver><ram>` list gives them (0 if it has none), as the game's program clears its request at the end of a scene. Use it for a tune that the sound routine repeats for as long as its request stays set (the coffee-break tune of Pac-Man is requested for 640 frames, two passes of the tune); then `loops="false"` stops the track once it is silent. |
+| `NAMCO_POLEPOS` / `POLEPOS_BASE`, `POLEPOS2_BASE` | `prg1`, `prg2` (the game's program ROM, 8 KB and 4 KB), `engine1`, `engine2` (the engine sound ROMs, 8 KB each), `voice1` to `voice4` (the 52XX voice ROMs, 8 KB each; Pole Position has three), `namco` (the 256-byte waveform PROM), `mcu51`, `mcu52`, `mcu53`, `mcu54` (the 1 KB mask ROMs of the custom chips; `archive="namco51"` and so on) | All are required except unused voice ROMs. The game's Z80 runs its own sound routine; the `<request command>` elements list the bytes of its RAM that start a track (`<ram addr value>`), as for Pac-Man. `repeat="true"` on a track writes the request again at every frame (the continuous 54XX sounds and the engine). `<driver warmup_ms="6000">` is the time the game takes to start. Pole Position II writes the engine pitch directly to 0x4079 and 0x407A. |
+| `NAMCO_XEVIOUS` / `XEVIOUS_BASE` | `sub2` (the sound Z80's 4 KB program ROM), `namco` (the 256-byte waveform PROM) | Both are required. The same as Dig Dug, except that the shared RAM reaches 0xA7FF: `<driver ram_base="0xA000">` (0x8000 to 0xA700) and `<ram addr>` up to 0xA7FF. The sound program needs no start-up exchange. `mcu54` (the 54XX mask ROM, `archive="namco54"`) is optional: with it, `<request command="N"><mcu chip="54" bytes="..."/></request>` plays the noise the game's main processor asks the chip for. |
+| `NAMCO_BOSCO` / `BOSCO_BASE` | `sub2`, `namco` (as for Xevious), `mcu54` and `mcu52` (the 1 KB mask ROMs of the noise and speech chips; `archive="namco54"`, `archive="namco52"`), `voice1` to `voice3` (the 4 KB speech ROMs) | All are required. The shared RAM starts at 0x7800 (`<driver ram_base="0x8A00">`). A track's `command` is a number that a `<request command="N">` element defines (used once): the element lists RAM bytes to set (`<ram addr value>`, the flag bytes that start the sound program's sounds) and bytes sent to the 54XX noise chip or the 52XX speech chip (`<mcu chip="54" bytes="0x10 0x10"/>`, chip 52 or 54), which the game's main processor sends through the 06XX. `<driver><mcu chip bytes/></driver>` (outside a request) is the byte sequence sent to the chip at power-on. |
 
 For these boards a track needs only `id`, `title` and `command` (section 5); the `command` is the request number of the game's sound program, taken
 from its sound test or from a shipped file. `type="control"` is the Music Stop: for the boards that cannot silence the sound program (Dragon Spirit, Street
@@ -809,6 +837,7 @@ board that plays `type="wsg"` tracks, with the numbers `0x00` to `0x24`; it also
 | `type` | no | `control`, `wsg` or `sfx`. Omit it for an ordinary track. |
 | `loops` | no | `false` for a track that ends by itself. |
 | `unit` | no | `pwm`: the track is played by the 32X's PWM sound unit (4f). Any other value is an error of the whole file. |
+| `repeat` | no | `true` for a song that the game keeps requesting while it plays (the stage songs of Pac-Land, Dragon Buster and Metro-Cross): the request flag is written again at every frame, so the song starts over when it has played through. `false` or omitted: the request is written once. Any other value is an error of the whole file. |
 | `set` | no | Famicom Disk System, Mega Drive and the Model boards: the `id` of the `<driver><set>` used for this track (sections 4b, 4c and 4h to 4j). |
 | `request` | no | NES, Famicom Disk System, Mega Drive and the Model boards: the address (NES, FDS, Mega Drive) or number (Model boards) from `<driver requests>` that the `command` is written to or that selects the message (sections 4a, 4b, 4d and 4h). |
 
@@ -851,7 +880,9 @@ does not list values; take them from the game's own sound test or from existing 
 stops automatically when the sound has been silent for about 4 seconds after it was first heard;
 silence at the beginning of the track is not counted, and a track that never makes a sound is not
 stopped. Only the exact lower-case text `false` has this effect; any other value (`False`, `0`, `no`)
-is treated as a looping track.
+is treated as a looping track. `loops="false"` is only this silence check of the player; it does not silence anything. A song that
+the game's sound routine repeats for as long as its request stays set never falls silent by itself: give its `<request>` a
+`hold_frames` (the number of frames the game keeps the request, measured in the original game) so that the request ends.
 
 Examples from the shipped files:
 

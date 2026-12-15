@@ -221,6 +221,23 @@ void WasapiSharedOutput::Stop() {
     }
 }
 
+void WasapiSharedOutput::Flush() {
+    impl_->queue->Clear();
+    if (impl_->resampler != nullptr) {
+        impl_->resampler->Reset();
+    }
+    if (!impl_->started) {
+        return;
+    }
+    // The endpoint buffer can only be emptied while the stream is stopped.
+    impl_->audio_client->Stop();
+    impl_->audio_client->Reset();
+    impl_->audio_client->Start();
+    std::lock_guard<std::mutex> lock(impl_->diagnostics_mutex);
+    impl_->underrun_active = true;   // the empty buffer after a flush is not a gap
+    impl_->last_padding_frames = 0;
+}
+
 void WasapiSharedOutput::SubmitStereo(const StereoFrame* frames, std::size_t frameCount) {
     {
         // Reported count is canonical input frames, so callers see the amount
