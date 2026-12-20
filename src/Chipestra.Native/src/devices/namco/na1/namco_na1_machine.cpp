@@ -135,6 +135,7 @@ void NamcoNa1Machine::MainWrite(std::uint32_t address, std::uint8_t value) {
     address &= 0xFFFFFF;
     if (address < kWorkRamSize) {
         work_[address] = value;
+        if (main_write_observer_ && address < 0x1200) main_write_observer_(address, value, static_cast<double>(cumulative_ticks_) / kNativeRuntimeTickRateHz, cpu_main_->Snapshot().pc);
     } else if (address >= kMailboxBase && address < kMailboxEnd) {
         const std::uint32_t index = (address - kMailboxBase) >> 1;
         if ((address & 1) != 0) MailboxWrite(index, value, 0x00ff);
@@ -419,6 +420,9 @@ void NamcoNa1Machine::RunBootWarmup() {
     for (std::uint64_t rendered = 0; rendered < kBootWarmupFrames; rendered += kBlockFrames) {
         Render(EmuDuration{kBlockFrames}, nullptr);
     }
+    // The game's own attract mode would go on writing song and effect requests into the request slots (the sound program
+    // plays them over the requested song), so the 68000 stays stopped from here on. Only the loader runs it again.
+    main_running_ = false;
 }
 
 void NamcoNa1Machine::WriteRequest(std::uint32_t slot, std::uint8_t number, std::uint8_t flag, std::uint8_t mirrorFlag) {
@@ -429,8 +433,8 @@ void NamcoNa1Machine::WriteRequest(std::uint32_t slot, std::uint8_t number, std:
 }
 
 // Runs the game's loader for a set: a few instructions in the unused work RAM store the four block numbers where the
-// loader reads them and call it, and the 68000 is sent there. When the loader returns, the 68000 stays in an endless loop
-// (the game's own attract mode, which would start songs and stop them, is not run any more).
+// loader reads them and call it, and the 68000 is sent there. When the loader returns, the 68000 is stopped again (the game's
+// own attract mode, which would start songs and stop them, is not run any more).
 void NamcoNa1Machine::LoadSoundSet(std::uint32_t setNumber) {
     const std::size_t count = sizeof(kNumanSets) / sizeof(kNumanSets[0]);
     const SoundSet& set = kNumanSets[setNumber >= 1 && setNumber <= count ? setNumber - 1 : 0];
@@ -466,13 +470,15 @@ void NamcoNa1Machine::LoadSoundSet(std::uint32_t setNumber) {
     main_running_ = true;
     const std::uint64_t limit = CurrentFrame() + kLoaderTimeoutFrames;
     while (work_[markerAddress + 1] == 0 && CurrentFrame() < limit) Render(EmuDuration{kBlockFrames}, nullptr);
+    main_running_ = false;
     main_parked_ = true;
     current_set_ = setNumber;
 }
 
 void NamcoNa1Machine::SendCommand(const MusicCommand& command) {
     if (command_sent_since_reset_) {
-        // The game stops the music of a slot by writing the stop flag into its flag byte.
+        // A slot stops its music when its flag byte is cleared (the flag 0x82 does not stop it, and a song that is not stopped goes
+        // on under the next one).
         for (std::uint32_t slot = 0; slot < kRequestSlotCount; ++slot) {
             work_[kRequestSlotAddress + 2 * slot + 1] = kRequestStopFlag;
             work_[kRequestMirrorAddress + 2 * slot + 1] = kRequestStopFlag;

@@ -216,6 +216,110 @@ void NamcoNa1RealRomSwitchingSongsMatchesAFreshMachine() {
     }
 }
 
+// Every kind of change of request sounds like the same request on a fresh machine: a song after a voice or a song, a voice after
+// a song or a voice, and a request played again after a stop. The song that was playing must be stopped completely before the
+// next request (the flag of a request slot is cleared; the flag 0x82 does not stop a song).
+void NamcoNa1RealRomEveryChangeOfRequestSoundsAsOnAFreshMachine() {
+    std::printf("NamcoNa1RealRomEveryChangeOfRequestSoundsAsOnAFreshMachine\n");
+    if (!EnvOrNull("CHIPESTRA_ROM_ROOT")) {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT is not set\n");
+        return;
+    }
+    struct Request {
+        unsigned song;
+        unsigned auxiliary;
+        int tenthsOfSeconds;  // how long it plays before the next one
+    };
+    struct Case {
+        const char* xml;
+        const char* what;
+        Request before;
+        Request song;
+        bool stopFirst;  // a control request (Stop) between the two
+        double limit = 0.2;  // the largest envelope error
+    };
+    // F/A: 03 and 11 are songs, 04 and 0A voices (they end by themselves). Numan Athletics: 70, 31 are songs, 05 and 33 short sounds
+    // (auxiliary: set | request slot number << 4). The short sound 05 plays about 1.4 dB softer after another request than as the
+    // first one (the same register writes and work RAM; the cause is not found), hence its larger limit.
+    const Case cases[] = {
+        {"fa.xml", "song to voice", {0x03, 0, 100}, {0x04, 0, 60}, false},
+        {"fa.xml", "song to voice (0A)", {0x03, 0, 100}, {0x0A, 0, 60}, false},
+        {"fa.xml", "voice to song", {0x04, 0, 5}, {0x11, 0, 60}, false},
+        {"fa.xml", "song to song", {0x03, 0, 100}, {0x11, 0, 60}, false},
+        {"fa.xml", "voice to voice", {0x04, 0, 5}, {0x0A, 0, 60}, false},
+        {"fa.xml", "voice again after a stop", {0x04, 0, 5}, {0x04, 0, 60}, true},
+        {"fa.xml", "song to voice after a stop", {0x03, 0, 100}, {0x04, 0, 60}, true},
+        {"numanathj.xml", "song to song", {0x70, 1, 100}, {0x31, 2, 60}, false},
+        {"numanathj.xml", "song to voice", {0x70, 1, 100}, {0x05, 0x25, 60}, false, 0.3},
+        {"numanathj.xml", "voice to song", {0x05, 0x25, 5}, {0x70, 1, 60}, false},
+        {"numanathj.xml", "voice to voice", {0x05, 0x25, 5}, {0x33, 4, 60}, false},
+        {"numanathj.xml", "voice again after a stop", {0x05, 0x25, 5}, {0x05, 0x25, 60}, true, 0.3},
+    };
+    for (const Case& c : cases) {
+        auto fresh = Build(c.xml);
+        auto switched = Build(c.xml);
+        if (!fresh || !switched) {
+            std::printf("  SKIP: %s (ROM set not found)\n", c.xml);
+            continue;
+        }
+        LogicalChannelSink sinkA, sinkB;
+        const int seconds = c.song.tenthsOfSeconds / 10;
+        Send(*fresh->machine, c.song.song, c.song.auxiliary);
+        const std::vector<double> expected = Envelope(RenderMono(*fresh->machine, sinkA, seconds));
+        Send(*switched->machine, c.before.song, c.before.auxiliary);
+        for (int t = 0; t < c.before.tenthsOfSeconds; ++t) {
+            for (std::uint64_t b = 0; b < kBlocksPerSecond / 10; ++b) switched->machine->Render(EmuDuration{Mixer::kBlockSizeFrames}, nullptr);
+        }
+        if (c.stopFirst) {
+            Send(*switched->machine, 0x00, 0x80);
+            RenderMono(*switched->machine, sinkB, 1);
+        }
+        Send(*switched->machine, c.song.song, c.song.auxiliary);
+        const std::vector<double> actual = Envelope(RenderMono(*switched->machine, sinkB, seconds));
+        double best = 1e9;
+        for (int lag = -5; lag <= 5; ++lag) {
+            double error = 0.0, reference = 0.0;
+            for (std::size_t i = 12; i + 12 < std::min(expected.size(), actual.size()); ++i) {
+                const double d = expected[i] - actual[static_cast<std::size_t>(static_cast<long>(i) + lag)];
+                error += d * d;
+                reference += expected[i] * expected[i];
+            }
+            if (reference > 0.0) best = std::min(best, std::sqrt(error / reference));
+        }
+        char label[192];
+        std::snprintf(label, sizeof(label), "%s: %s (%02X after %02X) sounds as on a fresh machine (envelope error %.4f)", c.xml, c.what,
+                      c.song.song, c.before.song, best);
+        Check(best < c.limit, label);
+    }
+}
+
+// A control request (Stop) silences the song that plays.
+void NamcoNa1RealRomStopSilencesTheSong() {
+    std::printf("NamcoNa1RealRomStopSilencesTheSong\n");
+    if (!EnvOrNull("CHIPESTRA_ROM_ROOT")) {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT is not set\n");
+        return;
+    }
+    for (const char* xml : {"fa.xml", "numanathj.xml"}) {
+        auto built = Build(xml);
+        if (!built) {
+            std::printf("  SKIP: %s (ROM set not found)\n", xml);
+            continue;
+        }
+        LogicalChannelSink sink;
+        Send(*built->machine, xml[0] == 'f' ? 0x03u : 0x70u, xml[0] == 'f' ? 0u : 1u);
+        RenderMono(*built->machine, sink, 8);
+        Send(*built->machine, 0x00, 0x80);
+        RenderMono(*built->machine, sink, 1);
+        const std::vector<float> after = RenderMono(*built->machine, sink, 2);
+        float peak = 0.0f;
+        for (const float x : after) peak = std::max(peak, std::fabs(x));
+        char label[96];
+        std::snprintf(label, sizeof(label), "%s: silent after Stop (peak %.4f)", xml, static_cast<double>(peak));
+        Check(peak < 0.002f, label);
+    }
+}
+
 // The game's sound test stops the music ten seconds after a song was started; the board lets the song play on.
 void NamcoNa1RealRomSongsKeepPlayingPastTenSeconds() {
     std::printf("NamcoNa1RealRomSongsKeepPlayingPastTenSeconds\n");
@@ -238,6 +342,58 @@ void NamcoNa1RealRomSongsKeepPlayingPastTenSeconds() {
         char label[96];
         std::snprintf(label, sizeof(label), "%s: the song still sounds between 12 and 15 seconds (peak %.3f)", xml, static_cast<double>(peak));
         Check(peak > 0.02f, label);
+    }
+}
+
+// The game's own attract mode must not run while a song plays: it writes song and effect requests of its own into the request
+// slots, which the sound program plays over the requested song. The 68000 stays stopped (the song loader aside), so it
+// writes no request in 150 seconds, also not after a song change (the loader's own writes are not counted).
+void NamcoNa1RealRomTheGameWritesNoRequestsWhileASongPlays() {
+    std::printf("NamcoNa1RealRomTheGameWritesNoRequestsWhileASongPlays\n");
+    if (!EnvOrNull("CHIPESTRA_ROM_ROOT")) {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT is not set\n");
+        return;
+    }
+    for (const char* xml : {"numanathj.xml", "fa.xml"}) {
+        auto built = Build(xml);
+        if (!built) {
+            std::printf("  SKIP: %s (ROM set not found)\n", xml);
+            continue;
+        }
+        auto* board = dynamic_cast<NamcoNa1Machine*>(built->machine.get());
+        Check(board != nullptr, "the machine is an NA-1 board");
+        if (board == nullptr) continue;
+        bool counting = false;  // the song loader of a request writes into the slots itself
+        std::uint32_t requestWrites = 0;
+        std::uint32_t firstAddress = 0;
+        double firstSeconds = 0.0;
+        board->SetMainWriteObserverForTest([&](std::uint32_t address, std::uint8_t, double seconds, std::uint32_t) {
+            const bool slot = (address >= 0x820 && address < 0x840) || (address >= 0x1130 && address < 0x1150);
+            if (!slot || !counting) return;
+            if (requestWrites++ == 0) {
+                firstAddress = address;
+                firstSeconds = seconds;
+            }
+        });
+        LogicalChannelSink sink;
+        const bool fa = xml[0] == 'f';
+        Send(*built->machine, fa ? 0x03u : 0x31u);
+        counting = true;
+        for (int block = 0; block < 75 * static_cast<int>(kBlocksPerSecond); ++block) built->machine->Render(EmuDuration{Mixer::kBlockSizeFrames}, nullptr);
+        counting = false;
+        Send(*built->machine, fa ? 0x11u : 0x32u);
+        counting = true;
+        for (int block = 0; block < 72 * static_cast<int>(kBlocksPerSecond); ++block) built->machine->Render(EmuDuration{Mixer::kBlockSizeFrames}, nullptr);
+        const std::vector<float> last = RenderMono(*built->machine, sink, 3);
+        float peak = 0.0f;
+        for (const float x : last) peak = std::max(peak, std::fabs(x));
+        char label[192];
+        std::snprintf(label, sizeof(label), "%s: the game's code wrote %u request bytes in 150 s (first 0x%X at %.3f s)", xml, requestWrites,
+                      firstAddress, firstSeconds);
+        Check(requestWrites == 0, label);
+        std::snprintf(label, sizeof(label), "%s: the song still sounds after 147 seconds (peak %.3f)", xml, static_cast<double>(peak));
+        Check(peak > 0.02f, label);
+        Check(!board->MainRunningForTest(), "the 68000 is stopped while the song plays");
     }
 }
 

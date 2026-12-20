@@ -1615,7 +1615,10 @@ int main() {
         NamcoNa1MachineIsRegistered();
         NamcoNa1RealRomListedSongsSound();
         NamcoNa1RealRomSwitchingSongsMatchesAFreshMachine();
+        NamcoNa1RealRomEveryChangeOfRequestSoundsAsOnAFreshMachine();
+        NamcoNa1RealRomStopSilencesTheSong();
         NamcoNa1RealRomSongsKeepPlayingPastTenSeconds();
+        NamcoNa1RealRomTheGameWritesNoRequestsWhileASongPlays();
         NamcoNa1MatchesTheOriginalWrites();
         M37702IdleLoopSkippingMatchesStepping();
         std::printf(g_failures == 0 ? "native lifecycle tests (NA-1 only): all checks passed\n" : "native lifecycle tests (NA-1 only): %d check(s) FAILED\n", g_failures);
@@ -2328,7 +2331,10 @@ int main() {
     RUN_TEST(NamcoNa1MachineIsRegistered);
     RUN_TEST(NamcoNa1RealRomListedSongsSound);
     RUN_TEST(NamcoNa1RealRomSwitchingSongsMatchesAFreshMachine);
+    RUN_TEST(NamcoNa1RealRomEveryChangeOfRequestSoundsAsOnAFreshMachine);
+    RUN_TEST(NamcoNa1RealRomStopSilencesTheSong);
     RUN_TEST(NamcoNa1RealRomSongsKeepPlayingPastTenSeconds);
+    RUN_TEST(NamcoNa1RealRomTheGameWritesNoRequestsWhileASongPlays);
     RUN_TEST(M37702IdleLoopSkippingMatchesStepping);
     RUN_TEST(NamcoNa1MatchesTheOriginalWrites);
     RUN_TEST(NamcoNb1RealRomEveryListedTrackSounds);

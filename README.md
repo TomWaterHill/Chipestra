@@ -223,6 +223,12 @@ The new Namco System 1 titles use the same sound hardware as Dragon Spirit (a 68
 - XML: a `<track>` of `type="control"` (Music Stop) is now used by every Namco game of this version, and a `command` above 255 is passed on by a new C ABI function, `chipestra_send_command_wide` (the existing functions and structures are unchanged; the ABI number is still 4).
 - Some song titles of the Namco games were taken from the XML files of another emulator (Hoot) and from a list of titles supplied by a user.
 
+#### Ver 1.013.01
+
+- F/A (Namco NA-1): while a song was playing, the game's own attract demo kept writing song and effect requests, so the sound broke up at about 16 to 18 seconds and the demo's music was mixed in after 47 seconds and at about 1 minute 45 seconds. The game's program is now stopped while a song plays (Numan Athletics never wrote requests).
+
+- F/A (Namco NA-1): changing to another song or a voice (for example from 0x03 to 0x04 or 0x0A) played the new sound together with the rest of the old song, which sounded like noise, and stopping and playing again did not clear it. The old song is now stopped completely before the next request.
+
 ### Features
 
 - Per-channel level meters, pan, mute and solo
@@ -551,6 +557,12 @@ NA-1 の基板には、C219（16 ボイスの PCM、サンプルを共有の作�
 - サンダーセプターとサンダーセプターIIで、ゲームがネームレジストで鳴らす曲（上位10位までは 0x0C、それ以外は 0x12）が、元のゲームと同じようにループします（約 47 秒と約 51 秒）。自分でテンポを決めない曲の最初の音も、元のゲームのテンポになりました。
 - XML: Music Stop の `<track>` は、この版のナムコの全作品で `type="control"` にしました。255 を超える `command` は、新しい C ABI の関数 `chipestra_send_command_wide` で渡します（既存の関数と構造体は変わらず、ABI の番号は 4 のままです）。
 - ナムコの作品の曲名の一部は、別のエミュレーター（Hoot）の XML と、利用者が用意した曲名の一覧を参考にしました。
+
+#### Ver 1.013.01
+
+- F/A（Namco NA-1）で、曲を鳴らしている間にゲーム自身のアトラクトデモが曲や効果音の要求を書き、16〜18 秒付近で音が乱れたり、47 秒すぎや 1 分 45 秒前後でデモの音が混ざったりする不具合を直しました。曲を鳴らしている間は、ゲームのプログラムを止めるようにしました（ニューマンアスレチックスは、もともと要求を書いていませんでした）。
+
+- F/A（Namco NA-1）で、別の曲や声へ切り替えたとき（たとえば 0x03 から 0x04 や 0x0A）、前の曲が止まりきらず、新しい音に混ざってノイズのように聞こえ、Stop してもう一度再生しても直らない不具合を直しました。次の要求の前に、前の曲を完全に止めるようにしました。
 
 ### 機能
 

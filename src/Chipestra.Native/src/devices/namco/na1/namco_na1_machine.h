@@ -43,14 +43,15 @@ public:
     static constexpr std::uint64_t kInputFrameTicks = 3200;
     static constexpr std::uint64_t kBlockFrames = 256;
     static constexpr std::uint8_t kControlTrackBit = 0x80;
-    // The request slot of the sound program: the song number and a flag byte (0x40: play, 0x82: stop) at 0x820, and the same
-    // pair with the flag 0x80 (0x82: stop) at 0x1130. The loader subroutine of the game is called from a few instructions
+    // The request slot of the sound program: the song number and a flag byte (0x40: play, 0: stop) at 0x820, and the same
+    // pair with the flag 0x80 (0: stop) at 0x1130. The flag 0x82 does not stop a song. The loader
+    // subroutine of the game is called from a few instructions
     // written to the unused work RAM at kTrampolineAddress (it ends in an endless loop, where the 68000 stays).
     static constexpr std::uint32_t kRequestSlotAddress = 0x820;
     static constexpr std::uint32_t kRequestMirrorAddress = 0x1130;
     static constexpr std::uint8_t kRequestPlayFlag = 0x40;
     static constexpr std::uint8_t kRequestMirrorPlayFlag = 0x80;
-    static constexpr std::uint8_t kRequestStopFlag = 0x82;
+    static constexpr std::uint8_t kRequestStopFlag = 0x00;
     static constexpr std::uint32_t kRequestSlotCount = 16;
     static constexpr std::uint32_t kTrampolineAddress = 0x16000;
     static constexpr std::uint32_t kSetVariableAddress = 0x1128;  // four words: the blocks the loader copies
@@ -78,6 +79,8 @@ public:
     std::uint32_t MainPcForTest() const { return cpu_main_->Snapshot().pc; }
     void SetWorkByteForTest(std::uint32_t address, std::uint8_t value) { work_[address & (kWorkRamSize - 1)] = value; }
     std::uint8_t WorkByteForTest(std::uint32_t address) const { return work_[address & (kWorkRamSize - 1)]; }
+    // Test-only: (byte address, value, seconds, 68000 pc) of every byte the 68000 writes into the work RAM below 0x1200.
+    void SetMainWriteObserverForTest(std::function<void(std::uint32_t, std::uint8_t, double, std::uint32_t)> observer) { main_write_observer_ = std::move(observer); }
     void SetMailboxWriteObserverForTest(std::function<void(std::uint32_t, std::uint16_t, double)> observer) { mailbox_observer_ = std::move(observer); }
 
 private:
@@ -133,6 +136,7 @@ private:
     std::array<RoutingShadow, 16> routing_shadow_{};
     WriteObserver write_observer_;
     std::function<void(std::uint32_t, std::uint16_t, double)> mailbox_observer_;
+    std::function<void(std::uint32_t, std::uint8_t, double, std::uint32_t)> main_write_observer_;
 
     std::uint64_t cumulative_ticks_ = 0;
     std::uint64_t main_cycles_done_ = 0;
