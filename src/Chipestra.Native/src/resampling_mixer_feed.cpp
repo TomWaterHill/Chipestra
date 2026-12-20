@@ -70,7 +70,7 @@ std::size_t ResamplingMixerFeed::GroupDelaySamplesFor(std::uint32_t nativeRate) 
 
 const LogicalChannelSink& ResamplingMixerFeed::Resample(const LogicalChannelSink& nativeSink,
                                                         const std::vector<LogicalChannel>& channels,
-                                                        std::size_t canonicalFrameCount) {
+                                                        std::size_t canonicalFrameCount, std::mutex* channelsMutex) {
     canonical_.ClearAll();
 
     // Group-delay compensation: find the largest group delay among this
@@ -99,17 +99,26 @@ const LogicalChannelSink& ResamplingMixerFeed::Resample(const LogicalChannelSink
 
         const std::uint32_t nativeRate = channel.NativeSampleRate;
         if (nativeRate == 0 || nativeRate == Mixer::kCanonicalSampleRateHz) {
-            // Already canonical (or rate unknown): straight copy, trimmed or
-            // zero-padded to exactly canonicalFrameCount.
-            //
-            // Known gap: a passthrough channel gets no delay compensation even
-            // if another channel of the same Machine needs it, because there is
-            // no converter to seed leading silence into. Only an already-canonical
-            // channel (e.g. Gyruss's DAC) takes this path, and the delay spread
-            // on that Machine is small.
-            const std::size_t copy = std::min(inputCount, canonicalFrameCount);
-            for (std::size_t i = 0; i < copy; ++i) {
-                scratch_[i] = input[i];
+            // Already canonical (or rate unknown): a copy, trimmed or zero-padded to exactly
+            // canonicalFrameCount. When another channel of the Machine goes through a converter, this
+            // channel is held back by the same delay (a line of targetDelaySamples frames, empty at the
+            // start), so that all channels of the Machine stay in time.
+            if (targetDelaySamples == 0) {
+                const std::size_t copy = std::min(inputCount, canonicalFrameCount);
+                for (std::size_t i = 0; i < copy; ++i) {
+                    scratch_[i] = input[i];
+                }
+            } else {
+                PassthroughDelay& line = passthrough_delays_[channel.Id];
+                if (line.samples.size() != targetDelaySamples) {
+                    line.samples.assign(targetDelaySamples, 0.0f);
+                    line.position = 0;
+                }
+                for (std::size_t i = 0; i < canonicalFrameCount; ++i) {
+                    scratch_[i] = line.samples[line.position];
+                    line.samples[line.position] = i < inputCount ? input[i] : 0.0f;
+                    if (++line.position == line.samples.size()) line.position = 0;
+                }
             }
         } else {
             // Preload the full targetDelaySamples on every channel (not just the
@@ -127,6 +136,8 @@ const LogicalChannelSink& ResamplingMixerFeed::Resample(const LogicalChannelSink
         }
 
         canonical_.WriteSamples(channel.Id, scratch_.data(), scratch_.size());
+
+        BuildRoutingCurve(channel, nativeSink, inputCount, targetDelaySamples, canonicalFrameCount, channelsMutex);
     }
 
     AdvanceAnalogFilterFade(canonicalFrameCount);
@@ -134,7 +145,76 @@ const LogicalChannelSink& ResamplingMixerFeed::Resample(const LogicalChannelSink
     return canonical_;
 }
 
+void ResamplingMixerFeed::BuildRoutingCurve(const LogicalChannel& channel, const LogicalChannelSink& nativeSink,
+                                            std::size_t nativeCount, std::size_t targetDelaySamples,
+                                            std::size_t canonicalFrameCount, std::mutex* channelsMutex) {
+    RoutingTrack& track = routing_tracks_[channel.Id];
+    const std::uint32_t rate = channel.NativeSampleRate;
+    const bool converted = rate != 0 && rate != Mixer::kCanonicalSampleRateHz;
+    // A channel that is not converted is held back by the same delay (see Resample()).
+    const std::uint64_t delay = targetDelaySamples;
+    // The output frame (before the delay) of a position counted in the channel's own samples.
+    const auto toFrame = [&](std::uint64_t nativePosition) {
+        return converted ? nativePosition * Mixer::kCanonicalSampleRateHz / rate : nativePosition;
+    };
+
+    RoutingValue snapshot;
+    bool overridden = false;
+    {
+        std::unique_lock<std::mutex> lock;
+        if (channelsMutex != nullptr) lock = std::unique_lock<std::mutex>(*channelsMutex);
+        snapshot.gain = channel.RoutingGain;
+        snapshot.pan = channel.Pan;
+        overridden = channel.PanOverridden;
+    }
+    if (!track.initialized) {
+        track.initialized = true;
+        track.machine = snapshot;
+        track.output = snapshot;
+    }
+
+    const auto queue = [&](std::uint64_t frame, const RoutingValue& value) {
+        frame = std::max(frame, track.last_frame);
+        track.pending.push_back(PendingRouting{frame, value});
+        track.last_frame = frame;
+        track.machine = value;
+    };
+    if (const auto* events = nativeSink.RoutingEvents(channel.Id)) {
+        for (const LogicalChannelSink::RoutingEvent& event : *events) {
+            RoutingValue value{event.gain, overridden ? track.machine.pan : event.pan};
+            queue(toFrame(track.native_position + event.position) + delay, value);
+        }
+    }
+    // A change the Machine did not mark: in effect from the start of the block.
+    if (snapshot.gain != track.machine.gain || (!overridden && snapshot.pan != track.machine.pan)) {
+        RoutingValue value{snapshot.gain, overridden ? track.machine.pan : snapshot.pan};
+        queue(track.canonical_position + delay, value);
+    }
+
+    LogicalChannelSink::RoutingCurve curve;
+    curve.startGain = track.output.gain;
+    curve.startPan = track.output.pan;
+    const std::uint64_t end = track.canonical_position + canonicalFrameCount;
+    while (!track.pending.empty() && track.pending.front().frame < end) {
+        const PendingRouting change = track.pending.front();
+        track.pending.pop_front();
+        track.output = change.value;
+        if (change.frame <= track.canonical_position) {
+            curve.startGain = change.value.gain;
+            curve.startPan = change.value.pan;
+        } else {
+            curve.changes.push_back(LogicalChannelSink::RoutingChange{
+                static_cast<std::size_t>(change.frame - track.canonical_position), change.value.gain, change.value.pan});
+        }
+    }
+    track.native_position += nativeCount;
+    track.canonical_position = end;
+    canonical_.SetRoutingCurve(channel.Id, std::move(curve));
+}
+
 void ResamplingMixerFeed::Reset() {
+    routing_tracks_.clear();
+    passthrough_delays_.clear();
     for (const auto& entry : converters_) {
         retired_zero_filled_samples_ += entry.second->ZeroFilledSamples();
     }

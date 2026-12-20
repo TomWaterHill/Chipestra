@@ -1,0 +1,82 @@
+<chipestra>
+  <game id="tceptor" title="サンダーセプター" manufacturer="Namco"
+        machine="NAMCO_TCEPTOR" variant="TCEPTOR_BASE" archive="tceptor" level_gain_db="-9.5">
+    <driver><set id="second"/></driver>
+    <resources>
+      <rom name="mcu" file="cus60-60a1.mcu" size="4096" crc32="076ea82a"/>
+      <rom name="mcusub" file="tc1-2.3a" size="16384" crc32="b6def610"/>
+      <rom name="audio1" file="tc1-21.1m" size="32768" crc32="2d0b2fa8"/>
+      <rom name="audio2" file="tc1-22.3m" size="32768" crc32="9f5a3e98"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="演奏停止" command="0x00" type="control"/>
+      <track id="C07" title="CREDIT" command="0x07" loops="false"/>
+      <track id="C0E" title="コマンドスタート" command="0x0E" loops="false"/>
+      <track id="C01" title="メインテーマ" command="0x01"/>
+      <track id="C08" title="コマンドクリア" command="0x08" loops="false"/>
+      <track id="C0F" title="最終面クリアBGM" command="0x0F" loops="false"/>
+      <track id="C0C" title="ネームレジスト（上位ランキング）" command="0x0C"/>
+      <track id="C12" title="ネームレジスト（下位ランキング）" command="0x12"/>
+      <track id="C02" title="Sound 02" command="0x02"/>
+      <track id="C03" title="Sound 03" command="0x03" loops="false"/>
+      <track id="C04" title="Sound 04" command="0x04" loops="false"/>
+      <track id="C05" title="Sound 05" command="0x05"/>
+      <track id="C06" title="Sound 06" command="0x06"/>
+      <track id="C09" title="Sound 09" command="0x09" loops="false"/>
+      <track id="C14" title="Sound 14" command="0x12" loops="false"/>
+      <track id="C0B" title="Sound 0B" command="0x0B"/>
+      <track id="C0D" title="Sound 0D" command="0x0D" loops="false"/>
+      <track id="C10" title="Sound 10" command="0x10" loops="false"/>
+      <track id="C11" title="Sound 11" command="0x11"/>
+      <track id="C13" title="Sound 13" command="0x13"/>
+      <track id="C15" title="Sound 15" command="0x15"/>
+      <track id="C27" title="Sound 27" command="0x27" loops="false"/>
+      <track id="F0A" title="Effect 0A" command="0x0A" type="sfx" loops="false"/>
+      <track id="S01" title="Second port 01" command="0x01" set="second" loops="false"/>
+      <track id="S02" title="Second port 02" command="0x02" set="second" loops="false"/>
+      <track id="S03" title="Second port 03" command="0x03" set="second" loops="false"/>
+      <track id="S04" title="Second port 04" command="0x04" set="second" loops="false"/>
+      <track id="S05" title="Second port 05" command="0x05" set="second" loops="false"/>
+      <track id="S06" title="Second port 06" command="0x06" set="second" loops="false"/>
+      <track id="S07" title="Second port 07" command="0x07" set="second" loops="false"/>
+      <track id="S0A" title="Second port 0A" command="0x0A" set="second" loops="false"/>
+      <track id="S0D" title="Second port 0D" command="0x0D" set="second" loops="false"/>
+      <track id="S0E" title="Second port 0E" command="0x0E" set="second" loops="false"/>
+      <track id="S0F" title="Second port 0F" command="0x0F" set="second" loops="false"/>
+      <track id="S12" title="Second port 12" command="0x12" set="second" loops="false"/>
+      <track id="S13" title="Second port 13" command="0x13" set="second" loops="false"/>
+      <track id="S18" title="Second port 18" command="0x18" set="second" loops="false"/>
+      <track id="S19" title="Second port 19" command="0x19" set="second" loops="false"/><!-- same sound as Second port 29 -->
+      <track id="S1A" title="Second port 1A" command="0x1A" set="second" loops="false"/>
+      <track id="S1B" title="Second port 1B" command="0x1B" set="second" loops="false"/>
+      <track id="S1C" title="Second port 1C" command="0x1C" set="second" loops="false"/>
+      <track id="S1D" title="Second port 1D" command="0x1D" set="second" loops="false"/>
+      <track id="S1F" title="Second port 1F" command="0x1F" set="second" loops="false"/>
+      <track id="S20" title="Second port 20" command="0x20" set="second" loops="false"/>
+      <track id="S22" title="Second port 22" command="0x22" set="second" loops="false"/>
+      <track id="S24" title="Second port 24" command="0x24" set="second" loops="false"/>
+      <track id="S26" title="Second port 26" command="0x26" set="second" loops="false"/><!-- same sound as Second port 2D -->
+      <track id="S27" title="Second port 27" command="0x27" set="second" loops="false"/>
+      <track id="S28" title="Second port 28" command="0x28" set="second" loops="false"/><!-- same sound as Second port 32 -->
+      <track id="S29" title="Second port 29" command="0x29" set="second" loops="false"/><!-- same sound as Second port 19 -->
+      <track id="S2A" title="Second port 2A" command="0x2A" set="second" loops="false"/>
+      <track id="S2B" title="Second port 2B" command="0x2B" set="second" loops="false"/>
+      <track id="S2C" title="Second port 2C" command="0x2C" set="second" loops="false"/>
+      <track id="S2D" title="Second port 2D" command="0x2D" set="second" loops="false"/><!-- same sound as Second port 26 -->
+      <track id="S2E" title="Second port 2E" command="0x2E" set="second" loops="false"/><!-- same sound as Second port 39 -->
+      <track id="S2F" title="Second port 2F" command="0x2F" set="second" loops="false"/>
+      <track id="S30" title="Second port 30" command="0x30" set="second" loops="false"/>
+      <track id="S32" title="Second port 32" command="0x32" set="second" loops="false"/><!-- same sound as Second port 28 -->
+      <track id="S33" title="Second port 33" command="0x33" set="second" loops="false"/>
+      <track id="S35" title="Second port 35" command="0x35" set="second" loops="false"/>
+      <track id="S36" title="Second port 36" command="0x36" set="second" loops="false"/>
+      <track id="S39" title="Second port 39" command="0x39" set="second" loops="false"/><!-- same sound as Second port 2E -->
+      <track id="S3A" title="Second port 3A" command="0x3A" set="second" loops="false"/>
+      <track id="S3B" title="Second port 3B" command="0x3B" set="second" loops="false"/>
+      <track id="S3C" title="Second port 3C" command="0x3C" set="second" loops="false"/>
+      <track id="S3D" title="Second port 3D" command="0x3D" set="second" loops="false"/>
+      <track id="S3E" title="Second port 3E" command="0x3E" set="second" loops="false"/>
+      <track id="S3F" title="Second port 3F" command="0x3F" set="second" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

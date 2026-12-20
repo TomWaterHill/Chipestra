@@ -18,6 +18,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -287,8 +288,85 @@ void NamcoPacmanTunesMatchTheOriginalGame() {
     // variable once the tune is over.
     ComparePacmanTuneWithTheOriginal(xml, "poke01_long.txt", 1, 0, 11.4, 12000, 0x05);
     ComparePacmanTuneWithTheOriginal(xml, "poke02_long.txt", 2, 0, 10.4, 11000);  // the track's request ends after two passes of the tune (640 frames, 10.6 s); the poke stays
-    ComparePacmanTuneWithTheOriginal("nrallyx.xml", "rx_challenge_intro.txt", 3, 0, 6.0, 6000);
+    // Tune 3 keeps the second and third voices silent; their waveform (0x0A, 0x0F) and frequency (0x16-0x19, 0x1B, 0x1C) registers copy
+    // table bytes the original game's start-up leaves in its RAM, so they are not compared.
+    constexpr std::uint32_t kSilentVoices = (1u << 0x0A) | (1u << 0x0F) | (0xFu << 0x16) | (3u << 0x1B);
+    ComparePacmanTuneWithTheOriginal("nrallyx.xml", "rx_challenge_intro.txt", 3, 0, 6.0, 3640, -1, kSilentVoices);
     ComparePacmanTuneWithTheOriginal("nrallyx.xml", "rx_challenge.txt", 14, 0, 6.0, 1000, -1, kVoice0);
     ComparePacmanTuneWithTheOriginal("nrallyx.xml", "rx_start.txt", 4, 0, 3.8, 3000);
     ComparePacmanTuneWithTheOriginal("nrallyx.xml", "rx_round.txt", 1, 0, 6.0, 1000, -1, kVoice0);
+}
+
+// Tune 3 of New Rally-X (the challenging-stage jingle): its request does not set the game's table bytes 0x8B8C-0x8B91 and 0x8B98-0x8B99
+// (the original game writes them only in its start-up memory test and its RAM clears). The audio is compared with and without them.
+namespace {
+std::string NrxXmlText(bool withTables) {
+    const auto path = FindDefinitionXml("nrallyx.xml");
+    if (!path) return {};
+    std::ifstream in(*path, std::ios::binary);
+    std::ostringstream text;
+    text << in.rdbuf();
+    std::string xml = text.str();
+    if (withTables) {
+        const std::string anchor = "<request command=\"3\">";
+        const std::size_t at = xml.find(anchor);
+        if (at == std::string::npos) return {};
+        xml.insert(at + anchor.size(),
+                   "<ram addr=\"0x8B8C\" value=\"0x9A\"/><ram addr=\"0x8B8D\" value=\"0xA9\"/><ram addr=\"0x8B8E\" value=\"0x01\"/>"
+                   "<ram addr=\"0x8B8F\" value=\"0x10\"/><ram addr=\"0x8B90\" value=\"0x44\"/><ram addr=\"0x8B91\" value=\"0x44\"/>"
+                   "<ram addr=\"0x8B98\" value=\"0x05\"/><ram addr=\"0x8B99\" value=\"0x07\"/>");
+    }
+    return xml;
+}
+
+std::unique_ptr<IMachine> BuildMachineFromXmlText(const std::string& xml) {
+    const char* romRoot = RomRootOrNull();
+    if (romRoot == nullptr || xml.empty()) return nullptr;
+    const XmlParseResult parsed = ParseGameDefinition(xml);
+    if (parsed.Status != XmlParseStatus::Ok) return nullptr;
+    const ResourceResolver resolver{std::filesystem::path(romRoot)};
+    const ResourceResolutionResult res = resolver.Resolve(parsed.Definition.BuildRequiredResources());
+    if (!res.Ok) return nullptr;
+    ResourceResolutionResult resolved = res;
+    const std::string driverXml = ExtractDriverElementXml(xml);
+    if (!driverXml.empty()) resolved.Resources.Add(ResolvedResource("driver_xml", std::vector<std::uint8_t>(driverXml.begin(), driverXml.end())));
+    auto machine = DefaultMachineRegistry().Create(MachineId(parsed.Definition.Machine), VariantId(parsed.Definition.Variant), resolved.Resources);
+    if (machine) machine->Initialize();
+    return machine;
+}
+
+// The audio (every voice weighted by its routing gain) of Tune 3, played after `before` had sounded for `beforeSeconds`.
+std::vector<float> NrxTune3Audio(bool withTables, std::uint32_t before, double beforeSeconds, double seconds) {
+    auto machine = BuildMachineFromXmlText(NrxXmlText(withTables));
+    if (!machine) return {};
+    LogicalChannelSink sink;
+    if (before != 0) {
+        SendRaw(*machine, before);
+        RenderWeighted(*machine, sink, static_cast<std::uint64_t>(beforeSeconds * kBlocksPerSecond));
+    }
+    SendRaw(*machine, 3);
+    return RenderWeighted(*machine, sink, static_cast<std::uint64_t>(seconds * kBlocksPerSecond));
+}
+
+}  // namespace
+
+void NewRallyXTune3DoesNotDependOnWhatSoundedBefore() {
+    std::printf("NewRallyXTune3DoesNotDependOnWhatSoundedBefore\n");
+    if (BuildMachine("nrallyx.xml") == nullptr) {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT is not set (or the ROM set was not found)\n");
+        return;
+    }
+    const std::vector<float> alone = NrxTune3Audio(false, 0, 0.0, 6.0);
+    // before: nothing, round tune, game-start tune, challenging-stage tune, round clear, game over, tune with the engine, credit, effects.
+    for (std::uint32_t before : {0u, 1u, 4u, 14u, 11u, 2u, 15u, 13u, 5u, 6u, 12u}) {
+        const std::vector<float> audio = NrxTune3Audio(false, before, 3.0, 6.0);
+        const std::vector<float> audioWithTables = NrxTune3Audio(true, before, 3.0, 6.0);
+        float peak = 0.0f;
+        for (float x : audio) peak = std::max(peak, std::fabs(x));
+        std::printf("  after request %u: peak %.4f, same as alone: %s, same as with the table bytes: %s\n", before, peak,
+                    audio == alone ? "yes" : "NO", audio == audioWithTables ? "yes" : "NO");
+        Check(peak > 0.01f, "Tune 3 is audible");
+        Check(audio == alone, "Tune 3 sounds the same after any earlier request as on its own");
+        Check(audio == audioWithTables, "Tune 3 sounds the same with and without the table bytes in its request");
+    }
 }

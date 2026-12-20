@@ -91,6 +91,7 @@ void DragonSpiritMachine::Initialize() {
         },
         [this](std::uint64_t offset, std::uint8_t value) {
             SyncSoundDevices(CurrentBlockCycles());
+            if (ym2151_write_observer_for_test_) ym2151_write_observer_for_test_(CurrentBlockCycles(), offset, value);
             if (offset == 0) ym2151_->WriteAddress(value); else ym2151_->WriteData(value);
             ++ym2151_write_count_for_test_;
         });
@@ -411,6 +412,9 @@ void DragonSpiritMachine::SendCommand(const MusicCommand& command) {
     if (command_sent_since_reset_) {
         Reset();
     }
+    // A Music Stop (a control track) is recognised by its track type, not by the number: the reset above is all it
+    // does, and a normal track with the number 0 is a request of the game's own, sent below.
+    if ((command.Auxiliary & kControlTrackBit) != 0) return;
     if (command.Kind == MusicCommandKind::Wsg) {
         // A WSG sound effect is requested through the CUS30's shared RAM, not the TRIRAM mailbox
         // (0x100/0x101 stay untouched): clear the request table, then flag slot n.

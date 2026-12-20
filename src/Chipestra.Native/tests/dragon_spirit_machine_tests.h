@@ -44,3 +44,5 @@ void DragonSpiritWsgWritesTheRequestTableAndLeavesTriRamAlone();
 void DragonSpiritAcceptsWsgOnlyUpToTheLastNumber();
 void DragonSpiritWsgAfterACommandResetsFirst();
 void DragonSpiritWsgRealRomPlaysEveryListedNumber();
+void NamcoSystem1OtherGamesSoundEveryListedSong();
+void NamcoSystem1MatchesTheOriginalWrites();

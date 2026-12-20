@@ -97,14 +97,20 @@
 #include "cus30_adapter_tests.h"
 #include "dac8bitr2r_adapter_tests.h"
 #include "dragon_spirit_machine_tests.h"
+#include "namco_tceptor_machine_tests.h"
 #include "cus60_machine_tests.h"
+#include "system86_machine_tests.h"
 #include "namco_galaga_machine_tests.h"
 #include "namco_mappy_machine_tests.h"
+#include "namco_nb1_machine_tests.h"
+#include "namco_na1_machine_tests.h"
 #include "namco_pacman_machine_tests.h"
 #include "namco_polepos_machine_tests.h"
+#include "namco_system2_machine_tests.h"
 #include "sf_machine_tests.h"
 #include "model1_machine_tests.h"
 #include "level_matching_tests.h"
+#include "routing_timeline_tests.h"
 #include "sf_memory_map_tests.h"
 
 #include <string>
@@ -853,6 +859,10 @@ void SendCommandAbi() {
     Check(chipestra_send_command(handle, 3, 0, 0) == CHIPESTRA_E_UNSUPPORTED_COMMAND,
           "send_command(kind=Wsg) to a Machine that has no WSG requests == CHIPESTRA_E_UNSUPPORTED_COMMAND");
     Check(chipestra_send_command(handle, 2, 0x92, 0) == CHIPESTRA_OK, "send_command(Raw) while MachineLoaded == CHIPESTRA_OK");
+    Check(chipestra_send_command_wide(handle, 2, 0x92, 0) == CHIPESTRA_OK,
+          "send_command_wide with a number up to 0xFF behaves as send_command");
+    Check(chipestra_send_command_wide(handle, 2, 0x100, 0) == CHIPESTRA_E_UNSUPPORTED_COMMAND,
+          "send_command_wide with a number above 0xFF to a Machine that does not take one == CHIPESTRA_E_UNSUPPORTED_COMMAND");
 
     Check(chipestra_select_null_output(handle) == CHIPESTRA_OK, "setup: chipestra_select_null_output() == CHIPESTRA_OK");
     Check(chipestra_start_audio_output(handle) == CHIPESTRA_OK, "setup: chipestra_start_audio_output() == CHIPESTRA_OK (-> Ready)");
@@ -1541,6 +1551,12 @@ int main() {
     // than just failing), the last line printed is the test it died in
     // instead of being lost in a stale buffer.
     std::setvbuf(stdout, nullptr, _IONBF, 0);
+    // CHIPESTRA_TEST_GROUP=system1 runs only the Namco System 1 comparisons with the original.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "system1") {
+        NamcoSystem1MatchesTheOriginalWrites();
+        std::printf(g_failures == 0 ? "native lifecycle tests (System 1 only): all checks passed\n" : "native lifecycle tests (System 1 only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
     // CHIPESTRA_TEST_GROUP=megadrive runs only the Mega Drive tests (a shorter run while working on them).
     if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "starcruiser") {
         MegaDrive68kStarCruiserReplayMatchesTheOriginalsChipWrites();
@@ -1558,6 +1574,51 @@ int main() {
         NinjaWarriorsMachineTaitoF2MixSendsEachChipOutputToItsOwnSpeaker();
         NinjaWarriorsMachineTaitoF2MixRemovesTheSsgRestingDc();
         std::printf(g_failures == 0 ? "native lifecycle tests (Ninja Warriors only): all checks passed\n" : "native lifecycle tests (Ninja Warriors only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=tceptor runs only the Namco Thunder Ceptor board tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "tceptor") {
+        NamcoTceptorMachineIsRegistered();
+        NamcoTceptorRealRomEveryListedTrackSounds();
+        NamcoTceptorRealRomSwitchingSongsMatchesAFreshMachine();
+        NamcoTceptorMatchesTheOriginalWrites();
+        NamcoTceptorSecondPortMatchesTheOriginalDacWrites();
+        NamcoTceptorDacIsIdleWhileASongPlays();
+        NamcoTceptorNameEntrySongKeepsRunning();
+        std::printf(g_failures == 0 ? "native lifecycle tests (Thunder Ceptor only): all checks passed\n" : "native lifecycle tests (Thunder Ceptor only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=system2 runs only the Namco System 2 / System 21 board tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "system2") {
+        NamcoSystem2MachineIsRegistered();
+        NamcoSystem2RealRomEveryListedTrackSounds();
+        NamcoSystem2RealRomEffectsSoundThroughTheC140();
+        NamcoSystem2RealRomSwitchingSongsMatchesAFreshMachine();
+        NamcoSystem2MatchesTheOriginalWrites();
+        NamcoSystem21SuzukaEffectsMatchTheOriginalWrites();
+        NamcoSystem21SuzukaRaceMusicMatchesTheOriginalWrites();
+        std::printf(g_failures == 0 ? "native lifecycle tests (System 2 only): all checks passed\n" : "native lifecycle tests (System 2 only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=nb1 runs only the Namco NB-1 board tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "nb1") {
+        NamcoNb1MachineIsRegistered();
+        NamcoNb1RealRomEveryListedTrackSounds();
+        NamcoNb1RealRomSwitchingSongsMatchesAFreshMachine();
+        NamcoNb1MatchesTheOriginalWrites();
+        NamcoNb1KeepsTheOriginalsTempo();
+        std::printf(g_failures == 0 ? "native lifecycle tests (NB-1 only): all checks passed\n" : "native lifecycle tests (NB-1 only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=na1 runs only the Namco NA-1 board tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "na1") {
+        NamcoNa1MachineIsRegistered();
+        NamcoNa1RealRomListedSongsSound();
+        NamcoNa1RealRomSwitchingSongsMatchesAFreshMachine();
+        NamcoNa1RealRomSongsKeepPlayingPastTenSeconds();
+        NamcoNa1MatchesTheOriginalWrites();
+        M37702IdleLoopSkippingMatchesStepping();
+        std::printf(g_failures == 0 ? "native lifecycle tests (NA-1 only): all checks passed\n" : "native lifecycle tests (NA-1 only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
     // CHIPESTRA_TEST_GROUP=mappy runs only the Namco Mappy-family board tests.
@@ -1592,6 +1653,7 @@ int main() {
         NamcoPacmanRealRomRequestsSoundAtOnce();
         NamcoPacmanRealRomSwitchingRequestsMatchesAFreshMachine();
         NamcoPacmanTunesMatchTheOriginalGame();
+        NewRallyXTune3DoesNotDependOnWhatSoundedBefore();
         return 0;
     }
 
@@ -1609,6 +1671,15 @@ int main() {
         NamcoGalagaBosconianMatchesTheOriginalLevels();
         NamcoGalagaXeviousNoiseMatchesTheOriginalLevels();
         std::printf(g_failures == 0 ? "native lifecycle tests (Galaga only): all checks passed\n" : "native lifecycle tests (Galaga only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=system86 runs only the Namco System 86 board tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "system86") {
+        NamcoSystem86MachinesAreRegistered();
+        NamcoSystem86RealRomEveryListedTrackSounds();
+        NamcoSystem86RealRomSwitchingSongsMatchesAFreshMachine();
+        NamcoSystem86MatchesTheOriginalWrites();
+        std::printf(g_failures == 0 ? "native lifecycle tests (System 86 only): all checks passed\n" : "native lifecycle tests (System 86 only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
     // CHIPESTRA_TEST_GROUP=cus60 runs only the Namco CUS60 board tests.
@@ -2167,6 +2238,12 @@ int main() {
     RUN_TEST(Model1MachineIdleVoiceAloneIsJudgedAsTheEndOfTheSong);
     RUN_TEST(Model1MachineVoiceBelowTotalLevel127KeepsTheSongGoing);
     RUN_TEST(LevelMatchingGainRaisesAndLowersTheMix);
+    RUN_TEST(RoutingTimelineGainChangeLandsOnTheDelayedAudio);
+    RUN_TEST(RoutingTimelinePanChangeSwitchesSidesAtTheSameFrame);
+    RUN_TEST(RoutingTimelinePassedThroughChannelKeepsTimeWithTheConvertedOnes);
+    RUN_TEST(RoutingTimelineUnmarkedChangeFollowsTheAudioDelay);
+    RUN_TEST(RoutingTimelineConstantRoutingMixesBitIdenticallyToTheDirectPath);
+    RUN_TEST(RoutingTimelineUiPanOverrideIsReadLive);
     RUN_TEST(LevelMatchingLimiterKeepsTheMixBelowFullScale);
     RUN_TEST(LevelMatchingLimiterIsDeterministicAndLeavesQuietSignalsAlone);
     RUN_TEST(LevelMatchingRampSwitchesWithoutAStepAndEndsInBypass);
@@ -2198,6 +2275,10 @@ int main() {
     RUN_TEST(SfRealRomSwitchAndStopMatchAFreshMachine);
     RUN_TEST(SfResamplingFeedCompensatesYm2151AndMsm5205GroupDelay);
     RUN_TEST(NamcoCus60MachinesAreRegistered);
+    RUN_TEST(NamcoSystem86MachinesAreRegistered);
+    RUN_TEST(NamcoSystem86RealRomEveryListedTrackSounds);
+    RUN_TEST(NamcoSystem86RealRomSwitchingSongsMatchesAFreshMachine);
+    RUN_TEST(NamcoSystem86MatchesTheOriginalWrites);
     RUN_TEST(NamcoCus60RealRomSongsSoundAtOnce);
     RUN_TEST(NamcoCus60RealRomSwitchingSongsMatchesAFreshMachine);
     RUN_TEST(NamcoCus60RealRomChannelsFollowTheLeftVolumeOnly);
@@ -2224,6 +2305,14 @@ int main() {
     RUN_TEST(NamcoPacmanRealRomRequestsSoundAtOnce);
     RUN_TEST(NamcoPacmanRealRomSwitchingRequestsMatchesAFreshMachine);
     RUN_TEST(NamcoPacmanTunesMatchTheOriginalGame);
+    RUN_TEST(NamcoSystem2MachineIsRegistered);
+    RUN_TEST(NamcoSystem2RealRomEveryListedTrackSounds);
+    RUN_TEST(NamcoSystem2RealRomEffectsSoundThroughTheC140);
+    RUN_TEST(NamcoSystem2RealRomSwitchingSongsMatchesAFreshMachine);
+    RUN_TEST(NamcoSystem2MatchesTheOriginalWrites);
+    RUN_TEST(NamcoSystem21SuzukaEffectsMatchTheOriginalWrites);
+    RUN_TEST(NamcoSystem21SuzukaRaceMusicMatchesTheOriginalWrites);
+    RUN_TEST(NewRallyXTune3DoesNotDependOnWhatSoundedBefore);
     RUN_TEST(NamcoGalagaMachineIsRegistered);
     RUN_TEST(NamcoGalagaDriverConfigIsChecked);
     RUN_TEST(NamcoGalagaRealRomRequestsSoundAtOnce);
@@ -2235,7 +2324,25 @@ int main() {
     RUN_TEST(NamcoGalagaBosconianMatchesTheOriginalWrites);
     RUN_TEST(NamcoGalagaBosconianMatchesTheOriginalLevels);
     RUN_TEST(NamcoGalagaXeviousNoiseMatchesTheOriginalLevels);
+    RUN_TEST(NamcoNb1MachineIsRegistered);
+    RUN_TEST(NamcoNa1MachineIsRegistered);
+    RUN_TEST(NamcoNa1RealRomListedSongsSound);
+    RUN_TEST(NamcoNa1RealRomSwitchingSongsMatchesAFreshMachine);
+    RUN_TEST(NamcoNa1RealRomSongsKeepPlayingPastTenSeconds);
+    RUN_TEST(M37702IdleLoopSkippingMatchesStepping);
+    RUN_TEST(NamcoNa1MatchesTheOriginalWrites);
+    RUN_TEST(NamcoNb1RealRomEveryListedTrackSounds);
+    RUN_TEST(NamcoNb1RealRomSwitchingSongsMatchesAFreshMachine);
+    RUN_TEST(NamcoNb1MatchesTheOriginalWrites);
+    RUN_TEST(NamcoNb1KeepsTheOriginalsTempo);
     RUN_TEST(DragonSpiritMachineRegisteredInDefaultCatalog);
+    RUN_TEST(NamcoTceptorMachineIsRegistered);
+    RUN_TEST(NamcoTceptorRealRomEveryListedTrackSounds);
+    RUN_TEST(NamcoTceptorRealRomSwitchingSongsMatchesAFreshMachine);
+    RUN_TEST(NamcoTceptorMatchesTheOriginalWrites);
+    RUN_TEST(NamcoTceptorSecondPortMatchesTheOriginalDacWrites);
+    RUN_TEST(NamcoTceptorDacIsIdleWhileASongPlays);
+    RUN_TEST(NamcoTceptorNameEntrySongKeepsRunning);
     RUN_TEST(DragonSpiritMachineExposes18LogicalChannels);
     RUN_TEST(DragonSpiritMachineSendCommandWritesTriRam);
     RUN_TEST(DragonSpiritMachineSendCommandIsReentrantSafe);
@@ -2260,6 +2367,8 @@ int main() {
     RUN_TEST(DragonSpiritAcceptsWsgOnlyUpToTheLastNumber);
     RUN_TEST(DragonSpiritWsgAfterACommandResetsFirst);
     RUN_TEST(DragonSpiritWsgRealRomPlaysEveryListedNumber);
+    RUN_TEST(NamcoSystem1OtherGamesSoundEveryListedSong);
+    RUN_TEST(NamcoSystem1MatchesTheOriginalWrites);
 
     RUN_TEST(VaporTrailDefinitionXmlIsValid);
     RUN_TEST(VaporTrailViaDefinitionXmlRealRomBringUp);

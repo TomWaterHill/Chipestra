@@ -1,0 +1,145 @@
+<chipestra>
+  <game id="numanathj" title="ニューマンアスレチックス" manufacturer="Namco"
+        machine="NAMCO_NA1" variant="NUMANATH_C70" archive="numanathj" level_gain_db="-9.8">
+    <resources>
+      <rom name="bios" file="c70.bin" archive="namcoc70" size="16384" crc32="b4015f23"/>
+      <rom name="ep0l" file="nm1-ep0l.6c" archive="numanathj" size="524288" crc32="4398b898"/>
+q  q      <rom name="ep0u" file="nm1-ep0u.6f" archive="numanathj" size="524288" crc32="be90aa79"/>
+      <rom name="ep1l" file="nm1-ep1l.7c" archive="numanath" size="524288" crc32="4581dcb4"/>
+      <rom name="ep1u" file="nm1-ep1u.7f" archive="numanath" size="524288" crc32="30cd589a"/>
+      <rom name="ma0l" file="nm1-ma0l.2c" archive="numanath" size="1048576" crc32="20faaa57"/>
+      <rom name="ma0u" file="nm1-ma0u.2f" archive="numanath" size="1048576" crc32="ed7c37f2"/>
+      <rom name="ma1l" file="nm1-ma1l.3c" archive="numanath" size="1048576" crc32="2232e3b4"/>
+      <rom name="ma1u" file="nm1-ma1u.3f" archive="numanath" size="1048576" crc32="6cc9675c"/>
+      <rom name="ma2l" file="nm1-ma2l.4c" archive="numanath" size="1048576" crc32="208abb39"/>
+      <rom name="ma2u" file="nm1-ma2u.4f" archive="numanath" size="1048576" crc32="03a3f204"/>
+      <rom name="ma3l" file="nm1-ma3l.5c" archive="numanath" size="1048576" crc32="42a539e9"/>
+      <rom name="ma3u" file="nm1-ma3u.5f" archive="numanath" size="1048576" crc32="f79e2112"/>
+    </resources>
+    <driver requests="0x820 0x82A 0x82C 0x82E 0x828 0x830 0x832 0x824">
+      <set id="s1"/><set id="s2"/><set id="s3"/><set id="s4"/><set id="s5"/><set id="s6"/><set id="s7"/><set id="s8"/><set id="s9"/><set id="s10"/><set id="s11"/>
+    </driver>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="N70" title="ATTRACT MODE" command="0x70" set="s1"/>
+      <track id="N31" title="OPENING" command="0x31" set="s2"/>
+      <track id="N33" title="THE NEXT EVENT IS" command="0x33" set="s4" loops="false"/>
+      <track id="N35" title="HOW TO PLAY" command="0x35" set="s4"/><!-- same sound as Sound 09, Sound 0D, Sound 13, Sound 21, Sound 27, Sound 2B, Sound 34, Sound 36, Sound 6C, Sound 6D, Sound 6E, Sound 6F -->
+      <track id="N39" title="GAME START" command="0x39" set="s7" loops="false"/>
+      <track id="N07" title="INTERCEPTOR 1" command="0x07" set="s7" loops="false"/><!-- same sound as Sound 08, Sound 0A, Sound 0B, Sound 0C, Sound 0E, Sound 0F, Sound 10 -->
+      <track id="N09" title="INTERCEPTOR 2" command="0x09" set="s7"/><!-- same sound as Sound 0D, Sound 13, Sound 21, Sound 27, Sound 2B, Sound 34, Sound 35, Sound 36, Sound 6C, Sound 6D, Sound 6E, Sound 6F -->
+      <track id="N37" title="NO STOP ROCK CHOP" command="0x37" set="s5"/>
+      <track id="N0F" title="NUMAN SNIPER" command="0x0F" set="s7" loops="false"/><!-- same sound as Sound 07, Sound 08, Sound 0A, Sound 0B, Sound 0C, Sound 0E, Sound 10 -->
+      <track id="N11" title="TOWER TOPPER 1" command="0x11" set="s9" loops="false"/><!-- same sound as Sound 12, Sound 14, Sound 15, Sound 16, Sound 18, Sound 19, Sound 1A -->
+      <track id="N13" title="TOWER TOPPER 2" command="0x13" set="s9"/><!-- same sound as Sound 09, Sound 0D, Sound 21, Sound 27, Sound 2B, Sound 34, Sound 35, Sound 36, Sound 6C, Sound 6D, Sound 6E, Sound 6F -->
+      <track id="N15" title="TOWER TOPPER 3" command="0x15" set="s9" loops="false"/><!-- same sound as Sound 11, Sound 12, Sound 14, Sound 16, Sound 18, Sound 19, Sound 1A -->
+      <track id="N3B" title="FAILURE!" command="0x3B" set="s7" loops="false"/>
+      <track id="N3D" title="SUCCESS!" command="0x3D" set="s7" loops="false"/>
+      <track id="N3F" title="GAME OVER!" command="0x3F" set="s7" loops="false"/>
+      <track id="N41" title="RESULTS" command="0x41" set="s6"/>
+      <track id="N47" title="RESULTS(over rega edit)" command="0x47" set="s6"/>
+      <track id="N45" title="A WORLD RECORD" command="0x45" set="s6"/>
+      <track id="N43" title="TOTAL POINTS" command="0x43" set="s6"/>
+      <track id="N75" title="4th,3rd,2nd,and this years winner is! ～ ENDING" command="0x75" set="s10" request="0x832"/>
+      <track id="N01" title="Sound 01" command="0x01" loops="false"/>
+      <track id="N02" title="Sound 02" command="0x02" set="s5" request="0x82A"/>
+      <track id="N03" title="Sound 03" command="0x03" set="s5" request="0x82C" loops="false"/>
+      <track id="N04" title="Sound 04" command="0x04" set="s5" request="0x82C" loops="false"/>
+      <track id="N05" title="Sound 05" command="0x05" set="s5" request="0x82C" loops="false"/>
+      <track id="N06" title="Sound 06" command="0x06" set="s5" request="0x828"/>
+      <track id="N08" title="Sound 08" command="0x08" set="s5" request="0x832" loops="false"/><!-- same sound as Sound 07, Sound 0A, Sound 0B, Sound 0C, Sound 0E, Sound 0F, Sound 10 -->
+      <track id="N0A" title="Sound 0A" command="0x0A" loops="false"/><!-- same sound as Sound 07, Sound 08, Sound 0B, Sound 0C, Sound 0E, Sound 0F, Sound 10 -->
+      <track id="N0B" title="Sound 0B" command="0x0B" loops="false"/><!-- same sound as Sound 07, Sound 08, Sound 0A, Sound 0C, Sound 0E, Sound 0F, Sound 10 -->
+      <track id="N0C" title="Sound 0C" command="0x0C" loops="false"/><!-- same sound as Sound 07, Sound 08, Sound 0A, Sound 0B, Sound 0E, Sound 0F, Sound 10 -->
+      <track id="N0D" title="Sound 0D" command="0x0D" set="s8"/><!-- same sound as Sound 09, Sound 13, Sound 21, Sound 27, Sound 2B, Sound 34, Sound 35, Sound 36, Sound 6C, Sound 6D, Sound 6E, Sound 6F -->
+      <track id="N0E" title="Sound 0E" command="0x0E" loops="false"/><!-- same sound as Sound 07, Sound 08, Sound 0A, Sound 0B, Sound 0C, Sound 0F, Sound 10 -->
+      <track id="N10" title="Sound 10" command="0x10" loops="false"/><!-- same sound as Sound 07, Sound 08, Sound 0A, Sound 0B, Sound 0C, Sound 0E, Sound 0F -->
+      <track id="N12" title="Sound 12" command="0x12" loops="false"/><!-- same sound as Sound 11, Sound 14, Sound 15, Sound 16, Sound 18, Sound 19, Sound 1A -->
+      <track id="N14" title="Sound 14" command="0x14" loops="false"/><!-- same sound as Sound 11, Sound 12, Sound 15, Sound 16, Sound 18, Sound 19, Sound 1A -->
+      <track id="N16" title="Sound 16" command="0x16" loops="false"/><!-- same sound as Sound 11, Sound 12, Sound 14, Sound 15, Sound 18, Sound 19, Sound 1A -->
+      <track id="N17" title="Sound 17" command="0x17" loops="false"/>
+      <track id="N18" title="Sound 18" command="0x18" loops="false"/><!-- same sound as Sound 11, Sound 12, Sound 14, Sound 15, Sound 16, Sound 19, Sound 1A -->
+      <track id="N19" title="Sound 19" command="0x19" loops="false"/><!-- same sound as Sound 11, Sound 12, Sound 14, Sound 15, Sound 16, Sound 18, Sound 1A -->
+      <track id="N1A" title="Sound 1A" command="0x1A" loops="false"/><!-- same sound as Sound 11, Sound 12, Sound 14, Sound 15, Sound 16, Sound 18, Sound 19 -->
+      <track id="N1B" title="Sound 1B" command="0x1B"/><!-- same sound as Sound 1C -->
+      <track id="N1C" title="Sound 1C" command="0x1C"/><!-- same sound as Sound 1B -->
+      <track id="N1D" title="Sound 1D" command="0x1D"/>
+      <track id="N1E" title="Sound 1E" command="0x1E"/><!-- same sound as Sound 1F, Sound 20, Sound 22, Sound 23, Sound 24 -->
+      <track id="N1F" title="Sound 1F" command="0x1F"/><!-- same sound as Sound 1E, Sound 20, Sound 22, Sound 23, Sound 24 -->
+      <track id="N20" title="Sound 20" command="0x20"/><!-- same sound as Sound 1E, Sound 1F, Sound 22, Sound 23, Sound 24 -->
+      <track id="N21" title="Sound 21" command="0x21"/><!-- same sound as Sound 09, Sound 0D, Sound 13, Sound 27, Sound 2B, Sound 34, Sound 35, Sound 36, Sound 6C, Sound 6D, Sound 6E, Sound 6F -->
+      <track id="N22" title="Sound 22" command="0x22"/><!-- same sound as Sound 1E, Sound 1F, Sound 20, Sound 23, Sound 24 -->
+      <track id="N23" title="Sound 23" command="0x23"/><!-- same sound as Sound 1E, Sound 1F, Sound 20, Sound 22, Sound 24 -->
+      <track id="N24" title="Sound 24" command="0x24"/><!-- same sound as Sound 1E, Sound 1F, Sound 20, Sound 22, Sound 23 -->
+      <track id="N25" title="Sound 25" command="0x25" loops="false"/><!-- same sound as Sound 26, Sound 28, Sound 29, Sound 2A, Sound 2C, Sound 2D, Sound 2E -->
+      <track id="N26" title="Sound 26" command="0x26" loops="false"/><!-- same sound as Sound 25, Sound 28, Sound 29, Sound 2A, Sound 2C, Sound 2D, Sound 2E -->
+      <track id="N27" title="Sound 27" command="0x27"/><!-- same sound as Sound 09, Sound 0D, Sound 13, Sound 21, Sound 2B, Sound 34, Sound 35, Sound 36, Sound 6C, Sound 6D, Sound 6E, Sound 6F -->
+      <track id="N28" title="Sound 28" command="0x28" loops="false"/><!-- same sound as Sound 25, Sound 26, Sound 29, Sound 2A, Sound 2C, Sound 2D, Sound 2E -->
+      <track id="N29" title="Sound 29" command="0x29" loops="false"/><!-- same sound as Sound 25, Sound 26, Sound 28, Sound 2A, Sound 2C, Sound 2D, Sound 2E -->
+      <track id="N2A" title="Sound 2A" command="0x2A" loops="false"/><!-- same sound as Sound 25, Sound 26, Sound 28, Sound 29, Sound 2C, Sound 2D, Sound 2E -->
+      <track id="N2B" title="Sound 2B" command="0x2B"/><!-- same sound as Sound 09, Sound 0D, Sound 13, Sound 21, Sound 27, Sound 34, Sound 35, Sound 36, Sound 6C, Sound 6D, Sound 6E, Sound 6F -->
+      <track id="N2C" title="Sound 2C" command="0x2C" loops="false"/><!-- same sound as Sound 25, Sound 26, Sound 28, Sound 29, Sound 2A, Sound 2D, Sound 2E -->
+      <track id="N2D" title="Sound 2D" command="0x2D" loops="false"/><!-- same sound as Sound 25, Sound 26, Sound 28, Sound 29, Sound 2A, Sound 2C, Sound 2E -->
+      <track id="N2E" title="Sound 2E" command="0x2E" loops="false"/><!-- same sound as Sound 25, Sound 26, Sound 28, Sound 29, Sound 2A, Sound 2C, Sound 2D -->
+      <track id="N2F" title="Sound 2F" command="0x2F" set="s5" request="0x82E" loops="false"/>
+      <track id="N30" title="Sound 30" command="0x30" set="s5" request="0x82E" loops="false"/>
+      <track id="N32" title="Sound 32" command="0x32"/>
+      <track id="N34" title="Sound 34" command="0x34"/><!-- same sound as Sound 09, Sound 0D, Sound 13, Sound 21, Sound 27, Sound 2B, Sound 35, Sound 36, Sound 6C, Sound 6D, Sound 6E, Sound 6F -->
+      <track id="N36" title="Sound 36" command="0x36"/><!-- same sound as Sound 09, Sound 0D, Sound 13, Sound 21, Sound 27, Sound 2B, Sound 34, Sound 35, Sound 6C, Sound 6D, Sound 6E, Sound 6F -->
+      <track id="N38" title="Sound 38" command="0x38" set="s4" request="0x830"/>
+      <track id="N3A" title="Sound 3A" command="0x3A" loops="false"/>
+      <track id="N3C" title="Sound 3C" command="0x3C" loops="false"/>
+      <track id="N3E" title="Sound 3E" command="0x3E" loops="false"/>
+      <track id="N40" title="Sound 40" command="0x40" loops="false"/>
+      <track id="N42" title="Sound 42" command="0x42"/>
+      <track id="N44" title="Sound 44" command="0x44"/>
+      <track id="N46" title="Sound 46" command="0x46"/>
+      <track id="N48" title="Sound 48" command="0x48" loops="false"/>
+      <track id="N49" title="Sound 49" command="0x49"/>
+      <track id="N4A" title="Sound 4A" command="0x4A"/>
+      <track id="N4B" title="Sound 4B" command="0x4B"/>
+      <track id="N4C" title="Sound 4C" command="0x4C"/>
+      <track id="N4D" title="Sound 4D" command="0x4D"/>
+      <track id="N4E" title="Sound 4E" command="0x4E"/>
+      <track id="N4F" title="Sound 4F" command="0x4F"/>
+      <track id="N50" title="Sound 50" command="0x50" set="s2" request="0x830" loops="false"/>
+      <track id="N51" title="Sound 51" command="0x51" set="s2" request="0x830" loops="false"/>
+      <track id="N52" title="Sound 52" command="0x52" set="s2" request="0x830" loops="false"/>
+      <track id="N53" title="Sound 53" command="0x53" loops="false"/>
+      <track id="N54" title="Sound 54" command="0x54" set="s8" request="0x82A" loops="false"/>
+      <track id="N55" title="Sound 55" command="0x55" set="s8" request="0x82C" loops="false"/>
+      <track id="N56" title="Sound 56" command="0x56" set="s8" request="0x82C" loops="false"/>
+      <track id="N57" title="Sound 57" command="0x57" loops="false"/>
+      <track id="N58" title="Sound 58" command="0x58" set="s8" request="0x82E" loops="false"/>
+      <track id="N59" title="Sound 59" command="0x59" set="s8" request="0x828" loops="false"/>
+      <track id="N5A" title="Sound 5A" command="0x5A" set="s8" request="0x82E" loops="false"/>
+      <track id="N5B" title="Sound 5B" command="0x5B" set="s8" request="0x82A" loops="false"/>
+      <track id="N5C" title="Sound 5C" command="0x5C" loops="false"/>
+      <track id="N5D" title="Sound 5D" command="0x5D" set="s9" request="0x828" loops="false"/>
+      <track id="N5E" title="Sound 5E" command="0x5E" set="s9" request="0x82A" loops="false"/>
+      <track id="N5F" title="Sound 5F" command="0x5F" set="s9" request="0x82C" loops="false"/>
+      <track id="N60" title="Sound 60" command="0x60" set="s9" request="0x82C" loops="false"/>
+      <track id="N61" title="Sound 61" command="0x61" set="s9" request="0x82A" loops="false"/>
+      <track id="N62" title="Sound 62" command="0x62" set="s9" request="0x82A" loops="false"/>
+      <track id="N63" title="Sound 63" command="0x63" loops="false"/>
+      <track id="N64" title="Sound 64" command="0x64" set="s9" request="0x82A" loops="false"/>
+      <track id="N65" title="Sound 65" command="0x65" set="s9" request="0x82A" loops="false"/>
+      <track id="N66" title="Sound 66" command="0x66" set="s9" request="0x82A" loops="false"/>
+      <track id="N67" title="Sound 67" command="0x67" set="s7" request="0x828" loops="false"/>
+      <track id="N68" title="Sound 68" command="0x68" set="s7" request="0x82A" loops="false"/>
+      <track id="N69" title="Sound 69" command="0x69" set="s7" request="0x82C" loops="false"/>
+      <track id="N6A" title="Sound 6A" command="0x6A" set="s7" request="0x82E" loops="false"/>
+      <track id="N6B" title="Sound 6B" command="0x6B" set="s7" request="0x82E" loops="false"/>
+      <track id="N6C" title="Sound 6C" command="0x6C" set="s7" request="0x82A"/><!-- same sound as Sound 09, Sound 0D, Sound 13, Sound 21, Sound 27, Sound 2B, Sound 34, Sound 35, Sound 36, Sound 6D, Sound 6E, Sound 6F -->
+      <track id="N6D" title="Sound 6D" command="0x6D" set="s7" request="0x82C"/><!-- same sound as Sound 09, Sound 0D, Sound 13, Sound 21, Sound 27, Sound 2B, Sound 34, Sound 35, Sound 36, Sound 6C, Sound 6E, Sound 6F -->
+      <track id="N6E" title="Sound 6E" command="0x6E" set="s7" request="0x82E"/><!-- same sound as Sound 09, Sound 0D, Sound 13, Sound 21, Sound 27, Sound 2B, Sound 34, Sound 35, Sound 36, Sound 6C, Sound 6D, Sound 6F -->
+      <track id="N6F" title="Sound 6F" command="0x6F" set="s7" request="0x82A"/><!-- same sound as Sound 09, Sound 0D, Sound 13, Sound 21, Sound 27, Sound 2B, Sound 34, Sound 35, Sound 36, Sound 6C, Sound 6D, Sound 6E -->
+      <track id="N71" title="Sound 71" command="0x71"/>
+      <track id="N72" title="Sound 72" command="0x72"/>
+      <track id="N73" title="Sound 73" command="0x73"/>
+      <track id="N74" title="Sound 74" command="0x74"/>
+      <track id="N76" title="Sound 76" command="0x76" set="s9" request="0x82A"/>
+      <track id="N77" title="Sound 77" command="0x77" set="s9" request="0x828"/>
+    </tracks>
+  </game>
+</chipestra>

@@ -34,11 +34,21 @@ void Mixer::MixBlock(const LogicalChannelSink& sink,
         const LogicalChannelBuffer* buffer =
             sink.HasChannel(channel.Id) ? &sink.ChannelBuffer(channel.Id) : nullptr;
 
-        const float leftGain = PanLeftGain(channel.Pan);
-        const float rightGain = PanRightGain(channel.Pan);
-        // RoutingGain is the board's fixed per-device mix weight; Gain is the
-        // user's Channel Strip LEVEL. Both multiply the raw sample.
-        const float channelGain = channel.Gain * channel.RoutingGain;
+        // RoutingGain is the board's per-device mix weight (it follows the sound chip's volume registers); Gain is
+        // the user's Channel Strip LEVEL. Both multiply the raw sample. With a routing curve (made by the
+        // resampling stage, so that a change lands on the audio it belongs to) the routing changes inside the
+        // block; a Pan the UI has set is read live.
+        const LogicalChannelSink::RoutingCurve* curve = sink.GetRoutingCurve(channel.Id);
+        float routingGain = channel.RoutingGain;
+        float pan = channel.Pan;
+        if (curve != nullptr) {
+            routingGain = curve->startGain;
+            if (!channel.PanOverridden) pan = curve->startPan;
+        }
+        std::size_t nextChange = 0;
+        float leftGain = PanLeftGain(pan);
+        float rightGain = PanRightGain(pan);
+        float channelGain = channel.Gain * routingGain;
 
         float peak = 0.0f;
         float sourcePeak = 0.0f;
@@ -51,8 +61,18 @@ void Mixer::MixBlock(const LogicalChannelSink& sink,
         double sumSquaresRight = 0.0;
 
         for (std::size_t i = 0; i < frameCount; ++i) {
+            if (curve != nullptr) {
+                while (nextChange < curve->changes.size() && curve->changes[nextChange].frame <= i) {
+                    routingGain = curve->changes[nextChange].gain;
+                    if (!channel.PanOverridden) pan = curve->changes[nextChange].pan;
+                    ++nextChange;
+                    leftGain = PanLeftGain(pan);
+                    rightGain = PanRightGain(pan);
+                    channelGain = channel.Gain * routingGain;
+                }
+            }
             float raw = (buffer != nullptr && i < buffer->Size()) ? (*buffer)[i] : 0.0f;
-            const float sourceAbs = std::fabs(raw * channel.RoutingGain);
+            const float sourceAbs = std::fabs(raw * routingGain);
             if (sourceAbs > sourcePeak) {
                 sourcePeak = sourceAbs;
             }

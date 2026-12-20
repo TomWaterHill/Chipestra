@@ -1,0 +1,61 @@
+<chipestra>
+  <game id="fa" title="F/A" manufacturer="Namco"
+        machine="NAMCO_NA1" variant="FA_C69" archive="fa" level_gain_db="-8.6">
+    <resources>
+      <rom name="bios" file="c69.bin" archive="namcoc69" size="16384" crc32="349134d9"/>
+      <rom name="ep0l" file="fa1-ep0l.4c" archive="fa" size="524288" crc32="182eee5c"/>
+      <rom name="ep0u" file="fa1-ep0u.4f" archive="fa" size="524288" crc32="7ea7830e"/>
+      <rom name="ep1l" file="fa1-ep1l.5c" archive="fghtatck" size="524288" crc32="b23a5b01"/>
+      <rom name="ep1u" file="fa1-ep1u.5f" archive="fghtatck" size="524288" crc32="de2eb129"/>
+      <rom name="ma0l" file="fa1-ma0l.2c" archive="fghtatck" size="1048576" crc32="a0a95e54"/>
+      <rom name="ma0u" file="fa1-ma0u.2f" archive="fghtatck" size="1048576" crc32="1d0135bd"/>
+      <rom name="ma1l" file="fa1-ma1l.3c" archive="fghtatck" size="1048576" crc32="c4adf0a2"/>
+      <rom name="ma1u" file="fa1-ma1u.3f" archive="fghtatck" size="1048576" crc32="900297be"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="N04" title="GET DOWN EVERYBODY! (INSERT COIN)" command="0x04" loops="false"/>
+      <track id="N03" title="U.K.F.A (Select your AIRCRAFT)" command="0x03"/>
+      <track id="N0A" title="ARE YOU READY? (DECISION)" command="0x0A" loops="false"/>
+      <track id="N11" title="DESERT STORM (ROUND1)" command="0x11"/>
+      <track id="N08" title="RELAX, IT'S ALL OVER (ROUND CLEAR)" command="0x08" loops="false"/>
+      <track id="N12" title="φ1991 (ROUND2)" command="0x12"/>
+      <track id="N13" title="RAVE WAR (ROUND3)" command="0x13"/>
+      <track id="N14" title="Give me trip (ROUND4)" command="0x14"/>
+      <track id="N15" title="Beat Resistance (ROUND5)" command="0x15"/>
+      <track id="N16" title="WAR ART (ROUND6)" command="0x16"/>
+      <track id="N17" title="Hellharmony (ROUND7)" command="0x17"/>
+      <track id="N18" title="Drive X (ROUND8)" command="0x18"/>
+      <track id="N1A" title="Take Drastic (ENDING)" command="0x1A"/>
+      <track id="N19" title="NONAME (UNUSED)" command="0x19"/>
+      <track id="N1B" title="Don't touch U (UNUSED)" command="0x1B"/>
+      <track id="N1C" title="TIME LOOPER (UNUSED)" command="0x1C"/>
+      <track id="N21" title="DESERT STORM (RHYTHM TRACK)" command="0x21"/>
+      <track id="N22" title="φ1991 (RHYTHM TRACK)" command="0x22"/>
+      <track id="N23" title="TIME LOOPER (RHYTHM TRACK)" command="0x23"/>
+      <track id="N24" title="Give me Trip (RHYTHM TRACK)" command="0x24"/>
+      <track id="N25" title="Beat Resistance (RHYTHM TRACK)" command="0x25"/>
+      <track id="N26" title="WAR ART (RHYTHM TRACK)" command="0x26"/>
+      <track id="N27" title="Hellharmony (RHYTHM TRACK)" command="0x27"/>
+      <track id="N28" title="Drive X (RHYTHM TRACK)" command="0x28"/>
+      <track id="N29" title="NONAME (RHYTHM TRACK)" command="0x29"/>
+      <track id="N2A" title="Take Drastic (RHYTHM TRACK)" command="0x2A"/>
+      <track id="N2B" title="Don't touch U (RHYTHM TRACK)" command="0x2B"/>
+      <track id="N2C" title="RAVE WAR (RHYTHM TRACK)" command="0x2C"/>
+      <track id="N2F" title="U.K.F.A. (RHYTHM TRACK)" command="0x2F"/>
+      <track id="N05" title="Sound 05" command="0x05" loops="false"/>
+      <track id="N06" title="Sound 06" command="0x06" loops="false"/>
+      <track id="N07" title="Sound 07" command="0x07" loops="false"/>
+      <track id="N40" title="Sound 40" command="0x40" loops="false"/>
+      <track id="N50" title="Sound 50" command="0x50" loops="false"/>
+      <track id="N51" title="Sound 51" command="0x51" loops="false"/>
+      <track id="N52" title="Sound 52" command="0x52" loops="false"/>
+      <track id="N60" title="Sound 60" command="0x60" loops="false"/>
+      <track id="N70" title="Sound 70" command="0x70" loops="false"/>
+      <track id="N71" title="Sound 71" command="0x71" loops="false"/>
+      <track id="N72" title="Sound 72" command="0x72" loops="false"/>
+      <track id="N09" title="&quot;Ah!&quot;" command="0x09" loops="false"/>
+      <track id="N00" title="STEREO TEST" command="0x00" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

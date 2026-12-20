@@ -1,0 +1,73 @@
+<chipestra>
+  <game id="youkaidk2" title="妖怪道中記" manufacturer="Namco"
+        machine="NAMCO_SYSTEM1" variant="SYSTEM1_BASE" archive="youkaidk2" level_gain_db="-5.2">
+    <resources>
+      <rom name="soundcpu0" file="yd1_s0.bin" archive="shadowld" size="65536" crc32="a9cb51fb"/>
+      <rom name="soundcpu1" file="yd1_s1.bin" archive="shadowld" size="65536" crc32="65d1dc0d"/>
+      <rom name="mcu" file="cus64-64a1.mcu" archive="shadowld" size="4096" crc32="ffb5c0bd"/>
+      <rom name="voice0" file="yd_voi-0.bin" archive="shadowld" size="131072" crc32="448bc6a1"/>
+      <rom name="voice1" file="yd_voi-1.bin" archive="shadowld" size="131072" crc32="7809035c"/>
+      <rom name="voice2" file="yd_voi-2.bin" archive="shadowld" size="131072" crc32="73bffc16"/>
+    </resources>
+    <tracks>
+      <track id="0" title="Music Stop" command="0x00" type="control"/> <!-- Chipestra resets the sound hardware: the driver has no stop-all command. -->
+      <track id="00" title="COIN" command="0x00" loops="false"/>
+      <track id="1A" title="ゲームスタート ～ お葬式" command="0x1A"/>
+      <track id="1C" title="メインBGM (A)" command="0x1C"/>
+      <track id="36" title="開店 ～ 店内" command="0x36"/>
+      <track id="3D" title="鬼ヶ島 ～ メインBGM" command="0x3D"/>
+      <track id="28" title="鬼" command="0x28"/>
+      <track id="33" title="ラウンドクリア" command="0x33" loops="false"/>
+      <track id="10" title="竜宮城 ～ マンボ竜宮" command="0x10" loops="false"/>
+      <track id="16" title="玉手箱" command="0x16" loops="false"/>
+      <track id="0E" title="巫女もどき ～ メインBGM" command="0x0E"/>
+      <track id="3A" title="三途の河 ～ 閻魔大王" command="0x3A" loops="false"/>
+      <track id="37" title="天界 ～ 極楽" command="0x37"/>
+      <track id="3C" title="エンディング ～ スタッフロール" command="0x3C"/>
+      <track id="31" title="ゲームオーバー" command="0x31" loops="false"/>
+      <track id="30" title="メインBGM (B)" command="0x30"/>
+      <track id="20" title="メインBGM (C)" command="0x20"/>
+      <track id="01" title="Sound 01" command="0x01" loops="false"/>
+      <track id="12" title="Sound 12" command="0x12" loops="false"/>
+      <track id="13" title="Sound 13" command="0x13" loops="false"/>
+      <track id="14" title="Sound 14" command="0x14" loops="false"/>
+      <track id="15" title="Sound 15" command="0x15" loops="false"/>
+      <track id="17" title="Sound 17" command="0x17" loops="false"/>
+      <track id="18" title="Sound 18" command="0x18" loops="false"/>
+      <track id="19" title="Sound 19" command="0x19" loops="false"/>
+      <track id="1B" title="Sound 1B" command="0x1B" loops="false"/>
+      <track id="1D" title="Sound 1D" command="0x1D"/>
+      <track id="1E" title="Sound 1E" command="0x1E"/>
+      <track id="1F" title="Sound 1F" command="0x1F"/>
+      <track id="21" title="Sound 21" command="0x21"/>
+      <track id="22" title="Sound 22" command="0x22"/>
+      <track id="24" title="Sound 24" command="0x24"/>
+      <track id="25" title="Sound 25" command="0x25"/>
+      <track id="26" title="Sound 26" command="0x26"/>
+      <track id="29" title="Sound 29" command="0x29" loops="false"/>
+      <track id="32" title="Sound 32" command="0x32" loops="false"/>
+      <track id="35" title="Sound 35" command="0x35"/>
+      <track id="38" title="Sound 38" command="0x38"/>
+      <track id="39" title="Sound 39" command="0x39"/>
+      <track id="3B" title="Sound 3B" command="0x3B" loops="false"/>
+      <track id="3E" title="Sound 3E" command="0x3E"/>
+      <track id="03" title="SEあ" command="0x03" loops="false"/>
+      <track id="04" title="SEい" command="0x04" loops="false"/>
+      <track id="05" title="SEう" command="0x05" loops="false"/>
+      <track id="06" title="SEえ" command="0x06" loops="false"/>
+      <track id="07" title="SEお" command="0x07" loops="false"/>
+      <track id="08" title="SEか" command="0x08" loops="false"/>
+      <track id="09" title="SEき" command="0x09" loops="false"/>
+      <track id="0A" title="SEく" command="0x0A" loops="false"/>
+      <track id="0B" title="？あ" command="0x0B"/>
+      <track id="0C" title="？い" command="0x0C" loops="false"/>
+      <track id="0D" title="？う" command="0x0D" loops="false"/>
+      <track id="0F" title="SEけ" command="0x0F" loops="false"/>
+      <track id="11" title="？え" command="0x11" loops="false"/>
+      <track id="23" title="？お" command="0x23" loops="false"/>
+      <track id="27" title="SEこ" command="0x27" loops="false"/>
+      <track id="34" title="SEさ" command="0x34" loops="false"/>
+      <track id="02" title="スピーカーテスト" command="0x02" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

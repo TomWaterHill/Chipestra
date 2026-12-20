@@ -154,6 +154,14 @@ namespace Chipestra.App.ViewModels
                     return new Parsed("YM3012", "1", "DAC", 1);
                 case "DAC2":
                     return new Parsed("YM3012", "2", "DAC", 1);
+                case "63701X":
+                    return new Parsed("63701X", null, "PCM", TrailingDigitOrOne(channelName));
+                case "C140":
+                    return new Parsed("C140", null, "PCM", TrailingDigitOrOne(channelName));
+                case "C219":
+                    return new Parsed("C219", null, "PCM", TrailingDigitOrOne(channelName));
+                case "C352":
+                    return new Parsed("C352", null, "PCM", TrailingDigitOrOne(channelName));
                 case "CUS30":
                     return new Parsed("CUS30", null, "WSG", TrailingDigitOrOne(channelName));
                 case "15XX":
@@ -177,6 +185,8 @@ namespace Chipestra.App.ViewModels
                     return m.Success
                         ? new Parsed("RP2A03", null, "Pulse", int.Parse(m.Groups[1].Value))
                         : new Parsed("RP2A03", null, channelName, 1);
+                case "DAC (R-2R)":
+                    return new Parsed("DAC (R-2R)", null, "DAC", 1);
                 case "i8039":
                     return new Parsed("i8039", null, "DAC", 1);
                 case "315-5818":

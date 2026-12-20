@@ -180,7 +180,8 @@ namespace Chipestra.Core
                 {
                     Id = trackInfo.Id,
                     DisplayName = DecodeUtf8ZBuffer(trackInfo.Title),
-                    Command = ParseCommandByte(trackInfo.Command),
+                    Command = (byte)(ParseCommandNumber(trackInfo.Command) & 0xFF),
+                    CommandHigh = (byte)(ParseCommandNumber(trackInfo.Command) >> 8),
                     IsControlCommand = trackInfo.IsControlCommand != 0,
                     Loops = trackInfo.Loops != 0,
                     IsWsg = trackInfo.IsWsg != 0,
@@ -222,13 +223,13 @@ namespace Chipestra.Core
             return string.IsNullOrEmpty(region) ? null : region;
         }
 
-        private static byte ParseCommandByte(string text)
+        private static ushort ParseCommandNumber(string text)
         {
             if (text.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
             {
-                return Convert.ToByte(text[2..], 16);
+                return Convert.ToUInt16(text[2..], 16);
             }
-            return byte.Parse(text, CultureInfo.InvariantCulture);
+            return ushort.Parse(text, CultureInfo.InvariantCulture);
         }
 
         // Decodes a fixed-size, null-terminated native char buffer as UTF-8 (see

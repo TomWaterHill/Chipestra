@@ -30,6 +30,14 @@ All of the following come from MAME (https://github.com/mamedev/mame), tag mame0
 - Copyright holders (as listed in the original files): Nathan Woods (m6809.cpp, m6809.h, m6809inl.h, m6809.lst; the text of these files contains "Copyright John Butler"). Olivier Galibert (m6809make.py)
 - Original implementation (path in mame0289): src/devices/cpu/m6809/m6809.cpp, m6809.h, m6809inl.h, m6809.lst, m6809make.py
 
+#### M37702 (Mitsubishi M37700 family, the Namco C69, C70, C74, C75 and C76 sound CPUs)
+- Copyright holders (as listed in the original files): R. Belmont, Karl Stenerud
+- Original implementation (path in mame0289): src/devices/cpu/m37710/m37710.cpp, m37710.h, m37710cm.h, m37710il.h, m37710op.h, m37710o0.cpp, m37710o1.cpp, m37710o2.cpp, m37710o3.cpp
+
+#### C352 (Namco PCM)
+- Copyright holders (as listed in the original files): R. Belmont, superctr
+- Original implementation (path in mame0289): src/devices/sound/c352.cpp, c352.h
+
 #### HD63701 (m6800 family)
 - Copyright holders (as listed in the original files): Aaron Giles
 - Original implementation (path in mame0289): src/devices/cpu/m6800/m6800.cpp, m6800.h, m6801.cpp, m6801.h, 6800ops.hxx
@@ -54,6 +62,10 @@ All of the following come from MAME (https://github.com/mamedev/mame), tag mame0
 #### 6502 (Ricoh RP2A03 CPU core)
 - Copyright holders (as listed in the original files): Olivier Galibert
 - Original implementation (path in mame0289): src/devices/cpu/m6502/m6502.cpp, m6502.h, rp2a03.cpp, rp2a03.h, m6502make.py, om6502.lst, orp2a03.lst, drp2a03.lst
+
+#### 65C02 (Rockwell R65C02 CPU core)
+- Copyright holders (as listed in the original files): Olivier Galibert
+- Original implementation (path in mame0289): src/devices/cpu/m6502/m6502.cpp, m6502.h, w65c02.cpp, w65c02.h, r65c02.cpp, r65c02.h, om6502.lst, ow65c02.lst, dr65c02.lst, m6502make.py
 
 #### MMC3 (the program-ROM banking of the Nintendo TxROM boards)
 - Copyright holders (as listed in the original files): Fabio Priuli
@@ -139,6 +151,10 @@ All of the following come from MAME (https://github.com/mamedev/mame), tag mame0
 - Copyright holders (as listed in the original files): Nicola Salmoria, Aaron Giles
 - Original implementation (path in mame0289): src/devices/sound/namco.cpp
 
+#### C140 and C219 (Namco 24-voice and 16-voice PCM sound chips)
+- Copyright holders (as listed in the original files): R. Belmont
+- Original implementation (path in mame0289): src/devices/sound/c140.cpp, c140.h
+
 #### WSG (TTL) (Namco 3-voice and 8-voice wavetable sound made of logic ICs and PROMs)
 - Copyright holders (as listed in the original files): Nicola Salmoria, Aaron Giles
 - Original implementation (path in mame0289): src/devices/sound/namco.cpp
@@ -211,7 +227,46 @@ The sources of the following MAME drivers were read, and the ROM layout, memory 
 #### src/mame/namco/namcos1.cpp
 - License: BSD-3-Clause
 - Copyright holders (as listed in the original files): Ernesto Corvi
-- Board referenced: System 1 (Dragon Spirit)
+- Board referenced: System 1 (Dragon Spirit, Youkai Douchuuki, Pac-Mania)
+
+#### src/mame/namco/tceptor.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): BUT
+- Board referenced: Thunder Ceptor
+#### src/mame/namco/namcos2.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): K.Wilkins
+- Board referenced: System 2 (Final Lap, Ordyne, Valkyrie no Densetsu, Dirt Fox, Metal Hawk)
+
+#### src/mame/namco/namcos21.cpp, namcos21_c67.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Phil Stroffolino
+- Board referenced: System 21 (Starblade, Winning Run, Winning Run Suzuka Grand Prix)
+
+#### src/mame/namco/namcos86.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Nicola Salmoria
+- Board referenced: System 86 (Genpei Toma Den, Rolling Thunder)
+
+#### src/mame/namco/namconb1.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Phil Stroffolino
+- Board referenced: NB-1 (Nebulas Ray, The Outfoxies, Mach Breakers)
+
+#### src/mame/namco/namcona1.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Phil Stroffolino
+- Board referenced: NA-1 (Numan Athletics, F/A)
+
+#### src/mame/namco/namcos11.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): smf, Ryan Holtz, R. Belmont
+- Board referenced: System 11 (Tekken, Soul Edge)
+
+#### src/mame/namco/namcos22.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Phil Stroffolino, hap, R. Belmont
+- Board referenced: System 22 (Ridge Racer, Ridge Racer 2, Rave Racer)
 
 #### src/mame/pacman/pacman.cpp
 - License: BSD-3-Clause

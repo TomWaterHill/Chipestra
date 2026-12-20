@@ -1,0 +1,98 @@
+<chipestra>
+  <game id="ridgeracj" title="リッジレーサー" manufacturer="Namco"
+        machine="NAMCO_SYSTEM22" variant="RIDGERACER_BASE" archive="ridgeracj" level_gain_db="8.2">
+    <resources>
+      <rom name="bios" file="c74.bin" archive="namcoc74" size="16384" crc32="a3dce360"/>
+      <rom name="program" file="rr1data.6r" archive="ridgerac" size="524288" crc32="18f5f748"/>
+      <rom name="voice0" file="rr1wav0.10r" archive="ridgerac" size="1048576" crc32="a8e85bde"/>
+      <rom name="voice1" file="rr1wav1.10p" archive="ridgerac" size="1048576" crc32="35f47c8e"/>
+      <rom name="voice2" file="rr1wav2.10n" archive="ridgerac" size="1048576" crc32="3244cb59"/>
+      <rom name="voice3" file="rr1wav3.10l" archive="ridgerac" size="1048576" crc32="c4cda1a7"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C40" title="Welcome Racer" command="0x40"/>
+      <track id="C50" title="Ridge Racer (POWER REMIX)" command="0x50"/><!-- same sound as Sound 56 -->
+      <track id="C51" title="Rare hero (Sanodigy mix)" command="0x51"/>
+      <track id="C52" title="Feeling over (UNDERGROUND)" command="0x52"/>
+      <track id="C53" title="ROTTERDAM NATION (FOO MIX)" command="0x53"/>
+      <track id="C54" title="Speedster (I Like A.T.mix)" command="0x54"/>
+      <track id="C55" title="Rhythm shift (12&quot; Version)" command="0x55"/>
+      <track id="C46" title="win win win (Death Mix)" command="0x46"/>
+      <track id="C43" loops="false" title="Game Over 1 (Not on CD)" command="0x43"/>
+      <track id="C49" loops="false" title="Game Over 2 (Not on CD)" command="0x49"/>
+      <!-- <track id="C34" title="34" command="0x34"/> -->
+      <track id="C03" title="Sound 03" command="0x03"/>
+      <track id="C04" title="Sound 04" command="0x04"/>
+      <track id="C05" title="Sound 05" command="0x05"/><!-- same sound as Sound 3B -->
+      <track id="C06" title="Sound 06" command="0x06"/><!-- same sound as Sound 39 -->
+      <track id="C0A" title="Sound 0A" command="0x0A"/>
+      <track id="C0B" title="Sound 0B" command="0x0B"/>
+      <track id="C0C" title="Sound 0C" command="0x0C"/>
+      <track id="C0D" title="Sound 0D" command="0x0D"/>
+      <track id="C12" title="Sound 12" command="0x12" loops="false"/>
+      <track id="C35" title="Sound 35" command="0x35"/>
+      <track id="C36" title="Sound 36" command="0x36"/>
+      <track id="C37" title="Sound 37" command="0x37"/>
+      <track id="C38" title="Sound 38" command="0x38"/>
+      <track id="C39" title="Sound 39" command="0x39"/><!-- same sound as Sound 06 -->
+      <track id="C3A" title="Sound 3A" command="0x3A"/>
+      <track id="C3B" title="Sound 3B" command="0x3B"/><!-- same sound as Sound 05 -->
+      <track id="C3E" title="Sound 3E" command="0x3E"/>
+      <track id="C41" title="Sound 41" command="0x41"/>
+      <track id="C42" title="Sound 42" command="0x42"/>
+      <track id="C44" title="Sound 44" command="0x44" loops="false"/>
+      <track id="C45" title="Sound 45" command="0x45" loops="false"/>
+      <track id="C4A" title="Sound 4A" command="0x4A" loops="false"/>
+      <track id="C4B" title="Sound 4B" command="0x4B" loops="false"/>
+      <track id="C4D" title="Sound 4D" command="0x4D"/>
+      <track id="C4E" title="Sound 4E" command="0x4E"/>
+      <track id="C4F" title="Sound 4F" command="0x4F"/>
+      <track id="C56" title="Sound 56" command="0x56"/><!-- same sound as Sound 50 -->
+      <track id="C57" title="Sound 57" command="0x57"/>
+      <track id="C00" title="[Voice] Ridge Racer" command="0x00" loops="false"/>
+      <track id="C10" title="[Voice] Ridge Racer! Alright, everyone! One minute to go! Are you ready? The engines sound like they're ready to go! Are you all set?" command="0x10" loops="false"/>
+      <track id="C20" title="[Voice] Alright, everyone! One minute to go! Are you ready? The engines sound like they're ready to go! Are you all set?" command="0x20" loops="false"/>
+      <track id="C21" title="[Voice] Wow! What a start! This is just what I wanted to see!" command="0x21" loops="false"/>
+      <track id="C22" title="[Voice] Yeah! It's a new record!" command="0x22" loops="false"/>
+      <track id="C23" title="[Voice] Whew! That was a great counter. You must be one genius of a driver! You've got to teach me!" command="0x23" loops="false"/>
+      <track id="C24" title="[Voice] Great job! I got everything on camera, so you'll watch it later huh! You're the greatest!" command="0x24" loops="false"/>
+      <track id="C25" title="[Voice] 2 laps to go!" command="0x25" loops="false"/>
+      <track id="C26" title="[Voice] 3 laps to go!" command="0x26" loops="false"/>
+      <track id="C27" title="[Voice] 4 laps to go!" command="0x27" loops="false"/>
+      <track id="C28" title="[Voice] OK! The final lap! Hang in there!" command="0x28" loops="false"/>
+      <track id="C29" title="[Voice] Come on, Cheer up, You can try again! You'll do it next time!" command="0x29" loops="false"/>
+      <track id="C2A" title="[Voice] Hey! Somebody's right on your tail!" command="0x2A" loops="false"/>
+      <track id="C2B" title="[Voice] Next corner's tough! Watch yourself!" command="0x2B" loops="false"/>
+      <track id="C2C" title="[Voice] OK! It's the last stretch, keep going!" command="0x2C" loops="false"/>
+      <track id="C2D" title="[Voice] 3" command="0x2D" loops="false"/>
+      <track id="C2E" title="[Voice] 2" command="0x2E" loops="false"/>
+      <track id="C2F" title="[Voice] 1" command="0x2F" loops="false"/>
+      <track id="C30" title="[Voice] Go!!" command="0x30" loops="false"/>
+      <track id="C31" title="[Voice] Hurry!" command="0x31" loops="false"/>
+      <track id="C32" title="[Voice] Hey! You're trying for a goal by going the other way around, huh? You're crazy!" command="0x32" loops="false"/>
+      <track id="C33" title="[Voice] Alright, everyone! One minute to go! Are you ready? The engines sound like they're ready to go! Are you all set?" command="0x33" loops="false"/>
+      <track id="C01" title="[S.E.] Sound Test" command="0x01" loops="false"/>
+      <track id="C02" title="[S.E.] 02" command="0x02"/>
+      <track id="C07" title="[S.E.] 07" command="0x07" loops="false"/>
+      <track id="C08" title="[S.E.] 08" command="0x08" loops="false"/>
+      <track id="C09" title="[S.E.] 09" command="0x09" loops="false"/>
+      <track id="C0E" title="[S.E.] 0E" command="0x0E" loops="false"/>
+      <track id="C0F" title="[S.E.] 0F" command="0x0F" loops="false"/>
+      <track id="C11" title="[S.E.] 11" command="0x11" loops="false"/>
+      <track id="C13" title="[S.E.] 13" command="0x13" loops="false"/>
+      <track id="C14" title="[S.E.] 14" command="0x14" loops="false"/>
+      <track id="C15" title="[S.E.] 15" command="0x15" loops="false"/>
+      <track id="C16" title="[S.E.] 16" command="0x16" loops="false"/>
+      <track id="C17" title="[S.E.] 17" command="0x17" loops="false"/>
+      <track id="C18" title="[S.E.] 18" command="0x18"/>
+      <track id="C19" title="[S.E.] 19" command="0x19"/>
+      <track id="C1A" title="[S.E.] 1A" command="0x1A"/>
+      <track id="C1B" title="[S.E.] 1B" command="0x1B" loops="false"/>
+      <track id="C1C" title="[S.E.] 1C" command="0x1C" loops="false"/>
+      <track id="C1D" title="[S.E.] 1D" command="0x1D" loops="false"/>
+      <track id="C1E" title="[S.E.] 1E" command="0x1E" loops="false"/>
+      <track id="C1F" title="[S.E.] 1F" command="0x1F" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

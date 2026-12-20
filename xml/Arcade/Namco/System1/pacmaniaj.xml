@@ -1,0 +1,27 @@
+<chipestra>
+  <game id="pacmaniaj" title="パックマニア" manufacturer="Namco"
+        machine="NAMCO_SYSTEM1" variant="SYSTEM1_BASE" archive="pacmaniaj" level_gain_db="-8.1">
+    <resources>
+      <rom name="soundcpu0" file="pn1_s0.bin" size="65536" crc32="d5ef5eee"/>
+      <rom name="soundcpu1" file="pn1_s1.bin" size="65536" crc32="411bc134"/>
+      <rom name="mcu" file="cus64-64a1.mcu" archive="pacmania" size="4096" crc32="ffb5c0bd"/>
+      <rom name="voice0" file="pn1_v0.bin" size="65536" crc32="e2689f79"/>
+    </resources>
+    <tracks>
+      <track id="0" title="Music Stop" command="0x00" type="control"/> <!-- Chipestra resets the sound hardware: the driver has no stop-all command. -->
+      <track id="W00" title="COIN" command="0x00" type="wsg" loops="false"/>
+      <track id="00" title="GAME START" command="0x00" loops="false"/>
+      <track id="02" title="BLOCK TOWN (World 1)" command="0x02"/>
+      <track id="03" title="PACMAN'S PARK (World 2)" command="0x03"/>
+      <track id="07" title="SANDBOX LAND (World 3)" command="0x07"/>
+      <track id="06" title="JUNGLY STEPS (World 4)" command="0x06"/>
+      <track id="01" title="DEMO 1" command="0x01" loops="false"/>
+      <track id="09" title="DEMO 2" command="0x09" loops="false"/>
+      <track id="0B" title="DEMO 3" command="0x0B" loops="false"/>
+      <track id="08" title="CONGRATULATION (Ending)" command="0x08" loops="false"/>
+      <track id="05" title="ALL CLEAR" command="0x05" loops="false"/>
+      <track id="04" title="GAME OVER" command="0x04" loops="false"/>
+      <track id="0A" title="SPEAKER TEST" command="0x0A" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

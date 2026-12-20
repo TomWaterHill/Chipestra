@@ -1,0 +1,155 @@
+<chipestra>
+  <game id="tekkenjb" title="鉄拳" manufacturer="Namco"
+        machine="NAMCO_SYSTEM11" variant="TEKKEN_BASE" archive="tekkenjb" level_gain_db="0.9">
+    <driver>
+      <set id="high"/>
+    </driver>
+    <resources>
+      <rom name="bios" file="c76.bin" archive="namcoc76" size="16384" crc32="399faac7"/>
+      <rom name="program" file="te1sprog.6d" archive="tekken" size="262144" crc32="849587e9"/>
+      <rom name="voice0" file="te1wave.8k" archive="tekken" size="2097152" crc32="fce6c57a"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C141" loops="false" title="DEMO BGM" command="0x141"/>
+      <track id="C66" title="CHARACTER SELECT BGM" command="0x66"/>
+      <!-- <track id="C67" title="CHARACTER SELECT (2)" command="0x67"/> -->
+      <!-- <track id="C68" title="CHARACTER SELECT (3)" command="0x68"/> -->
+      <track id="C6C" title="WINDERMERE, U.K." command="0x6C"/>
+      <!-- <track id="C6D" title="WINDERMERE, U.K. (2)" command="0x6D"/> -->
+      <!-- <track id="C6E" title="WINDERMERE, U.K. (3)" command="0x6E"/> -->
+      <track id="C69" title="マリンスタジアム, 日本" command="0x69"/>
+      <!-- <track id="C6A" title="マリンスタジアム, 日本 (2)" command="0x6A"/> -->
+      <!-- <track id="C6B" title="マリンスタジアム, 日本 (3)" command="0x6B"/> -->
+      <track id="C63" title="KING GEORGE ISLAND, ANTARCTICA" command="0x63"/>
+      <!-- <track id="C64" title="KING GEORGE ISLAND, ANTARCTICA (2)" command="0x64"/> -->
+      <!-- <track id="C65" title="KING GEORGE ISLAND, ANTARCTICA (3)" command="0x65"/> -->
+      <track id="C70" title="ACROPOLIS, GREECE" command="0x70"/>
+      <!-- <track id="C71" title="ACROPOLIS, GREECE (2)" command="0x71"/> -->
+      <!-- <track id="C72" title="ACROPOLIS, GREECE (3)" command="0x72"/> -->
+      <track id="C73" title="京都, 日本" command="0x73"/>
+      <!-- <track id="C74" title="京都, 日本 (2)" command="0x74"/> -->
+      <!-- <track id="C75" title="京都, 日本 (3)" command="0x75"/> -->
+      <track id="C117" title="MONUMENT VALLEY, U.S.A." command="0x117"/>
+      <!-- <track id="C116" title="MONUMENT VALLEY, U.S.A. (2)" command="0x116"/> -->
+      <!-- <track id="C118" title="MONUMENT VALLEY, U.S.A. (3)" command="0x118"/> -->
+      <track id="C149" title="四川省, 中華人民共和国" command="0x149"/>
+      <!-- <track id="C14A" title="四川省, 中華人民共和国 (2)" command="0x14A"/> -->
+      <!-- <track id="C14B" title="四川省, 中華人民共和国 (3)" command="0x14B"/> -->
+      <!-- <track id="C14C" title="四川省, 中華人民共和国 (4)" command="0x14C"/> -->
+      <track id="C7F" title="VENEZIA, ITALY" command="0x7F"/>
+      <!-- <track id="C80" title="VENEZIA, ITALY (2)" command="0x80"/> -->
+      <!-- <track id="C81" title="VENEZIA, ITALY (3)" command="0x81"/> -->
+      <track id="C7C" title="FIJI, PHILIPPINES" command="0x7C"/>
+      <!-- <track id="C7D" title="FIJI, PHILIPPINES (2)" command="0x7D"/> -->
+      <!-- <track id="C7E" title="FIJI, PHILIPPINES (3)" command="0x7E"/> -->
+      <track id="C79" title="ANGKOR VAT, CAMBODIA" command="0x79"/>
+      <!-- <track id="C7A" title="ANGKOR VAT, CAMBODIA (2)" command="0x7A"/> -->
+      <!-- <track id="C7B" title="ANGKOR VAT, CAMBODIA (3)" command="0x7B"/> -->
+      <track id="C76" title="CHICAGO, U.S.A." command="0x76"/>
+      <!-- <track id="C77" title="CHICAGO, U.S.A. (2)" command="0x77"/> -->
+      <!-- <track id="C78" title="CHICAGO, U.S.A. (3)" command="0x78"/> -->
+      <track id="CB6" title="STAFF ROLL" command="0xB6"/>
+      <!-- <track id="CB7" title="STAFF ROLL (2)" command="0xB7"/> -->
+      <!-- <track id="CB8" title="STAFF ROLL (3)" command="0xB8"/> -->
+      <track id="CBD" title="NAME ENTRY" command="0xBD"/>
+      <!-- <track id="CBF" title="RESULT (2)" command="0xBF"/> -->
+      <track id="C14D" title="UNUSED ?" command="0x14D"/>
+      <!-- <track id="C14E" title="UNUSED ? (2)" command="0x14E"/> -->
+      <!-- <track id="C14F" title="UNUSED ? (3)" command="0x14F"/> -->
+      <track id="C01" loops="false" title="STEREO CHECK" command="0x01"/>
+      <track id="C00" loops="false" title="[Voice] Good morning" command="0x00"/>
+      <track id="C103" loops="false" title="[Voice] Great!" command="0x103"/>
+      <track id="C104" loops="false" title="[Voice] Continue?" command="0x104"/>
+      <track id="C105" loops="false" title="[Voice] One" command="0x105"/>
+      <track id="C109" loops="false" title="[Voice] Final Round" command="0x109"/>
+      <track id="C10A" loops="false" title="[Voice] Fight" command="0x10A"/>
+      <track id="C10B" loops="false" title="[Voice] You Win" command="0x10B"/>
+      <track id="C10C" loops="false" title="[Voice] You Lose" command="0x10C"/>
+      <track id="C10D" loops="false" title="[Voice] Draw" command="0x10D"/>
+      <track id="C10E" loops="false" title="[Voice] Double K.O." command="0x10E"/>
+      <track id="C10F" loops="false" title="[Voice] Game Over" command="0x10F"/>
+      <track id="C110" loops="false" title="[Voice] Perfect!" command="0x110"/>
+      <track id="C114" loops="false" title="[Voice] Time Up" command="0x114"/>
+      <track id="C115" loops="false" title="[Voice] K.O." command="0x115"/>
+      <track id="C106" loops="false" title="[Voice] Round 1" command="0x106"/>
+      <track id="C107" loops="false" title="[Voice] Round 2" command="0x107"/>
+      <track id="C108" loops="false" title="[Voice] Round 3" command="0x108"/>
+      <track id="CB0" loops="false" title="[Voice] Round 4" command="0xB0"/>
+      <track id="CB1" loops="false" title="[Voice] Round 5" command="0xB1"/>
+      <track id="CB2" loops="false" title="[Voice] Round 6" command="0xB2"/>
+      <track id="CB3" loops="false" title="[Voice] Round 7" command="0xB3"/>
+      <track id="CB4" loops="false" title="[Voice] Round 8" command="0xB4"/>
+      <track id="CB5" loops="false" title="[Voice] Round 9" command="0xB5"/>
+      <track id="C102" loops="false" title="[Voice] Kazuya Mishima Wins" command="0x102"/>
+      <track id="C135" loops="false" title="[Voice] Kazuya Mishima" command="0x135"/>
+      <track id="C136" loops="false" title="[Voice] Paul Phoenix" command="0x136"/>
+      <track id="C137" loops="false" title="[Voice] King" command="0x137"/>
+      <track id="C138" loops="false" title="[Voice] Nina Williams" command="0x138"/>
+      <track id="C139" loops="false" title="[Voice] Lee Chaolan" command="0x139"/>
+      <track id="C13A" loops="false" title="[Voice] Jack" command="0x13A"/>
+      <track id="C13B" loops="false" title="[Voice] Michelle Chang" command="0x13B"/>
+      <track id="C13C" loops="false" title="[Voice] Wang Jinrey" command="0x13C"/>
+      <track id="C13D" loops="false" title="[Voice] Law" command="0x13D"/>
+      <track id="C13E" loops="false" title="[Voice] Yoshimitsu" command="0x13E"/>
+      <track id="C13F" loops="false" title="[Voice] Wild Card" command="0x13F"/>
+      <track id="C140" loops="false" title="[Voice] Heihachi Mishima" command="0x140"/>
+      <track id="C03" loops="false" title="[S.E.] Punch 1" command="0x03"/>
+      <track id="C05" loops="false" title="[S.E.] Punch 2" command="0x05"/>
+      <track id="C07" loops="false" title="[S.E.] Punch 3" command="0x07"/>
+      <track id="C09" loops="false" title="[S.E.] Punch 4" command="0x09"/>
+      <track id="C0B" loops="false" title="[S.E.] Kick 1" command="0x0B"/>
+      <track id="C0C" loops="false" title="[S.E.] Kick 2" command="0x0C"/>
+      <track id="C0E" loops="false" title="[S.E.] Kick 3" command="0x0E"/>
+      <track id="C0F" loops="false" title="[S.E.] Whoosh 1" command="0x0F"/>
+      <track id="C13" loops="false" title="[S.E.] Whoosh 2" command="0x13"/>
+      <track id="C17" loops="false" title="[S.E.] Whoosh 3" command="0x17"/>
+      <track id="C19" loops="false" title="[S.E.] Whoosh 4" command="0x19"/>
+      <track id="C1B" loops="false" title="[S.E.] Block" command="0x1B"/>
+      <track id="C1C" loops="false" title="[S.E.] Ground 1" command="0x1C"/>
+      <track id="C1E" loops="false" title="[S.E.] Ground 2" command="0x1E"/>
+      <track id="C20" loops="false" title="[S.E.] Bone 1" command="0x20"/>
+      <track id="C22" loops="false" title="[S.E.] Whoosh 5" command="0x22"/>
+      <track id="C24" loops="false" title="[S.E.] Jump 1" command="0x24"/>
+      <track id="C26" loops="false" title="[S.E.] Jump 2" command="0x26"/>
+      <track id="C2A" loops="false" title="[S.E.] Punch 5" command="0x2A"/>
+      <track id="C2B" loops="false" title="[S.E.] Punch 6" command="0x2B"/>
+      <track id="C2C" loops="false" title="[S.E.] Laser" command="0x2C"/>
+      <track id="C2D" loops="false" title="[S.E.] Ground 3" command="0x2D"/>
+      <track id="C2F" loops="false" title="[S.E.] Ground 4" command="0x2F"/>
+      <track id="C31" loops="false" title="[S.E.] Punch 7" command="0x31"/>
+      <track id="C33" loops="false" title="[S.E.] Jack ground" command="0x33"/>
+      <track id="C35" loops="false" title="[S.E.] Jack whoosh (P. Jack)" command="0x35"/>
+      <track id="C37" loops="false" title="[S.E.] Jack punch (Tekken 3...)" command="0x37"/>
+      <track id="C39" loops="false" title="[S.E.] Jack punch" command="0x39"/>
+      <track id="C3B" loops="false" title="[S.E.] Whoosh 6" command="0x3B"/>
+      <track id="C3C" loops="false" title="[S.E.] Jack step (Tekken 3...)" command="0x3C"/>
+      <track id="C3E" loops="false" title="[S.E.] Jack kick" command="0x3E"/>
+      <track id="C41" loops="false" title="[S.E.] Start (Tekken 3...)" command="0x41"/>
+      <track id="C42" loops="false" title="[S.E.] Sword" command="0x42"/>
+      <track id="C43" loops="false" title="[S.E.] Crack 1" command="0x43"/>
+      <track id="CC3" loops="false" title="[S.E.] Enter Initials" command="0xC3"/>
+      <track id="C101" loops="false" title="[S.E.] Start" command="0x101"/>
+      <track id="C111" loops="false" title="[S.E.] Cursor" command="0x111"/>
+      <track id="C112" loops="false" title="[S.E.] A New Challenger Enters!!" command="0x112"/>
+      <track id="C11C" loops="false" title="[S.E.] Jack motor" command="0x11C"/>
+      <track id="C11E" loops="false" title="[S.E.] Jack step" command="0x11E"/>
+      <!-- Tracks of the former list that the current list does not have: -->
+      <!-- <track id="C0D" loops="false" title="Sound 0D" command="0x0D"/> -->
+      <!-- <track id="C12" loops="false" title="Sound 12" command="0x12"/> [same sound as Sound 0F] -->
+      <!-- <track id="C16" loops="false" title="Sound 16" command="0x16"/> [same sound as Sound 13] -->
+      <!-- <track id="C21" loops="false" title="Sound 21" command="0x21"/> [same sound as Sound 20] -->
+      <!-- <track id="C34" loops="false" title="Sound 34" command="0x34"/> [same sound as Sound 33] -->
+      <!-- <track id="C36" loops="false" title="Sound 36" command="0x36"/> -->
+      <!-- <track id="CB9" title="Sound B9" command="0xB9"/> -->
+      <!-- <track id="CBA" title="Sound BA" command="0xBA"/> -->
+      <!-- <track id="CBC" title="Sound BC" command="0xBC"/> -->
+      <!-- <track id="CBE" title="Sound BE" command="0xBE"/> -->
+      <!-- <track id="CC0" title="Sound C0" command="0xC0"/> -->
+      <!-- <track id="CC1" loops="false" title="Sound C1" command="0xC1"/> -->
+      <!-- <track id="CC2" title="Sound C2" command="0xC2"/> -->
+      <!-- <track id="CC4" loops="false" title="Sound C4" command="0xC4"/> -->
+      <!-- <track id="C100" loops="false" title="Sound 100" command="0x00" set="high"/> -->
+    </tracks>
+  </game>
+</chipestra>

@@ -207,6 +207,12 @@ public:
     // Test-only: counts every write reaching the YM2151, independent of which ROM address performs it.
     std::uint64_t Ym2151WriteCountForTest() const { return ym2151_write_count_for_test_; }
 
+    // Test-only: every write reaching the YM2151 (offset 0 = address, 1 = data) with the M6809 cycle count at
+    // which it happens, and the M6809 cycles executed so far (the time base of those counts).
+    using Ym2151WriteObserver = std::function<void(std::uint64_t, std::uint64_t, std::uint8_t)>;
+    void SetYm2151WriteObserverForTest(Ym2151WriteObserver observer) { ym2151_write_observer_for_test_ = std::move(observer); }
+    std::uint64_t M6809CyclesExecutedForTest() const { return cumulative_cycles_executed_; }
+
     // Pre-Initialize() test hook: m6809_ only exists after Initialize(), so the observer is stored here and
     // applied inside Initialize() right after construction, before the boot warm-up.
     void SetM6809OpcodeFetchObserverForTest(MameDerivedM6809Adapter::OpcodeFetchObserver observer) {
@@ -273,6 +279,7 @@ private:
     std::uint64_t vblank_irq_pulses_delivered_ = 0;
     std::uint64_t mcu_cumulative_cycles_executed_ = 0;  // MCU cycles, since Initialize()/Reset()
     std::uint32_t reset_count_for_test_ = 0;  // Reset() calls since construction (test-only observation)
+    static constexpr std::uint8_t kControlTrackBit = 0x80;  // MusicCommand::Auxiliary of a type="control" track
     bool command_sent_since_reset_ = false;  // SendCommand() resets the Machine before the next command
     bool main_cpu_gate_write_done_ = false;  // one-shot latch for kMainCpuGateWriteTimeCanonicalTicks
 
@@ -289,6 +296,7 @@ private:
     MameDerivedM6809Adapter::OpcodeFetchObserver m6809_opcode_fetch_observer_for_test_;
     MameDerivedHd63701Adapter::OpcodeFetchObserver mcu_opcode_fetch_observer_for_test_;
     std::uint64_t ym2151_write_count_for_test_ = 0;
+    Ym2151WriteObserver ym2151_write_observer_for_test_;
     Dac1WriteObserver dac1_write_observer_for_test_;
     Dac0WriteObserver dac0_write_observer_for_test_;
     TriRamGateByteModeForTest triram_gate_mode_for_test_ = TriRamGateByteModeForTest::Default;

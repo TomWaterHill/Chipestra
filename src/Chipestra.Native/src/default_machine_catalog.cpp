@@ -11,11 +11,16 @@
 #include "devices/konami/gyruss/gyruss_machine.h"
 #include "devices/konami/gyruss/gyruss_rom_layout.h"
 #include "devices/namco/cus60/namco_cus60_machine.h"
+#include "devices/namco/system86/namco_system86_machine.h"
 #include "devices/namco/dragonspirit/dragon_spirit_machine.h"
 #include "devices/namco/galaga/namco_galaga_machine.h"
+#include "devices/namco/tceptor/namco_tceptor_machine.h"
 #include "devices/namco/pacman/namco_pacman_machine.h"
 #include "devices/namco/polepos/namco_polepos_machine.h"
 #include "devices/namco/mappy/namco_mappy_machine.h"
+#include "devices/namco/system2/namco_system2_machine.h"
+#include "devices/namco/nb1/namco_nb1_machine.h"
+#include "devices/namco/na1/namco_na1_machine.h"
 #include "devices/nintendo/fds/fds_machine.h"
 #include "devices/sega/megadrive/megadrive_machine.h"
 #include "devices/sega/megadrive/megadrive68k_machine.h"
@@ -42,6 +47,7 @@
 #include "devices/taito/ninjaw/ninja_warriors_rom_layout.h"
 #include "test_machine.h"
 
+#include <array>
 #include <tuple>
 
 namespace {
@@ -369,6 +375,43 @@ MachineRegistry BuildDefaultRegistry() {
         registry.Register(std::move(def));
     }
 
+    // The Namco System 86 sound hardware: "mcu" (the MCU's internal ROM), "mcusub" (its 32 KB sub-program ROM) and
+    // "pcm0" to "pcm7" (the sample player's 64 KB blocks, optional; block N sits at N * 0x10000).
+    struct System86Board {
+        const char* id;
+        const char* display_name;
+        const char* variant;
+        NamcoSystem86Machine::Board board;
+    };
+    static constexpr System86Board kSystem86Boards[] = {
+        {"NAMCO_SYSTEM86_GENPEI", "System 86", "GENPEITD_BASE", NamcoSystem86Machine::Board::GenpeiTomaDen},
+        {"NAMCO_SYSTEM86_RTHUNDER", "System 86", "RTHUNDER_BASE", NamcoSystem86Machine::Board::RollingThunder},
+    };
+    for (const System86Board& entry : kSystem86Boards) {
+        MachineDefinition def;
+        def.Id = MachineId(entry.id);
+        def.DisplayName = entry.display_name;
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        def.Variants.push_back(MachineVariant{VariantId(entry.variant), "Base"});
+        const NamcoSystem86Machine::Board board = entry.board;
+        def.Factory = [board](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            std::vector<std::uint8_t> internal_rom;
+            std::vector<std::uint8_t> sub_rom;
+            std::vector<std::uint8_t> pcm_rom(NamcoSystem86Machine::kPcmRomSize, 0);
+            if (const ResolvedResource* mcu = resources.Find("mcu")) internal_rom.assign(mcu->Data(), mcu->Data() + mcu->Size());
+            if (const ResolvedResource* sub = resources.Find("mcusub")) sub_rom.assign(sub->Data(), sub->Data() + sub->Size());
+            for (std::size_t block = 0; block < 8; ++block) {
+                if (const ResolvedResource* pcm = resources.Find("pcm" + std::to_string(block))) {
+                    const std::size_t size = std::min<std::size_t>(pcm->Size(), NamcoSystem86Machine::kPcmRomSize - block * 0x10000);
+                    std::copy(pcm->Data(), pcm->Data() + size, pcm_rom.begin() + static_cast<std::ptrdiff_t>(block * 0x10000));
+                }
+            }
+            return std::make_unique<NamcoSystem86Machine>(board, std::move(internal_rom), std::move(sub_rom), std::move(pcm_rom));
+        };
+        registry.Register(std::move(def));
+    }
+
     // The Namco boards of the Super Pac-Man / Mappy family: the second MC6809E runs the sound program and drives a 15XX; each
     // XML declares "sub" (that CPU's program ROM) and "namco" (the 256 byte waveform PROM).
     struct MappyBoard {
@@ -653,6 +696,205 @@ MachineRegistry BuildDefaultRegistry() {
         return std::make_unique<MegaDriveMachine>(std::move(inputs.cartridge), std::move(inputs.driver));
     };
     registry.Register(std::move(md_def));
+
+    {
+        MachineDefinition def;
+        def.Id = MachineId("NAMCO_TCEPTOR");
+        def.DisplayName = "Thunder Ceptor";
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        def.Variants.push_back(MachineVariant{VariantId("TCEPTOR_BASE"), "Base"});
+        def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            auto take = [&resources](const char* name) {
+                std::vector<std::uint8_t> data;
+                if (const ResolvedResource* r = resources.Find(name)) data.assign(r->Data(), r->Data() + r->Size());
+                return data;
+            };
+            return std::make_unique<NamcoTceptorMachine>(take("mcu"), take("mcusub"), take("audio1"), take("audio2"));
+        };
+        registry.Register(std::move(def));
+    }
+
+    {
+        MachineDefinition def;
+        def.Id = MachineId("NAMCO_SYSTEM21");
+        def.DisplayName = "System 21";
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        for (const char* variant : {"STARBLADE_BASE", "WINRUN_BASE", "WINRUNGP_BASE"}) {
+            def.Variants.push_back(MachineVariant{VariantId(variant), variant});
+        }
+        def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            auto take = [&resources](const char* name) {
+                std::vector<std::uint8_t> data;
+                if (const ResolvedResource* r = resources.Find(name)) data.assign(r->Data(), r->Data() + r->Size());
+                return data;
+            };
+            // Where each sample ROM sits in the chip's 16-bit word image, and the route gains (the C140 and the YM2151 to
+            // the front speakers) of the MAME configurations.
+            std::array<std::uint32_t, 4> offsets{0x00000, 0x80000, 0x100000, 0x180000};
+            NamcoSystem2Machine::Mix mix{0.30f, 0.50f};
+            if (variant.Value() == "WINRUN_BASE") {
+                offsets = {0x40000, 0xC0000, 0x140000, 0x1C0000};
+                mix = {0.15f, 0.25f};
+            } else if (variant.Value() == "WINRUNGP_BASE") {
+                offsets = {0x00000, 0x80000, 0x100000, 0x180000};
+                mix = {0.15f, 0.25f};
+            }
+            auto machine = std::make_unique<NamcoSystem2Machine>(take("audio"), std::array<std::vector<std::uint8_t>, 4>{take("voice0"), take("voice1"), take("voice2"), take("voice3")}, offsets, mix);
+            if (variant.Value() == "WINRUNGP_BASE") {
+                machine->SetDualPortPreset(0x13, 0x20);
+                machine->EnableThirdSlot();
+            }
+            return machine;
+        };
+        registry.Register(std::move(def));
+    }
+
+    {
+        MachineDefinition def;
+        def.Id = MachineId("NAMCO_SYSTEM2");
+        def.DisplayName = "System 2";
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        for (const char* variant : {"FINALLAP_BASE", "ORDYNE_BASE", "VALKYRIE_BASE", "DIRTFOX_BASE", "METLHAWK_BASE"}) {
+            def.Variants.push_back(MachineVariant{VariantId(variant), variant});
+        }
+        def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            auto take = [&resources](const char* name) {
+                std::vector<std::uint8_t> data;
+                if (const ResolvedResource* r = resources.Find(name)) data.assign(r->Data(), r->Data() + r->Size());
+                return data;
+            };
+            // The route gains of the MAME configurations: the YM2151 and the C140 to each speaker.
+            NamcoSystem2Machine::Mix mix{0.80f, 0.75f};
+            if (variant.Value() == "VALKYRIE_BASE") mix = {1.0f, 0.45f};
+            else if (variant.Value() == "DIRTFOX_BASE" || variant.Value() == "METLHAWK_BASE") mix = {0.80f, 1.0f};
+            return std::make_unique<NamcoSystem2Machine>(take("audio"), take("voice1"), take("voice2"), mix);
+        };
+        registry.Register(std::move(def));
+    }
+
+    {
+        MachineDefinition def;
+        def.Id = MachineId("NAMCO_NB1");
+        def.DisplayName = "NB-1";
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        for (const char* variant : {"NEBULRAY_BASE", "OUTFXIES_BASE", "MACHBRKR_BASE"}) {
+            def.Variants.push_back(MachineVariant{VariantId(variant), variant});
+        }
+        def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            auto take = [&resources](const char* name) {
+                std::vector<std::uint8_t> data;
+                if (const ResolvedResource* r = resources.Find(name)) data.assign(r->Data(), r->Data() + r->Size());
+                return data;
+            };
+            // The C352's 16 MB sample space: one 2 MB ROM at the start, or (Mach Breakers) two ROMs each mirrored once.
+            std::vector<std::uint8_t> samples(NamcoNb1Machine::kSampleImageSize, 0);
+            const std::vector<std::uint8_t> voice0 = take("voice0");
+            const std::vector<std::uint8_t> voice1 = take("voice1");
+            auto place = [&samples](const std::vector<std::uint8_t>& rom, std::size_t offset) {
+                if (offset + rom.size() <= samples.size()) std::copy(rom.begin(), rom.end(), samples.begin() + offset);
+            };
+            place(voice0, 0);
+            if (variant.Value() == "MACHBRKR_BASE") {
+                place(voice0, 0x400000);
+                place(voice1, 0x800000);
+                place(voice1, 0xC00000);
+            }
+            return std::make_unique<NamcoNb1Machine>(NamcoNb1Machine::kNb1, take("bios"), take("program"), std::move(samples));
+        };
+        registry.Register(std::move(def));
+    }
+
+    {
+        MachineDefinition def;
+        def.Id = MachineId("NAMCO_SYSTEM11");
+        def.DisplayName = "System 11";
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        for (const char* variant : {"TEKKEN_BASE", "SOULEDGE_BASE"}) {
+            def.Variants.push_back(MachineVariant{VariantId(variant), variant});
+        }
+        def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            auto take = [&resources](const char* name) {
+                std::vector<std::uint8_t> data;
+                if (const ResolvedResource* r = resources.Find(name)) data.assign(r->Data(), r->Data() + r->Size());
+                return data;
+            };
+            // The C352's 16 MB sample space: one ROM at the start, or (Soul Edge) a 4 MB ROM that is also mirrored at 8 MB.
+            std::vector<std::uint8_t> samples(NamcoNb1Machine::kSampleImageSize, 0);
+            const std::vector<std::uint8_t> voice0 = take("voice0");
+            std::copy(voice0.begin(), voice0.end(), samples.begin());
+            if (variant.Value() == "SOULEDGE_BASE" && 0x800000 + voice0.size() <= samples.size()) std::copy(voice0.begin(), voice0.end(), samples.begin() + 0x800000);
+            return std::make_unique<NamcoNb1Machine>(NamcoNb1Machine::kSystem11, take("bios"), take("program"), std::move(samples));
+        };
+        registry.Register(std::move(def));
+    }
+
+    {
+        MachineDefinition def;
+        def.Id = MachineId("NAMCO_SYSTEM22");
+        def.DisplayName = "System 22";
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        for (const char* variant : {"RIDGERACER_BASE", "RIDGERACER2_BASE", "RAVERACER_BASE"}) {
+            def.Variants.push_back(MachineVariant{VariantId(variant), variant});
+        }
+        def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            auto take = [&resources](const char* name) {
+                std::vector<std::uint8_t> data;
+                if (const ResolvedResource* r = resources.Find(name)) data.assign(r->Data(), r->Data() + r->Size());
+                return data;
+            };
+            // Four 1 MB sample ROMs: the first at 0, the third at 1 MB, the second at 2 MB and the fourth at 3 MB.
+            std::vector<std::uint8_t> samples(NamcoNb1Machine::kSampleImageSize, 0);
+            const char* const names[4] = {"voice0", "voice2", "voice1", "voice3"};
+            for (std::size_t i = 0; i < 4; ++i) {
+                const std::vector<std::uint8_t> rom = take(names[i]);
+                const std::size_t offset = i * 0x100000;
+                if (offset + rom.size() <= samples.size()) std::copy(rom.begin(), rom.end(), samples.begin() + offset);
+            }
+            return std::make_unique<NamcoNb1Machine>(NamcoNb1Machine::kSystem22, take("bios"), take("program"), std::move(samples));
+        };
+        registry.Register(std::move(def));
+    }
+
+    {
+        MachineDefinition def;
+        def.Id = MachineId("NAMCO_NA1");
+        def.DisplayName = "NA-1";
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Namco";
+        for (const char* variant : {"FA_C69", "NUMANATH_C70"}) {
+            def.Variants.push_back(MachineVariant{VariantId(variant), variant});
+        }
+        def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            auto take = [&resources](const char* name) {
+                std::vector<std::uint8_t> data;
+                if (const ResolvedResource* r = resources.Find(name)) data.assign(r->Data(), r->Data() + r->Size());
+                return data;
+            };
+            // The ROMs come in pairs (l: odd bytes, u: even bytes); the program ROMs fill 0xC00000-0xDFFFFF from the start
+            // (ep0 first, ep1 next), the data ROMs fill 0x400000-0xBFFFFF in 2MB steps (ma0 to ma3).
+            std::vector<std::uint8_t> program(NamcoNa1Machine::kProgramSize, 0);
+            std::vector<std::uint8_t> mask(NamcoNa1Machine::kMaskRomSize, 0);
+            auto interleave = [](std::vector<std::uint8_t>& dest, std::size_t offset, const std::vector<std::uint8_t>& lower, const std::vector<std::uint8_t>& upper) {
+                for (std::size_t i = 0; i < lower.size() && offset + i * 2 + 1 < dest.size(); ++i) dest[offset + i * 2 + 1] = lower[i];
+                for (std::size_t i = 0; i < upper.size() && offset + i * 2 + 1 < dest.size(); ++i) dest[offset + i * 2] = upper[i];
+            };
+            interleave(program, 0x000000, take("ep0l"), take("ep0u"));
+            interleave(program, 0x100000, take("ep1l"), take("ep1u"));
+            interleave(mask, 0x000000, take("ma0l"), take("ma0u"));
+            interleave(mask, 0x200000, take("ma1l"), take("ma1u"));
+            interleave(mask, 0x400000, take("ma2l"), take("ma2u"));
+            interleave(mask, 0x600000, take("ma3l"), take("ma3u"));
+            const NamcoNa1Machine::GameType type = variant.Value() == "FA_C69" ? NamcoNa1Machine::GameType::Fa : NamcoNa1Machine::GameType::Numanath;
+            return std::make_unique<NamcoNa1Machine>(type, take("bios"), std::move(program), std::move(mask));
+        };
+        registry.Register(std::move(def));
+    }
 
     return registry;
 }

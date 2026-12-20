@@ -10,3 +10,4 @@ void NamcoPacmanMachinesAreRegistered();
 void NamcoPacmanRealRomRequestsSoundAtOnce();
 void NamcoPacmanRealRomSwitchingRequestsMatchesAFreshMachine();
 void NamcoPacmanTunesMatchTheOriginalGame();
+void NewRallyXTune3DoesNotDependOnWhatSoundedBefore();

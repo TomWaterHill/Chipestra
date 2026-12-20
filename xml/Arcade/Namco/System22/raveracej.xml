@@ -1,0 +1,139 @@
+<chipestra>
+  <game id="raveracej" title="レイブレーサー" manufacturer="Namco"
+        machine="NAMCO_SYSTEM22" variant="RAVERACER_BASE" archive="raveracej" level_gain_db="10.0">
+    <resources>
+      <rom name="bios" file="c74.bin" archive="namcoc74" size="16384" crc32="a3dce360"/>
+      <rom name="program" file="rv1data.6r" archive="raverace" size="524288" crc32="d358ec20"/>
+      <rom name="voice0" file="rv1wav0.10r" archive="raverace" size="1048576" crc32="5aef8143"/>
+      <rom name="voice1" file="rv1wav1.10p" archive="raverace" size="1048576" crc32="9ed9e6b3"/>
+      <rom name="voice2" file="rv1wav2.10n" archive="raverace" size="1048576" crc32="5af9dc83"/>
+      <rom name="voice3" file="rv1wav3.10l" archive="raverace" size="1048576" crc32="ffb9ad75"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C5D" title="LINX ON" command="0x5D"/>
+      <track id="C5E" title="RAVE ON" command="0x5E"/>
+      <track id="C50" title="WRONG LOVE" command="0x50"/>
+      <track id="C51" title="YORORERI HEY" command="0x51"/>
+      <track id="C52" title="ROTTEN 7" command="0x52"/>
+      <track id="C53" title="HEART FLOOR" command="0x53"/>
+      <track id="C54" title="KAMIKAZE" command="0x54"/>
+      <track id="C55" title="HEART OF HEARTS" command="0x55"/>
+      <track id="C56" title="EUPHORIA" command="0x56"/>
+      <track id="C57" title="BLUE TOPAZ" command="0x57"/>
+      <track id="C58" title="EXH&quot; NOTES" command="0x58"/>
+      <track id="C59" title="JAZZ MISSION" command="0x59"/>
+      <track id="C5A" title="TEKNOPERA" command="0x5A"/>
+      <track id="C5B" title="RARE HERO 3(PACIFIC MIX)" command="0x5B"/>
+      <track id="C5C" title="WATER FRONT(AMBIENT MIX)" command="0x5C"/>
+      <track id="C5F" title="G.O." command="0x5F"/>
+      <track id="C4D" title="RALLY-JNGL-X" command="0x4D"/>
+      <track id="C4E" title="RALLY-JNGL-X" command="0x4E"/>
+      <track id="C01" title="Sound 01" command="0x01" loops="false"/>
+      <track id="C4F" title="Sound 4F" command="0x4F"/>
+      <track id="C60" title="Sound 60" command="0x60"/>
+      <track id="C61" title="Sound 61" command="0x61"/>
+      <track id="C62" title="Sound 62" command="0x62"/>
+      <track id="C63" title="Sound 63" command="0x63"/>
+      <track id="C65" title="Sound 65" command="0x65"/>
+      <track id="C66" title="Sound 66" command="0x66"/>
+      <track id="C67" title="Sound 67" command="0x67"/>
+      <track id="C68" title="Sound 68" command="0x68"/>
+      <track id="C6C" title="Sound 6C" command="0x6C"/>
+      <track id="C6D" title="Sound 6D" command="0x6D"/>
+      <track id="C6E" title="Sound 6E" command="0x6E"/>
+      <track id="C6F" title="Sound 6F" command="0x6F" loops="false"/>
+      <track id="C70" title="Sound 70" command="0x70"/>
+      <track id="C71" title="Sound 71" command="0x71"/>
+      <track id="C73" title="Sound 73" command="0x73"/>
+      <track id="C75" title="Sound 75" command="0x75"/>
+      <track id="C76" title="Sound 76" command="0x76"/>
+      <track id="C77" title="Sound 77" command="0x77"/>
+      <track id="C78" title="Sound 78" command="0x78"/>
+      <track id="C79" title="Sound 79" command="0x79"/>
+      <track id="C7B" title="Sound 7B" command="0x7B"/>
+      <track id="C7C" title="Sound 7C" command="0x7C"/>
+      <track id="C7D" title="Sound 7D" command="0x7D"/>
+      <track id="C7E" title="Sound 7E" command="0x7E"/>
+      <track id="C7F" title="Sound 7F" command="0x7F" loops="false"/>
+      <track id="C80" title="VOICE 01" command="0x80" loops="false"/>
+      <track id="C81" title="VOICE 02" command="0x81" loops="false"/>
+      <track id="C82" title="VOICE 03" command="0x82" loops="false"/>
+      <track id="C83" title="VOICE 04" command="0x83" loops="false"/>
+      <track id="C84" title="VOICE 05" command="0x84" loops="false"/>
+      <track id="C85" title="VOICE 06" command="0x85" loops="false"/>
+      <track id="C86" title="VOICE 07" command="0x86" loops="false"/>
+      <track id="C87" title="VOICE 08" command="0x87" loops="false"/>
+      <track id="C88" title="VOICE 09" command="0x88" loops="false"/>
+      <track id="C89" title="VOICE 10" command="0x89" loops="false"/>
+      <track id="C8A" title="VOICE 11" command="0x8A" loops="false"/>
+      <track id="C8B" title="VOICE 12" command="0x8B" loops="false"/>
+      <track id="C8C" title="VOICE 13" command="0x8C" loops="false"/>
+      <track id="C8D" title="VOICE 14" command="0x8D" loops="false"/>
+      <track id="C8E" title="VOICE 15" command="0x8E" loops="false"/>
+      <track id="C8F" title="VOICE 16" command="0x8F" loops="false"/>
+      <track id="C90" title="VOICE 17" command="0x90" loops="false"/>
+      <track id="C91" title="VOICE 18" command="0x91" loops="false"/>
+      <track id="C92" title="VOICE 19" command="0x92" loops="false"/>
+      <track id="C93" title="VOICE 20" command="0x93" loops="false"/>
+      <track id="C94" title="VOICE 21" command="0x94" loops="false"/>
+      <track id="C95" title="VOICE 22" command="0x95" loops="false"/>
+      <track id="C96" title="VOICE 23" command="0x96" loops="false"/>
+      <track id="C97" title="VOICE 24" command="0x97" loops="false"/>
+      <track id="C98" title="VOICE 25" command="0x98" loops="false"/>
+      <track id="C99" title="VOICE 26" command="0x99" loops="false"/>
+      <track id="C9A" title="VOICE 27" command="0x9A" loops="false"/>
+      <track id="C9B" title="VOICE 28" command="0x9B" loops="false"/>
+      <track id="C9C" title="VOICE 29" command="0x9C" loops="false"/>
+      <track id="C9D" title="VOICE 30" command="0x9D" loops="false"/>
+      <track id="C9E" title="VOICE 31" command="0x9E" loops="false"/>
+      <track id="C9F" title="VOICE 32" command="0x9F" loops="false"/>
+      <track id="CA0" title="VOICE 33" command="0xA0" loops="false"/>
+      <track id="CA1" title="VOICE 34" command="0xA1" loops="false"/>
+      <track id="CA2" title="VOICE 35" command="0xA2" loops="false"/>
+      <track id="CA3" title="VOICE 36" command="0xA3" loops="false"/>
+      <track id="CA4" title="VOICE 37" command="0xA4" loops="false"/>
+      <track id="CA5" title="VOICE 38" command="0xA5" loops="false"/>
+      <track id="CA6" title="VOICE 39" command="0xA6" loops="false"/>
+      <track id="CA7" title="VOICE 40" command="0xA7" loops="false"/>
+      <track id="CA8" title="VOICE 41" command="0xA8" loops="false"/>
+      <track id="CA9" title="VOICE 42" command="0xA9" loops="false"/>
+      <track id="CAA" title="VOICE 43" command="0xAA" loops="false"/>
+      <track id="CAB" title="VOICE 44" command="0xAB" loops="false"/>
+      <track id="CAC" title="VOICE 45" command="0xAC" loops="false"/>
+      <track id="CAD" title="VOICE 46" command="0xAD" loops="false"/>
+      <track id="CB0" title="Sound B0" command="0xB0"/>
+      <track id="CB1" title="Sound B1" command="0xB1"/>
+      <track id="CB2" title="Sound B2" command="0xB2"/>
+      <track id="CB3" title="Sound B3" command="0xB3"/>
+      <track id="CB4" title="Sound B4" command="0xB4" loops="false"/>
+      <track id="CB5" title="Sound B5" command="0xB5" loops="false"/>
+      <track id="CB6" title="Sound B6" command="0xB6" loops="false"/>
+      <track id="CB7" title="Sound B7" command="0xB7" loops="false"/><!-- same sound as Sound B9 -->
+      <track id="CB8" title="Sound B8" command="0xB8" loops="false"/>
+      <track id="CB9" title="Sound B9" command="0xB9" loops="false"/><!-- same sound as Sound B7 -->
+      <track id="CBA" title="Sound BA" command="0xBA" loops="false"/>
+      <track id="CBB" title="Sound BB" command="0xBB" loops="false"/>
+      <track id="CBC" title="Sound BC" command="0xBC" loops="false"/><!-- same sound as Sound BE -->
+      <track id="CBD" title="Sound BD" command="0xBD" loops="false"/><!-- same sound as Sound BF -->
+      <track id="CBE" title="Sound BE" command="0xBE" loops="false"/><!-- same sound as Sound BC -->
+      <track id="CBF" title="Sound BF" command="0xBF" loops="false"/><!-- same sound as Sound BD -->
+      <track id="CC0" title="Sound C0" command="0xC0" loops="false"/>
+      <track id="CC1" title="Sound C1" command="0xC1" loops="false"/>
+      <track id="CC2" title="Sound C2" command="0xC2" loops="false"/>
+      <track id="CC4" title="Sound C4" command="0xC4"/>
+      <track id="CC5" title="Sound C5" command="0xC5" loops="false"/>
+      <track id="CC6" title="Sound C6" command="0xC6" loops="false"/><!-- same sound as Sound C7 -->
+      <track id="CC7" title="Sound C7" command="0xC7" loops="false"/><!-- same sound as Sound C6 -->
+      <track id="CC8" title="Sound C8" command="0xC8" loops="false"/>
+      <track id="CCB" title="Sound CB" command="0xCB" loops="false"/>
+      <track id="CCC" title="Sound CC" command="0xCC" loops="false"/>
+      <track id="CCD" title="Sound CD" command="0xCD" loops="false"/>
+      <track id="CCE" title="Sound CE" command="0xCE"/>
+      <track id="CCF" title="Sound CF" command="0xCF" loops="false"/>
+      <track id="CD1" title="Sound D1" command="0xD1" loops="false"/>
+      <track id="CD3" title="Sound D3" command="0xD3" loops="false"/>
+      <track id="CD4" title="Sound D4" command="0xD4" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

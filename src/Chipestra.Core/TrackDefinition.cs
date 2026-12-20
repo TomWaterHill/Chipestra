@@ -24,6 +24,12 @@ namespace Chipestra.Core
         public required byte Command { get; init; }
 
         /// <summary>
+        /// Bits 8-15 of a <c>command</c> above 0xFF (0 for every other track; <see cref="Command"/> then holds the low byte).
+        /// Only a game whose Machine takes such numbers can play the track.
+        /// </summary>
+        public byte CommandHigh { get; init; } = 0;
+
+        /// <summary>
         /// True if this track is a control command (e.g. STOP), not a
         /// real song - a &lt;track type="control"&gt; XML attribute (optional,
         /// defaults to false).

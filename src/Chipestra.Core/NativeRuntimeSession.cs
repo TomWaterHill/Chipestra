@@ -427,6 +427,20 @@ namespace Chipestra.Core
             return NativeMethods.chipestra_send_command(_handle, (byte)kind, value, auxiliary);
         }
 
+        /// <summary>
+        /// <see cref="SendCommand(MusicCommandKind, byte, byte)"/> for a command number of up to 16 bits. A Machine that
+        /// does not take numbers above 0xFF returns <see cref="ChipestraResult.UnsupportedCommand"/> for them.
+        /// </summary>
+        public ChipestraResult SendCommand(MusicCommandKind kind, ushort value, byte auxiliary)
+        {
+            if (_disposed)
+            {
+                throw new ObjectDisposedException(nameof(NativeRuntimeSession));
+            }
+
+            return NativeMethods.chipestra_send_command_wide(_handle, (byte)kind, value, auxiliary);
+        }
+
         /// <summary>Selects NullAudioOutput as this session's audio output (MachineLoaded state only).</summary>
         public ChipestraResult SelectNullOutput()
         {

@@ -11,7 +11,7 @@
     <driver layout="split" warmup_ms="14000">
       <request command="1"><ram addr="0x89F5" value="0x10"/></request>
       <request command="2"><ram addr="0x89F5" value="0x04"/></request>
-      <request command="3"><ram addr="0x8B8C" value="0x9A"/><ram addr="0x8B8D" value="0xA9"/><ram addr="0x8B8E" value="0x01"/><ram addr="0x8B8F" value="0x10"/><ram addr="0x8B90" value="0x44"/><ram addr="0x8B91" value="0x44"/><ram addr="0x8B98" value="0x05"/><ram addr="0x8B99" value="0x07"/><ram addr="0x89F5" value="0x40"/></request>
+      <request command="3"><ram addr="0x89F5" value="0x40"/></request>
       <request command="4"><ram addr="0x89F5" value="0x80"/></request>
       <request command="5"><ram addr="0x89F4" value="0x01"/></request>
       <request command="6"><ram addr="0x89F4" value="0x02"/></request>

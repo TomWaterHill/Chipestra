@@ -39,6 +39,7 @@ public:
             case kYm2610RegBase + 3:
                 owner_.SyncSoundDevices(owner_.audiocpu_->CyclesConsumedThisCall());
                 ym2610_.Write(static_cast<std::uint8_t>(offset - kYm2610RegBase), value);
+                owner_.UpdateChannelStereoRouting(true);
                 break;
             case kCiuSlavePortOffset:
                 ciu_.SlavePortW(value);
@@ -51,6 +52,7 @@ public:
             case kPanControl2Offset:
             case kPanControl3Offset:
                 owner_.pan_percent_[offset - kPanControl0Offset] = PanPercentOf(value);
+                owner_.UpdateChannelStereoRouting(true);
                 break;
             case kBankswitchOffset:
                 owner_.sound_memory_map_.SetBank(value & 0x07);
@@ -217,6 +219,7 @@ void NinjaWarriorsMachine::Shutdown() {
 std::vector<LogicalChannel>& NinjaWarriorsMachine::LogicalChannels() { return channels_; }
 
 void NinjaWarriorsMachine::Render(EmuDuration duration, LogicalChannelSink* sink) {
+    render_sink_ = sink;
     if (sink != nullptr && !channels_registered_) {
         for (const LogicalChannel& channel : channels_) {
             if (!sink->HasChannel(channel.Id)) sink->RegisterChannel(channel.Id);  // a Reset() re-registers into a reused sink
@@ -241,6 +244,7 @@ void NinjaWarriorsMachine::Render(EmuDuration duration, LogicalChannelSink* sink
     // Final catch-up: advance YM2610 to the end of the block.
     SyncSoundDevices(audiocpu_->CyclesConsumedThisCall() > cycles ? audiocpu_->CyclesConsumedThisCall() : cycles);
 
+    render_sink_ = nullptr;
     UpdateChannelStereoRouting();
 
     if (mix_ == Mix::TaitoF2) {
@@ -260,7 +264,7 @@ void NinjaWarriorsMachine::Render(EmuDuration duration, LogicalChannelSink* sink
     }
 }
 
-void NinjaWarriorsMachine::UpdateChannelStereoRouting() {
+void NinjaWarriorsMachine::UpdateChannelStereoRouting(bool mark) {
     // Each speaker gets the chip's left output through one gain and its right output
     // through another. A channel outputs on the chip's left, right or both; the
     // contribution of the channel's mono sample to each speaker is
@@ -280,8 +284,20 @@ void NinjaWarriorsMachine::UpdateChannelStereoRouting() {
         const float toLeft = (outLeft ? leftToLeft : 0.0f) + (outRight ? rightToLeft : 0.0f);
         const float toRight = (outLeft ? leftToRight : 0.0f) + (outRight ? rightToRight : 0.0f);
         const float sum = toLeft + toRight;
+        const float pan = sum > 0.0f ? (toRight - toLeft) / sum : 0.0f;
+        const bool changed = sum != channel.RoutingGain || (!channel.PanOverridden && pan != channel.Pan);
         channel.RoutingGain = sum;
-        if (!channel.PanOverridden) channel.Pan = sum > 0.0f ? (toRight - toLeft) / sum : 0.0f;
+        if (!channel.PanOverridden) channel.Pan = pan;
+        if (changed && mark && render_sink_ != nullptr) {
+            // The chip has been run up to sound_sync_cursor_; the samples up to the write are counted from the cycles.
+            std::size_t position = ym2610_channel_scratch_[channel.Id].size();
+            const std::uint64_t now = audiocpu_->CyclesConsumedThisCall();
+            if (now > sound_sync_cursor_) {
+                position += static_cast<std::size_t>((now - sound_sync_cursor_) * channel.NativeSampleRate /
+                                                     kZ80ClockRate.hz);
+            }
+            render_sink_->AddRoutingEvent(channel.Id, position, sum, pan);
+        }
     };
     for (std::uint32_t ch = 0; ch < Ym2610DeviceAdapter::kFmChannelCount; ++ch) {
         route(channels_[kFmBase + ch], ym2610_->FmChannelOutputsLeft(ch), ym2610_->FmChannelOutputsRight(ch));

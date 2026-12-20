@@ -358,6 +358,7 @@ void DariusMachine::Shutdown() {
 std::vector<LogicalChannel>& DariusMachine::LogicalChannels() { return channels_; }
 
 void DariusMachine::Render(EmuDuration duration, LogicalChannelSink* sink) {
+    render_sink_ = sink;
     if (sink != nullptr && !channels_registered_) {
         for (const LogicalChannel& channel : channels_) {
             if (!sink->HasChannel(channel.Id)) sink->RegisterChannel(channel.Id);  // a Reset() re-registers into a reused sink
@@ -409,6 +410,33 @@ void DariusMachine::Render(EmuDuration duration, LogicalChannelSink* sink) {
         }
         sink->WriteSamples(channels_[kMsm5205ChannelId].Id, msm5205_channel_scratch_.data(), msm5205_channel_scratch_.size());
     }
+    render_sink_ = nullptr;
+}
+
+void DariusMachine::SetChannelRouting(std::uint32_t channelIndex, float gain, float pan) {
+    LogicalChannel& channel = channels_[channelIndex];
+    const bool changed = gain != channel.RoutingGain || (!channel.PanOverridden && pan != channel.Pan);
+    channel.RoutingGain = gain;
+    if (!channel.PanOverridden) channel.Pan = pan;
+    if (!changed || render_sink_ == nullptr) return;
+    std::size_t position = 0;
+    if (channelIndex == kMsm5205ChannelId) {
+        position = msm5205_channel_scratch_.size();
+    } else {
+        const bool chip1 = channelIndex < kFm1Base;
+        const std::vector<std::vector<float>>& scratch = chip1 ? ym1_channel_scratch_ : ym2_channel_scratch_;
+        const std::size_t index = channelIndex < kPsg0Base   ? channelIndex - kFm0Base
+                                  : channelIndex < kFm1Base  ? kFmChannelsPerChip + (channelIndex - kPsg0Base)
+                                  : channelIndex < kPsg1Base ? channelIndex - kFm1Base
+                                                             : kFmChannelsPerChip + (channelIndex - kPsg1Base);
+        position = scratch[index].size();
+        const std::uint64_t now = CurrentBlockCycles();
+        if (now > sound_sync_cursor_) {
+            // The chips have been run to sound_sync_cursor_; the samples between that and now are still to come.
+            position += static_cast<std::size_t>((now - sound_sync_cursor_) * channel.NativeSampleRate / kAudioClockRate.hz);
+        }
+    }
+    render_sink_->AddRoutingEvent(channel.Id, position, gain, pan);
 }
 
 void DariusMachine::RunCpusUpToTicks(std::uint64_t absoluteCanonicalTicks) {
@@ -516,9 +544,7 @@ void DariusMachine::ApplyFm0() {
     const float pan = DariusPanFromByte(fm0_pan_);
     const float gain = DefVol(fm0_vol_) / 100.0f * kFmHwRoutingGain * kMasterCalibrationGain;
     for (std::uint32_t ch = 0; ch < kFmChannelsPerChip; ++ch) {
-        LogicalChannel& channel = channels_[kFm0Base + ch];
-        if (!channel.PanOverridden) channel.Pan = pan;
-        channel.RoutingGain = gain;
+        SetChannelRouting(kFm0Base + ch, gain, pan);
     }
 }
 
@@ -526,26 +552,20 @@ void DariusMachine::ApplyFm1() {
     const float pan = DariusPanFromByte(fm1_pan_);
     const float gain = DefVol(fm1_vol_) / 100.0f * kFmHwRoutingGain * kMasterCalibrationGain;
     for (std::uint32_t ch = 0; ch < kFmChannelsPerChip; ++ch) {
-        LogicalChannel& channel = channels_[kFm1Base + ch];
-        if (!channel.PanOverridden) channel.Pan = pan;
-        channel.RoutingGain = gain;
+        SetChannelRouting(kFm1Base + ch, gain, pan);
     }
 }
 
 void DariusMachine::ApplyPsg0(int port) {
     const float pan = DariusPanFromByte(psg0_pan_);
     const float gain = DefVol(psg0_vol_[port]) / 100.0f * kSsgHwRoutingGain * kMasterCalibrationGain;
-    LogicalChannel& channel = channels_[kPsg0Base + static_cast<std::uint32_t>(port)];
-    if (!channel.PanOverridden) channel.Pan = pan;
-    channel.RoutingGain = gain;
+    SetChannelRouting(kPsg0Base + static_cast<std::uint32_t>(port), gain, pan);
 }
 
 void DariusMachine::ApplyPsg1(int port) {
     const float pan = DariusPanFromByte(psg1_pan_);
     const float gain = DefVol(psg1_vol_[port]) / 100.0f * kSsgHwRoutingGain * kMasterCalibrationGain;
-    LogicalChannel& channel = channels_[kPsg1Base + static_cast<std::uint32_t>(port)];
-    if (!channel.PanOverridden) channel.Pan = pan;
-    channel.RoutingGain = gain;
+    SetChannelRouting(kPsg1Base + static_cast<std::uint32_t>(port), gain, pan);
 }
 
 void DariusMachine::ApplyDa() {
@@ -556,10 +576,7 @@ void DariusMachine::ApplyDa() {
     // Pan = (right-left)/(left+right) (0 when both are 0).
     const float left = DefVol(static_cast<std::uint8_t>(da_pan_ & 0x0F));
     const float right = DefVol(static_cast<std::uint8_t>((da_pan_ >> 4) & 0x0F));
-    LogicalChannel& channel = channels_[kMsm5205ChannelId];
     const float sum = left + right;
-    channel.RoutingGain = sum / 100.0f;
-    if (!channel.PanOverridden) {
-        channel.Pan = sum > 0.0f ? (right - left) / sum : 0.0f;
-    }
+    SetChannelRouting(kMsm5205ChannelId, sum / 100.0f,
+                      sum > 0.0f ? (right - left) / sum : 0.0f);
 }

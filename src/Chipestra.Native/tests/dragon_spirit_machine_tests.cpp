@@ -14,6 +14,7 @@
 #include "xml_definition_parser.h"
 
 #include <algorithm>
+#include <map>
 #include <cmath>
 #include <cstring>
 #include <memory>
@@ -865,6 +866,10 @@ void DragonSpiritWsgRealRomPlaysEveryListedNumber() {
         char label[96];
         std::snprintf(label, sizeof(label), "WSG 0x%02X sounds on the CUS30 (real ROM)", n);
         Check(last >= 0.0, label);
+        // The effect ends on its own (the sound program clears its request state), except the looping 0x0E:
+        // a stop for it would be a request from the main program, which a WSG track does not send.
+        std::snprintf(label, sizeof(label), n == 0x0E ? "WSG 0x%02X keeps sounding until stopped" : "WSG 0x%02X ends on its own within the window", n);
+        Check(n == 0x0E ? last >= kSeconds - 1.0 : last < kSeconds - 1.0, label);
     }
 
     // BGM playing -> WSG request: the BGM stops, only the WSG sounds.
@@ -895,4 +900,155 @@ void DragonSpiritWsgRealRomPlaysEveryListedNumber() {
         const auto after = RenderSeconds(*m, sink, 6);
         Check(SameHashes(alone, after), "WSG request -> BGM 0x11: output is bit-identical to 0x11 alone (no WSG left over)");
     }
+}
+
+// Youkai Douchuuki and Pac-Mania use the Dragon Spirit hardware with their own sound programs: every listed song
+// sounds on the board's chips, and a request after another one gives the same output as on a fresh machine.
+void NamcoSystem1OtherGamesSoundEveryListedSong() {
+    std::printf("NamcoSystem1OtherGamesSoundEveryListedSong\n");
+    const char* romRoot = GetEnvVar("CHIPESTRA_ROM_ROOT");
+    if (romRoot == nullptr || romRoot[0] == '\0') {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT is not set\n");
+        return;
+    }
+    for (const char* xmlName : {"youkaidk2.xml", "pacmaniaj.xml", "pacmania.xml"}) {
+        const auto path = FindDefinitionXml(xmlName);
+        const auto text = path ? ReadFileText(*path) : std::nullopt;
+        if (!text) {
+            std::printf("  SKIP: %s not found\n", xmlName);
+            continue;
+        }
+        const XmlParseResult parsed = ParseGameDefinition(*text);
+        Check(parsed.Status == XmlParseStatus::Ok, "the definition XML parses");
+        if (parsed.Status != XmlParseStatus::Ok) continue;
+        const auto build = [&]() -> std::unique_ptr<IMachine> {
+            const ResourceResolver resolver{std::filesystem::path(romRoot)};
+            const ResourceResolutionResult res = resolver.Resolve(parsed.Definition.BuildRequiredResources());
+            if (!res.Ok) return nullptr;
+            auto machine = DefaultMachineRegistry().Create(MachineId(parsed.Definition.Machine), VariantId(parsed.Definition.Variant), res.Resources);
+            if (machine) machine->Initialize();
+            return machine;
+        };
+        auto m = build();
+        if (!m) {
+            std::printf("  SKIP: %s (ROM set not found)\n", xmlName);
+            continue;
+        }
+        LogicalChannelSink sink;
+        std::size_t songs = 0;
+        for (const TrackDefinition& track : parsed.Definition.Tracks) {
+            if (track.IsControlCommand) continue;
+            const std::uint8_t command = static_cast<std::uint8_t>(std::strtoul(track.Command.c_str(), nullptr, 0));
+            SendRaw(*m, command);
+            const auto stats = RenderSeconds(*m, sink, 3);
+            double rms = 0.0;
+            for (const SecondStats& st : stats) rms = std::max(rms, st.fmRms + st.wsgRms + st.dacRms);
+            char label[128];
+            std::snprintf(label, sizeof(label), "%s: song 0x%02X sounds", xmlName, command);
+            Check(rms > 0.001, label);
+            ++songs;
+        }
+        Check(songs >= 10, "the XML lists at least ten songs");
+        auto fresh = build();
+        LogicalChannelSink freshSink;
+        SendRaw(*fresh, 0x02);
+        const auto alone = RenderSeconds(*fresh, freshSink, 3);
+        SendRaw(*m, 0x03);
+        RenderSeconds(*m, sink, 2);
+        SendRaw(*m, 0x02);
+        const auto after = RenderSeconds(*m, sink, 3);
+        Check(SameHashes(alone, after), "a request after another request is bit-identical to the request on a fresh machine");
+    }
+}
+
+namespace {
+
+// Pac-Mania and Youkai Douchuuki: the YM2151 writes of the sound CPU after a song request, compared with the
+// original board's (the request written into the shared RAM of the running game, after it has booted).
+void CompareSystem1WithRecording(const char* xmlName, const char* folder, const char* recording, std::uint8_t command, double seconds) {
+    const char* romRoot = GetEnvVar("CHIPESTRA_ROM_ROOT");
+    const char* referenceDir = GetEnvVar("CHIPESTRA_REFERENCE_DIR");
+    if (romRoot == nullptr || romRoot[0] == '\0') {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT is not set\n");
+        return;
+    }
+    if (referenceDir == nullptr || referenceDir[0] == '\0') {
+        std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the writes are not compared with the original's\n");
+        return;
+    }
+    std::ifstream in(std::filesystem::path(referenceDir) / "namco_s1" / folder / "real_game" / recording);
+    Check(in.good(), "reference record exists");
+    if (!in.good()) return;
+    const auto path = FindDefinitionXml(xmlName);
+    const auto text = path ? ReadFileText(*path) : std::nullopt;
+    if (!text) {
+        std::printf("  SKIP: %s not found\n", xmlName);
+        return;
+    }
+    const XmlParseResult parsed = ParseGameDefinition(*text);
+    if (parsed.Status != XmlParseStatus::Ok) return;
+    const ResourceResolver resolver{std::filesystem::path(romRoot)};
+    const ResourceResolutionResult res = resolver.Resolve(parsed.Definition.BuildRequiredResources());
+    if (!res.Ok) {
+        std::printf("  SKIP: %s (ROM set not found)\n", xmlName);
+        return;
+    }
+    auto machine = DefaultMachineRegistry().Create(MachineId(parsed.Definition.Machine), VariantId(parsed.Definition.Variant), res.Resources);
+    auto* board = dynamic_cast<DragonSpiritMachine*>(machine.get());
+    Check(board != nullptr, "(precondition) the machine is a System 1 board");
+    if (board == nullptr) return;
+    board->Initialize();
+
+    struct Write { double t; unsigned offset, value; };
+    std::vector<Write> original;
+    std::string line;
+    while (std::getline(in, line)) {
+        double t = 0.0;
+        unsigned o = 0, v = 0;
+        if (std::sscanf(line.c_str(), "%lf %u %x", &t, &o, &v) == 3 && t <= seconds) original.push_back({t, o, v});
+    }
+    std::vector<Write> ours;
+    std::uint64_t base = 0;
+    bool armed = false;
+    board->SetYm2151WriteObserverForTest([&](std::uint64_t cycle, std::uint64_t offset, std::uint8_t value) {
+        if (armed && cycle >= base) ours.push_back({static_cast<double>(cycle - base) / 1'536'000.0, static_cast<unsigned>(offset), value});
+    });
+    MusicCommand cmd;
+    cmd.Kind = MusicCommandKind::Raw;
+    cmd.Value = command;
+    board->SendCommand(cmd);
+    base = board->M6809CyclesExecutedForTest();
+    armed = true;
+    for (std::uint64_t done = 0; done < static_cast<std::uint64_t>(seconds * 192000.0); done += Mixer::kBlockSizeFrames) {
+        board->Render(EmuDuration{Mixer::kBlockSizeFrames}, nullptr);
+    }
+    while (!ours.empty() && ours.back().t > seconds) ours.pop_back();
+    std::size_t same = 0, firstDiff = std::string::npos;
+    double worst = 0.0;
+    for (std::size_t i = 0; i < std::min(original.size(), ours.size()); ++i) {
+        if (original[i].offset == ours[i].offset && original[i].value == ours[i].value) {
+            ++same;
+            worst = std::max(worst, std::fabs(original[i].t - ours[i].t));
+        } else if (firstDiff == std::string::npos) {
+            firstDiff = i;
+        }
+    }
+    char label[160];
+    std::snprintf(label, sizeof(label), "%s request %02X: the YM2151 writes (%zu) are the original's, in the same order", xmlName, command, original.size());
+    Check(original.size() > 100 && same == original.size() && ours.size() >= original.size(), label);
+    Check(worst < 0.005, "the writes happen within 5 ms of the original's");
+}
+
+}  // namespace
+
+void NamcoSystem1MatchesTheOriginalWrites() {
+    std::printf("NamcoSystem1MatchesTheOriginalWrites\n");
+    // The first second after the request: later the running game writes to the shared RAM on its own (in the
+    // recording the main CPU changes the request flag at one second, and the driver then lowers the total
+    // level of every operator by 8), which this machine does not have.
+    CompareSystem1WithRecording("pacmania.xml", "pacmania", "cmd02.txt", 0x02, 1.0);
+    CompareSystem1WithRecording("pacmania.xml", "pacmania", "cmd05.txt", 0x05, 1.0);
+    // Youkai Douchuuki: the main CPU clears the request at 0.9 s in the recording, which stops the song.
+    CompareSystem1WithRecording("youkaidk2.xml", "youkaidk2", "cmd03.txt", 0x03, 0.85);
+    CompareSystem1WithRecording("youkaidk2.xml", "youkaidk2", "cmd06.txt", 0x06, 0.85);
 }

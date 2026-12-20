@@ -1,0 +1,101 @@
+<chipestra>
+  <game id="metlhawkj" title="メタルホーク" manufacturer="Namco"
+        machine="NAMCO_SYSTEM2" variant="METLHAWK_BASE" archive="metlhawk" level_gain_db="-0.6">
+    <resources>
+      <rom name="audio" file="mh1s0.7j" size="131072" crc32="79e054cf"/>
+      <rom name="voice1" file="mhvoi-1.bin" size="524288" crc32="2723d137"/>
+      <rom name="voice2" file="mhvoi-2.bin" size="524288" crc32="dbc92d91"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="E03" title="GAME_BGM_1" command="0x03" type="sfx"/>
+      <track id="E0E" title="ROUND_CLEAR" command="0x0E" type="sfx" loops="false"/>
+      <track id="E0D" title="MAP_MODE_A" command="0x0D" type="sfx"/>
+      <track id="E23" title="GAME_BGM_2" command="0x23" type="sfx"/>
+      <track id="E2A" title="MAP_MODE_B" command="0x2A" type="sfx"/>
+      <track id="E25" title="GAME_BGM_3" command="0x25" type="sfx"/>
+      <track id="E00" title="GAME_BGM_4" command="0x00" type="sfx"/>
+      <track id="E28" title="GAME_BGM_5" command="0x28" type="sfx"/>
+      <track id="E06" title="ENDING" command="0x06" type="sfx" loops="false"/>
+      <track id="E2B" title="NAME[A]" command="0x2B" type="sfx"/>
+      <track id="E2C" title="NAME[B]" command="0x2C" type="sfx"/>
+      <track id="E11" title="NAME[C]" command="0x11" type="sfx"/>
+      <track id="E2E" title="NAME[D]" command="0x2E" type="sfx"/>
+      <track id="C01" title="Sound 01" command="0x01"/>
+      <track id="C02" title="Sound 02" command="0x02" loops="false"/>
+      <track id="C03" title="Sound 03" command="0x03" loops="false"/>
+      <track id="C04" title="Sound 04" command="0x04" loops="false"/>
+      <track id="C05" title="Sound 05" command="0x05"/>
+      <track id="C06" title="Sound 06" command="0x06" loops="false"/>
+      <track id="C07" title="Sound 07" command="0x07"/>
+      <track id="C08" title="Sound 08" command="0x08" loops="false"/>
+      <track id="C09" title="Sound 09" command="0x09"/>
+      <track id="C0A" title="Sound 0A" command="0x0A"/>
+      <track id="C0B" title="Sound 0B" command="0x0B"/>
+      <track id="C0C" title="Sound 0C" command="0x0C"/>
+      <track id="C0D" title="Sound 0D" command="0x0D"/>
+      <track id="C0E" title="Sound 0E" command="0x0E"/>
+      <track id="C0F" title="Sound 0F" command="0x0F"/>
+      <track id="C10" title="Sound 10" command="0x10"/>
+      <track id="C11" title="Sound 11" command="0x11" loops="false"/>
+      <track id="C12" title="Sound 12" command="0x12" loops="false"/>
+      <track id="C20" title="Sound 20" command="0x20" loops="false"/>
+      <track id="E0A" title="Sound E0A" command="0x0A" type="sfx"/>
+      <track id="E10" title="Sound E10" command="0x10" type="sfx" loops="false"/>
+      <track id="E17" title="Sound E17" command="0x17" type="sfx"/>
+      <track id="E01" title="Effect 01" command="0x01" type="sfx"/>
+      <track id="E02" title="Effect 02" command="0x02" type="sfx"/>
+      <track id="E04" title="Effect 04" command="0x04" type="sfx"/>
+      <track id="E05" title="Effect 05" command="0x05" type="sfx" loops="false"/>
+      <track id="E07" title="Effect 07" command="0x07" type="sfx" loops="false"/>
+      <track id="E08" title="Effect 08" command="0x08" type="sfx" loops="false"/>
+      <track id="E09" title="Effect 09" command="0x09" type="sfx"/>
+      <track id="E0B" title="Effect 0B" command="0x0B" type="sfx"/>
+      <track id="E0C" title="Effect 0C" command="0x0C" type="sfx"/>
+      <track id="E0F" title="Effect 0F" command="0x0F" type="sfx" loops="false"/>
+      <track id="E12" title="Effect 12" command="0x12" type="sfx"/>
+      <track id="E13" title="Effect 13" command="0x13" type="sfx" loops="false"/>
+      <track id="E14" title="Effect 14" command="0x14" type="sfx"/>
+      <track id="E15" title="Effect 15" command="0x15" type="sfx"/>
+      <track id="E2F" title="Effect 2F" command="0x2F" type="sfx"/>
+      <track id="E50" title="Effect 50" command="0x50" type="sfx"/>
+      <track id="E51" title="Effect 51" command="0x51" type="sfx"/>
+      <track id="E52" title="Effect 52" command="0x52" type="sfx"/>
+      <track id="E53" title="Effect 53" command="0x53" type="sfx"/>
+      <track id="E54" title="Effect 54" command="0x54" type="sfx"/>
+      <track id="E55" title="Effect 55" command="0x55" type="sfx"/>
+      <track id="E30" title="VOICE[60]" command="0x30" type="sfx" loops="false"/>
+      <track id="E31" title="VOICE[50]" command="0x31" type="sfx" loops="false"/>
+      <track id="E32" title="VOICE[40]" command="0x32" type="sfx" loops="false"/>
+      <track id="E33" title="VOICE[30]" command="0x33" type="sfx" loops="false"/>
+      <track id="E34" title="VOICE[20]" command="0x34" type="sfx" loops="false"/>
+      <track id="E35" title="VOICE[10]" command="0x35" type="sfx" loops="false"/>
+      <track id="E36" title="VOICE[09]" command="0x36" type="sfx" loops="false"/>
+      <track id="E37" title="VOICE[08]" command="0x37" type="sfx" loops="false"/>
+      <track id="E38" title="VOICE[07]" command="0x38" type="sfx" loops="false"/>
+      <track id="E39" title="VOICE[06]" command="0x39" type="sfx" loops="false"/>
+      <track id="E3A" title="VOICE[05]" command="0x3A" type="sfx" loops="false"/>
+      <track id="E3B" title="VOICE[04]" command="0x3B" type="sfx" loops="false"/>
+      <track id="E3C" title="VOICE[03]" command="0x3C" type="sfx" loops="false"/>
+      <track id="E3D" title="VOICE[02]" command="0x3D" type="sfx" loops="false"/>
+      <track id="E3E" title="VOICE[01]" command="0x3E" type="sfx" loops="false"/>
+      <track id="E3F" title="VOICE[00]" command="0x3F" type="sfx" loops="false"/>
+      <track id="E40" title="VOICE[Count Down To Time Up]" command="0x40" type="sfx" loops="false"/>
+      <track id="E41" title="VOICE[メタルホーク発進]" command="0x41" type="sfx" loops="false"/>
+      <track id="E42" title="VOICE[勝利ポイント表示]" command="0x42" type="sfx" loops="false"/>
+      <track id="E43" title="VOICE[タイム表示]" command="0x43" type="sfx" loops="false"/>
+      <track id="E44" title="VOICE[目標地点レーダー表示]" command="0x44" type="sfx" loops="false"/>
+      <track id="E45" title="VOICE[目標接近]" command="0x45" type="sfx" loops="false"/>
+      <track id="E46" title="VOICE[目標確認]" command="0x46" type="sfx" loops="false"/>
+      <track id="E47" title="VOICE[攻撃せよ！]" command="0x47" type="sfx" loops="false"/>
+      <track id="E48" title="VOICE[目標破壊]" command="0x48" type="sfx" loops="false"/>
+      <track id="E49" title="VOICE[作戦終了]" command="0x49" type="sfx" loops="false"/>
+      <track id="E4A" title="VOICE[帰還せよ]" command="0x4A" type="sfx" loops="false"/>
+      <track id="E4B" title="VOICE[エンジン被弾]" command="0x4B" type="sfx" loops="false"/>
+      <track id="E4C" title="VOICE[燃料タンク被弾]" command="0x4C" type="sfx" loops="false"/>
+      <track id="E4D" title="VOICE[脱出せよ！]" command="0x4D" type="sfx" loops="false"/>
+      <track id="E4E" title="VOICE[上昇せよ]" command="0x4E" type="sfx" loops="false"/>
+      <track id="E4F" title="VOICE[下降せよ]" command="0x4F" type="sfx" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

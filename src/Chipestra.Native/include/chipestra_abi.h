@@ -184,6 +184,13 @@ CHIPESTRA_API ChipestraResult chipestra_get_machine_channel_count(ChipestraHandl
 CHIPESTRA_API ChipestraResult chipestra_send_command(ChipestraHandle handle, uint8_t kind, uint8_t value,
                                     uint8_t auxiliary) CHIPESTRA_NOEXCEPT;
 
+// The same as chipestra_send_command for a command number of up to 16 bits (a <track command="0x100"> and above).
+// A Machine accepts such a number only if it says so (IMachine::AcceptsWideCommand); for the others, a number above
+// 0xFF returns CHIPESTRA_E_UNSUPPORTED_COMMAND and nothing is sent. A number up to 0xFF behaves exactly as with
+// chipestra_send_command.
+CHIPESTRA_API ChipestraResult chipestra_send_command_wide(ChipestraHandle handle, uint8_t kind, uint16_t value,
+                                    uint8_t auxiliary) CHIPESTRA_NOEXCEPT;
+
 // Selects NullAudioOutput as `handle`'s audio output and initializes it. Does not
 // by itself change Instance state - it only prepares the output that
 // chipestra_start_audio_output below then starts; the MachineLoaded -> Ready
@@ -890,11 +897,43 @@ public:
     // Throws std::out_of_range if `channel` was never registered.
     const LogicalChannelBuffer& ChannelBuffer(ChannelId channel) const;
 
-    // Clears every registered channel's buffer (e.g. before the next block).
+    // Clears every registered channel's buffer, routing events and routing curve (e.g. before the next block).
     void ClearAll();
+
+    // A change of a channel's routing (RoutingGain and Pan) that a Machine marks at the place in the channel's own
+    // output where it took effect: `position` counts the samples of this channel written so far in the current
+    // Render() call (the Machine's native-rate samples, 0 = the start of the block). From that sample on, the
+    // channel's routing is (gain, pan).
+    struct RoutingEvent {
+        std::size_t position;
+        float gain;
+        float pan;
+    };
+    // A routing curve in canonical frames, produced by the resampling stage for the Mixer: the routing at the
+    // first frame of the block and the changes inside the block (frame > 0, ascending).
+    struct RoutingChange {
+        std::size_t frame;
+        float gain;
+        float pan;
+    };
+    struct RoutingCurve {
+        float startGain = 1.0f;
+        float startPan = 0.0f;
+        std::vector<RoutingChange> changes;
+    };
+
+    // Throws std::out_of_range if `channel` was never registered.
+    void AddRoutingEvent(ChannelId channel, std::size_t position, float gain, float pan);
+    // The events marked for `channel` since the last ClearAll(), in the order marked; nullptr if none.
+    const std::vector<RoutingEvent>* RoutingEvents(ChannelId channel) const;
+    void SetRoutingCurve(ChannelId channel, RoutingCurve curve);
+    // nullptr when no curve was set: the Mixer then uses the LogicalChannel's current RoutingGain and Pan.
+    const RoutingCurve* GetRoutingCurve(ChannelId channel) const;
 
 private:
     std::unordered_map<ChannelId, LogicalChannelBuffer> buffers_;
+    std::unordered_map<ChannelId, std::vector<RoutingEvent>> routing_events_;
+    std::unordered_map<ChannelId, RoutingCurve> routing_curves_;
 };
 
 // Filter group of a LogicalChannel: the stage of a board's analog output circuit the channel passes through.
@@ -971,6 +1010,10 @@ struct MusicCommand {
     MusicCommandKind Kind{MusicCommandKind::Raw};
     std::uint8_t Value{0};
     std::uint8_t Auxiliary{0};
+    // Bits 8-15 of a command number above 0xFF (0 for every other command); only a Machine whose
+    // AcceptsWideCommand() is true is given a non-zero value. Last, so that brace initialisation
+    // {kind, value, auxiliary} keeps its meaning.
+    std::uint8_t High{0};
 };
 
 // Contract implemented by every board-specific Machine.
@@ -1016,6 +1059,9 @@ public:
     virtual bool AcceptsCommand(const MusicCommand& command) const {
         return command.Kind != MusicCommandKind::Wsg && command.Kind != MusicCommandKind::Effect;
     }
+
+    // Whether the Machine can act on a command number above 0xFF (MusicCommand::High). The default is no.
+    virtual bool AcceptsWideCommand() const { return false; }
 
     // Called by chipestra_clear_logical_channel_pan_override() right after it
     // clears LogicalChannel::PanOverridden for `channelId`, so a Machine whose

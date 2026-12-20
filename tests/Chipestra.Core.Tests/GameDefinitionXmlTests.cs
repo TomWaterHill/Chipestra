@@ -107,6 +107,20 @@ namespace Chipestra.Core.Tests
         }
 
         [Fact]
+        public void Parse_CommandAboveFF_SplitsIntoLowByteAndHighByte()
+        {
+            const string xml =
+                "<chipestra><game id=\"G\" title=\"G\" machine=\"M\" variant=\"V\">" +
+                "<tracks><track id=\"A\" command=\"0x10A\" title=\"A\"/><track id=\"B\" command=\"0xFF\" title=\"B\"/></tracks></game></chipestra>";
+            GameDefinition def = GameDefinitionXml.Parse(xml);
+
+            Assert.Equal((byte)0x0A, def.Tracks[0].Command);
+            Assert.Equal((byte)0x01, def.Tracks[0].CommandHigh);
+            Assert.Equal((byte)0xFF, def.Tracks[1].Command);
+            Assert.Equal((byte)0x00, def.Tracks[1].CommandHigh);
+        }
+
+        [Fact]
         public void Parse_TrackWithoutTypeOrLoops_DefaultsToNotControlAndLoops()
         {
             // ValidXml's two tracks have neither attribute: not an error, and they must
@@ -301,7 +315,7 @@ namespace Chipestra.Core.Tests
                 File.WriteAllText(
                     Path.Combine(dir, "badcommand.xml"),
                     ValidXml.Replace("TESTGAME", "BADCOMMAND", StringComparison.Ordinal)
-                            .Replace("command=\"0x91\"", "command=\"0x1FF\"", StringComparison.Ordinal));
+                            .Replace("command=\"0x91\"", "command=\"0x10000\"", StringComparison.Ordinal));
 
                 var result = GameDefinitionCatalog.LoadDirectory(dir);
 
@@ -461,7 +475,7 @@ namespace Chipestra.Core.Tests
         }
 
         [Fact]
-        public void RepositoryXml_WsgTracksExistOnlyInDragonSpiritAndStayWithinTheSoundTestRange()
+        public void RepositoryXml_WsgTracksExistOnlyOnSystem1AndStayWithinTheSoundTestRange()
         {
             var dir = new DirectoryInfo(AppContext.BaseDirectory);
             while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "xml")))
@@ -481,12 +495,12 @@ namespace Chipestra.Core.Tests
                     wsgTracks++;
                     Assert.Equal("NAMCO_SYSTEM1", game.MachineId);
                     Assert.InRange(track.Command, (byte)0x00, (byte)0x24);
-                    // 0x0E is a looping effect: it is the only WSG track without loops="false".
-                    Assert.Equal(track.Command == 0x0E, track.Loops);
+                    // 0x0E of Dragon Spirit is a looping effect: it is the only WSG track without loops="false".
+                    Assert.Equal(track.Command == 0x0E && game.GameId == "dspirit", track.Loops);
                     Assert.False(track.IsControlCommand);
                 }
             }
-            Assert.Equal(31, wsgTracks);
+            Assert.Equal(33, wsgTracks);
         }
 
         [Fact]

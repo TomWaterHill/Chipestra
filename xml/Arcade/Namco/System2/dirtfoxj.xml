@@ -1,0 +1,44 @@
+<chipestra>
+  <game id="dirtfoxj" title="ダートフォックス" manufacturer="Namco"
+        machine="NAMCO_SYSTEM2" variant="DIRTFOX_BASE" archive="dirtfoxj" level_gain_db="-10.3">
+    <resources>
+      <rom name="audio" file="df1_snd0.bin" size="131072" crc32="66b4f3ab"/>
+      <rom name="voice1" file="df1_voi1.bin" size="524288" crc32="15053904"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="E11" title="アナウンス「エントリー受付中です」" command="0x11" type="sfx" loops="false"/>
+      <track id="E01" title="Running Up!" command="0x01" type="sfx"/>
+      <track id="E12" title="Top Fox" command="0x12" type="sfx" loops="false"/>
+      <track id="E1F" title="Running Up! (Solo I)" command="0x1F" type="sfx"/>
+      <track id="E13" title="Solo Ranking" command="0x13" type="sfx" loops="false"/>
+      <track id="E20" title="Running Up! (Solo II)" command="0x20" type="sfx"/>
+      <track id="E21" title="Running Up! (CD未収録)" command="0x21" type="sfx"/>
+      <track id="C01" title="Sound 01" command="0x01" loops="false"/>
+      <track id="C03" title="Sound 03" command="0x03" loops="false"/>
+      <track id="C04" title="Sound 04" command="0x04" loops="false"/>
+      <track id="C08" title="Sound 08" command="0x08" loops="false"/>
+      <track id="C0D" title="Sound 0D" command="0x0D"/>
+      <track id="C10" title="Sound 10" command="0x10" loops="false"/>
+      <track id="C11" title="Sound 11" command="0x11" loops="false"/>
+      <track id="C12" title="Sound 12" command="0x12" loops="false"/>
+      <track id="C19" title="Sound 19" command="0x19" loops="false"/>
+      <track id="E02" title="Effect 02" command="0x02" type="sfx"/>
+      <track id="E03" title="Effect 03" command="0x03" type="sfx"/>
+      <track id="E04" title="Effect 04" command="0x04" type="sfx"/>
+      <track id="E05" title="Effect 05" command="0x05" type="sfx" loops="false"/>
+      <track id="E06" title="Effect 06" command="0x06" type="sfx"/>
+      <track id="E07" title="Effect 07" command="0x07" type="sfx" loops="false"/>
+      <track id="E09" title="Effect 09" command="0x09" type="sfx" loops="false"/>
+      <track id="E0A" title="Effect 0A" command="0x0A" type="sfx" loops="false"/>
+      <track id="E0B" title="Effect 0B" command="0x0B" type="sfx" loops="false"/>
+      <track id="E0C" title="Effect 0C" command="0x0C" type="sfx" loops="false"/>
+      <track id="E0D" title="Effect 0D" command="0x0D" type="sfx" loops="false"/>
+      <track id="E0E" title="Effect 0E" command="0x0E" type="sfx" loops="false"/>
+      <track id="E0F" title="Effect 0F" command="0x0F" type="sfx" loops="false"/>
+      <track id="E10" title="Effect 10" command="0x10" type="sfx" loops="false"/>
+      <track id="E14" title="Effect 14" command="0x14" type="sfx" loops="false"/>
+      <track id="E15" title="Effect 15" command="0x15" type="sfx" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

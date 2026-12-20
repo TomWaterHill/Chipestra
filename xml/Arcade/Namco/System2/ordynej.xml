@@ -1,0 +1,125 @@
+<chipestra>
+  <game id="ordynej" title="オーダイン" manufacturer="Namco"
+        machine="NAMCO_SYSTEM2" variant="ORDYNE_BASE" archive="ordyne" level_gain_db="-3.1">
+    <resources>
+      <rom name="audio" file="or1_sd.snd0" size="131072" crc32="c41e5d22"/>
+      <rom name="voice1" file="or_voi1.voice1" size="524288" crc32="369e0bca"/>
+      <rom name="voice2" file="or_voi2.voice2" size="524288" crc32="9f4cd7b5"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="E0F" title="COIN" command="0x0F" type="sfx" loops="false"/>
+      <track id="E00" title="STAGE START" command="0x00" type="sfx" loops="false"/>
+      <track id="E31" title="STAGE1" command="0x31" type="sfx"/>
+      <track id="E21" title="BOSS1_6" command="0x21" type="sfx"/>
+      <track id="E06" title="STAGE CLEAR" command="0x06" type="sfx" loops="false"/>
+      <track id="E08" title="dream co_ltd" command="0x08" type="sfx"/>
+      <track id="E0A" title="dream_アタリ" command="0x0A" type="sfx" loops="false"/>
+      <track id="E0B" title="dream_ハズレ" command="0x0B" type="sfx" loops="false"/>
+      <track id="E32" title="STAGE2" command="0x32" type="sfx"/>
+      <track id="E02" title="SHOP_BGM" command="0x02" type="sfx"/>
+      <track id="E22" title="BOSS2" command="0x22" type="sfx"/>
+      <track id="E33" title="STAGE3" command="0x33" type="sfx"/>
+      <track id="E23" title="BOSS3" command="0x23" type="sfx"/>
+      <track id="E34" title="STAGE4" command="0x34" type="sfx"/>
+      <track id="E24" title="BOSS4" command="0x24" type="sfx"/>
+      <track id="E35" title="STAGE5" command="0x35" type="sfx"/>
+      <track id="E25" title="BOSS5" command="0x25" type="sfx"/>
+      <track id="E36" title="STAGE6" command="0x36" type="sfx"/>
+      <track id="E37" title="STAGE7" command="0x37" type="sfx"/>
+      <track id="E27" title="KUBOTA" command="0x27" type="sfx"/>
+      <track id="E04" title="CONTINUE" command="0x04" type="sfx" loops="false"/>
+      <track id="E16" title="ENDING" command="0x16" type="sfx"/>
+      <track id="E2E" title="Name Entry A" command="0x2E" type="sfx" loops="false"/>
+      <track id="E2C" title="Name Entry B" command="0x2C" type="sfx" loops="false"/>
+      <track id="E3E" title="All Clear Name Entry" command="0x3E" type="sfx" loops="false"/>
+      <track id="E3A" title="GAMEOVER" command="0x3A" type="sfx" loops="false"/>
+      <track id="E3C" title="Round X" command="0x3C" type="sfx"/>
+      <track id="E29" title="Boss X" command="0x29" type="sfx"/>
+      <track id="C01" title="Sound 01" command="0x01"/>
+      <track id="C02" title="Sound 02" command="0x02"/>
+      <track id="C03" title="Sound 03" command="0x03"/>
+      <track id="C04" title="Sound 04" command="0x04"/>
+      <track id="C05" title="Sound 05" command="0x05"/>
+      <track id="C06" title="Sound 06" command="0x06"/>
+      <track id="C07" title="Sound 07" command="0x07"/>
+      <track id="C08" title="Sound 08" command="0x08"/>
+      <track id="C09" title="Sound 09" command="0x09" loops="false"/>
+      <track id="C0A" title="Sound 0A" command="0x0A" loops="false"/>
+      <track id="C0B" title="Sound 0B" command="0x0B"/>
+      <track id="C0C" title="Sound 0C" command="0x0C" loops="false"/>
+      <track id="C0D" title="Sound 0D" command="0x0D"/>
+      <track id="C0E" title="Sound 0E" command="0x0E" loops="false"/>
+      <track id="C0F" title="Sound 0F" command="0x0F"/>
+      <track id="C10" title="Sound 10" command="0x10"/>
+      <track id="C11" title="Sound 11" command="0x11" loops="false"/>
+      <track id="C12" title="Sound 12" command="0x12"/>
+      <track id="C13" title="Sound 13" command="0x13" loops="false"/>
+      <track id="C14" title="Sound 14" command="0x14" loops="false"/>
+      <track id="C15" title="Sound 15" command="0x15"/>
+      <track id="C16" title="Sound 16" command="0x16" loops="false"/>
+      <track id="C17" title="Sound 17" command="0x17"/>
+      <track id="C18" title="Sound 18" command="0x18" loops="false"/>
+      <track id="C19" title="Sound 19" command="0x19" loops="false"/>
+      <track id="C1A" title="Sound 1A" command="0x1A"/>
+      <track id="C1B" title="Sound 1B" command="0x1B"/>
+      <track id="C1C" title="Sound 1C" command="0x1C"/>
+      <track id="C1D" title="Sound 1D" command="0x1D" loops="false"/>
+      <track id="C1E" title="Sound 1E" command="0x1E" loops="false"/>
+      <track id="C1F" title="Sound 1F" command="0x1F"/>
+      <track id="C20" title="Sound 20" command="0x20" loops="false"/>
+      <track id="C21" title="Sound 21" command="0x21" loops="false"/>
+      <track id="C22" title="Sound 22" command="0x22" loops="false"/>
+      <track id="C23" title="Sound 23" command="0x23" loops="false"/>
+      <track id="C24" title="Sound 24" command="0x24" loops="false"/>
+      <track id="C25" title="Sound 25" command="0x25" loops="false"/>
+      <track id="C2C" title="Sound 2C" command="0x2C" loops="false"/>
+      <track id="C2D" title="Sound 2D" command="0x2D" loops="false"/>
+      <track id="C2E" title="Sound 2E" command="0x2E" loops="false"/>
+      <track id="C2F" title="Sound 2F" command="0x2F" loops="false"/>
+      <track id="C32" title="Sound 32" command="0x32" loops="false"/>
+      <track id="C36" title="Sound 36" command="0x36"/>
+      <track id="C37" title="Sound 37" command="0x37" loops="false"/>
+      <track id="E01" title="Effect 01" command="0x01" type="sfx"/>
+      <track id="E03" title="Effect 03" command="0x03" type="sfx"/>
+      <track id="E05" title="Effect 05" command="0x05" type="sfx"/>
+      <track id="E07" title="Effect 07" command="0x07" type="sfx" loops="false"/>
+      <track id="E09" title="Effect 09" command="0x09" type="sfx"/>
+      <track id="E0C" title="Effect 0C" command="0x0C" type="sfx" loops="false"/>
+      <track id="E0D" title="Effect 0D" command="0x0D" type="sfx"/>
+      <track id="E0E" title="Effect 0E" command="0x0E" type="sfx"/>
+      <track id="E10" title="Effect 10" command="0x10" type="sfx" loops="false"/>
+      <track id="E11" title="Effect 11" command="0x11" type="sfx"/>
+      <track id="E12" title="Effect 12" command="0x12" type="sfx"/>
+      <track id="E13" title="Effect 13" command="0x13" type="sfx" loops="false"/>
+      <track id="E14" title="Effect 14" command="0x14" type="sfx"/>
+      <track id="E15" title="Effect 15" command="0x15" type="sfx"/>
+      <track id="E18" title="Effect 18" command="0x18" type="sfx"/>
+      <track id="E19" title="Effect 19" command="0x19" type="sfx"/>
+      <track id="E1A" title="Effect 1A" command="0x1A" type="sfx" loops="false"/>
+      <track id="E1F" title="Effect 1F" command="0x1F" type="sfx"/>
+      <track id="E20" title="Effect 20" command="0x20" type="sfx" loops="false"/>
+      <track id="E28" title="Effect 28" command="0x28" type="sfx"/>
+      <track id="E2A" title="Effect 2A" command="0x2A" type="sfx" loops="false"/>
+      <track id="E39" title="Effect 39" command="0x39" type="sfx"/>
+      <track id="E3B" title="Effect 3B" command="0x3B" type="sfx" loops="false"/>
+      <track id="E3F" title="Effect 3F" command="0x3F" type="sfx" loops="false"/>
+      <track id="E1B" title="SE:1" command="0x1B" type="sfx" loops="false"/>
+      <track id="E1C" title="SE:2" command="0x1C" type="sfx" loops="false"/>
+      <track id="E1D" title="SE:3" command="0x1D" type="sfx" loops="false"/>
+      <track id="E1E" title="SE:4" command="0x1E" type="sfx" loops="false"/>
+      <track id="E4A" title="SE:5" command="0x4A" type="sfx" loops="false"/>
+      <track id="E4B" title="SE:6" command="0x4B" type="sfx" loops="false"/>
+      <track id="E40" title="VOICE &quot;泊ヤラレ&quot;" command="0x40" type="sfx" loops="false"/>
+      <track id="E41" title="VOICE &quot;珍ヤラレ&quot;" command="0x41" type="sfx" loops="false"/>
+      <track id="E42" title="VOICE &quot;いらっしゃいませー。空中INへようこそ！&quot;" command="0x42" type="sfx" loops="false"/>
+      <track id="E43" title="VOICE &quot;ありがとうございましたー。&quot;" command="0x43" type="sfx" loops="false"/>
+      <track id="E44" title="VOICE &quot;BOSS6_A&quot;" command="0x44" type="sfx" loops="false"/>
+      <track id="E45" title="VOICE &quot;BOSS6_B&quot;" command="0x45" type="sfx" loops="false"/>
+      <track id="E46" title="VOICE &quot;BOSS5&quot;" command="0x46" type="sfx" loops="false"/>
+      <track id="E47" title="VOICE &quot;BOSS2&quot;" command="0x47" type="sfx" loops="false"/>
+      <track id="E48" title="VOICE &quot;グピラ&quot;" command="0x48" type="sfx" loops="false"/>
+      <track id="E49" title="VOICE &quot;DREAM?&quot;" command="0x49" type="sfx" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

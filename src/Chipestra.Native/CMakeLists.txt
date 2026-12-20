@@ -87,6 +87,7 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/cpu/m6502/im6502_core.h
     src/devices/cpu/m6502/mame_derived_rp2a03_adapter.h
     src/devices/cpu/m6502/mame_derived_rp2a03_adapter.cpp
+    src/devices/cpu/m6502/mame_derived_r65c02_adapter.h
     src/devices/cpu/sh2/ish2_core.h
     src/devices/cpu/sh2/mame_derived_sh2_adapter.h
     src/devices/cpu/sh2/mame_derived_sh2_adapter.cpp
@@ -186,6 +187,21 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/sound/segapcm/segapcm_device_adapter.cpp
     src/devices/sound/multipcm/multipcm_device_adapter.h
     src/devices/sound/multipcm/multipcm_device_adapter.cpp
+    src/devices/sound/c352/c352_device_adapter.h
+    src/devices/sound/c352/c352_device_adapter.cpp
+    src/devices/cpu/m37710/m37710_cm.h
+    src/devices/cpu/m37710/m37710_il.h
+    src/devices/cpu/m37710/m37710_op.h
+    src/devices/cpu/m37710/m37710_ops_m0x0.cpp
+    src/devices/cpu/m37710/m37710_ops_m0x1.cpp
+    src/devices/cpu/m37710/m37710_ops_m1x0.cpp
+    src/devices/cpu/m37710/m37710_ops_m1x1.cpp
+    src/devices/cpu/m37710/mame_derived_m37702_adapter.h
+    src/devices/cpu/m37710/mame_derived_m37702_adapter.cpp
+    src/devices/namco/nb1/namco_nb1_machine.h
+    src/devices/namco/na1/namco_na1_machine.h
+    src/devices/namco/na1/namco_na1_machine.cpp
+    src/devices/namco/nb1/namco_nb1_machine.cpp
     src/devices/sound/scsp/scsp_core.h
     src/devices/sound/scsp/scsp_core.cpp
     src/devices/sound/scsp/scsp_dsp.cpp
@@ -274,10 +290,15 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/namco/dragonspirit/dragon_spirit_command_interface.cpp
     src/devices/namco/dragonspirit/dragon_spirit_machine.h
     src/devices/namco/dragonspirit/dragon_spirit_machine.cpp
+    src/devices/namco/tceptor/namco_tceptor_machine.h
+    src/devices/namco/tceptor/namco_tceptor_machine.cpp
+    src/devices/cpu/m6502/mame_derived_r65c02_adapter.cpp
     src/devices/namco/dragonspirit/dragon_spirit_rom_layout.h
     src/devices/namco/dragonspirit/dragon_spirit_rom_layout.cpp
     src/devices/namco/cus60/namco_cus60_machine.h
     src/devices/namco/cus60/namco_cus60_machine.cpp
+    src/devices/namco/system86/namco_system86_machine.h
+    src/devices/namco/system86/namco_system86_machine.cpp
     src/devices/namco/galaga/namco_galaga_machine.h
     src/devices/namco/galaga/namco_galaga_machine.cpp
     src/devices/namco/pacman/namco_pacman_machine.h
@@ -290,6 +311,10 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/sound/polepos/polepos_sound_circuits.cpp
     src/devices/namco/mappy/namco_mappy_machine.h
     src/devices/namco/mappy/namco_mappy_machine.cpp
+    src/devices/namco/system2/namco_system2_machine.h
+    src/devices/namco/system2/namco_system2_machine.cpp
+    src/devices/sound/c140/c140_device_adapter.h
+    src/devices/sound/c140/c140_device_adapter.cpp
 )
 
 # Vendored miniz tinfl module (thirdparty/miniz) - raw DEFLATE
@@ -475,6 +500,8 @@ add_executable(chipestra_native_tests
     tests/i8039_adapter_tests.cpp
     tests/h6280_adapter_tests.cpp
     tests/m6809_adapter_tests.cpp
+    tests/namco_nb1_machine_tests.cpp
+    tests/namco_na1_machine_tests.cpp
     tests/rp2a03_adapter_tests.cpp
     tests/nes_apu_adapter_tests.cpp
     tests/rp2c33_adapter_tests.cpp
@@ -521,11 +548,14 @@ add_executable(chipestra_native_tests
     tests/cus30_adapter_tests.cpp
     tests/dac8bitr2r_adapter_tests.cpp
     tests/dragon_spirit_machine_tests.cpp
+    tests/namco_tceptor_machine_tests.cpp
     tests/cus60_machine_tests.cpp
+    tests/system86_machine_tests.cpp
     tests/namco_galaga_machine_tests.cpp
     tests/namco_mappy_machine_tests.cpp
     tests/namco_pacman_machine_tests.cpp
     tests/namco_polepos_machine_tests.cpp
+    tests/namco_system2_machine_tests.cpp
     tests/vlm5030_adapter_tests.cpp
     tests/gradius_reference_tests.cpp
     tests/sample_rate_converter_tests.cpp
@@ -536,6 +566,7 @@ add_executable(chipestra_native_tests
     tests/sf_machine_tests.cpp
     tests/model1_machine_tests.cpp
     tests/level_matching_tests.cpp
+    tests/routing_timeline_tests.cpp
     tests/sf_memory_map_tests.cpp
     tests/darius_command_interface_tests.cpp
     tests/darius_machine_tests.cpp

@@ -1,0 +1,119 @@
+<chipestra>
+  <game id="starbladj" title="スターブレード" manufacturer="Namco"
+        machine="NAMCO_SYSTEM21" variant="STARBLADE_BASE" archive="starblad" level_gain_db="-1.1">
+    <resources>
+      <rom name="audio" file="st1-snd0.bin" size="131072" crc32="c0e934a3"/>
+      <rom name="voice0" file="st1-voi0.bin" size="524288" crc32="5b3d43a9"/>
+      <rom name="voice1" file="st1-voi1.bin" size="524288" crc32="413e6181"/>
+      <rom name="voice2" file="st1-voi2.bin" size="524288" crc32="067d0720"/>
+      <rom name="voice3" file="st1-voi3.bin" size="524288" crc32="8b5aa45f"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="E2E" title="Prologue to STARBLADE (OPENING DEMO)" command="0x2E" type="sfx"/>
+      <track id="E5B" title="Engage in Single Combat (VS.COMMANDER BATTLE)" command="0x5B" type="sfx"/>
+      <track id="E58" title="The Theme of STARBLADE (ALL CLEAR - STAFFROLL)" command="0x58" type="sfx"/>
+      <track id="E5E" title="Blue Flight (NAME ENTRY)" command="0x5E" type="sfx"/>
+      <track id="E0E" title="The Theme of STARBLADE -Type 2-" command="0x0E" type="sfx"/>
+      <track id="C01" title="Sound 01" command="0x01" loops="false"/>
+      <track id="C02" title="Sound 02" command="0x02" loops="false"/>
+      <track id="C04" title="Sound 04" command="0x04" loops="false"/>
+      <track id="C05" title="Sound 05" command="0x05"/>
+      <track id="C06" title="Sound 06" command="0x06"/>
+      <track id="C07" title="Sound 07" command="0x07" loops="false"/>
+      <track id="C08" title="Sound 08" command="0x08" loops="false"/>
+      <track id="C09" title="Sound 09" command="0x09" loops="false"/>
+      <track id="C0A" title="Sound 0A" command="0x0A" loops="false"/>
+      <track id="C0B" title="Sound 0B" command="0x0B"/>
+      <track id="C0C" title="Sound 0C" command="0x0C" loops="false"/>
+      <track id="C0D" title="Sound 0D" command="0x0D"/>
+      <track id="C0E" title="Sound 0E" command="0x0E" loops="false"/>
+      <track id="C0F" title="Sound 0F" command="0x0F" loops="false"/>
+      <track id="C12" title="Sound 12" command="0x12"/>
+      <track id="C13" title="Sound 13" command="0x13"/>
+      <track id="C14" title="Sound 14" command="0x14" loops="false"/>
+      <track id="C15" title="Sound 15" command="0x15"/>
+      <track id="C16" title="Sound 16" command="0x16"/>
+      <track id="C17" title="Sound 17" command="0x17" loops="false"/>
+      <track id="E28" title="[Voice] (Prologue)" command="0x28" type="sfx" loops="false"/>
+      <track id="E30" title="[Voice] Warp mode set" command="0x30" type="sfx" loops="false"/>
+      <track id="E31" title="[Voice] Enemy fleet has warped towards Red Eye. Pursue and engage Red Eye." command="0x31" type="sfx" loops="false"/>
+      <track id="E32" title="[Voice] Geosword warp point is located. co-ordinates set at W7-26." command="0x32" type="sfx" loops="false"/>
+      <track id="E33" title="[Voice] Entering enemy's defence line" command="0x33" type="sfx" loops="false"/>
+      <track id="E34" title="[Voice] Broke through the asteroids belt. Ready to engage the enemy." command="0x34" type="sfx" loops="false"/>
+      <track id="E35" title="[Voice] Located enemy flagship commander." command="0x35" type="sfx" loops="false"/>
+      <track id="E36" title="[Voice] Broke through the enemies last defences, and are going to descend to Red Eye now." command="0x36" type="sfx" loops="false"/>
+      <track id="E37" title="[Voice] Red Eye is shielded by special energy shields. There are enemy access passages through the shields." command="0x37" type="sfx" loops="false"/>
+      <track id="E38" title="[Voice] We have located a passage, and are headed for Octopus." command="0x38" type="sfx" loops="false"/>
+      <track id="E39" title="[Voice] Locate the target approach vector on Red Eye surface. Shift to surface navigation mode." command="0x39" type="sfx" loops="false"/>
+      <track id="E3A" title="[Voice] Arrived at Octopus." command="0x3A" type="sfx" loops="false"/>
+      <track id="E3B" title="[Voice] Penetrate Red Eye surface defences. Target Power Stone is in the central energy chamber." command="0x3B" type="sfx" loops="false"/>
+      <track id="E3C" title="[Voice] Destroy Power Stone." command="0x3C" type="sfx" loops="false"/>
+      <track id="E3D" title="[Voice] Verify Octopus' energy source has decreased and stopped." command="0x3D" type="sfx" loops="false"/>
+      <track id="E3E" title="[Voice] Mission accomplished, return to base now." command="0x3E" type="sfx" loops="false"/>
+      <track id="E3F" title="[Voice] Sensors indicate large scale warp reaction at twelve o'clock." command="0x3F" type="sfx" loops="false"/>
+      <track id="E40" title="[Voice] ? surviving enemy fighters." command="0x40" type="sfx" loops="false"/>
+      <track id="E41" title="[Voice] Find the Iceberg's control centre." command="0x41" type="sfx" loops="false"/>
+      <track id="E42" title="[Voice] The weak points appear to be in the projections that stick out of the centre." command="0x42" type="sfx" loops="false"/>
+      <track id="E43" title="[Voice] Destroy all the projections." command="0x43" type="sfx" loops="false"/>
+      <track id="E44" title="[Voice] Warning" command="0x44" type="sfx" loops="false"/>
+      <track id="E45" title="[Voice] Danger, shield's low, Danger, shield's low" command="0x45" type="sfx" loops="false"/>
+      <track id="E46" title="[Voice] We are under attack, energy to shields decreasing." command="0x46" type="sfx" loops="false"/>
+      <track id="E47" title="[Voice] This is mother ship, this is mother ship. We are under attack, impossible to navigate, team starblade pursue and engage fighters." command="0x47" type="sfx" loops="false"/>
+      <track id="E48" title="[Voice] Take the right one GeoSword, I'll take the left one, over." command="0x48" type="sfx" loops="false"/>
+      <track id="E49" title="[Voice] Roger, out." command="0x49" type="sfx" loops="false"/>
+      <track id="E4A" title="[Voice] Attack the starboard Geosword, I'll take the port, over." command="0x4A" type="sfx" loops="false"/>
+      <track id="E4B" title="[Voice] Attack the port Geosword, I'll take the starboard, over." command="0x4B" type="sfx" loops="false"/>
+      <track id="E4C" title="[Voice] Making a quick turn." command="0x4C" type="sfx" loops="false"/>
+      <track id="E4D" title="[Voice] Making a rapid descend." command="0x4D" type="sfx" loops="false"/>
+      <track id="E4E" title="[Voice] Making a steep rise." command="0x4E" type="sfx" loops="false"/>
+      <track id="E4F" title="[Voice] Navigating the ravine in order to avoid radar detection." command="0x4F" type="sfx" loops="false"/>
+      <track id="E50" title="[Voice] Penetrating the outer defences of Octopus." command="0x50" type="sfx" loops="false"/>
+      <track id="E51" title="[Voice] Red alert, red alert, penetrate the giant battleship, over." command="0x51" type="sfx" loops="false"/>
+      <track id="E52" title="[Voice] Destroy the control center geosword, we'll intercept the fighters, over." command="0x52" type="sfx" loops="false"/>
+      <track id="E53" title="[Voice] All wings ships launch, over." command="0x53" type="sfx" loops="false"/>
+      <track id="E54" title="[Voice] Destroy the control centre, Geosword. We'll cover you, over." command="0x54" type="sfx" loops="false"/>
+      <track id="E55" title="[Voice] This is team leader, this is team leader. We accomplished the mission and return to base now. Nice work gentlemen, over." command="0x55" type="sfx" loops="false"/>
+      <track id="E56" title="[Voice] Geosword, come in, Geosword. This is team leader, this is team leader." command="0x56" type="sfx" loops="false"/>
+      <track id="E57" title="[Voice] This is team leader, this is team leader." command="0x57" type="sfx" loops="false"/>
+      <track id="E01" title="[S.E.] 001" command="0x01" type="sfx" loops="false"/>
+      <track id="E02" title="[S.E.] 002" command="0x02" type="sfx" loops="false"/>
+      <track id="E03" title="[S.E.] 003" command="0x03" type="sfx"/>
+      <track id="E04" title="[S.E.] 004" command="0x04" type="sfx"/>
+      <track id="E05" title="[S.E.] 005" command="0x05" type="sfx" loops="false"/>
+      <track id="E06" title="[S.E.] 006" command="0x06" type="sfx"/>
+      <track id="E09" title="[S.E.] 009" command="0x09" type="sfx"/>
+      <track id="E0A" title="[S.E.] 010" command="0x0A" type="sfx" loops="false"/>
+      <track id="E0B" title="[S.E.] 011" command="0x0B" type="sfx"/>
+      <track id="E0C" title="[S.E.] 012" command="0x0C" type="sfx"/>
+      <track id="E0D" title="[S.E.] 013" command="0x0D" type="sfx" loops="false"/>
+      <track id="E11" title="[S.E.] 017" command="0x11" type="sfx"/>
+      <track id="E12" title="[S.E.] 018" command="0x12" type="sfx"/>
+      <track id="E13" title="[S.E.] 019" command="0x13" type="sfx"/>
+      <track id="E14" title="[S.E.] 020" command="0x14" type="sfx"/>
+      <track id="E15" title="[S.E.] 021" command="0x15" type="sfx" loops="false"/>
+      <track id="E16" title="[S.E.] 022" command="0x16" type="sfx" loops="false"/>
+      <track id="E17" title="[S.E.] 023" command="0x17" type="sfx"/>
+      <track id="E18" title="[S.E.] 024" command="0x18" type="sfx" loops="false"/>
+      <track id="E19" title="[S.E.] 025" command="0x19" type="sfx" loops="false"/><!-- same sound as Effect 1A -->
+      <track id="E1A" title="[S.E.] 026" command="0x1A" type="sfx" loops="false"/><!-- same sound as Effect 19 -->
+      <track id="E1B" title="[S.E.] 027" command="0x1B" type="sfx" loops="false"/><!-- same sound as Effect 1C -->
+      <track id="E1C" title="[S.E.] 028" command="0x1C" type="sfx" loops="false"/><!-- same sound as Effect 1B -->
+      <track id="E1D" title="[S.E.] 029" command="0x1D" type="sfx" loops="false"/>
+      <track id="E1E" title="[S.E.] 030" command="0x1E" type="sfx" loops="false"/>
+      <track id="E1F" title="[S.E.] 031" command="0x1F" type="sfx"/>
+      <track id="E20" title="[S.E.] 032" command="0x20" type="sfx"/>
+      <track id="E27" title="[S.E.] 039" command="0x27" type="sfx"/>
+      <track id="E07" title="Effect 07" command="0x07" type="sfx"/>
+      <track id="E08" title="Effect 08" command="0x08" type="sfx"/>
+      <track id="E0F" title="Effect 0F" command="0x0F" type="sfx"/>
+      <track id="E10" title="Effect 10" command="0x10" type="sfx"/>
+      <track id="E2B" title="Effect 2B" command="0x2B" type="sfx" loops="false"/>
+      <track id="E59" title="Effect 59" command="0x59" type="sfx"/>
+      <track id="E5A" title="Effect 5A" command="0x5A" type="sfx"/>
+      <track id="E5D" title="Effect 5D" command="0x5D" type="sfx"/>
+      <track id="E5F" title="Effect 5F" command="0x5F" type="sfx" loops="false"/>
+      <track id="E60" title="Effect 60" command="0x60" type="sfx"/>
+    </tracks>
+  </game>
+</chipestra>

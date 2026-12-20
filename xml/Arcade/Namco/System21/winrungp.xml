@@ -1,0 +1,50 @@
+<chipestra>
+  <game id="winrungp" title="ウイニングラン 鈴鹿グランプリ" manufacturer="Namco"
+        machine="NAMCO_SYSTEM21" variant="WINRUNGP_BASE" archive="winrungp" level_gain_db="-1.7">
+    <resources>
+      <rom name="audio" file="sg1-snd0.7c" size="131072" crc32="de04b794"/>
+      <rom name="voice1" file="sg-voi-1.11c" size="524288" crc32="7dcccb31"/>
+      <rom name="voice3" file="sg-voi-3.11e" size="524288" crc32="a198141c"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="E20" title="エントリー (paid)" command="0x20" type="sfx" loops="false"/>
+      <track id="E10" title="プラクティススタート" command="0x10" type="sfx" loops="false"/>
+      <track id="E30" title="グランプリスタート" command="0x30" type="sfx" loops="false"/>
+      <track id="E23" title="エントリー (not paid)" command="0x23" type="sfx" loops="false"/>
+      <track id="E60" title="リザルト" command="0x60" type="sfx" loops="false"/>
+      <track id="E40" title="ウイニングラン" command="0x40" type="sfx"/>
+      <track id="E43" title="Effect 43" command="0x43" type="sfx"/>
+      <track id="E46" title="Effect 46" command="0x46" type="sfx"/>
+      <track id="E50" title="ゲームオーバー" command="0x50" type="sfx" loops="false"/>
+      <track id="R05" title="[S.E.] コインクレジット" command="0x05" type="sfx" loops="false"/>
+      <track id="E01" title="[S.E.] ステレオチェック" command="0x01" type="sfx" loops="false"/>
+      <track id="R02" title="[S.E.] スタート" command="0x02" type="sfx"/>
+      <track id="R03" title="[S.E.] 003" command="0x03" type="sfx" loops="false"/>
+      <track id="R04" title="[S.E.] 004" command="0x04" type="sfx" loops="false"/>
+      <track id="R06" title="[S.E.] 006" command="0x06" type="sfx" loops="false"/>
+      <track id="R07" title="[S.E.] 007" command="0x07" type="sfx" loops="false"/>
+      <track id="R08" title="[S.E.] オート/マニュアル セレクト" command="0x08" type="sfx" loops="false"/>
+      <track id="E70" title="[S.E.] 112" command="0x70" type="sfx" loops="false"/>
+      <track id="C01" title="[S.E.] ステレオチェック" command="0x01" loops="false"/>
+      <track id="C02" title="[S.E.] 258" command="0x02" loops="false"/>
+      <track id="E11" title="Effect 11" command="0x11" type="sfx" loops="false"/>
+      <track id="E12" title="Effect 12" command="0x12" type="sfx" loops="false"/>
+      <track id="E21" title="Effect 21" command="0x21" type="sfx" loops="false"/>
+      <track id="E22" title="Effect 22" command="0x22" type="sfx" loops="false"/>
+      <track id="E24" title="Effect 24" command="0x24" type="sfx" loops="false"/>
+      <track id="E31" title="Effect 31" command="0x31" type="sfx" loops="false"/>
+      <track id="E32" title="Effect 32" command="0x32" type="sfx" loops="false"/>
+      <track id="E41" title="Effect 41" command="0x41" type="sfx" loops="false"/>
+      <track id="E42" title="Effect 42" command="0x42" type="sfx" loops="false"/>
+      <track id="E44" title="Effect 44" command="0x44" type="sfx" loops="false"/>
+      <track id="E45" title="Effect 45" command="0x45" type="sfx" loops="false"/>
+      <track id="E47" title="Effect 47" command="0x47" type="sfx" loops="false"/>
+      <track id="E48" title="Effect 48" command="0x48" type="sfx" loops="false"/>
+      <track id="E51" title="Effect 51" command="0x51" type="sfx" loops="false"/>
+      <track id="E52" title="Effect 52" command="0x52" type="sfx" loops="false"/>
+      <track id="E61" title="Effect 61" command="0x61" type="sfx" loops="false"/>
+      <track id="E62" title="Effect 62" command="0x62" type="sfx" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

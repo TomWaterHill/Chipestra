@@ -155,6 +155,10 @@ private:
     // comparing combined L/R RMS over the same time window (reference 0.0519
     // vs this Machine at gain 1.0, a ~1.12x gap).
     static constexpr float kMasterCalibrationGain = 1.12f;
+    // Sets a channel's routing; inside Render() a change is marked in the sink at the sample of the channel the write
+    // came after (the chips are not synchronised for it: the samples still to come are counted from the cycles).
+    void SetChannelRouting(std::uint32_t channelIndex, float gain, float pan);
+    LogicalChannelSink* render_sink_ = nullptr;  // the sink of the Render() call in progress
     void ApplyFm0();
     void ApplyFm1();
     void ApplyPsg0(int port);  // port: 0=A, 1=B, 2=C

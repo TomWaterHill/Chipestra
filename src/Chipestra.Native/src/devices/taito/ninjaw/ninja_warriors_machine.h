@@ -187,7 +187,10 @@ private:
     };
     DcBlocker ssg_dc_[Ym2610DeviceAdapter::kSsgChannelCount];
 
-    void UpdateChannelStereoRouting();
+    // Recomputes the stereo routing of the YM2610 channels. With `mark` (a register write inside Render()) a change is
+    // marked in the sink at the sample of the channel the write came after.
+    void UpdateChannelStereoRouting(bool mark = false);
+    LogicalChannelSink* render_sink_ = nullptr;  // the sink of the Render() call in progress
     static int PanPercentOf(std::uint8_t value);
     void RunBootWarmup();
     // Substitutes for the real master's boot handshake (0xEF -> gap -> 0x5A -> gap

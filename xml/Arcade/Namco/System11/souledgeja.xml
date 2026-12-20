@@ -1,0 +1,240 @@
+<chipestra>
+  <game id="souledgeja" title="ソウルエッジ" manufacturer="Namco"
+        machine="NAMCO_SYSTEM11" variant="SOULEDGE_BASE" archive="souledgeja" level_gain_db="8.4">
+    <resources>
+      <rom name="bios" file="c76.bin" archive="namcoc76" size="16384" crc32="399faac7"/>
+      <rom name="program" file="so1sprog.6d" archive="souledgeja" size="262144" crc32="f6f682b7"/>
+      <rom name="voice0" file="so1wave.8k" archive="souledge" size="4194304" crc32="0e68836b"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C10" title="The Wind and Clouds -風と雲と- (Mitsurugi Stage)" command="0x10"/>
+      <track id="CD0" loops="false" title="Opening Title Ver.2 (Ver.2 Attract Mode)" command="0xD0"/>
+      <track id="C1F" title="Epic Calling! (Character Select)" command="0x1F"/>
+      <track id="C03" loops="false" title="Into the Battle (乱入時)" command="0x03"/>
+      <track id="C13" title="Future Dancin' -灯火の闇- (Taki Stage)" command="0x13"/>
+      <track id="C54" title="And the Blind Shall See (Voldo Ending)" command="0x54"/>
+      <track id="C11" title="Heavenly Engage -天国の約束- (Sophitia Stage)" command="0x11"/>
+      <track id="C14" title="Soul and Sword -黒き森の叫び- (Siegfried Stage)" command="0x14"/>
+      <track id="C55" title="Goddess in Triumph (Sophitia Ending)" command="0x55"/>
+      <track id="C12" title="Dragon's Call -ドラゴンと呼ばれた男- (Li Long Stage)" command="0x12"/>
+      <track id="C52" title="&quot;The Deed is Done&quot; (Taki Ending)" command="0x52"/>
+      <track id="C15" title="The Gears of Madness -狂気の歯車- (Voldo Stage)" command="0x15"/>
+      <track id="C17" title="Kkaduri -雌雉- (Seung Mina Stage)" command="0x17"/>
+      <track id="C50" title="War Age (Mitsurugi/Hwang Ending)" command="0x50"/>
+      <track id="C1A" title="Horangi Arirang -京畿の虎- (Hwang Stage)" command="0x1A"/>
+      <track id="C51" title="Sparrow's Return (Mina Ending)" command="0x51"/>
+      <track id="C16" title="Recollect Continent -英雄の条件- (Rock Stage)" command="0x16"/>
+      <track id="C18" title="Bravely Folk Song -白夜- (Cervantes Stage)" command="0x18"/>
+      <track id="C57" title="Sunrise Promise (Rock Ending)" command="0x57"/>
+      <track id="C56" title="The Carnage has Begun ～ Into a Trance (Sieg/Cervantes Ending)" command="0x56"/>
+      <track id="C1D" title="Courage -勇者の碑- (Name Entry)" command="0x1D"/>
+      <track id="C19" title="World Atlas Collapsed -崩壊の時- (SoulEdge Stage)" command="0x19"/>
+      <track id="C53" title="The Last Bit of Hope ～ Dragon's Gasp (Li Long Ending)" command="0x53"/>
+      <track id="C1B" title="Finale and End Credit" command="0x1B"/>
+      <track id="C02" loops="false" title="Over the Paradise (イントロ，T・O・U・R・Sより）" command="0x02"/>
+      <track id="C01" title="Sound Test" command="0x01"/>
+      <track id="C20" title="Sound 20" command="0x20"/>
+      <track id="C21" title="Sound 21" command="0x21"/>
+      <track id="C22" title="Sound 22" command="0x22"/>
+      <track id="C23" title="Sound 23" command="0x23"/>
+      <track id="C24" title="Sound 24" command="0x24"/>
+      <track id="C25" title="Sound 25" command="0x25"/>
+      <track id="C26" title="Sound 26" command="0x26"/>
+      <track id="C27" title="Sound 27" command="0x27"/>
+      <track id="C28" title="Sound 28" command="0x28"/>
+      <track id="C29" title="Sound 29" command="0x29"/>
+      <track id="C2A" title="Sound 2A" command="0x2A"/>
+      <track id="C2B" title="Sound 2B" command="0x2B"/>
+      <track id="C2D" title="Sound 2D" command="0x2D"/>
+      <track id="C30" title="Sound 30" command="0x30"/>
+      <track id="C31" title="Sound 31" command="0x31"/>
+      <track id="C32" title="Sound 32" command="0x32"/>
+      <track id="C33" title="Sound 33" command="0x33"/>
+      <track id="C34" title="Sound 34" command="0x34"/>
+      <track id="C35" title="Sound 35" command="0x35"/>
+      <track id="C36" title="Sound 36" command="0x36"/>
+      <track id="C37" loops="false" title="Sound 37" command="0x37"/>
+      <track id="C38" loops="false" title="Sound 38" command="0x38"/>
+      <track id="C39" loops="false" title="Sound 39" command="0x39"/>
+      <track id="C3A" title="Sound 3A" command="0x3A"/>
+      <track id="C3B" title="Sound 3B" command="0x3B"/>
+      <track id="C3C" title="Sound 3C" command="0x3C"/>
+      <track id="C3E" title="Sound 3E" command="0x3E"/>
+      <track id="C3F" title="Sound 3F" command="0x3F"/>
+      <track id="C40" title="Sound 40" command="0x40"/>
+      <track id="C42" title="Sound 42" command="0x42"/>
+      <track id="C43" title="Sound 43" command="0x43"/>
+      <track id="C44" title="Sound 44" command="0x44"/>
+      <track id="C45" title="Sound 45" command="0x45"/>
+      <track id="C46" title="Sound 46" command="0x46"/>
+      <track id="C47" title="Sound 47" command="0x47"/>
+      <track id="C48" title="Sound 48" command="0x48"/>
+      <track id="C4A" title="Sound 4A" command="0x4A"/>
+      <track id="C4B" title="Sound 4B" command="0x4B"/>
+      <track id="C4C" loops="false" title="Sound 4C" command="0x4C"/>
+      <track id="C4D" loops="false" title="Sound 4D" command="0x4D"/>
+      <track id="C4E" loops="false" title="Sound 4E" command="0x4E"/>
+      <track id="C60" title="Sound 60" command="0x60"/>
+      <track id="C61" title="Sound 61" command="0x61"/>
+      <track id="C62" title="Sound 62" command="0x62"/>
+      <track id="C63" title="Sound 63" command="0x63"/>
+      <track id="C65" title="Sound 65" command="0x65"/>
+      <track id="C66" title="Sound 66" command="0x66"/>
+      <track id="C67" title="Sound 67" command="0x67"/>
+      <track id="C70" title="Sound 70" command="0x70"/>
+      <track id="C71" title="Sound 71" command="0x71"/>
+      <track id="C72" title="Sound 72" command="0x72"/>
+      <track id="C73" title="Sound 73" command="0x73"/>
+      <track id="C74" title="Sound 74" command="0x74"/>
+      <track id="C75" title="Sound 75" command="0x75"/>
+      <track id="C76" title="Sound 76" command="0x76"/>
+      <track id="C77" title="Sound 77" command="0x77"/>
+      <track id="CDD" loops="false" title="Sound DD" command="0xDD"/>
+      <track id="CDE" loops="false" title="Sound DE" command="0xDE"/>
+      <track id="CDF" loops="false" title="Sound DF" command="0xDF"/>
+      <track id="CE0" title="Sound E0" command="0xE0"/>
+      <track id="CE1" title="Sound E1" command="0xE1"/>
+      <track id="CE2" title="Sound E2" command="0xE2"/>
+      <track id="CE4" loops="false" title="Sound E4" command="0xE4"/>
+      <track id="CE5" title="Sound E5" command="0xE5"/>
+      <track id="CE6" title="Sound E6" command="0xE6"/>
+      <track id="CE7" title="Sound E7" command="0xE7"/>
+      <track id="C80" loops="false" title="[Voice] Zero" command="0x80"/>
+      <track id="C81" loops="false" title="[Voice] One" command="0x81"/>
+      <track id="C82" loops="false" title="[Voice] Two" command="0x82"/>
+      <track id="C83" loops="false" title="[Voice] Three" command="0x83"/>
+      <track id="C84" loops="false" title="[Voice] Four" command="0x84"/>
+      <track id="C85" loops="false" title="[Voice] Five" command="0x85"/>
+      <track id="C86" loops="false" title="[Voice] Six" command="0x86"/>
+      <track id="C87" loops="false" title="[Voice] Seven" command="0x87"/>
+      <track id="C88" loops="false" title="[Voice] Eight" command="0x88"/>
+      <track id="C89" loops="false" title="[Voice] Nine" command="0x89"/>
+      <track id="C8A" loops="false" title="[Voice] Ten" command="0x8A"/>
+      <track id="C8B" loops="false" title="[Voice] Mitsurugi" command="0x8B"/>
+      <track id="C8C" loops="false" title="[Voice] Seung Mina" command="0x8C"/>
+      <track id="C8D" loops="false" title="[Voice] Taki" command="0x8D"/>
+      <track id="C8E" loops="false" title="[Voice] Li Long" command="0x8E"/>
+      <track id="C8F" loops="false" title="[Voice] Voldo" command="0x8F"/>
+      <track id="C90" loops="false" title="[Voice] Sophitia" command="0x90"/>
+      <track id="C91" loops="false" title="[Voice] Siegfried" command="0x91"/>
+      <track id="C92" loops="false" title="[Voice] Rock" command="0x92"/>
+      <track id="C93" loops="false" title="[Voice] Hwang Sung Kyung" command="0x93"/>
+      <track id="C94" loops="false" title="[Voice] 148" command="0x94"/>
+      <track id="C95" loops="false" title="[Voice] The heroes finally meet under the star of destiny." command="0x95"/>
+      <track id="C96" loops="false" title="[Voice] The fates conspired to arrange their battle." command="0x96"/>
+      <track id="C97" loops="false" title="[Voice] The mists of darkness swirl around." command="0x97"/>
+      <track id="C98" loops="false" title="[Voice] Our two souls are fiercely entangled." command="0x98"/>
+      <track id="C99" loops="false" title="[Voice] The gears of madness quietly start to move." command="0x99"/>
+      <track id="C9A" loops="false" title="[Voice] Watched over by the almighty ones, they unleash themselves." command="0x9A"/>
+      <track id="C9B" loops="false" title="[Voice] The almighty ones have granted you a sword to cut your own path." command="0x9B"/>
+      <track id="C9C" loops="false" title="[Voice] A hero desires a sword and a sword desires truth." command="0x9C"/>
+      <track id="C9D" loops="false" title="[Voice] The end draws near." command="0x9D"/>
+      <track id="C9E" loops="false" title="[Voice] Place your noble soul in your sword." command="0x9E"/>
+      <track id="C9F" loops="false" title="[Voice] Mitsurugi stood again against impossible enemy." command="0x9F"/>
+      <track id="CA0" loops="false" title="[Voice] The grueling battle ended with the victory of Mitsurugi." command="0xA0"/>
+      <track id="CA1" loops="false" title="[Voice] Will you challenge the enemy again?" command="0xA1"/>
+      <track id="CA2" loops="false" title="[Voice] The legend will never die." command="0xA2"/>
+      <track id="CA3" loops="false" title="[Voice] Transcending history and the world, a tale of souls and swords, eternally retold." command="0xA3"/>
+      <track id="CA4" loops="false" title="[Voice] Soul Edge" command="0xA4"/>
+      <track id="CA5" loops="false" title="[Voice] Welcome to the Stage of history." command="0xA5"/>
+      <track id="CA6" loops="false" title="[Voice] Namco" command="0xA6"/>
+      <track id="CA7" loops="false" title="[Voice] Versus" command="0xA7"/>
+      <track id="CA8" loops="false" title="[Voice] Fight" command="0xA8"/>
+      <track id="CA9" loops="false" title="[Voice] Final battle" command="0xA9"/>
+      <track id="CAA" loops="false" title="[Voice] Battle zero" command="0xAA"/>
+      <track id="CAB" loops="false" title="[Voice] Knock out" command="0xAB"/>
+      <track id="CAC" loops="false" title="[Voice] Draw" command="0xAC"/>
+      <track id="CAD" loops="false" title="[Voice] Double K.O." command="0xAD"/>
+      <track id="CAE" loops="false" title="[Voice] Out of the ring" command="0xAE"/>
+      <track id="CAF" loops="false" title="[Voice] Time's up" command="0xAF"/>
+      <track id="CB0" loops="false" title="[Voice] You win" command="0xB0"/>
+      <track id="CB1" loops="false" title="[Voice] You lose" command="0xB1"/>
+      <track id="CB2" loops="false" title="[Voice] Go" command="0xB2"/>
+      <track id="CB3" loops="false" title="[Voice] Perfect" command="0xB3"/>
+      <track id="CB4" loops="false" title="[Voice] Excellent" command="0xB4"/>
+      <track id="CB5" loops="false" title="[Voice] Unbelievable" command="0xB5"/>
+      <track id="CB6" loops="false" title="[Voice] Fantastic" command="0xB6"/>
+      <track id="CC0" loops="false" title="[Voice] 192" command="0xC0"/>
+      <track id="C06" loops="false" title="[S.E.] 006" command="0x06"/>
+      <track id="C07" loops="false" title="[S.E.] 007" command="0x07"/>
+      <track id="C08" loops="false" title="[S.E.] 008" command="0x08"/>
+      <track id="C09" loops="false" title="[S.E.] 009" command="0x09"/>
+      <track id="C0A" loops="false" title="[S.E.] 010" command="0x0A"/>
+      <track id="C0B" loops="false" title="[S.E.] 011" command="0x0B"/>
+      <track id="C0C" loops="false" title="[S.E.] 012" command="0x0C"/>
+      <track id="C0D" loops="false" title="[S.E.] 013" command="0x0D"/>
+      <track id="C0E" loops="false" title="[S.E.] 014" command="0x0E"/>
+      <track id="C0F" loops="false" title="[S.E.] 015" command="0x0F"/>
+      <track id="C2F" title="[S.E.] 047" command="0x2F"/>
+      <!-- <track id="C100" loops="false" title="[S.E.] 256" command="0x100"/> -->
+      <track id="C101" loops="false" title="[S.E.] 257" command="0x101"/>
+      <track id="C102" loops="false" title="[S.E.] 258" command="0x102"/>
+      <track id="C103" loops="false" title="[S.E.] 259" command="0x103"/>
+      <track id="C104" loops="false" title="[S.E.] 260" command="0x104"/>
+      <track id="C105" loops="false" title="[S.E.] 261" command="0x105"/>
+      <track id="C106" loops="false" title="[S.E.] 262" command="0x106"/>
+      <track id="C107" loops="false" title="[S.E.] 263" command="0x107"/>
+      <track id="C108" loops="false" title="[S.E.] 264" command="0x108"/>
+      <track id="C109" loops="false" title="[S.E.] 265" command="0x109"/>
+      <track id="C10A" loops="false" title="[S.E.] 266" command="0x10A"/>
+      <track id="C10B" loops="false" title="[S.E.] 267" command="0x10B"/>
+      <track id="C10C" loops="false" title="[S.E.] 268" command="0x10C"/>
+      <track id="C10D" loops="false" title="[S.E.] 269" command="0x10D"/>
+      <track id="C10E" loops="false" title="[S.E.] 270" command="0x10E"/>
+      <track id="C10F" loops="false" title="[S.E.] 271" command="0x10F"/>
+      <track id="C110" loops="false" title="[S.E.] 272" command="0x110"/>
+      <track id="C111" loops="false" title="[S.E.] 273" command="0x111"/>
+      <track id="C112" loops="false" title="[S.E.] 274" command="0x112"/>
+      <track id="C113" loops="false" title="[S.E.] 275" command="0x113"/>
+      <track id="C114" loops="false" title="[S.E.] 276" command="0x114"/>
+      <track id="C115" loops="false" title="[S.E.] 277" command="0x115"/>
+      <track id="C116" loops="false" title="[S.E.] 278" command="0x116"/>
+      <track id="C117" loops="false" title="[S.E.] 279" command="0x117"/>
+      <track id="C118" loops="false" title="[S.E.] 280" command="0x118"/>
+      <track id="C119" loops="false" title="[S.E.] 281" command="0x119"/>
+      <track id="C11A" loops="false" title="[S.E.] 282" command="0x11A"/>
+      <track id="C11B" loops="false" title="[S.E.] 283" command="0x11B"/>
+      <track id="C11C" loops="false" title="[S.E.] 284" command="0x11C"/>
+      <track id="C11D" loops="false" title="[S.E.] 285" command="0x11D"/>
+      <track id="C11E" loops="false" title="[S.E.] 286" command="0x11E"/>
+      <track id="C11F" loops="false" title="[S.E.] 287" command="0x11F"/>
+      <track id="C120" loops="false" title="[S.E.] 288" command="0x120"/>
+      <track id="C121" loops="false" title="[S.E.] 289" command="0x121"/>
+      <track id="C122" loops="false" title="[S.E.] 290" command="0x122"/>
+      <track id="C123" loops="false" title="[S.E.] 291" command="0x123"/>
+      <track id="C124" loops="false" title="[S.E.] 292" command="0x124"/>
+      <track id="C125" loops="false" title="[S.E.] 293" command="0x125"/>
+      <track id="C126" loops="false" title="[S.E.] 294" command="0x126"/>
+      <track id="C127" loops="false" title="[S.E.] 295" command="0x127"/>
+      <track id="C128" loops="false" title="[S.E.] 296" command="0x128"/>
+      <track id="C129" loops="false" title="[S.E.] 297" command="0x129"/>
+      <track id="C12A" loops="false" title="[S.E.] 298" command="0x12A"/>
+      <track id="C12B" loops="false" title="[S.E.] 299" command="0x12B"/>
+      <track id="C12C" loops="false" title="[S.E.] 300" command="0x12C"/>
+      <track id="C12D" loops="false" title="[S.E.] 301" command="0x12D"/>
+      <track id="C12E" loops="false" title="[S.E.] 302" command="0x12E"/>
+      <track id="C12F" loops="false" title="[S.E.] 303" command="0x12F"/>
+      <track id="C130" loops="false" title="[S.E.] 304" command="0x130"/>
+      <track id="C131" loops="false" title="[S.E.] 305" command="0x131"/>
+      <track id="C132" loops="false" title="[S.E.] 306" command="0x132"/>
+      <track id="C133" loops="false" title="[S.E.] 307" command="0x133"/>
+      <track id="C134" loops="false" title="[S.E.] 308" command="0x134"/>
+      <track id="C135" loops="false" title="[S.E.] 309" command="0x135"/>
+      <track id="C136" loops="false" title="[S.E.] 310" command="0x136"/>
+      <track id="C137" loops="false" title="[S.E.] 311" command="0x137"/>
+      <track id="C138" loops="false" title="[S.E.] 312" command="0x138"/>
+      <track id="C139" loops="false" title="[S.E.] 313" command="0x139"/>
+      <track id="C13A" loops="false" title="[S.E.] 314" command="0x13A"/>
+      <track id="C13B" loops="false" title="[S.E.] 315" command="0x13B"/>
+      <track id="C13C" loops="false" title="[S.E.] 316" command="0x13C"/>
+      <track id="C140" loops="false" title="[S.E.] 320" command="0x140"/>
+      <track id="C141" loops="false" title="[S.E.] 321" command="0x141"/>
+      <track id="C142" loops="false" title="[S.E.] 322" command="0x142"/>
+      <track id="C143" loops="false" title="[S.E.] 323" command="0x143"/>
+      <track id="C144" loops="false" title="[S.E.] 324" command="0x144"/>
+      <track id="C145" loops="false" title="[S.E.] 325" command="0x145"/>
+      <track id="C146" loops="false" title="[S.E.] 326" command="0x146"/>
+    </tracks>
+  </game>
+</chipestra>

@@ -343,7 +343,7 @@ namespace Chipestra.Core
                 _state = PlaybackState.Ready;
             }
 
-            ChipestraResult sendResult = _session.SendCommand(track.CommandKind, track.Command, track.Auxiliary);
+            ChipestraResult sendResult = SendTrackCommand(track);
             if (sendResult != ChipestraResult.Ok)
             {
                 return sendResult;
@@ -573,10 +573,18 @@ namespace Chipestra.Core
             {
                 // Best-effort: a resend failure does not turn an otherwise-successful Stop
                 // into a reported failure; Status.State already reflects Ready.
-                _session.SendCommand(_track.CommandKind, _track.Command, _track.Auxiliary);
+                SendTrackCommand(_track);
             }
 
             return ChipestraResult.Ok;
+        }
+
+        // A command number above 0xFF goes through the wide entry point; every other number is sent as before.
+        private ChipestraResult SendTrackCommand(TrackDefinition track)
+        {
+            return track.CommandHigh == 0
+                ? _session.SendCommand(track.CommandKind, track.Command, track.Auxiliary)
+                : _session.SendCommand(track.CommandKind, (ushort)((track.CommandHigh << 8) | track.Command), track.Auxiliary);
         }
 
         private void ResetPositionBaseline()

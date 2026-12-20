@@ -1,0 +1,95 @@
+<chipestra>
+  <game id="winrun" title="ウイニングラン" manufacturer="Namco"
+        machine="NAMCO_SYSTEM21" variant="WINRUN_BASE" archive="winrun" level_gain_db="-0.7">
+    <resources>
+      <rom name="audio" file="wr1-snd0.7c" size="131072" crc32="698bae12"/>
+      <rom name="voice0" file="wr-voi-0.11b" size="262144" crc32="8040b645"/>
+      <rom name="voice1" file="wr-voi-1.11c" size="262144" crc32="d347e904"/>
+      <rom name="voice2" file="wr-voi-2.11d" size="262144" crc32="b34747af"/>
+      <rom name="voice3" file="wr-voi-3.11e" size="262144" crc32="43085303"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="E20" title="エントリー (paid)" command="0x20" type="sfx" loops="false"/>
+      <!-- no sound (checked in the original with MAME for Winning Run): <track id="E10" title="プラクティススタート" command="0x10" type="sfx"/> -->
+      <track id="E30" title="グランプリスタート" command="0x30" type="sfx" loops="false"/><!-- same sound as Effect 2D -->
+      <track id="E23" title="エントリー (not paid)" command="0x23" type="sfx" loops="false"/>
+      <!-- no sound (checked in the original with MAME for Winning Run): <track id="E60" title="リザルト" command="0x60" type="sfx"/> -->
+      <track id="E40" title="ウイニングラン" command="0x40" type="sfx" loops="false"/>
+      <!-- no sound (checked in the original with MAME for Winning Run): <track id="E43" title="ウイニングラン (from middle)" command="0x43" type="sfx"/> -->
+      <!-- no sound (checked in the original with MAME for Winning Run): <track id="E46" title="ウイニングラン (no intro)" command="0x46" type="sfx"/> -->
+      <!-- no sound (checked in the original with MAME for Winning Run): <track id="E50" title="ゲームオーバー" command="0x50" type="sfx"/> -->
+      <track id="C03" title="Sound 03" command="0x03" loops="false"/>
+      <track id="C05" title="Sound 05" command="0x05" loops="false"/>
+      <track id="C06" title="Sound 06" command="0x06" loops="false"/>
+      <track id="C0B" title="Sound 0B" command="0x0B" loops="false"/>
+      <track id="C0C" title="Sound 0C" command="0x0C"/>
+      <track id="C0D" title="Sound 0D" command="0x0D" loops="false"/>
+      <track id="C0E" title="Sound 0E" command="0x0E" loops="false"/>
+      <track id="C0F" title="Sound 0F" command="0x0F" loops="false"/>
+      <track id="C10" title="Sound 10" command="0x10" loops="false"/>
+      <track id="C12" title="Sound 12" command="0x12" loops="false"/>
+      <track id="C13" title="Sound 13" command="0x13" loops="false"/>
+      <track id="C14" title="Sound 14" command="0x14" loops="false"/>
+      <track id="C15" title="Sound 15" command="0x15" loops="false"/>
+      <track id="C16" title="Sound 16" command="0x16" loops="false"/>
+      <track id="C17" title="Sound 17" command="0x17" loops="false"/>
+      <track id="E09" title="Sound E09" command="0x09" type="sfx" loops="false"/>
+      <track id="E12" title="Sound E12" command="0x12" type="sfx"/>
+      <track id="E15" title="Sound E15" command="0x15" type="sfx"/>
+      <track id="E18" title="Sound E18" command="0x18" type="sfx"/>
+      <track id="E1B" title="Sound E1B" command="0x1B" type="sfx"/>
+      <track id="E1E" title="Sound E1E" command="0x1E" type="sfx"/><!-- same sound as Sound E34 -->
+      <track id="E22" title="Sound E22" command="0x22" type="sfx"/>
+      <track id="E25" title="Sound E25" command="0x25" type="sfx"/>
+      <track id="E28" title="Sound E28" command="0x28" type="sfx" loops="false"/>
+      <track id="E2E" title="Sound E2E" command="0x2E" type="sfx"/>
+      <track id="E31" title="Sound E31" command="0x31" type="sfx" loops="false"/>
+      <track id="E34" title="Sound E34" command="0x34" type="sfx" loops="false"/><!-- same sound as Sound E1E -->
+      <track id="E39" title="Sound E39" command="0x39" type="sfx"/>
+      <track id="E3C" title="Sound E3C" command="0x3C" type="sfx"/>
+      <track id="E3F" title="Sound E3F" command="0x3F" type="sfx"/>
+      <track id="E05" title="[S.E.] コインクレジット" command="0x05" type="sfx" loops="false"/>
+      <track id="E01" title="[S.E.] ステレオチェック" command="0x01" type="sfx" loops="false"/>
+      <track id="E02" title="[S.E.] スタート" command="0x02" type="sfx" loops="false"/>
+      <track id="E03" title="[S.E.] 003" command="0x03" type="sfx" loops="false"/>
+      <track id="E04" title="[S.E.] 004" command="0x04" type="sfx" loops="false"/>
+      <track id="E06" title="[S.E.] 006" command="0x06" type="sfx" loops="false"/>
+      <track id="E07" title="[S.E.] 007" command="0x07" type="sfx" loops="false"/>
+      <track id="E08" title="[S.E.] オート/マニュアル セレクト" command="0x08" type="sfx" loops="false"/>
+      <!-- no sound (checked in the original with MAME for Winning Run): <track id="E70" title="[S.E.] 112" command="0x70" type="sfx"/> -->
+      <track id="C01" title="[S.E.] ステレオチェック" command="0x01" loops="false"/>
+      <track id="C02" title="[S.E.] 258" command="0x02" loops="false"/>
+      <track id="E0A" title="Effect 0A" command="0x0A" type="sfx" loops="false"/>
+      <track id="E0E" title="Effect 0E" command="0x0E" type="sfx" loops="false"/>
+      <track id="E0F" title="Effect 0F" command="0x0F" type="sfx" loops="false"/>
+      <track id="E11" title="Effect 11" command="0x11" type="sfx" loops="false"/>
+      <track id="E13" title="Effect 13" command="0x13" type="sfx" loops="false"/>
+      <track id="E14" title="Effect 14" command="0x14" type="sfx"/>
+      <track id="E16" title="Effect 16" command="0x16" type="sfx"/>
+      <track id="E17" title="Effect 17" command="0x17" type="sfx" loops="false"/>
+      <track id="E19" title="Effect 19" command="0x19" type="sfx" loops="false"/>
+      <track id="E1A" title="Effect 1A" command="0x1A" type="sfx" loops="false"/>
+      <track id="E1D" title="Effect 1D" command="0x1D" type="sfx" loops="false"/>
+      <track id="E1F" title="Effect 1F" command="0x1F" type="sfx" loops="false"/>
+      <track id="E21" title="Effect 21" command="0x21" type="sfx" loops="false"/>
+      <track id="E24" title="Effect 24" command="0x24" type="sfx" loops="false"/>
+      <track id="E26" title="Effect 26" command="0x26" type="sfx" loops="false"/>
+      <track id="E27" title="Effect 27" command="0x27" type="sfx" loops="false"/>
+      <track id="E29" title="Effect 29" command="0x29" type="sfx" loops="false"/>
+      <track id="E2A" title="Effect 2A" command="0x2A" type="sfx" loops="false"/>
+      <track id="E2B" title="Effect 2B" command="0x2B" type="sfx" loops="false"/>
+      <track id="E2C" title="Effect 2C" command="0x2C" type="sfx"/>
+      <track id="E2D" title="Effect 2D" command="0x2D" type="sfx" loops="false"/><!-- same sound as Effect 30 -->
+      <track id="E2F" title="Effect 2F" command="0x2F" type="sfx" loops="false"/>
+      <track id="E32" title="Effect 32" command="0x32" type="sfx" loops="false"/>
+      <track id="E36" title="Effect 36" command="0x36" type="sfx" loops="false"/>
+      <track id="E37" title="Effect 37" command="0x37" type="sfx" loops="false"/>
+      <track id="E38" title="Effect 38" command="0x38" type="sfx" loops="false"/><!-- same sound as Effect 3B, Effect 3E -->
+      <track id="E3A" title="Effect 3A" command="0x3A" type="sfx" loops="false"/>
+      <track id="E3B" title="Effect 3B" command="0x3B" type="sfx" loops="false"/><!-- same sound as Effect 38, Effect 3E -->
+      <track id="E3D" title="Effect 3D" command="0x3D" type="sfx" loops="false"/>
+      <track id="E3E" title="Effect 3E" command="0x3E" type="sfx" loops="false"/><!-- same sound as Effect 38, Effect 3B -->
+    </tracks>
+  </game>
+</chipestra>

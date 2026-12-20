@@ -264,6 +264,10 @@ extern "C" ChipestraResult chipestra_get_machine_channel_count(ChipestraHandle h
 }
 
 extern "C" ChipestraResult chipestra_send_command(ChipestraHandle handle, uint8_t kind, uint8_t value, uint8_t auxiliary) noexcept {
+    return chipestra_send_command_wide(handle, kind, value, auxiliary);
+}
+
+extern "C" ChipestraResult chipestra_send_command_wide(ChipestraHandle handle, uint8_t kind, uint16_t value, uint8_t auxiliary) noexcept {
     if (handle == nullptr || kind > static_cast<uint8_t>(MusicCommandKind::Effect)) {
         return CHIPESTRA_E_INVALID_ARGUMENT;
     }
@@ -282,8 +286,12 @@ extern "C" ChipestraResult chipestra_send_command(ChipestraHandle handle, uint8_
     try {
         MusicCommand command;
         command.Kind = static_cast<MusicCommandKind>(kind);
-        command.Value = value;
+        command.Value = static_cast<std::uint8_t>(value & 0xff);
+        command.High = static_cast<std::uint8_t>(value >> 8);
         command.Auxiliary = auxiliary;
+        if (command.High != 0 && !handle->machine->AcceptsWideCommand()) {
+            return CHIPESTRA_E_UNSUPPORTED_COMMAND;
+        }
         if (!handle->machine->AcceptsCommand(command)) {
             return CHIPESTRA_E_UNSUPPORTED_COMMAND;
         }
@@ -504,7 +512,7 @@ extern "C" ChipestraResult chipestra_start_playback(ChipestraHandle handle) noex
             handle->machine->Render(EmuDuration(Mixer::kBlockSizeFrames), &handle->sink);
 
             const LogicalChannelSink& canonical = handle->resampler.Resample(
-                handle->sink, handle->machine->LogicalChannels(), Mixer::kBlockSizeFrames);
+                handle->sink, handle->machine->LogicalChannels(), Mixer::kBlockSizeFrames, &handle->channels_mutex);
 
             std::vector<StereoFrame> out;
             {

@@ -1,0 +1,33 @@
+<chipestra>
+  <game id="finallapjc" title="ファイナルラップ" manufacturer="Namco"
+        machine="NAMCO_SYSTEM2" variant="FINALLAP_BASE" archive="finallap" level_gain_db="-5.0">
+    <resources>
+      <rom name="audio" file="fl1-s0b" size="131072" crc32="f5d76989"/>
+      <rom name="voice1" file="fl1-v1" size="131072" crc32="86b21996"/>
+      <rom name="voice2" file="fl1-v2" size="131072" crc32="6a164647"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="E01" title="エントリー受付" command="0x01" type="sfx"/>
+      <track id="E02" title="BGM A" command="0x02" type="sfx"/>
+      <track id="E03" title="BGM B" command="0x03" type="sfx"/>
+      <track id="E04" title="エンディング" command="0x04" type="sfx"/>
+      <track id="C05" title="メインパート (エントリー受付)" command="0x05"/>
+      <track id="C06" title="メインパート (BGM A)" command="0x06"/>
+      <track id="C07" title="メインパート (BGM B)" command="0x07"/>
+      <track id="C08" title="メインパート (エンディング)" command="0x08"/>
+      <track id="E11" title="ドラムパート (エントリー受付)" command="0x11" type="sfx"/>
+      <track id="E12" title="ドラムパート (BGM A)" command="0x12" type="sfx"/>
+      <track id="E13" title="ドラムパート (BGM B)" command="0x13" type="sfx"/>
+      <track id="E14" title="ドラムパート (エンディング)" command="0x14" type="sfx" loops="false"/>
+      <track id="C03" title="[S.E.] スタート" command="0x03" loops="false"/>
+      <track id="C01" title="[S.E.] カウントダウン" command="0x01" loops="false"/>
+      <track id="C02" title="[S.E.] ラップ" command="0x02" loops="false"/>
+      <track id="C04" title="[S.E.] ???" command="0x04" loops="false"/>
+      <track id="E1A" title="Effect 1A" command="0x1A" type="sfx"/>
+      <track id="E1B" title="Effect 1B" command="0x1B" type="sfx" loops="false"/>
+      <track id="E1C" title="Effect 1C" command="0x1C" type="sfx" loops="false"/>
+      <track id="C00" title="ステレオテスト" command="0x00" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

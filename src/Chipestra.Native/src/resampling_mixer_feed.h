@@ -7,8 +7,10 @@
 #include "chipestra_abi.h"
 
 #include <cstdint>
+#include <deque>
 #include <functional>
 #include <memory>
+#include <mutex>
 #include <unordered_map>
 #include <vector>
 
@@ -41,9 +43,18 @@ public:
     // canonical rate and returns a sink holding exactly `canonicalFrameCount`
     // samples per channel. The returned reference is owned by this object and
     // stays valid until the next Resample()/Reset() call.
+    //
+    // It also turns each channel's routing (RoutingGain and Pan) into a routing curve in canonical frames
+    // (LogicalChannelSink::RoutingCurve, stored in the returned sink for the Mixer). A routing change a Machine
+    // marked with AddRoutingEvent() lands at the canonical frame of the output sample it was marked at; a change the
+    // Machine did not mark (the RoutingGain or Pan of the LogicalChannel differs from the last value seen) is taken to
+    // have been in effect from the start of the block. Both are delayed by the group delay the channel's audio gets,
+    // so a volume or pan change reaches the output together with the sound it belongs to. A channel that is passed
+    // through unchanged gets no delay on its routing either. `channelsMutex`, when given, guards the reads of
+    // RoutingGain, Pan and PanOverridden (the UI writes Pan under it).
     const LogicalChannelSink& Resample(const LogicalChannelSink& nativeSink,
                                        const std::vector<LogicalChannel>& channels,
-                                       std::size_t canonicalFrameCount);
+                                       std::size_t canonicalFrameCount, std::mutex* channelsMutex = nullptr);
 
     // Drops every channel's converter entirely (not just its phase) - call when
     // playback (re)starts or the Machine is reset, so the next block begins a
@@ -69,6 +80,8 @@ public:
     static constexpr std::size_t kLeadMarginSamples = 512;
 
 private:
+    void BuildRoutingCurve(const LogicalChannel& channel, const LogicalChannelSink& nativeSink, std::size_t nativeCount,
+                           std::size_t targetDelaySamples, std::size_t canonicalFrameCount, std::mutex* channelsMutex);
     void ApplyAnalogFilter(const LogicalChannel& channel, float* data, std::size_t count);
     void AdvanceAnalogFilterFade(std::size_t count);
 
@@ -85,6 +98,33 @@ private:
     std::unordered_map<ChannelId, std::unique_ptr<SampleRateConverter>> converters_;
     std::unordered_map<std::uint32_t, std::size_t> delay_samples_by_native_rate_;
     std::vector<float> scratch_;
+
+    // Routing of one channel along the audio stream (see Resample()).
+    struct RoutingValue {
+        float gain = 1.0f;
+        float pan = 0.0f;
+    };
+    struct PendingRouting {
+        std::uint64_t frame;  // canonical frame of the output stream at which the value takes effect
+        RoutingValue value;
+    };
+    struct RoutingTrack {
+        bool initialized = false;
+        std::uint64_t native_position = 0;     // native samples of the channel consumed before this block
+        std::uint64_t canonical_position = 0;  // canonical frames produced before this block
+        std::uint64_t last_frame = 0;          // frame of the latest queued change (changes stay in order)
+        RoutingValue machine;                  // the value the Machine last set (marked or seen)
+        RoutingValue output;                   // the value in effect at the start of the next block
+        std::deque<PendingRouting> pending;
+    };
+    std::unordered_map<ChannelId, RoutingTrack> routing_tracks_;
+
+    // The delay line of a channel that is not converted (see Resample()).
+    struct PassthroughDelay {
+        std::vector<float> samples;
+        std::size_t position = 0;
+    };
+    std::unordered_map<ChannelId, PassthroughDelay> passthrough_delays_;
 
     // Analog filter: weights of {Off, Model 1, Model 2} at the start of the current fade and the
     // target mode; analog_fade_pos_ counts the canonical frames already faded.

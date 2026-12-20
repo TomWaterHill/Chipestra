@@ -171,7 +171,7 @@ The sound board of Model 3 is a 68000 with two YMF292-F (SCSP) chips. Scud Race,
 | Namco Rally-X hardware | New Rally-X (ニューラリーX) |
 | Namco Pole Position hardware | Pole Position (ポールポジション), Pole Position II (ポールポジションII) |
 
-These three boards have a sound processor (an HD63701 with the CUS60 program and a CUS30 sound generator, mono) that plays the songs and sound effects by itself; the game's main processor only sets request flags. Chipestra runs the sound processor's own programs and sets the request flag for each track, so the main processor is not needed. The ROM files are those of the games' ROM sets (pacland.zip, drgnbstr.zip and metrocrs.zip in MAME's naming). The track lists are every request number that makes a sound (their names are numbers; those marked [SFX] are short sounds). The output was compared with MAME's output while replaying the main processor's writes of the games' demos: the levels agree within about 2% for Pac-Land and Dragon Buster and, for Metro-Cross, within about 4% in most seconds. The long songs that the game keeps requesting while they play are marked to repeat, so they start over when they have played through.
+The Pac-Land, Sky Kid (Dragon Buster) and Baraduke (Metro-Cross) boards have a sound processor (an HD63701 with the CUS60 program and a CUS30 sound generator, mono) that plays the songs and sound effects by itself; the game's main processor only sets request flags. Chipestra runs the sound processor's own programs and sets the request flag for each track, so the main processor is not needed. The ROM files are those of the games' ROM sets (pacland.zip, drgnbstr.zip and metrocrs.zip in MAME's naming). The track lists are every request number that makes a sound (their names are numbers; those marked [SFX] are short sounds). The output was compared with MAME's output while replaying the main processor's writes of the games' demos: the levels agree within about 2% for Pac-Land and Dragon Buster and, for Metro-Cross, within about 4% in most seconds. The long songs that the game keeps requesting while they play are marked to repeat, so they start over when they have played through.
 
 The Mappy board has a second 6809 as sound processor with a 15XX sound generator (eight voices, mono) that plays the songs by itself from request bytes in a shared RAM; Chipestra runs that program and writes the request byte for each track. The files are those of mappy.zip with mappyj.zip (Mappy, Japan version), todruaga.zip and grobda.zip. The track names are numbers (the request positions). Over the first 55 seconds of the demos, the sound processor's writes to the sound generator are identical to MAME's for both games and the levels agree within about 5%. Grobda (a Super Pac-Man board) plays its seven songs and thirteen sound effects, and its register writes over the first 40 seconds of its demo are identical to MAME's. Toypop, Libble Rabble and Gaplus use the same sound generator with their own sound programs (the files are those of toypop.zip, liblrabl.zip and gaplus.zip); their tracks are every request position that makes a sound, and the sound processor's writes to the sound generator are identical to MAME's over the first 44 seconds (Toypop), 70 seconds (Libble Rabble) and 13 seconds (Gaplus) of the games' demos. The sampled sound effects of Gaplus are not played, because they come from sample files that are not part of the ROM set. Dig Dug runs its sound program on the third Z80 of the board and plays the same requests the game makes; the sound processor's writes to the three-voice sound generator are identical to MAME's over the first 11 seconds of the game's demo. The board's only sound hardware is that sound generator, so everything the game makes is played. Xevious uses the same board design and plays 15 sounds (the files are those of xevious.zip; the track names are the numbers of the game's sound test); the sound processor's writes to the sound generator are identical to MAME's over the first 15 seconds of the game's demo and play. The noise of the 54XX chip (explosions) is played too: its mask ROM runs as the original chip does, and the three byte sequences the game sends it (recorded from the real game) are tracks; over the recording, the noise is about 1 dB louder than the original game's. Bosconian uses the same board design with two more custom chips: the 54XX noise and the 52XX speech chip (its voice ROMs hold five voices). It plays the 13 sounds of the sound program that make sound, 3 noises and the 5 voices; over a 62-second recording of the real game (sounds, noise and speech together), the output is as loud as the original's within about 1 dB (every second within 3 dB), the sound program's writes to the sound generator are identical, and the speech waveform of the first voice is the original's. The names of the tracks are numbers, because the game has no names for them.
 
@@ -187,6 +187,41 @@ The Pole Position board has the same arrangement as the Pac-Man board, with much
 - The sound generators of Pac-Man, New Rally-X, Dig Dug, Xevious, Bosconian and Pole Position are shown as "WSG (TTL)" (they are built from logic ICs and a PROM and have no chip number); the Mappy-family generator remains "15XX".
 - Fixed a bug where a little of the sound of the previous playback was mixed into the start of the next playback.
 - Fixed the Z80 instruction RLCA, which set the carry flag from the wrong bit (a sound program of Darius that uses it changes), and the Z80 non-maskable interrupt, which also overwrote the saved interrupt-enable state (IFF2) as MAME does not.
+
+#### Ver 1.013.00
+
+| System | Verified titles |
+|---|---|
+| Namco NB-1 hardware | Nebulas Ray (ネビュラスレイ), The Outfoxies (アウトフォクシーズ), Mach Breakers (マッハブレイカーズ) |
+| Namco System 11 hardware | Tekken (鉄拳), Soul Edge (ソウルエッジ) |
+| Namco System 22 hardware | Ridge Racer (リッジレーサー), Ridge Racer 2 (リッジレーサー2), Rave Racer (レイブレーサー) |
+| Namco NA-1 hardware | Numan Athletics (ニューマンアスレチックス), F/A |
+| Namco System 86 | Genpei Toma Den (源平討魔伝), Rolling Thunder (ローリングサンダー) |
+| Namco Thunder Ceptor hardware | Thunder Ceptor (サンダーセプター), Thunder Ceptor II (サンダーセプターII) |
+| Namco System 2 hardware | Final Lap (ファイナルラップ), Ordyne (オーダイン), Valkyrie no Densetsu (ワルキューレの伝説), Dirt Fox (ダートフォックス), Metal Hawk (メタルホーク) |
+| Namco System 21 hardware | Starblade (スターブレード), Winning Run (ウイニングラン), Winning Run Suzuka Grand Prix (ウイニングラン 鈴鹿グランプリ) |
+| Namco System 1 | Youkai Douchuuki (妖怪道中記), Pac-Mania (パックマニア, Japan and US sets) |
+
+The NB-1 board has a Mitsubishi M37702 sound processor (the Namco C75, with its own 16 KB program ROM) that plays a C352 (32 PCM voices) by itself; the game's main processor only writes request numbers into a shared RAM. Chipestra emulates the M37702 and the C352 (new) and writes the requests. The song titles are numbers because the games' names for them are not known; every request number that makes a sound is listed (a request that only repeats another request's sound is left out), so the lists include many short sound effects. The first C352 writes after a request were compared with the original's in MAME for Nebulas Ray. The C75's ROM is in namcoc75.zip, and the sound and sample ROMs are in the parent sets (nebulray.zip, outfxies.zip and machbrkr.zip in MAME's naming) besides the Japanese sets named nebulrayj, outfxiesj and machbrkrj.
+Namco System 11 and System 22 use the same kind of sound board: an M37702 sound processor (the C76 on System 11, the C74 on System 22, each with its own 16 KB program ROM) that plays a C352 by itself and takes request numbers from the main processor through a shared RAM. The song titles are numbers because the games' names for them are not known; every request number that makes a sound is listed, so the lists include many short sound effects. The first C352 writes after a request were compared with the original's in MAME for Tekken, Soul Edge and Ridge Racer. System 22 needs about 3 seconds to start its sound program, so the first sound after loading a game comes a little late. The C76 and C74 ROMs are in namcoc76.zip and namcoc74.zip, and the sound and sample ROMs are in the parent sets (tekken.zip, souledge.zip, ridgerac.zip, ridgera2.zip and raverace.zip in MAME's naming) besides the Japanese sets named tekkenjb, souledgeja, ridgeracj, ridgera2j and raveracej.
+The NA-1 board has a Mitsubishi M37702 sound processor (the Namco C69 or C70 internal program) that plays a C219 (16 PCM voices, reading its samples from the shared work RAM) by itself; the game's own 68000 program loads the sound program and sends the requests. Chipestra plays the songs the way the games' own sound tests do: it starts the game, opens the sound test with the service switch and scripted button presses, chooses the number and plays it. The titles are the sound test numbers (the games show no names); every number that makes a sound is listed, so the lists include short sound effects. The C219 writes were compared with the original's in MAME for Numan Athletics and F/A. The C69 and C70 programs are in namcoc69.zip and namcoc70.zip, and the game ROMs are in numanathj.zip and fa.zip.
+The System 86 board has a sound processor (an HD63701 with the CUS60 program and a 32 KB sub-program ROM) that plays a YM2151 and a CUS30 by itself; the main processor only leaves a request in the CUS30's shared RAM (songs go through a mailbox, sound effects through request flags). The voices (spoken lines and effects) come from a second HD63701 programmed as an 8-bit sample player, which Chipestra plays directly: the track list has them as `[PCM]` samples. The song and sound effect titles are numbers because the games' names for them are not known. The ROM sets are `genpeitd` and `rthunder`; the arcade Rolling Thunder uses the XML file name `rthunder_arcade.xml` because the NES game has `rthunder.xml`.
+The Thunder Ceptor board has a sound processor (an HD63701 with the CUS60 program and a 16 KB sub-program ROM) that plays a CUS30 itself and passes the main processor's requests, left in the CUS30's shared RAM, on to two R65C02 processors: the first plays the YM2151, the second plays samples (voices and effects) through an 8-bit DAC. Chipestra emulates all three processors (the R65C02 is new). The song and sound effect titles are numbers because the games' names for them are not known; the songs are listed in the order of the game's sound test first, then the other requests that sound. The ROM sets are `tceptor` and `tceptor2`. The tracks marked as effect requests use the second request port; the game's speech-sequence ports are not played yet.
+The System 2 board has a 6809 sound processor that plays a YM2151 and a C140 (24 PCM voices) and receives its requests from the main processor through a dual-port RAM. Chipestra emulates the 6809, the YM2151 and the C140 (new) and writes the requests the main processor writes. The song titles are numbers because the games' names for them are not known; only the requests that sound are listed (the songs, which the YM2151 and the C140 play, and the sound effects, which the C140 plays; many songs are requested through the second request slot, which the XML calls `type="sfx"`) (a request that only repeats another request's sound is left out). The games' engine and other continuous sounds, which the main processor drives with parameters, are not played. The ROM sets are the Japanese sets named finallapjc, ordynej, valkyrie, dirtfoxj and metlhawkj in MAME; the sound ROMs of the parent sets (finallap, ordyne, metlhawk) are read.
+The System 21 board has the same sound board as System 2 (a 6809, a YM2151 and a C140, with the sample ROMs wired differently). The song titles are numbers, and only requests that sound are listed; the volume controls of the board (MB87077) are not emulated. Winning Run Suzuka Grand Prix is played from its own sound ROMs; its race music needs a third request that the game's main processor sends every frame, which Chipestra repeats.
+The new Namco System 1 titles use the same sound hardware as Dragon Spirit (a 6809 sound processor with a YM2151, a CUS30 and the HD63701 voice player). The songs and sound effects are listed by the sound program's own request numbers (the numbers that make a different sound; the titles are numbers because the games' names for them are not known). The ROM sets `youkaidk2` and `pacmaniaj` also need their parent sets (`shadowld`, `pacmania`) in the ROM Root.
+
+- Added the sound boards of Namco System 86, Thunder Ceptor, System 2, System 21, NB-1, System 11, System 22 and NA-1, with the new CPU and sound cores they need (Mitsubishi M37702/M37710, Hitachi HD63701 variants, R65C02, MC6809E, and the C140, C219 and C352 PCM chips).
+- Every Namco song track of these boards loops by default; only the tracks that end by themselves are marked as not looping. Each of these games has a Music Stop track that silences the board.
+- Each of these Namco games has its own loudness setting for the Level matching option, measured on its songs.
+- XML: `type="sfx"` also selects the second request slot of the Namco System 2, System 21, System 86 and Thunder Ceptor sound programs, and the machine `NAMCO_NA1` plays the game's own sound test (see docs/xml-format.md).
+- Volume and pan changes are now applied at the position where the chip wrote them, in step with the sound (the pan and level used to change a little earlier than the sound). The sound of many games changes slightly, including games of earlier versions; the cracking of Starblade is fixed.
+- In Gyruss, Pole Position, Bosconian and Xevious, the channels that were played ahead of the others by a few milliseconds (the DAC of Gyruss; the voices of Pole Position against its engine sound; the sound generators of Bosconian and Xevious) are now in time with the rest.
+- Selecting a NA-1 song now takes about half as long to start sounding (the sound is unchanged). Nebulas Ray VOICE 42 to 54 and the COIN of Youkai Douchuuki are added. A `command` in a game definition XML can now be a number above 255 (Namco NB-1 only). The Thunder Ceptor second-port sounds (the DAC) were too loud and are fixed.
+- Nebulas Ray played about 1.3 times too fast because of the order in which the sound processor's timer and the main processor's request were handled; the tempo now follows the original's (the other M37702 boards of this version are unchanged).
+- In Thunder Ceptor and Thunder Ceptor II, the songs the game plays at its name entry (0x0C for the top ten ranks, 0x12 for the others) loop like the original's (about 47 s and 51 s); the first notes of the songs that set no tempo of their own are now at the original's tempo.
+- XML: a `<track>` of `type="control"` (Music Stop) is now used by every Namco game of this version, and a `command` above 255 is passed on by a new C ABI function, `chipestra_send_command_wide` (the existing functions and structures are unchanged; the ABI number is still 4).
+- Some song titles of the Namco games were taken from the XML files of another emulator (Hoot) and from a list of titles supplied by a user.
 
 ### Features
 
@@ -227,8 +262,8 @@ The Pole Position board has the same arrangement as the Pac-Man board, with much
 
 ### Download and run
 
-1. Download Chipestra-1.004.00.zip from the Releases page of this repository.
-2. Extract it. You get a folder named Chipestra-1.004.00.
+1. Download Chipestra-<version>.zip from the Releases page of this repository (<version> is the version number of the release, for example 1.013.00).
+2. Extract it. You get a folder named Chipestra-<version>.
 3. Run Chipestra.exe in that folder.
 4. Open Settings and set ROM Root to the folder that contains your ROM files.
    Sub-folders are searched too.
@@ -465,7 +500,7 @@ Model 3 のサウンドボードは、68000 に YMF292-F（SCSP）を2つ載せ�
 | ナムコ ラリーXのハードウェア | ニューラリーX（New Rally-X） |
 | ナムコ ポールポジションのハードウェア | ポールポジション（Pole Position）、ポールポジションII（Pole Position II） |
 
-この3つの基板は、BGM と効果音を自分で鳴らすサウンドプロセッサー（CUS60 のプログラムを持つ HD63701 と、モノラルの CUS30 音源）を持ち、ゲームのメインプロセッサーは要求のフラグを立てるだけです。Chipestra は、サウンドプロセッサーのプログラムをそのまま動かし、トラックごとに要求のフラグを立てるので、メインプロセッサーは要りません。使う ROM は、ゲームの ROM セット（MAME の名前では pacland.zip、drgnbstr.zip、metrocrs.zip）のファイルです。トラックの一覧は、音が出る要求番号のすべてです（名前は番号で、[SFX] が付いたものは短い音です）。ゲームのデモでメインプロセッサーが書き込む値を再現して MAME の出力と比べ、音量は、パックランドとドラゴンバスターが約2%以内、メトロクロスはほとんどの秒で約4%以内で合っています。ゲームが演奏中に要求し続ける長い曲は、鳴り終わると最初からやり直すようにしてあります。
+パックランド、スカイキッド（ドラゴンバスター）、バラデューク（メトロクロス）の3つの基板は、BGM と効果音を自分で鳴らすサウンドプロセッサー（CUS60 のプログラムを持つ HD63701 と、モノラルの CUS30 音源）を持ち、ゲームのメインプロセッサーは要求のフラグを立てるだけです。Chipestra は、サウンドプロセッサーのプログラムをそのまま動かし、トラックごとに要求のフラグを立てるので、メインプロセッサーは要りません。使う ROM は、ゲームの ROM セット（MAME の名前では pacland.zip、drgnbstr.zip、metrocrs.zip）のファイルです。トラックの一覧は、音が出る要求番号のすべてです（名前は番号で、[SFX] が付いたものは短い音です）。ゲームのデモでメインプロセッサーが書き込む値を再現して MAME の出力と比べ、音量は、パックランドとドラゴンバスターが約2%以内、メトロクロスはほとんどの秒で約4%以内で合っています。ゲームが演奏中に要求し続ける長い曲は、鳴り終わると最初からやり直すようにしてあります。
 
 マッピーの基板は、15XX 音源（8ボイス、モノラル）を鳴らす2つ目の6809をサウンドプロセッサーに持ち、共有 RAM の要求のバイトを見て BGM を自分で鳴らします。Chipestra はそのプログラムをそのまま動かし、トラックごとに要求のバイトを書きます。使う ROM は、mappy.zip と mappyj.zip（マッピー、日本版）、todruaga.zip、grobda.zip のファイルです。トラックの名前は番号（要求の位置）です。デモの最初の55秒で、サウンドプロセッサーが音源へ書き込む値は2作品とも MAME と完全に一致し、音量は約5%以内で合っています。グロブダー（スーパーパックマンの基板）は7曲と13個の効果音を鳴らし、デモの最初の40秒の書き込みは MAME と完全に一致します。トイポップ、リブルラブル、ギャプラスは、同じ音源を、それぞれのサウンドプログラムで鳴らします（使う ROM は toypop.zip、liblrabl.zip、gaplus.zip のファイル）。トラックは、音が出る要求の位置のすべてで、デモの最初の44秒（トイポップ）、70秒（リブルラブル）、13秒（ギャプラス）で、サウンドプロセッサーが音源へ書き込む値は MAME と完全に一致しています。ギャプラスのサンプリングの効果音は、ROM セットに無いサンプルのファイルを使うので、鳴らしません。ディグダグは、基板の3つ目の Z80 でサウンドプログラムを動かし、ゲームが出す要求をそのまま鳴らします。サウンドプロセッサーが3ボイスの音源へ書き込む値は、デモの最初の11秒で MAME と完全に一致しています。この基板の音のハードウェアはこの音源だけなので、ゲームが出す音はすべて鳴ります。ゼビウスは同じ基板の設計で、15個の音を鳴らします（使う ROM は xevious.zip のファイル、トラックの名前はゲームのサウンドテストの番号です）。サウンドプロセッサーが音源へ書き込む値は、ゲームのデモとプレイの最初の15秒で MAME と完全に一致しています。54XX チップのノイズ（爆発音）も鳴らします。チップのマスク ROM を本物と同じように動かし、ゲームがチップへ送る3つのバイト列（本物のゲームから記録したもの）をトラックにしています。録音との比較では、ノイズの音量は本物より約1 dB 大きくなっています。ボスコニアンは同じ基板の設計に、カスタムチップを2つ足したものです: 54XX（ノイズ）と 52XX（音声チップ。音声 ROM には5つの声があります）。サウンドプログラムの音のうち音が出る13個と、ノイズ3個、声5個を鳴らします。本物のゲームの62秒の録音（効果音、ノイズ、音声をあわせたもの）との比較で、音量は約1 dB 以内（どの1秒も3 dB 以内）で合い、サウンドプログラムが音源へ書き込む値は一致し、最初の声の波形は本物と同じです。トラックの名前は番号です（ゲームに名前が無いため）。
 
@@ -481,6 +516,41 @@ Model 3 のサウンドボードは、68000 に YMF292-F（SCSP）を2つ載せ�
 - パックマン、ニューラリーX、ディグダグ、ゼビウス、ボスコニアン、ポールポジションの音源の表示を「WSG (TTL)」にしました（標準ロジックと PROM でできていて型番がありません）。マッピー系の音源は「15XX」のままです。
 - 前の再生の音が、次の再生の始まりに少し混ざる不具合を直しました。
 - Z80 の命令 RLCA がキャリーフラグを違うビットから作っていた不具合（これを使うダライアスのサウンドプログラムの音が変わります）と、ノンマスカブル割り込みが保存してある割り込み許可の状態（IFF2）まで上書きしていた不具合（MAME は上書きしません）を直しました。
+
+#### Ver 1.013.00
+
+| システム | 確認したタイトル |
+|---|---|
+| ナムコ NB-1 のハードウェア | ネビュラスレイ（Nebulas Ray）、アウトフォクシーズ（The Outfoxies）、マッハブレイカーズ（Mach Breakers） |
+| ナムコ System 11 のハードウェア | 鉄拳（Tekken）、ソウルエッジ（Soul Edge） |
+| ナムコ System 22 のハードウェア | リッジレーサー（Ridge Racer）、リッジレーサー2（Ridge Racer 2）、レイブレーサー（Rave Racer） |
+| ナムコ NA-1 のハードウェア | ニューマンアスレチックス（Numan Athletics）、F/A |
+| ナムコ システム86 | 源平討魔伝（Genpei Toma Den）、ローリングサンダー（Rolling Thunder） |
+| ナムコ サンダーセプターのハードウェア | サンダーセプター（Thunder Ceptor）、サンダーセプターII（Thunder Ceptor II） |
+| ナムコ システム2のハードウェア | ファイナルラップ（Final Lap）、オーダイン（Ordyne）、ワルキューレの伝説（Valkyrie no Densetsu）、ダートフォックス（Dirt Fox）、メタルホーク（Metal Hawk） |
+| ナムコ システム21のハードウェア | スターブレード（Starblade）、ウイニングラン（Winning Run）、ウイニングラン 鈴鹿グランプリ（Winning Run Suzuka Grand Prix） |
+| ナムコ システム1のハードウェア | 妖怪道中記（Youkai Douchuuki）、パックマニア（Pac-Mania、日本版と US 版） |
+
+NB-1 の基板には、C352（32 ボイスの PCM）を自分で鳴らす三菱 M37702 のサウンドプロセッサー（ナムコの C75、16 KB の専用プログラム ROM を持つ）があり、ゲームのメインプロセッサーは共有 RAM に要求番号を書くだけです。Chipestra は M37702 と C352（新規）をエミュレートし、要求を書きます。曲名はゲーム自身の名前が分からないため番号で、音が出る要求番号をすべて載せています（ほかの要求と同じ音になるだけの要求は載せていません）。そのため短い効果音も多く含まれます。ネビュラスレイでは、要求のあとの最初の C352 への書き込みを、MAME で動かした元のゲームの書き込みと比べて確かめました。C75 の ROM は namcoc75.zip、音とサンプルの ROM は日本版のセット（MAME の名前では nebulrayj、outfxiesj、machbrkrj）に加えて親のセット（nebulray.zip、outfxies.zip、machbrkr.zip）にあります。
+ナムコ System 11 と System 22 も同じ種類のサウンド基板です。C352 を自分で鳴らす M37702 のサウンドプロセッサー（System 11 は C76、System 22 は C74。どちらも 16 KB の専用プログラム ROM を持つ）が、メインプロセッサーから共有 RAM を通して要求番号を受け取ります。曲名はゲーム自身の名前が分からないため番号で、音が出る要求番号をすべて載せています。そのため短い効果音も多く含まれます。鉄拳、ソウルエッジ、リッジレーサーでは、要求のあとの最初の C352 への書き込みを、MAME で動かした元のゲームの書き込みと比べて確かめました。System 22 はサウンドプログラムの起動に約 3 秒かかるため、ゲームを読み込んで最初に鳴るまで少し遅れます。C76 と C74 の ROM は namcoc76.zip と namcoc74.zip、音とサンプルの ROM は日本版のセット（MAME の名前では tekkenjb、souledgeja、ridgeracj、ridgera2j、raveracej）に加えて親のセット（tekken.zip、souledge.zip、ridgerac.zip、ridgera2.zip、raverace.zip）にあります。
+NA-1 の基板には、C219（16 ボイスの PCM、サンプルを共有の作業 RAM から読む）を自分で鳴らす三菱 M37702 のサウンドプロセッサー（ナムコの C69 または C70 の内蔵プログラム）があり、サウンドのプログラムを読み込んで要求を送るのはゲーム自身の 68000 のプログラムです。Chipestra はゲーム自身のサウンドテストと同じ手順で曲を鳴らします。ゲームを起動し、サービススイッチと決まったボタンの操作でサウンドテストを開き、番号を選んで再生します。曲名はサウンドテストの番号です（ゲームは曲名を表示しません）。音が出る番号をすべて載せているので、短い効果音も含まれます。C219 への書き込みは、ニューマンアスレチックスと F/A について、MAME で動かした元のゲームの書き込みと比べて確かめました。C69 と C70 のプログラムは namcoc69.zip と namcoc70.zip、ゲームの ROM は numanathj.zip と fa.zip にあります。
+システム86の基板には、HD63701（CUS60 のプログラムと 32 KB の補助プログラム ROM）が YM2151 と CUS30 を自分で鳴らすサウンドプロセッサーがあります。メインプロセッサーは CUS30 の共有 RAM に要求を置くだけです（曲はメールボックス、効果音は要求フラグ）。声と効果音は、8 ビットのサンプルプレーヤーとして使われる 2 つ目の HD63701 が鳴らします。Chipestra はこれを直接再生し、トラック一覧では `[PCM]` のサンプルです。曲と効果音の題名は、ゲーム自身の名前が分からないため番号です。ROM セットは `genpeitd` と `rthunder` です。アーケード版のローリングサンダーの XML のファイル名は、NES 版に `rthunder.xml` があるため `rthunder_arcade.xml` です。
+サンダーセプターの基板には、HD63701（CUS60 のプログラムと 16 KB の補助プログラム ROM）が CUS30 を自分で鳴らし、メインプロセッサーが CUS30 の共有 RAM に置く要求を 2 つの R65C02 プロセッサーに渡すサウンドプロセッサーがあります。1 つ目が YM2151 を、2 つ目が 8 ビットの DAC でサンプル（声と効果音）を鳴らします。Chipestra は 3 つのプロセッサーをすべてエミュレートします（R65C02 は新規です）。曲と効果音の題名は、ゲーム自身の名前が分からないため番号です。曲はゲームのサウンドテストの順に並べ、そのあとに、鳴るそのほかの要求を並べています。ROM セットは `tceptor` と `tceptor2` です。2 つ目の要求のポートを使うトラックもあります。ゲームの音声シーケンスのポートは、まだ鳴らしていません。
+システム2の基板には、YM2151 と C140（24 ボイスの PCM）を鳴らす 6809 のサウンドプロセッサーがあり、メインプロセッサーからの要求をデュアルポート RAM で受け取ります。Chipestra は 6809、YM2151、C140（新規）をエミュレートし、メインプロセッサーが書く要求を書きます。曲名はゲーム自身の名前が分からないため番号で、音が出る要求だけを載せています（YM2151 と C140 が鳴らす曲と、C140 が鳴らす効果音。曲の多くは、XML で `type="sfx"` と書く 2 つ目の要求の枠で要求します。ほかの要求と同じ音になるだけの要求は載せていません）。メインプロセッサーがパラメーターで駆動するエンジン音などの連続する音は鳴らしません。ROM は MAME の finallapjc、ordynej、valkyrie、dirtfoxj、metlhawkj（日本版）で、親セット（finallap、ordyne、metlhawk）のサウンド ROM を読みます。
+システム21の基板のサウンド基板はシステム2と同じです（6809、YM2151、C140。サンプル ROM の配線だけが違います）。曲名は番号で、音が出る要求だけを載せています。基板の音量調整（MB87077）はエミュレートしません。ウイニングラン 鈴鹿グランプリは自分のサウンド ROM で鳴らします。レースの曲には、ゲームのメインプロセッサーが毎フレーム送る 3 つ目の要求が要るので、Chipestra が同じ書き込みをくり返します。
+追加したナムコ システム1のタイトルは、ドラゴンスピリットと同じサウンドのハードウェア（YM2151、CUS30、声を鳴らす HD63701 を持つ6809のサウンドプロセッサー）です。BGM と効果音は、サウンドプログラム自身の要求番号（違う音が鳴る番号）で並べています。ゲーム自身の曲名が分からないので、題名は番号です。ROM セット `youkaidk2` と `pacmaniaj` は、親のセット（`shadowld`、`pacmania`）も ROM Root に必要です。
+
+- ナムコのシステム86、サンダーセプター、システム2、システム21、NB-1、System 11、System 22、NA-1 のサウンド基板を足し、それに必要な CPU と音源の部品（三菱 M37702・M37710、日立 HD63701 の各版、R65C02、MC6809E、PCM チップの C140・C219・C352）を新しく作りました。
+- これらの基板のナムコの曲は、既定でループします。自分で鳴り終わる曲だけをループしない曲にしました。どの作品にも、基板を無音にする Music Stop のトラックがあります。
+- これらのナムコの作品には、Level matching 用の音量の補正値を、曲を測って作品ごとに付けました。
+- XML: `type="sfx"` は、ナムコのシステム2、システム21、システム86、サンダーセプターのサウンドプログラムの 2 つ目の要求の枠も選びます。また、`NAMCO_NA1` はゲーム自身のサウンドテストを使って曲を鳴らします（docs/xml-format.ja.md を参照）。
+- 音量とパンの変化を、チップが書いた位置で、音に合わせて反映するようにしました（これまでは音より少し早く効いていました）。これまでの版の作品も含めて、多くの作品の音がわずかに変わります。スターブレードの音の割れが直りました。
+- Gyruss、Pole Position、Bosconian、Xevious で、ほかのチャンネルより数ミリ秒早く鳴っていたチャンネル（Gyruss の DAC、Pole Position の効果音のボイスとエンジン音、Bosconian と Xevious の音源）の時刻をそろえました。
+- NA-1 の曲を選んでから鳴るまでの時間を、およそ半分にしました（音は変わりません）。Nebulas Ray の VOICE 42〜54、妖怪道中記の COIN を足しました。ゲーム定義 XML の `command` に 255 を超える番号（ナムコ NB-1 のみ）を書けるようになりました。Thunder Ceptor の第2ポートの曲（DAC の音）が大きすぎたのを直しました。
+- ネビュラスレイが約 1.3 倍の速さで鳴っていた不具合を直しました（サウンドプロセッサーのタイマーと、メインプロセッサーの要求を処理する順番が原因です）。テンポは元のゲームと同じになります（この版のほかの M37702 の基板は変わりません）。
+- サンダーセプターとサンダーセプターIIで、ゲームがネームレジストで鳴らす曲（上位10位までは 0x0C、それ以外は 0x12）が、元のゲームと同じようにループします（約 47 秒と約 51 秒）。自分でテンポを決めない曲の最初の音も、元のゲームのテンポになりました。
+- XML: Music Stop の `<track>` は、この版のナムコの全作品で `type="control"` にしました。255 を超える `command` は、新しい C ABI の関数 `chipestra_send_command_wide` で渡します（既存の関数と構造体は変わらず、ABI の番号は 4 のままです）。
+- ナムコの作品の曲名の一部は、別のエミュレーター（Hoot）の XML と、利用者が用意した曲名の一覧を参考にしました。
 
 ### 機能
 
@@ -502,8 +572,8 @@ Model 3 のサウンドボードは、68000 に YMF292-F（SCSP）を2つ載せ�
 
 ### ダウンロードと起動
 
-1. このリポジトリの Releases のページから、Chipestra-1.004.00.zip をダウンロードします。
-2. 展開すると、Chipestra-1.004.00 というフォルダができます。
+1. このリポジトリの Releases のページから、Chipestra-<バージョン>.zip をダウンロードします（<バージョン> はリリースのバージョン番号で、たとえば 1.013.00 です）。
+2. 展開すると、Chipestra-<バージョン> というフォルダができます。
 3. そのフォルダの Chipestra.exe を起動します。
 4. Settings を開き、ROM Root に、ROM ファイルのあるフォルダを指定します。サブフォルダの中も探します。
 

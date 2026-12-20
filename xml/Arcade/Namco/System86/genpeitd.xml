@@ -1,0 +1,188 @@
+<chipestra>
+  <game id="genpeitd" title="源平討魔伝" manufacturer="Namco"
+        machine="NAMCO_SYSTEM86_GENPEI" variant="GENPEITD_BASE" archive="genpeitd" level_gain_db="-4.2">
+    <resources>
+      <rom name="mcu" file="cus60-60a1.mcu" size="4096" crc32="076ea82a"/>
+      <rom name="mcusub" file="gt1_3.6b" size="32768" crc32="315cd988"/>
+      <rom name="pcm0" file="gt1_17.f3" size="131072" crc32="26181ff8"/>
+      <rom name="pcm2" file="gt1_18.h3" size="131072" crc32="7ef9e5ea"/>
+      <rom name="pcm4" file="gt1_19.k3" size="131072" crc32="38e11f6c"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="S05" title="Credit" command="0x05" loops="false"/>
+      <track id="M02" title="源平討魔伝のテーマ" command="0x82" loops="false"/>
+      <track id="M10" title="扉オープン (ゲームスタート)" command="0x90" loops="false"/>
+      <track id="M06" title="小モードのテーマ" command="0x86"/>
+      <track id="M21" title="マップモードジングル" command="0xA1" loops="false"/>
+      <track id="M1E" title="大モードのテーマ" command="0x9E"/>
+      <track id="M12" title="平安京のテーマ" command="0x92"/>
+      <track id="M22" title="義経のテーマ" command="0xA2"/>
+      <track id="M1C" title="琵琶法師のテーマ" command="0x9C"/><!-- same sound as BGM 1A -->
+      <track id="M1F" title="大モードのテーマ (強敵を倒した後)" command="0x9F"/>
+      <track id="M2F" title="弁慶" command="0xAF"/>
+      <track id="M2A" title="ボーナス・ステージ" command="0xAA" loops="false"/>
+      <track id="M33" title="頼朝" command="0xB3"/>
+      <track id="M28" title="エンディング・テーマ" command="0xA8"/>
+      <track id="M18" title="完 (GAME OVER)" command="0x98" loops="false"/>
+      <track id="M31" title="だじゃれの国 (&amp; ネームエントリー)" command="0xB1"/>
+      <track id="M01" title="BGM 01" command="0x81" loops="false"/>
+      <track id="M07" title="BGM 07" command="0x87"/>
+      <track id="M0B" title="BGM 0B" command="0x8B" loops="false"/>
+      <track id="M11" title="BGM 11" command="0x91" loops="false"/>
+      <track id="M16" title="BGM 16" command="0x96" loops="false"/>
+      <track id="M17" title="BGM 17" command="0x97" loops="false"/>
+      <track id="M19" title="BGM 19" command="0x99" loops="false"/>
+      <track id="M1A" title="BGM 1A" command="0x9A" loops="false"/><!-- same sound as BGM 1C -->
+      <track id="M23" title="BGM 23" command="0xA3" loops="false"/>
+      <track id="M25" title="BGM 25" command="0xA5" loops="false"/>
+      <track id="M26" title="BGM 26" command="0xA6" loops="false"/>
+      <track id="M30" title="BGM 30" command="0xB0" loops="false"/>
+      <track id="S06" title="[SFX] Sound 06" command="0x06" loops="false"/>
+      <track id="S07" title="[SFX] Sound 07" command="0x07" loops="false"/>
+      <track id="S08" title="[SFX] Sound 08" command="0x08" loops="false"/>
+      <track id="S09" title="[SFX] Sound 09" command="0x09" loops="false"/>
+      <track id="S0A" title="[SFX] Sound 0A" command="0x0A" loops="false"/>
+      <track id="S0B" title="[SFX] Sound 0B" command="0x0B" loops="false"/>
+      <track id="S0C" title="[SFX] Sound 0C" command="0x0C" loops="false"/>
+      <track id="S0D" title="[SFX] Sound 0D" command="0x0D" loops="false"/>
+      <track id="S0E" title="[SFX] Sound 0E" command="0x0E" loops="false"/>
+      <track id="S0F" title="[SFX] Sound 0F" command="0x0F" loops="false"/>
+      <track id="S10" title="[SFX] Sound 10" command="0x10" loops="false"/>
+      <track id="S11" title="[SFX] Sound 11" command="0x11" loops="false"/>
+      <track id="S29" title="[SFX] Sound 29" command="0x29"/>
+      <track id="S2C" title="[SFX] Sound 2C" command="0x2C"/>
+      <track id="P02" title="[PCM] Sample 02" command="0x02" type="sfx" loops="false"/>
+      <track id="P03" title="[PCM] Sample 03" command="0x03" type="sfx" loops="false"/>
+      <track id="P04" title="[PCM] Sample 04" command="0x04" type="sfx" loops="false"/>
+      <track id="P05" title="[PCM] Sample 05" command="0x05" type="sfx" loops="false"/>
+      <track id="P06" title="[PCM] Sample 06" command="0x06" type="sfx" loops="false"/>
+      <track id="P07" title="[PCM] Sample 07" command="0x07" type="sfx" loops="false"/>
+      <track id="P08" title="[PCM] Sample 08" command="0x08" type="sfx" loops="false"/>
+      <track id="P09" title="[PCM] Sample 09" command="0x09" type="sfx" loops="false"/>
+      <track id="P0A" title="[PCM] Sample 0A" command="0x0A" type="sfx" loops="false"/>
+      <track id="P0B" title="[PCM] Sample 0B" command="0x0B" type="sfx" loops="false"/>
+      <track id="P0C" title="[PCM] Sample 0C" command="0x0C" type="sfx" loops="false"/>
+      <track id="P0D" title="[PCM] Sample 0D" command="0x0D" type="sfx" loops="false"/>
+      <track id="P0E" title="[PCM] Sample 0E" command="0x0E" type="sfx" loops="false"/>
+      <track id="P15" title="[PCM] Sample 15" command="0x15" type="sfx" loops="false"/>
+      <track id="P16" title="[PCM] Sample 16" command="0x16" type="sfx" loops="false"/>
+      <track id="P19" title="[PCM] Sample 19" command="0x19" type="sfx" loops="false"/>
+      <track id="P1A" title="[PCM] Sample 1A" command="0x1A" type="sfx" loops="false"/>
+      <track id="P1C" title="[PCM] Sample 1C" command="0x1C" type="sfx" loops="false"/>
+      <track id="P1F" title="[PCM] Sample 1F" command="0x1F" type="sfx" loops="false"/>
+      <track id="P22" title="[PCM] Sample 22" command="0x22" type="sfx" loops="false"/>
+      <track id="P23" title="[PCM] Sample 23" command="0x23" type="sfx" loops="false"/>
+      <track id="P24" title="[PCM] Sample 24" command="0x24" type="sfx" loops="false"/>
+      <track id="P25" title="[PCM] Sample 25" command="0x25" type="sfx" loops="false"/>
+      <track id="P26" title="[PCM] Sample 26" command="0x26" type="sfx" loops="false"/>
+      <track id="P27" title="[PCM] Sample 27" command="0x27" type="sfx" loops="false"/>
+      <track id="P28" title="[PCM] Sample 28" command="0x28" type="sfx" loops="false"/>
+      <track id="P29" title="[PCM] Sample 29" command="0x29" type="sfx" loops="false"/>
+      <track id="P2A" title="[PCM] Sample 2A" command="0x2A" type="sfx" loops="false"/>
+      <track id="P2B" title="[PCM] Sample 2B" command="0x2B" type="sfx" loops="false"/>
+      <track id="P2C" title="[PCM] Sample 2C" command="0x2C" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 33 -->
+      <track id="P2F" title="[PCM] Sample 2F" command="0x2F" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 3D -->
+      <track id="P30" title="[PCM] Sample 30" command="0x30" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 36 -->
+      <track id="P31" title="[PCM] Sample 31" command="0x31" type="sfx" loops="false"/>
+      <track id="P32" title="[PCM] Sample 32" command="0x32" type="sfx" loops="false"/>
+      <track id="P33" title="[PCM] Sample 33" command="0x33" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 2C -->
+      <track id="P36" title="[PCM] Sample 36" command="0x36" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 30 -->
+      <track id="P3A" title="[PCM] Sample 3A" command="0x3A" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 3B -->
+      <track id="P3B" title="[PCM] Sample 3B" command="0x3B" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 3A -->
+      <track id="P3D" title="[PCM] Sample 3D" command="0x3D" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 2F -->
+      <track id="P3F" title="[PCM] Sample 3F" command="0x3F" type="sfx" loops="false"/>
+      <track id="P42" title="[PCM] Sample 42" command="0x42" type="sfx" loops="false"/>
+      <track id="P43" title="[PCM] Sample 43" command="0x43" type="sfx" loops="false"/>
+      <track id="P44" title="[PCM] Sample 44" command="0x44" type="sfx" loops="false"/>
+      <track id="P45" title="[PCM] Sample 45" command="0x45" type="sfx" loops="false"/>
+      <track id="P46" title="[PCM] Sample 46" command="0x46" type="sfx" loops="false"/>
+      <track id="P47" title="[PCM] Sample 47" command="0x47" type="sfx" loops="false"/>
+      <track id="P48" title="[PCM] Sample 48" command="0x48" type="sfx" loops="false"/>
+      <track id="P49" title="[PCM] Sample 49" command="0x49" type="sfx" loops="false"/>
+      <track id="P4A" title="[PCM] Sample 4A" command="0x4A" type="sfx" loops="false"/>
+      <track id="P4B" title="[PCM] Sample 4B" command="0x4B" type="sfx" loops="false"/>
+      <track id="P4C" title="[PCM] Sample 4C" command="0x4C" type="sfx" loops="false"/>
+      <track id="P4E" title="[PCM] Sample 4E" command="0x4E" type="sfx" loops="false"/>
+      <track id="P4F" title="[PCM] Sample 4F" command="0x4F" type="sfx" loops="false"/>
+      <track id="P54" title="[PCM] Sample 54" command="0x54" type="sfx" loops="false"/>
+      <track id="P55" title="[PCM] Sample 55" command="0x55" type="sfx" loops="false"/>
+      <track id="P56" title="[PCM] Sample 56" command="0x56" type="sfx" loops="false"/>
+      <track id="P57" title="[PCM] Sample 57" command="0x57" type="sfx" loops="false"/>
+      <track id="P58" title="[PCM] Sample 58" command="0x58" type="sfx" loops="false"/>
+      <track id="P5D" title="[PCM] Sample 5D" command="0x5D" type="sfx" loops="false"/>
+      <track id="P5F" title="[PCM] Sample 5F" command="0x5F" type="sfx" loops="false"/>
+      <track id="P62" title="[PCM] Sample 62" command="0x62" type="sfx" loops="false"/>
+      <track id="P63" title="[PCM] Sample 63" command="0x63" type="sfx" loops="false"/>
+      <track id="P64" title="[PCM] Sample 64" command="0x64" type="sfx" loops="false"/>
+      <track id="P65" title="[PCM] Sample 65" command="0x65" type="sfx" loops="false"/>
+      <track id="P66" title="[PCM] Sample 66" command="0x66" type="sfx" loops="false"/>
+      <track id="P67" title="[PCM] Sample 67" command="0x67" type="sfx" loops="false"/>
+      <track id="P68" title="[PCM] Sample 68" command="0x68" type="sfx" loops="false"/>
+      <track id="P69" title="[PCM] Sample 69" command="0x69" type="sfx" loops="false"/>
+      <track id="P6A" title="[PCM] Sample 6A" command="0x6A" type="sfx" loops="false"/>
+      <track id="P6B" title="[PCM] Sample 6B" command="0x6B" type="sfx" loops="false"/>
+      <track id="P6C" title="[PCM] Sample 6C" command="0x6C" type="sfx" loops="false"/>
+      <track id="P6E" title="[PCM] Sample 6E" command="0x6E" type="sfx" loops="false"/>
+      <track id="P6F" title="[PCM] Sample 6F" command="0x6F" type="sfx" loops="false"/>
+      <track id="P72" title="[PCM] Sample 72" command="0x72" type="sfx" loops="false"/>
+      <track id="P74" title="[PCM] Sample 74" command="0x74" type="sfx" loops="false"/>
+      <track id="P75" title="[PCM] Sample 75" command="0x75" type="sfx" loops="false"/>
+      <track id="P77" title="[PCM] Sample 77" command="0x77" type="sfx" loops="false"/>
+      <track id="P79" title="[PCM] Sample 79" command="0x79" type="sfx" loops="false"/>
+      <track id="P7C" title="[PCM] Sample 7C" command="0x7C" type="sfx" loops="false"/>
+      <track id="P7F" title="[PCM] Sample 7F" command="0x7F" type="sfx" loops="false"/>
+      <track id="P82" title="[PCM] Sample 82" command="0x82" type="sfx" loops="false"/>
+      <track id="P83" title="[PCM] Sample 83" command="0x83" type="sfx" loops="false"/>
+      <track id="P84" title="[PCM] Sample 84" command="0x84" type="sfx" loops="false"/>
+      <track id="P85" title="[PCM] Sample 85" command="0x85" type="sfx" loops="false"/>
+      <track id="P86" title="[PCM] Sample 86" command="0x86" type="sfx" loops="false"/>
+      <track id="P87" title="[PCM] Sample 87" command="0x87" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 92 -->
+      <track id="P88" title="[PCM] Sample 88" command="0x88" type="sfx" loops="false"/>
+      <track id="P89" title="[PCM] Sample 89" command="0x89" type="sfx" loops="false"/>
+      <track id="P8A" title="[PCM] Sample 8A" command="0x8A" type="sfx" loops="false"/>
+      <track id="P8B" title="[PCM] Sample 8B" command="0x8B" type="sfx" loops="false"/>
+      <track id="P8D" title="[PCM] Sample 8D" command="0x8D" type="sfx" loops="false"/>
+      <track id="P8E" title="[PCM] Sample 8E" command="0x8E" type="sfx" loops="false"/>
+      <track id="P90" title="[PCM] Sample 90" command="0x90" type="sfx" loops="false"/>
+      <track id="P91" title="[PCM] Sample 91" command="0x91" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 98 -->
+      <track id="P92" title="[PCM] Sample 92" command="0x92" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 87 -->
+      <track id="P93" title="[PCM] Sample 93" command="0x93" type="sfx" loops="false"/>
+      <track id="P95" title="[PCM] Sample 95" command="0x95" type="sfx" loops="false"/>
+      <track id="P98" title="[PCM] Sample 98" command="0x98" type="sfx" loops="false"/><!-- same sound as [PCM] Sample 91 -->
+      <track id="P9A" title="[PCM] Sample 9A" command="0x9A" type="sfx" loops="false"/>
+      <track id="P9B" title="[PCM] Sample 9B" command="0x9B" type="sfx" loops="false"/>
+      <track id="P9C" title="[PCM] Sample 9C" command="0x9C" type="sfx" loops="false"/>
+      <track id="P9D" title="[PCM] Sample 9D" command="0x9D" type="sfx" loops="false"/>
+      <track id="PA2" title="[PCM] Sample A2" command="0xA2" type="sfx" loops="false"/>
+      <track id="PA3" title="[PCM] Sample A3" command="0xA3" type="sfx" loops="false"/>
+      <track id="PA4" title="[PCM] Sample A4" command="0xA4" type="sfx" loops="false"/>
+      <track id="PA5" title="[PCM] Sample A5" command="0xA5" type="sfx" loops="false"/>
+      <track id="PA6" title="[PCM] Sample A6" command="0xA6" type="sfx" loops="false"/>
+      <track id="PA7" title="[PCM] Sample A7" command="0xA7" type="sfx" loops="false"/>
+      <track id="PA8" title="[PCM] Sample A8" command="0xA8" type="sfx" loops="false"/>
+      <track id="PA9" title="[PCM] Sample A9" command="0xA9" type="sfx" loops="false"/>
+      <track id="PAA" title="[PCM] Sample AA" command="0xAA" type="sfx" loops="false"/>
+      <track id="PAB" title="[PCM] Sample AB" command="0xAB" type="sfx" loops="false"/>
+      <track id="PAC" title="[PCM] Sample AC" command="0xAC" type="sfx" loops="false"/>
+      <track id="PAD" title="[PCM] Sample AD" command="0xAD" type="sfx" loops="false"/>
+      <track id="PAE" title="[PCM] Sample AE" command="0xAE" type="sfx" loops="false"/>
+      <track id="PAF" title="[PCM] Sample AF" command="0xAF" type="sfx" loops="false"/>
+      <track id="PB0" title="[PCM] Sample B0" command="0xB0" type="sfx" loops="false"/>
+      <track id="PB1" title="[PCM] Sample B1" command="0xB1" type="sfx" loops="false"/>
+      <track id="PB2" title="[PCM] Sample B2" command="0xB2" type="sfx" loops="false"/>
+      <track id="PB3" title="[PCM] Sample B3" command="0xB3" type="sfx" loops="false"/>
+      <track id="PB4" title="[PCM] Sample B4" command="0xB4" type="sfx" loops="false"/>
+      <track id="PB5" title="[PCM] Sample B5" command="0xB5" type="sfx" loops="false"/>
+      <track id="PB7" title="[PCM] Sample B7" command="0xB7" type="sfx" loops="false"/>
+      <track id="PB8" title="[PCM] Sample B8" command="0xB8" type="sfx" loops="false"/>
+      <track id="PB9" title="[PCM] Sample B9" command="0xB9" type="sfx" loops="false"/>
+      <track id="PBA" title="[PCM] Sample BA" command="0xBA" type="sfx" loops="false"/>
+      <track id="PBB" title="[PCM] Sample BB" command="0xBB" type="sfx" loops="false"/>
+      <track id="PBC" title="[PCM] Sample BC" command="0xBC" type="sfx" loops="false"/>
+      <track id="PBD" title="[PCM] Sample BD" command="0xBD" type="sfx" loops="false"/>
+      <track id="PBE" title="[PCM] Sample BE" command="0xBE" type="sfx" loops="false"/>
+      <track id="PBF" title="[PCM] Sample BF" command="0xBF" type="sfx" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

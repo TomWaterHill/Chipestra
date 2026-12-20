@@ -1,0 +1,386 @@
+<chipestra>
+  <game id="machbrkrj" title="マッハブレイカーズ" manufacturer="Namco"
+        machine="NAMCO_NB1" variant="MACHBRKR_BASE" archive="machbrkrj" level_gain_db="3.8">
+    <resources>
+      <rom name="bios" file="c75.bin" archive="namcoc75" size="16384" crc32="42f539a5"/>
+      <rom name="program" file="mb1_spr0.5b" archive="machbrkr" size="524288" crc32="d10f6272"/>
+      <rom name="voice0" file="mb1_voi0.6n" archive="machbrkr" size="2097152" crc32="d363ca3b"/>
+      <rom name="voice1" file="mb1_voi1.6p" archive="machbrkr" size="2097152" crc32="7e1c2603"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C23F" title="アトラクト" command="0x23F"/>
+      <track id="C200" title="オープニング (停止ごとにマンチンポウ版と切り替え)" command="0x200"/>
+      <track id="C204" title="競技セレクト" command="0x204"/>
+      <track id="C203" title="操作説明" command="0x203"/>
+      <track id="C207" title="4Pジングル" command="0x207" loops="false"/>
+      <track id="C202" title="1Pジングル" command="0x202" loops="false"/>
+      <track id="C20C" title="マキシマム・スピード" command="0x20C"/>
+      <track id="C20D" title="モンスター・ドラッグ" command="0x20D"/>
+      <track id="C20E" title="アイス・クラッシャー" command="0x20E"/>
+      <track id="C23C" title="ハイパー・グライダー" command="0x23C"/>
+      <track id="C23D" title="ビースト・ホール" command="0x23D"/>
+      <track id="C233" title="フューチャー・ゲート" command="0x233"/>
+      <track id="C260" title="スーパー・スタント" command="0x260"/>
+      <track id="C23E" title="ボムズ・アウェイ" command="0x23E"/>
+      <track id="C20A" title="ディープ・ダイバー" command="0x20A"/>
+      <track id="C236" title="ラピッド・ジャンプ" command="0x236"/>
+      <track id="C230" title="ブロック・バスター" command="0x230"/>
+      <track id="C23A" title="グランド・スパイク" command="0x23A"/>
+      <track id="C205" title="競技クリア" command="0x205" loops="false"/>
+      <track id="C208" title="競技失敗" command="0x208" loops="false"/>
+      <track id="C237" title="チャルメラ" command="0x237" loops="false"/>
+      <track id="C209" title="競技オーバー" command="0x209" loops="false"/>
+      <track id="C238" title="同着判定" command="0x238"/>
+      <track id="C20F" title="ワールド・レコード" command="0x20F"/>
+      <track id="C231" title="1人でもクリア" command="0x231"/>
+      <track id="C232" title="コンティニュー" command="0x232"/>
+      <track id="C264" title="エキシビジョン" command="0x264"/>
+      <track id="C239" title="表彰式" command="0x239"/>
+      <track id="C261" title="エンディング (CPUに勝った場合)" command="0x261"/>
+      <track id="C266" title="ジョニー・サンダースBGM" command="0x266"/>
+      <track id="C268" title="ソフィア・レイリーBGM" command="0x268"/>
+      <track id="C269" title="ロン・ルイファンBGM" command="0x269"/>
+      <track id="C26A" title="マコト・コトブキBGM" command="0x26A"/>
+      <track id="C26B" title="マサラ・ティッカ・マサラBGM" command="0x26B"/>
+      <track id="C26C" title="カール・バイセマンBGM" command="0x26C"/>
+      <track id="C26D" title="マイケル・フレッチャーBGM" command="0x26D"/>
+      <track id="C265" title="エンディング (CPUに負けた場合)" command="0x265"/>
+      <track id="C234" title="バッド・エンド" command="0x234"/>
+      <track id="C23B" title="ランキング/結果表示" command="0x23B"/>
+      <track id="C20B" title="未使用曲?" command="0x20B"/>
+      <track id="C235" title="未使用曲?" command="0x235"/>
+      <track id="C01" title="Sound Check" command="0x01" loops="false"/>
+      <track id="C02" title="Sound 02" command="0x02" loops="false"/>
+      <track id="C03" title="Sound 03" command="0x03"/>
+      <track id="C07" title="Sound 07" command="0x07"/>
+      <track id="C10" title="Sound 10" command="0x10" loops="false"/>
+      <track id="C11" title="Sound 11" command="0x11" loops="false"/>
+      <track id="C18" title="Sound 18" command="0x18" loops="false"/>
+      <track id="C19" title="Sound 19" command="0x19" loops="false"/>
+      <track id="C1A" title="Sound 1A" command="0x1A" loops="false"/>
+      <track id="C1B" title="Sound 1B" command="0x1B"/>
+      <track id="C1C" title="Sound 1C" command="0x1C" loops="false"/>
+      <track id="C1D" title="Sound 1D" command="0x1D"/>
+      <track id="C1E" title="Sound 1E" command="0x1E" loops="false"/>
+      <track id="C1F" title="Sound 1F" command="0x1F"/>
+      <track id="C20" title="Sound 20" command="0x20"/>
+      <track id="C21" title="Sound 21" command="0x21"/>
+      <track id="C22" title="Sound 22" command="0x22"/>
+      <track id="C23" title="Sound 23" command="0x23" loops="false"/>
+      <track id="C24" title="Sound 24" command="0x24" loops="false"/>
+      <track id="C25" title="Sound 25" command="0x25" loops="false"/>
+      <track id="C26" title="Sound 26" command="0x26" loops="false"/>
+      <track id="C32" title="Sound 32" command="0x32" loops="false"/>
+      <track id="C33" title="Sound 33" command="0x33" loops="false"/>
+      <track id="C34" title="Sound 34" command="0x34" loops="false"/>
+      <track id="C35" title="Sound 35" command="0x35" loops="false"/>
+      <track id="C37" title="Sound 37" command="0x37" loops="false"/>
+      <track id="C38" title="Sound 38" command="0x38" loops="false"/>
+      <track id="C39" title="Sound 39" command="0x39" loops="false"/>
+      <track id="C3A" title="Sound 3A" command="0x3A"/>
+      <track id="C3B" title="Sound 3B" command="0x3B" loops="false"/>
+      <track id="C3F" title="Sound 3F" command="0x3F" loops="false"/>
+      <track id="C43" title="Sound 43" command="0x43" loops="false"/><!-- same sound as Sound 45 -->
+      <track id="C45" title="Sound 45" command="0x45" loops="false"/><!-- same sound as Sound 43 -->
+      <track id="C47" title="Sound 47" command="0x47" loops="false"/>
+      <track id="C4B" title="Sound 4B" command="0x4B" loops="false"/>
+      <track id="C4F" title="Sound 4F" command="0x4F"/>
+      <track id="C50" title="Sound 50" command="0x50" loops="false"/>
+      <track id="C54" title="Sound 54" command="0x54" loops="false"/>
+      <track id="C58" title="Sound 58" command="0x58" loops="false"/>
+      <track id="C59" title="Sound 59" command="0x59" loops="false"/>
+      <track id="C5A" title="Sound 5A" command="0x5A" loops="false"/>
+      <track id="C5B" title="Sound 5B" command="0x5B" loops="false"/>
+      <track id="C5C" title="Sound 5C" command="0x5C" loops="false"/><!-- same sound as Sound 5D, Sound 5E, Sound 5F -->
+      <track id="C5D" title="Sound 5D" command="0x5D" loops="false"/><!-- same sound as Sound 5C, Sound 5E, Sound 5F -->
+      <track id="C5E" title="Sound 5E" command="0x5E" loops="false"/><!-- same sound as Sound 5C, Sound 5D, Sound 5F -->
+      <track id="C5F" title="Sound 5F" command="0x5F" loops="false"/><!-- same sound as Sound 5C, Sound 5D, Sound 5E -->
+      <track id="C60" title="Sound 60" command="0x60" loops="false"/>
+      <track id="C64" title="Sound 64" command="0x64"/>
+      <track id="C65" title="Sound 65" command="0x65" loops="false"/>
+      <track id="C69" title="Sound 69" command="0x69" loops="false"/><!-- same sound as Sound 6C -->
+      <track id="C6C" title="Sound 6C" command="0x6C" loops="false"/><!-- same sound as Sound 69 -->
+      <track id="C6D" title="Sound 6D" command="0x6D"/><!-- same sound as Sound 6F -->
+      <track id="C6F" title="Sound 6F" command="0x6F"/><!-- same sound as Sound 6D -->
+      <track id="C78" title="Sound 78" command="0x78" loops="false"/>
+      <track id="C79" title="Sound 79" command="0x79" loops="false"/>
+      <track id="C7A" title="Sound 7A" command="0x7A" loops="false"/>
+      <track id="C7B" title="Sound 7B" command="0x7B" loops="false"/>
+      <track id="C7C" title="Sound 7C" command="0x7C" loops="false"/>
+      <track id="C7D" title="Sound 7D" command="0x7D"/><!-- same sound as Sound 7E, Sound 7F, Sound 80 -->
+      <track id="C7E" title="Sound 7E" command="0x7E"/><!-- same sound as Sound 7D, Sound 7F, Sound 80 -->
+      <track id="C7F" title="Sound 7F" command="0x7F"/><!-- same sound as Sound 7D, Sound 7E, Sound 80 -->
+      <track id="C80" title="Sound 80" command="0x80"/><!-- same sound as Sound 7D, Sound 7E, Sound 7F -->
+      <track id="C81" title="Sound 81" command="0x81"/>
+      <track id="C82" title="Sound 82" command="0x82" loops="false"/>
+      <track id="C84" title="Sound 84" command="0x84" loops="false"/>
+      <track id="C85" title="Sound 85" command="0x85"/>
+      <track id="C86" title="Sound 86" command="0x86" loops="false"/>
+      <track id="C87" title="Sound 87" command="0x87" loops="false"/><!-- same sound as Sound 88 -->
+      <track id="C88" title="Sound 88" command="0x88" loops="false"/><!-- same sound as Sound 87 -->
+      <track id="C89" title="Sound 89" command="0x89" loops="false"/>
+      <track id="C8A" title="Sound 8A" command="0x8A"/>
+      <track id="C8B" title="Sound 8B" command="0x8B" loops="false"/>
+      <track id="C8C" title="Sound 8C" command="0x8C" loops="false"/>
+      <track id="C8D" title="Sound 8D" command="0x8D" loops="false"/>
+      <track id="C8E" title="Sound 8E" command="0x8E" loops="false"/>
+      <track id="C8F" title="Sound 8F" command="0x8F" loops="false"/>
+      <track id="C90" title="Sound 90" command="0x90" loops="false"/>
+      <track id="C92" title="Sound 92" command="0x92"/>
+      <track id="C93" title="Sound 93" command="0x93"/>
+      <track id="C97" title="Sound 97" command="0x97" loops="false"/><!-- same sound as Sound 98 -->
+      <track id="C98" title="Sound 98" command="0x98" loops="false"/><!-- same sound as Sound 97 -->
+      <track id="C99" title="Sound 99" command="0x99" loops="false"/>
+      <track id="C9A" title="Sound 9A" command="0x9A" loops="false"/>
+      <track id="C9B" title="Sound 9B" command="0x9B" loops="false"/>
+      <track id="C9C" title="Sound 9C" command="0x9C" loops="false"/>
+      <track id="C9D" title="Sound 9D" command="0x9D" loops="false"/>
+      <track id="C9E" title="Sound 9E" command="0x9E" loops="false"/>
+      <track id="C9F" title="Sound 9F" command="0x9F" loops="false"/>
+      <track id="CA0" title="Sound A0" command="0xA0" loops="false"/>
+      <track id="CA1" title="Sound A1" command="0xA1" loops="false"/>
+      <track id="CA2" title="Sound A2" command="0xA2" loops="false"/>
+      <track id="CA3" title="Sound A3" command="0xA3" loops="false"/>
+      <track id="CA4" title="Sound A4" command="0xA4" loops="false"/>
+      <track id="CA5" title="Sound A5" command="0xA5" loops="false"/>
+      <track id="CA6" title="Sound A6" command="0xA6" loops="false"/>
+      <track id="CA7" title="Sound A7" command="0xA7" loops="false"/>
+      <track id="CA8" title="Sound A8" command="0xA8" loops="false"/>
+      <track id="CA9" title="Sound A9" command="0xA9" loops="false"/>
+      <track id="CAA" title="Sound AA" command="0xAA"/>
+      <track id="CAB" title="Sound AB" command="0xAB" loops="false"/>
+      <track id="CAC" title="Sound AC" command="0xAC" loops="false"/><!-- same sound as Sound AD -->
+      <track id="CAD" title="Sound AD" command="0xAD" loops="false"/><!-- same sound as Sound AC -->
+      <track id="CAE" title="Sound AE" command="0xAE"/>
+      <track id="CB0" title="Sound B0" command="0xB0"/>
+      <track id="CB1" title="Sound B1" command="0xB1"/>
+      <track id="CB2" title="Sound B2" command="0xB2"/>
+      <track id="CB3" title="Sound B3" command="0xB3" loops="false"/>
+      <track id="CB4" title="Sound B4" command="0xB4"/>
+      <track id="CB5" title="Sound B5" command="0xB5" loops="false"/>
+      <track id="CB6" title="Sound B6" command="0xB6"/>
+      <track id="CB7" title="Sound B7" command="0xB7"/>
+      <track id="CB9" title="Sound B9" command="0xB9" loops="false"/>
+      <track id="CBA" title="Sound BA" command="0xBA" loops="false"/>
+      <track id="CBB" title="Sound BB" command="0xBB" loops="false"/>
+      <track id="CBC" title="Sound BC" command="0xBC"/>
+      <track id="CBD" title="Sound BD" command="0xBD" loops="false"/>
+      <track id="CC0" title="Sound C0" command="0xC0"/>
+      <track id="CC1" title="Sound C1" command="0xC1" loops="false"/><!-- same sound as Sound C2, Sound C3, Sound C4 -->
+      <track id="CC2" title="Sound C2" command="0xC2" loops="false"/><!-- same sound as Sound C1, Sound C3, Sound C4 -->
+      <track id="CC3" title="Sound C3" command="0xC3" loops="false"/><!-- same sound as Sound C1, Sound C2, Sound C4 -->
+      <track id="CC4" title="Sound C4" command="0xC4" loops="false"/><!-- same sound as Sound C1, Sound C2, Sound C3 -->
+      <track id="CC5" title="Sound C5" command="0xC5" loops="false"/>
+      <track id="CC9" title="Sound C9" command="0xC9"/>
+      <track id="CCA" title="Sound CA" command="0xCA"/>
+      <track id="CCB" title="Sound CB" command="0xCB"/>
+      <track id="CCC" title="Sound CC" command="0xCC"/>
+      <track id="CCD" title="Sound CD" command="0xCD"/>
+      <track id="CCE" title="Sound CE" command="0xCE" loops="false"/>
+      <track id="CCF" title="Sound CF" command="0xCF"/>
+      <track id="CD0" title="Sound D0" command="0xD0" loops="false"/>
+      <track id="CD1" title="Sound D1" command="0xD1"/>
+      <track id="CD2" title="Sound D2" command="0xD2"/>
+      <track id="CD3" title="Sound D3" command="0xD3"/>
+      <track id="CD5" title="Sound D5" command="0xD5" loops="false"/>
+      <track id="CD6" title="Sound D6" command="0xD6"/>
+      <track id="CD7" title="Sound D7" command="0xD7" loops="false"/>
+      <track id="CD8" title="Sound D8" command="0xD8" loops="false"/>
+      <track id="CD9" title="Sound D9" command="0xD9" loops="false"/>
+      <track id="CDA" title="Sound DA" command="0xDA"/>
+      <track id="CDB" title="Sound DB" command="0xDB" loops="false"/>
+      <track id="CE0" title="Sound E0" command="0xE0"/>
+      <track id="CE1" title="Sound E1" command="0xE1"/><!-- same sound as Sound E2 -->
+      <track id="CE2" title="Sound E2" command="0xE2"/><!-- same sound as Sound E1 -->
+      <track id="CE3" title="Sound E3" command="0xE3"/>
+      <track id="CE4" title="Sound E4" command="0xE4" loops="false"/>
+      <track id="CE9" title="Sound E9" command="0xE9"/>
+      <track id="CEA" title="Sound EA" command="0xEA"/>
+      <track id="CEB" title="Sound EB" command="0xEB"/>
+      <track id="CEC" title="Sound EC" command="0xEC"/>
+      <track id="CED" title="Sound ED" command="0xED" loops="false"/>
+      <track id="CEE" title="Sound EE" command="0xEE" loops="false"/>
+      <track id="CEF" title="Sound EF" command="0xEF" loops="false"/>
+      <track id="CF0" title="Sound F0" command="0xF0" loops="false"/>
+      <track id="CF8" title="Sound F8" command="0xF8" loops="false"/>
+      <track id="CF9" title="Sound F9" command="0xF9"/>
+      <track id="CFA" title="Sound FA" command="0xFA" loops="false"/>
+      <track id="CFD" title="Sound FD" command="0xFD" loops="false"/>
+      <track id="CFF" title="Sound FF" command="0xFF"/>
+      <track id="C100" title="[Voice] 場内アナ(日本語版): ｢キャラクターを選んで下さい｣" command="0x100" loops="false"/>
+      <track id="C101" title="[Voice] 場内アナ(日本語版): ｢次の競技はこれです｣" command="0x101" loops="false"/>
+      <track id="C102" title="[Voice] 場内アナ(日本語版): ｢次の競技を選んで下さい｣" command="0x102" loops="false"/>
+      <track id="C103" title="[Voice] 場内アナ(日本語版): ｢以上のようにクリアしました｣" command="0x103" loops="false"/>
+      <track id="C104" title="[Voice] 場内アナ(日本語版): ｢以上のように決定しました｣" command="0x104" loops="false"/>
+      <track id="C105" title="[Voice] 場内アナ(日本語版): ｢最終結果発表です｣" command="0x105" loops="false"/>
+      <track id="C106" title="[Voice] 場内アナ(日本語版): ｢続けて参加して下さい｣" command="0x106" loops="false"/>
+      <track id="C107" title="[Voice] 場内アナ(日本語版): ｢そんなあ｣" command="0x107" loops="false"/>
+      <track id="C108" title="[Voice] 場内アナ(日本語版): ｢まってえ｣" command="0x108" loops="false"/>
+      <track id="C109" title="[Voice] 場内アナ(日本語版): ｢ネームを登録して下さい｣" command="0x109" loops="false"/>
+      <track id="C10A" title="[Voice] 場内アナ(日本語版): ｢それでは競技を開始します｣" command="0x10A" loops="false"/>
+      <track id="C10B" title="[Voice] 場内アナ(日本語版): ｢それでは1回目を開始します｣" command="0x10B" loops="false"/>
+      <track id="C10C" title="[Voice] 場内アナ(日本語版): ｢それでは2回目を開始します｣" command="0x10C" loops="false"/>
+      <track id="C10D" title="[Voice] 場内アナ(日本語版): ｢所定の位置に着いて下さい｣" command="0x10D" loops="false"/>
+      <track id="C10E" title="[Voice] 場内アナ(日本語版): ｢エキシビジョンマッチです｣" command="0x10E" loops="false"/>
+      <track id="C10F" title="[Voice] 場内アナ(英語版): &quot;SELECT YOUR CHARACTER&quot;" command="0x10F" loops="false"/>
+      <track id="C110" title="[Voice] 場内アナ(英語版): &quot;NEXT&quot;" command="0x110" loops="false"/>
+      <track id="C111" title="[Voice] 場内アナ(英語版): &quot;PLEASE SELECT A MATCH&quot;" command="0x111" loops="false"/>
+      <track id="C112" title="[Voice] 場内アナ(英語版): &quot;AND NOW FOR THE FINAL RESULTS&quot;" command="0x112" loops="false"/>
+      <track id="C113" title="[Voice] 場内アナ(英語版): &quot;PLEASE DON'T GIVE UP&quot;" command="0x113" loops="false"/>
+      <track id="C114" title="[Voice] 場内アナ(英語版): &quot;WAIT!&quot;" command="0x114" loops="false"/>
+      <track id="C115" title="[Voice] 場内アナ(英語版): &quot;PLEASE ENTER YOUR NAME&quot;" command="0x115" loops="false"/>
+      <track id="C116" title="[Voice] 場内アナ(英語版): &quot;GO TO THE SPECIFIED POSITION&quot;" command="0x116" loops="false"/>
+      <track id="C117" title="[Voice] 場内アナ(英語版): &quot;THIS IS AN EXHIBITION STAGE&quot;" command="0x117" loops="false"/>
+      <track id="C118" title="[Voice] 実況: &quot;READY?&quot;" command="0x118" loops="false"/>
+      <track id="C119" title="[Voice] 実況: &quot;1&quot;" command="0x119" loops="false"/>
+      <track id="C11A" title="[Voice] 実況: &quot;2&quot;" command="0x11A" loops="false"/>
+      <track id="C11B" title="[Voice] 実況: &quot;3&quot;" command="0x11B" loops="false"/>
+      <track id="C11C" title="[Voice] 実況: &quot;4&quot;" command="0x11C" loops="false"/>
+      <track id="C11D" title="[Voice] 実況: &quot;5&quot;" command="0x11D" loops="false"/>
+      <track id="C11E" title="[Voice] 実況: &quot;GO&quot;" command="0x11E" loops="false"/>
+      <track id="C11F" title="[Voice] 実況: &quot;TIME OVER&quot;" command="0x11F" loops="false"/>
+      <track id="C120" title="[Voice] 実況: &quot;OK&quot;" command="0x120" loops="false"/>
+      <track id="C121" title="[Voice] 実況: &quot;ARE YOU READY?&quot;" command="0x121" loops="false"/>
+      <track id="C122" title="[Voice] 実況: &quot;HERE WE GO!&quot;" command="0x122" loops="false"/>
+      <track id="C123" title="[Voice] 実況: &quot;WHO'S THE CHAMPION THIS YEAR?&quot;" command="0x123" loops="false"/>
+      <track id="C124" title="[Voice] 実況: &quot;HAVE MERCY!!&quot;" command="0x124" loops="false"/>
+      <track id="C125" title="[Voice] 実況: &quot;IT'S A WORLD RECORD!!&quot;" command="0x125" loops="false"/>
+      <track id="C126" title="[Voice] 実況: &quot;HIT IT! HIT IT!&quot;" command="0x126" loops="false"/>
+      <track id="C127" title="[Voice] 実況: &quot;HURRY! HURRY!!&quot;" command="0x127" loops="false"/>
+      <track id="C128" title="[Voice] 実況: &quot;THERE!!&quot;" command="0x128" loops="false"/>
+      <track id="C129" title="[Voice] 実況: &quot;DIVE, DIVE!&quot;" command="0x129" loops="false"/>
+      <track id="C12A" title="[Voice] 実況: &quot;LOSING OXYGEN!&quot;" command="0x12A" loops="false"/>
+      <track id="C12B" title="[Voice] 実況: &quot;DANGER!&quot;" command="0x12B" loops="false"/>
+      <track id="C12C" title="[Voice] 実況: &quot;TURN! TURN!!&quot;" command="0x12C" loops="false"/>
+      <track id="C12D" title="[Voice] ジョニー: &quot;IT'S TIME!&quot;" command="0x12D" loops="false"/>
+      <track id="C12E" title="[Voice] ジョニー: &quot;I DID IT!&quot;" command="0x12E" loops="false"/>
+      <track id="C12F" title="[Voice] ジョニー: &quot;YEAH!&quot;" command="0x12F" loops="false"/>
+      <track id="C130" title="[Voice] ジョニー: &quot;OH NO!&quot;" command="0x130" loops="false"/>
+      <track id="C131" title="[Voice] ジョニー: &quot;THIS IS WHO I AM!&quot;" command="0x131" loops="false"/>
+      <track id="C132" title="[Voice] ジョニー: &quot;HMM! WAIT A SECOND!&quot;" command="0x132" loops="false"/>
+      <track id="C133" title="[Voice] ジョニー: &quot;HUH?! WAAAAIT!&quot;" command="0x133" loops="false"/>
+      <track id="C134" title="[Voice] ジョニー: &quot;GEE, IT HURTS!&quot;" command="0x134" loops="false"/>
+      <track id="C135" title="[Voice] ジョニー: 気合い" command="0x135" loops="false"/>
+      <track id="C136" title="[Voice] ジョニー: 短気合い" command="0x136" loops="false"/>
+      <track id="C137" title="[Voice] ジョニー: アタック" command="0x137" loops="false"/>
+      <track id="C138" title="[Voice] ジョニー: アタック失敗" command="0x138" loops="false"/>
+      <track id="C139" title="[Voice] ジョニー: 短ジャンプ" command="0x139" loops="false"/>
+      <track id="C13A" title="[Voice] ジョニー: 長ジャンプ" command="0x13A" loops="false"/>
+      <track id="C13B" title="[Voice] ジョニー: 着地" command="0x13B" loops="false"/>
+      <track id="C1AA" title="[Voice] ジョニー: 悲鳴" command="0x1AA" loops="false"/>
+      <track id="C13D" title="[Voice] マコト(英語版): &quot;LET'S DO IT!&quot;" command="0x13D" loops="false"/>
+      <track id="C13E" title="[Voice] マコト(英語版): &quot;EASY, EASY! No.1&quot;" command="0x13E" loops="false"/>
+      <track id="C13F" title="[Voice] マコト(英語版): &quot;WELL?&quot;" command="0x13F" loops="false"/>
+      <track id="C140" title="[Voice] マコト(英語版): &quot;GEEE!&quot;" command="0x140" loops="false"/>
+      <track id="C141" title="[Voice] マコト(英語版): &quot;THIS IS JUST TOO EASY!&quot;" command="0x141" loops="false"/>
+      <track id="C142" title="[Voice] マコト(英語版): &quot;OOPS? WHY, WHY, WHY?&quot;" command="0x142" loops="false"/>
+      <track id="C143" title="[Voice] マコト(英語版): &quot;THIS IS STRANGE!?&quot;" command="0x143" loops="false"/>
+      <track id="C144" title="[Voice] マコト(英語版): 気合い" command="0x144" loops="false"/>
+      <track id="C145" title="[Voice] マコト(英語版): 短気合い" command="0x145" loops="false"/>
+      <track id="C146" title="[Voice] マコト(英語版): 長気合い" command="0x146" loops="false"/>
+      <track id="C147" title="[Voice] マコト(英語版): アタック" command="0x147" loops="false"/>
+      <track id="C148" title="[Voice] マコト(英語版): アタック失敗" command="0x148" loops="false"/>
+      <track id="C149" title="[Voice] マコト(英語版): 短ジャンプ" command="0x149" loops="false"/>
+      <track id="C14A" title="[Voice] マコト(英語版): 長ジャンプ" command="0x14A" loops="false"/>
+      <track id="C14B" title="[Voice] マコト(英語版): 着地" command="0x14B" loops="false"/>
+      <track id="C1AB" title="[Voice] マコト(英語版): 悲鳴" command="0x1AB" loops="false"/>
+      <track id="C14D" title="[Voice] マイケル: &quot;HEY! HELLO!&quot;" command="0x14D" loops="false"/>
+      <track id="C14E" title="[Voice] マイケル: &quot;HERE'S THE VICTORY POSE!&quot;" command="0x14E" loops="false"/>
+      <track id="C14F" title="[Voice] マイケル: &quot;I'M SO HAPPY MAN!!&quot;" command="0x14F" loops="false"/>
+      <track id="C150" title="[Voice] マイケル: &quot;OH MY GOODNESSSS!&quot;" command="0x150" loops="false"/>
+      <track id="C151" title="[Voice] マイケル: &quot;ME, No.1 MAN!&quot;" command="0x151" loops="false"/>
+      <track id="C152" title="[Voice] マイケル: &quot;WAIT A MINUTE! I'LL BE...&quot;" command="0x152" loops="false"/>
+      <track id="C153" title="[Voice] マイケル: 気合い" command="0x153" loops="false"/>
+      <track id="C154" title="[Voice] マイケル: 短気合い" command="0x154" loops="false"/>
+      <track id="C155" title="[Voice] マイケル: 長気合い" command="0x155" loops="false"/>
+      <track id="C156" title="[Voice] マイケル: アタック" command="0x156" loops="false"/>
+      <track id="C157" title="[Voice] マイケル: アタック失敗" command="0x157" loops="false"/>
+      <track id="C158" title="[Voice] マイケル: 短ジャンプ" command="0x158" loops="false"/>
+      <track id="C159" title="[Voice] マイケル: 長ジャンプ" command="0x159" loops="false"/>
+      <track id="C15A" title="[Voice] マイケル: 着地" command="0x15A" loops="false"/>
+      <track id="C1AC" title="[Voice] マイケル: 悲鳴" command="0x1AC" loops="false"/>
+      <track id="C15C" title="[Voice] ソフィア: &quot;HERE I GO&quot;" command="0x15C" loops="false"/>
+      <track id="C15D" title="[Voice] ソフィア: &quot;OK! OK!&quot;" command="0x15D" loops="false"/>
+      <track id="C15E" title="[Voice] ソフィア: &quot;ALRIGHT! WAY TO GO!&quot;" command="0x15E" loops="false"/>
+      <track id="C15F" title="[Voice] ソフィア: &quot;WHY? I CAN'T TAKE IT! SNIFF SNIFF...&quot;" command="0x15F" loops="false"/>
+      <track id="C160" title="[Voice] ソフィア: &quot;IT WAS GREAT!!&quot;" command="0x160" loops="false"/>
+      <track id="C161" title="[Voice] ソフィア: &quot;WAIT FOR ME!!&quot;" command="0x161" loops="false"/>
+      <track id="C162" title="[Voice] ソフィア: &quot;OH! NO!&quot;" command="0x162" loops="false"/>
+      <track id="C163" title="[Voice] ソフィア: 気合い" command="0x163" loops="false"/>
+      <track id="C164" title="[Voice] ソフィア: 短気合い" command="0x164" loops="false"/>
+      <track id="C165" title="[Voice] ソフィア: 長気合い" command="0x165" loops="false"/>
+      <track id="C166" title="[Voice] ソフィア: アタック" command="0x166" loops="false"/>
+      <track id="C167" title="[Voice] ソフィア: アタック失敗" command="0x167" loops="false"/>
+      <track id="C168" title="[Voice] ソフィア: 短ジャンプ" command="0x168" loops="false"/>
+      <track id="C169" title="[Voice] ソフィア: 長ジャンプ" command="0x169" loops="false"/>
+      <track id="C16A" title="[Voice] ソフィア: 着地" command="0x16A" loops="false"/>
+      <track id="C1AD" title="[Voice] ソフィア: 悲鳴" command="0x1AD" loops="false"/>
+      <track id="C16C" title="[Voice] カール: &quot;I DID IT!&quot;" command="0x16C" loops="false"/>
+      <track id="C16D" title="[Voice] カール: &quot;HERE'S THE VICTORY POSE!!&quot;" command="0x16D" loops="false"/>
+      <track id="C16E" title="[Voice] カール: &quot;GOOD HEAVENS!&quot;" command="0x16E" loops="false"/>
+      <track id="C16F" title="[Voice] カール: &quot;IS IT THE DELICIOUS DRINK OF VICTORY?&quot;" command="0x16F" loops="false"/>
+      <track id="C170" title="[Voice] カール: &quot;WHAT? WAS I DROPPED?!&quot;" command="0x170" loops="false"/>
+      <track id="C171" title="[Voice] カール: &quot;WHAT? WHO DO YOU THINK YOU ARE??&quot;" command="0x171" loops="false"/>
+      <track id="C172" title="[Voice] カール: 気合い" command="0x172" loops="false"/>
+      <track id="C173" title="[Voice] カール: 短気合い" command="0x173" loops="false"/>
+      <track id="C174" title="[Voice] カール: 長気合い" command="0x174" loops="false"/>
+      <track id="C175" title="[Voice] カール: アタック" command="0x175" loops="false"/>
+      <track id="C176" title="[Voice] カール: アタック失敗" command="0x176" loops="false"/>
+      <track id="C177" title="[Voice] カール: 短ジャンプ" command="0x177" loops="false"/>
+      <track id="C178" title="[Voice] カール: 長ジャンプ" command="0x178" loops="false"/>
+      <track id="C179" title="[Voice] カール: 着地" command="0x179" loops="false"/>
+      <track id="C1AE" title="[Voice] カール: 悲鳴" command="0x1AE" loops="false"/>
+      <track id="C17B" title="[Voice] カール: 笑い" command="0x17B" loops="false"/>
+      <track id="C17C" title="[Voice] ロン: &quot;I'M REALLY SORRY&quot;" command="0x17C" loops="false"/>
+      <track id="C17D" title="[Voice] ロン: &quot;HOW ABOUT THIS??&quot;" command="0x17D" loops="false"/>
+      <track id="C17E" title="[Voice] ロン: &quot;OH, BOY&quot;" command="0x17E" loops="false"/>
+      <track id="C17F" title="[Voice] ロン: 気合い" command="0x17F" loops="false"/>
+      <track id="C180" title="[Voice] ロン: 短気合い" command="0x180" loops="false"/>
+      <track id="C181" title="[Voice] ロン: 長気合い" command="0x181" loops="false"/>
+      <track id="C182" title="[Voice] ロン: アタック" command="0x182" loops="false"/>
+      <track id="C183" title="[Voice] ロン: アタック失敗" command="0x183" loops="false"/>
+      <track id="C184" title="[Voice] ロン: 短ジャンプ" command="0x184" loops="false"/>
+      <track id="C185" title="[Voice] ロン: 長ジャンプ" command="0x185" loops="false"/>
+      <track id="C186" title="[Voice] ロン: 着地" command="0x186" loops="false"/>
+      <track id="C1AF" title="[Voice] ロン: 悲鳴" command="0x1AF" loops="false"/>
+      <track id="C188" title="[Voice] ロン: 笑い" command="0x188" loops="false"/>
+      <track id="C189" title="[Voice] マサラ: &quot;HERE I GO!&quot;" command="0x189" loops="false"/>
+      <track id="C18A" title="[Voice] マサラ: &quot;VERY WELL VERY WELL!&quot;" command="0x18A" loops="false"/>
+      <track id="C18B" title="[Voice] マサラ: &quot;GOOD ENOUGH!&quot;" command="0x18B" loops="false"/>
+      <track id="C18C" title="[Voice] マサラ: &quot;I AM IN A SLUMP, YOU KNOW!&quot;" command="0x18C" loops="false"/>
+      <track id="C18D" title="[Voice] マサラ: &quot;NOBODY CAN TAKE MY VICTORY AWAY&quot;" command="0x18D" loops="false"/>
+      <track id="C18E" title="[Voice] マサラ: 気合い" command="0x18E" loops="false"/>
+      <track id="C18F" title="[Voice] マサラ: 短気合い" command="0x18F" loops="false"/>
+      <track id="C190" title="[Voice] マサラ: 長気合い" command="0x190" loops="false"/>
+      <track id="C191" title="[Voice] マサラ: アタック" command="0x191" loops="false"/>
+      <track id="C192" title="[Voice] マサラ: アタック失敗" command="0x192" loops="false"/>
+      <track id="C193" title="[Voice] マサラ: 短ジャンプ" command="0x193" loops="false"/>
+      <track id="C194" title="[Voice] マサラ: 長ジャンプ" command="0x194" loops="false"/>
+      <track id="C195" title="[Voice] マサラ: 着地" command="0x195" loops="false"/>
+      <track id="C196" title="[Voice] マサラ: 悲鳴" command="0x196" loops="false"/>
+      <track id="C197" title="[Voice] マサラ: びっくり" command="0x197" loops="false"/>
+      <track id="C1B0" title="[Voice] マサラ: ふらふら飛んでいく" command="0x1B0" loops="false"/>
+      <track id="C199" title="[Voice] マサラ: 悲鳴2" command="0x199" loops="false"/>
+      <track id="C19A" title="[Voice] マコト(日本語版): &quot;はりきっていこう!!&quot;" command="0x19A" loops="false"/>
+      <track id="C19B" title="[Voice] マコト(日本語版): &quot;やったあ！ やったあ！ いちばんっ!!&quot;" command="0x19B" loops="false"/>
+      <track id="C19C" title="[Voice] マコト(日本語版): &quot;どーだっ！&quot;" command="0x19C" loops="false"/>
+      <track id="C19D" title="[Voice] マコト(日本語版): &quot;なあんだよもうっ！ フンっだ！&quot;" command="0x19D" loops="false"/>
+      <track id="C19E" title="[Voice] マコト(日本語版): &quot;ざーっとこんなもんよ!!&quot;" command="0x19E" loops="false"/>
+      <track id="C19F" title="[Voice] マコト(日本語版): &quot;れれっ? あれれれれれっ?&quot;" command="0x19F" loops="false"/>
+      <track id="C1A0" title="[Voice] マコト(日本語版): &quot;なんでかなぁ…んっ?&quot;" command="0x1A0" loops="false"/>
+      <track id="C1A1" title="[Voice] マコト(日本語版): 気合い" command="0x1A1" loops="false"/>
+      <track id="C1A2" title="[Voice] マコト(日本語版): 短気合い" command="0x1A2" loops="false"/>
+      <track id="C1A3" title="[Voice] マコト(日本語版): 長気合い" command="0x1A3" loops="false"/>
+      <track id="C1A4" title="[Voice] マコト(日本語版): アタック" command="0x1A4" loops="false"/>
+      <track id="C1A5" title="[Voice] マコト(日本語版): アタック失敗" command="0x1A5" loops="false"/>
+      <track id="C1A6" title="[Voice] マコト(日本語版): ジャンプ" command="0x1A6" loops="false"/>
+      <track id="C1A7" title="[Voice] マコト(日本語版): 長ジャンプ" command="0x1A7" loops="false"/>
+      <track id="C1A8" title="[Voice] マコト(日本語版): 着地" command="0x1A8" loops="false"/>
+      <track id="C1B1" title="[Voice] マコト(日本語版): 悲鳴" command="0x1B1" loops="false"/>
+      <track id="C1BA" title="[Voice] シャロン: &quot;WONDERFUL&quot;" command="0x1BA" loops="false"/>
+      <track id="C1BB" title="[Voice] マンチンボウ: &quot;もおう、おこったよー&quot;" command="0x1BB" loops="false"/>
+      <track id="C1BC" title="[Voice] マンチンボウ: &quot;うおっほほほほ&quot;" command="0x1BC" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

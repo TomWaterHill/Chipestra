@@ -11,8 +11,8 @@
 
 DragonSpiritSoundRoms AssembleDragonSpiritSoundRoms(const MachineResources& resources) {
     if (resources.Count() > 0) {
-        static constexpr const char* kRequiredNames[] = {"soundcpu0", "soundcpu1", "mcu",
-                                                           "voice0",   "voice1",    "voice2", "voice3", "voice4"};
+        // voice1-voice4 are optional: some System 1 boards carry fewer voice ROM chips.
+        static constexpr const char* kRequiredNames[] = {"soundcpu0", "soundcpu1", "mcu", "voice0"};
         std::string missing;
         for (const char* name : kRequiredNames) {
             if (resources.Find(name) == nullptr) {
@@ -48,12 +48,12 @@ DragonSpiritSoundRoms AssembleDragonSpiritSoundRoms(const MachineResources& reso
         std::memcpy(roms.McuProgram.data(), mcu->Data(), count);
     }
 
-    // voice0 is mirrored across the whole 0x20000-byte chip-0 slot (ROM_LOAD_HS); voice1-voice4 are one
-    // file per chip with no mirroring.
+    // A 0x10000-byte voice0 is mirrored across the whole 0x20000-byte chip-0 slot (ROM_LOAD_HS); a larger voice0
+    // fills the slot as it is. voice1-voice4 are one file per chip with no mirroring.
     if (const ResolvedResource* voice0 = resources.Find("voice0")) {
-        const std::size_t count = std::min(voice0->Size(), static_cast<std::size_t>(0x10000));
+        const std::size_t count = std::min(voice0->Size(), static_cast<std::size_t>(0x20000));
         std::memcpy(roms.VoiceRom.data(), voice0->Data(), count);
-        std::memcpy(roms.VoiceRom.data() + 0x10000, voice0->Data(), count);  // ROM_RELOAD(start+length, length)
+        if (count <= 0x10000) std::memcpy(roms.VoiceRom.data() + 0x10000, voice0->Data(), count);  // ROM_RELOAD(start+length, length)
     }
     static constexpr const char* kVoiceChipNames[] = {"voice1", "voice2", "voice3", "voice4"};
     for (std::size_t i = 0; i < 4; ++i) {

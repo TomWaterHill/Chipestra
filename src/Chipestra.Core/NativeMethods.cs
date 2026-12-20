@@ -51,6 +51,9 @@ namespace Chipestra.Core
         public static extern ChipestraResult chipestra_send_command(IntPtr handle, byte kind, byte value, byte auxiliary);
 
         [DllImport(NativeLibrary, CallingConvention = CallingConvention.Cdecl)]
+        public static extern ChipestraResult chipestra_send_command_wide(IntPtr handle, byte kind, ushort value, byte auxiliary);
+
+        [DllImport(NativeLibrary, CallingConvention = CallingConvention.Cdecl)]
         public static extern ChipestraResult chipestra_select_null_output(IntPtr handle);
 
         [DllImport(NativeLibrary, CallingConvention = CallingConvention.Cdecl)]
