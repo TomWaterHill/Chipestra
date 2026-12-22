@@ -27,7 +27,7 @@ namespace Chipestra.App.Tests
         public void CurrentDisplay_MatchesTheAppAssemblyVersion_AsVer1_000_00()
         {
             // version.props currently holds 1.8.0; update this expectation when it is bumped.
-            Assert.Equal("Ver 1.013.01", VersionFormatter.CurrentDisplay());
+            Assert.Equal("Ver 1.014.00", VersionFormatter.CurrentDisplay());
         }
     }
 }

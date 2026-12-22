@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "dragon_spirit_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -976,7 +977,7 @@ void CompareSystem1WithRecording(const char* xmlName, const char* folder, const 
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the writes are not compared with the original's\n");
         return;
     }
-    std::ifstream in(std::filesystem::path(referenceDir) / "namco_s1" / folder / "real_game" / recording);
+    std::ifstream in(ReferenceFolder("namco_s1", folder, "real_game") / recording);
     Check(in.good(), "reference record exists");
     if (!in.good()) return;
     const auto path = FindDefinitionXml(xmlName);

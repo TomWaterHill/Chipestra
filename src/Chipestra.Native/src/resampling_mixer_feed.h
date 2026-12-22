@@ -103,6 +103,7 @@ private:
     struct RoutingValue {
         float gain = 1.0f;
         float pan = 0.0f;
+        bool invert_left = false;
     };
     struct PendingRouting {
         std::uint64_t frame;  // canonical frame of the output stream at which the value takes effect

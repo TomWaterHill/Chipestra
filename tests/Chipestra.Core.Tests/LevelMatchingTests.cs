@@ -26,6 +26,27 @@ namespace Chipestra.Core.Tests
             Assert.ThrowsAny<Exception>(() => GameDefinitionXml.Parse(string.Format(Xml, "level_gain_db=\"45\"")));
         }
 
+        private const string TrackXml =
+            "<chipestra><game id=\"t\" title=\"T\" machine=\"SEGA_XBOARD\" variant=\"XBOARD_BASE\" level_gain_db=\"5\">" +
+            "<resources/><tracks><track id=\"1\" title=\"S\" command=\"1\"/><track id=\"2\" title=\"E\" command=\"2\" {0}/></tracks></game></chipestra>";
+
+        [Fact]
+        public void Track_ReadsItsOwnCutAndDefaultsToZero()
+        {
+            GameDefinition game = GameDefinitionXml.Parse(string.Format(TrackXml, "level_gain_db=\"-6\""));
+            Assert.Equal(0.0f, game.Tracks[0].LevelGainDb);
+            Assert.Equal(-6.0f, game.Tracks[1].LevelGainDb);
+            Assert.Equal(5.0f, game.LevelGainDb);
+        }
+
+        [Fact]
+        public void Track_RefusesABoostAnOutOfRangeCutAndText()
+        {
+            Assert.ThrowsAny<Exception>(() => GameDefinitionXml.Parse(string.Format(TrackXml, "level_gain_db=\"1\"")));
+            Assert.ThrowsAny<Exception>(() => GameDefinitionXml.Parse(string.Format(TrackXml, "level_gain_db=\"-31\"")));
+            Assert.ThrowsAny<Exception>(() => GameDefinitionXml.Parse(string.Format(TrackXml, "level_gain_db=\"quiet\"")));
+        }
+
         [Fact]
         public void Session_AcceptsAGainAndTheOffState_AndRefusesAnOutOfRangeOne()
         {

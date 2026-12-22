@@ -6,5 +6,6 @@ void RoutingTimelineGainChangeLandsOnTheDelayedAudio();
 void RoutingTimelinePanChangeSwitchesSidesAtTheSameFrame();
 void RoutingTimelinePassedThroughChannelKeepsTimeWithTheConvertedOnes();
 void RoutingTimelineUnmarkedChangeFollowsTheAudioDelay();
+void RoutingTimelineInvertLeftNegatesTheLeftSideAtTheDelayedFrame();
 void RoutingTimelineConstantRoutingMixesBitIdenticallyToTheDirectPath();
 void RoutingTimelineUiPanOverrideIsReadLive();

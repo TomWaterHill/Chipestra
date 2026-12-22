@@ -1,6 +1,6 @@
 <chipestra>
   <game id="mappyj" title="マッピー" manufacturer="Namco"
-        machine="NAMCO_MAPPY" variant="MAPPY_BASE" archive="mappyj" level_gain_db="-0.3">
+        machine="NAMCO_MAPPY" variant="MAPPY_BASE" archive="mappyj" level_gain_db="-6.6">
     <resources>
       <rom name="sub" file="mp1_4.1k" archive="mappy" size="8192" crc32="8182dd5b"/>
       <rom name="namco" file="mp1-3.3m" archive="mappy" size="256" crc32="16a9166a"/>

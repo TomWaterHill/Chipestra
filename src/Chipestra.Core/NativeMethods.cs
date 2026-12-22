@@ -14,6 +14,9 @@ namespace Chipestra.Core
         public static extern uint chipestra_get_api_version();
 
         [DllImport(NativeLibrary, CallingConvention = CallingConvention.Cdecl)]
+        public static extern uint chipestra_get_abi_struct_sizes([Out] uint[] outSizes, uint capacity);
+
+        [DllImport(NativeLibrary, CallingConvention = CallingConvention.Cdecl)]
         public static extern ChipestraResult chipestra_create_instance(out IntPtr outHandle);
 
         // Raw-pointer overload of chipestra_create_instance, used only to exercise the

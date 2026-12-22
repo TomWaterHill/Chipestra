@@ -73,6 +73,12 @@ namespace Chipestra.Core
         /// </summary>
         public byte Auxiliary { get; init; } = 0;
 
+        /// <summary>
+        /// The <c>&lt;track level_gain_db="..."&gt;</c> XML attribute: a cut in dB (-30 to 0, 0 when omitted) that
+        /// <see cref="Player"/> adds to <see cref="GameDefinition.LevelGainDb"/> while this track plays and level matching is on.
+        /// </summary>
+        public float LevelGainDb { get; init; } = 0.0f;
+
         /// <summary>The kind of command <see cref="Player"/> sends for this track.</summary>
         public MusicCommandKind CommandKind =>
             IsWsg ? MusicCommandKind.Wsg : IsEffect ? MusicCommandKind.Effect : MusicCommandKind.Raw;

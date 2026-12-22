@@ -257,12 +257,45 @@ function Test-NativeTestRegistration {
     return $true
 }
 
+# Output level fingerprint: one song per game definition rendered through the production path; the RMS and peak
+# must stay within 0.1 dB of src/Chipestra.Native/tests/level_fingerprint.txt (python tools/level-fingerprint.py
+# update rewrites it when a change of levels is meant). Skipped without ROMs, without the diagnostic tool sources,
+# without python or numpy.
+function Invoke-LevelFingerprint {
+    $script = "$RepoRoot/tools/level-fingerprint.py"
+    if (-not $env:CHIPESTRA_ROM_ROOT -or -not (Test-Path $script) -or -not (Test-Path "$RepoRoot/src/Chipestra.Native/tools/CMakeLists.txt") -or -not (Get-Command python -ErrorAction SilentlyContinue)) {
+        Write-Host "  SKIP: level fingerprint (needs CHIPESTRA_ROM_ROOT, python and the diagnostic tool sources)" -ForegroundColor Yellow
+        $global:LASTEXITCODE = 0
+        return
+    }
+    cmake --build build/native --config Release --target chipestra_diag_xml_tracks_wav --parallel
+    if ($LASTEXITCODE -ne 0) { return }
+    python $script check
+}
+
+# Level gains: the level_gain_db of every game and track definition must match
+# src/Chipestra.Native/tests/level_gains.txt (python tools/level-gains.py update rewrites it when a change is meant).
+# Needs python only; no ROMs.
+function Invoke-LevelGains {
+    $script = "$RepoRoot/tools/level-gains.py"
+    if (-not (Test-Path $script) -or -not (Get-Command python -ErrorAction SilentlyContinue)) {
+        Write-Host "  SKIP: level gains (needs tools/level-gains.py and python)" -ForegroundColor Yellow
+        $global:LASTEXITCODE = 0
+        return
+    }
+    python $script check
+}
+
 Invoke-BuildGateStep -Name "Native: chipestra_native_tests.exe (lifecycle/determinism, $NativeTestShards parallel shards)" -ScriptBlock {
     if (-not (Test-NativeTestRegistration)) {
         $global:LASTEXITCODE = 1
         return
     }
+    Invoke-LevelGains
+    if ($LASTEXITCODE -ne 0) { return }
     Invoke-NativeTestShards -Shards $NativeTestShards
+    if ($LASTEXITCODE -ne 0) { return }
+    Invoke-LevelFingerprint
 }
 
 if ($Longrun -and -not (Test-Path "$RepoRoot/src/Chipestra.Native/tools/CMakeLists.txt")) {

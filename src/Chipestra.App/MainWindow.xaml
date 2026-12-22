@@ -333,7 +333,7 @@
 
         <!-- Row 1: Channel Meter panel: bulk operations + master section on top, channel strips
              (horizontal scroll beyond available width) below. -->
-        <Border Grid.Row="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Margin="8,4,8,0"
+        <Border Grid.Row="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Margin="4,4,4,0"
                 Background="{StaticResource PanelBackgroundBrush}">
             <StackPanel>
                 <TextBlock Text="ch LEVEL / PAN / MUTE" Style="{StaticResource SectionHeadingStyle}" Margin="8,8,8,4" />
@@ -465,6 +465,12 @@
                           Grid.Column="0"
                           ItemsSource="{Binding Library.DisplayNodes}"
                           SelectedItemChanged="LibraryTreeView_SelectedItemChanged">
+                    <TreeView.ItemContainerStyle>
+                        <Style TargetType="TreeViewItem" BasedOn="{StaticResource {x:Type TreeViewItem}}">
+                            <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                        </Style>
+                    </TreeView.ItemContainerStyle>
                     <TreeView.ItemTemplate>
                         <HierarchicalDataTemplate ItemsSource="{Binding Children}">
                             <TextBlock Text="{Binding Header}" automation:AutomationProperties.Name="{Binding Header}" />

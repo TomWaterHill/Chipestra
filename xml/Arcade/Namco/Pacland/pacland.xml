@@ -1,6 +1,6 @@
 <chipestra>
   <game id="pacland" title="パックランド" manufacturer="Namco"
-        machine="NAMCO_PACLAND" variant="PACLAND_BASE" archive="pacland" level_gain_db="-8.4">
+        machine="NAMCO_PACLAND" variant="PACLAND_BASE" archive="pacland" level_gain_db="-9.0">
     <resources>
       <rom name="mcu" file="cus60-60a1.mcu" size="4096" crc32="076ea82a"/>
       <rom name="mcusub" file="pl1_7.3e" size="8192" crc32="8c5becae"/>

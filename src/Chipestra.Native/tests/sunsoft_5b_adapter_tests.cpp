@@ -3,6 +3,7 @@
 // Sunsoft 5B sound chip (Sunsoft5bSoundDeviceAdapter) native tests.
 
 #include "sunsoft_5b_adapter_tests.h"
+#include "reference_paths.h"
 
 #include "devices/sound/sunsoft_5b/sunsoft_5b_sound_device_adapter.h"
 #include "test_support.h"
@@ -404,7 +405,7 @@ void Sunsoft5bReplayMatchesTheRecordedStreams() {
     }
     // One recording per sound request of a real game (songs, jingles, effects), each from power-on: every write to
     // the chip with its CPU cycle, and the original emulator's own 5B stream (one float per sample, 111860.75 Hz).
-    const std::filesystem::path dir = std::filesystem::path(referenceRoot) / "nes" / "gimmick" / "s5b";
+    const std::filesystem::path dir = ReferenceFolder("nes", "gimmick", "s5b");
     const char* const requests[] = {"06", "3D", "00", "2C", "43", "18", "59", "6E", "10", "0D", "2E", "5E", "3A", "63", "FF"};
     std::size_t compared = 0;
     for (const char* name : requests) {

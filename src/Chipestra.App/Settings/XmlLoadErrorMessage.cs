@@ -15,6 +15,16 @@ namespace Chipestra.App.Settings
         public const string Title = "Chipestra - XML Load Errors";
         public const int MaxShownFailures = 10;
 
+        /// <summary>The one-line result shown under the "Reload XML" button.</summary>
+        public static string BuildReloadStatus(GameDefinitionLoadResult result)
+        {
+            ArgumentNullException.ThrowIfNull(result);
+            string games = result.Catalog.Count == 1 ? "1 game" : $"{result.Catalog.Count} games";
+            return result.Failures.Count == 0
+                ? $"Loaded {games}."
+                : $"Loaded {games}. {(result.Failures.Count == 1 ? "1 file" : $"{result.Failures.Count} files")} could not be loaded.";
+        }
+
         public static string Build(IReadOnlyList<GameDefinitionLoadFailure> failures, int maxShown = MaxShownFailures)
         {
             ArgumentNullException.ThrowIfNull(failures);

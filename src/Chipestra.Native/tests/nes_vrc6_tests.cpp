@@ -4,6 +4,7 @@
 // the instructions and the banks the Machine is asked to map, not read back from the Machine.
 
 #include "nes_vrc6_tests.h"
+#include "reference_paths.h"
 
 #include "default_machine_catalog.h"
 #include "definition_xml_locator.h"
@@ -379,7 +380,7 @@ void AkumajouViaDefinitionXmlRealRomMatchesTheRealGame() {
     const char* referenceRoot = GetEnvVar("CHIPESTRA_REFERENCE_DIR");
     const bool haveReference = referenceRoot != nullptr && referenceRoot[0] != '\0';
     const std::filesystem::path referenceDir =
-        haveReference ? std::filesystem::path(referenceRoot) / "nes" / "akumajou" / "real_game" : std::filesystem::path();
+        haveReference ? ReferenceFolder("nes", "akumajou", "real_game") : std::filesystem::path();
     if (!haveReference) std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the write sequences are not compared with the real game\n");
 
     constexpr std::uint64_t kFrames = 600;
@@ -582,7 +583,7 @@ void AkumajouVoicesDecodeLikeTheRomAndMatchTheNsf() {
     std::vector<std::uint8_t> nsfWindow;  // $C000-$DFFF
     const char* referenceRoot = GetEnvVar("CHIPESTRA_REFERENCE_DIR");
     if (referenceRoot != nullptr && referenceRoot[0] != '\0') {
-        const auto nsfText = ReadFileText(std::filesystem::path(referenceRoot) / "nes" / "akumajou" / "AkumajouDensetsu.nsf");
+        const auto nsfText = ReadFileText(ReferencePath("nes/akumajou/AkumajouDensetsu.nsf"));
         if (nsfText && nsfText->size() > 0x80 && nsfText->compare(0, 4, "NESM") == 0) {
             const std::uint8_t* d = reinterpret_cast<const std::uint8_t*>(nsfText->data());
             const std::size_t data = 0x80;

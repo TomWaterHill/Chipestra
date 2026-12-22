@@ -3,6 +3,7 @@
 // Namco 163 sound chip (Namco163SoundDeviceAdapter) native tests.
 
 #include "namco_163_adapter_tests.h"
+#include "reference_paths.h"
 
 #include "devices/sound/namco_163/namco_163_sound_device_adapter.h"
 #include "test_support.h"
@@ -339,7 +340,7 @@ void Namco163ReplayMatchesTheRecordedStreams() {
     // One recording per sound request of a real game (0x80-0xA5: songs and effects), each from power-on: the
     // data writes, address writes and data reads of the chip with their CPU cycle, and the original emulator's
     // own sound stream (one float per sample, 119318 Hz).
-    const std::filesystem::path dir = std::filesystem::path(referenceRoot) / "nes" / "rthunder" / "n163";
+    const std::filesystem::path dir = ReferenceFolder("nes", "rthunder", "n163");
     std::size_t compared = 0;
     for (unsigned request = 0x80; request <= 0xA5; ++request) {
         char name[8];

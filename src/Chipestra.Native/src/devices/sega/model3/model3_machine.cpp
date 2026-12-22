@@ -123,13 +123,17 @@ void Model3Machine::Initialize() {
         }
     }
     for (std::uint32_t chip = 0; chip < kScspCount; ++chip) {
-        LogicalChannel dsp;
-        dsp.Id = kDspBase + chip;
-        dsp.DeviceName = "YMF292-F #" + std::to_string(chip + 1);
-        dsp.ChannelName = "DSP";
-        dsp.NativeSampleRate = kScspClockHz / ScspCore::kClockDivider;
-        dsp.RoutingGain = kRoutingGain;
-        channels_.push_back(std::move(dsp));
+        for (std::uint32_t side = 0; side < 2; ++side) {
+            LogicalChannel dsp;
+            dsp.Id = kDspBase + chip * 2 + side;
+            dsp.DeviceName = "YMF292-F #" + std::to_string(chip + 1);
+            dsp.ChannelName = side == 0 ? "DSP Left" : "DSP Right";
+            dsp.NativeSampleRate = kScspClockHz / ScspCore::kClockDivider;
+            dsp.RoutingGain = kRoutingGain;
+            dsp.Pan = side == 0 ? -1.0f : 1.0f;
+            dsp.DefaultPan = dsp.Pan;
+            channels_.push_back(std::move(dsp));
+        }
     }
     if (dsb_ != nullptr) {
         for (std::uint32_t side = 0; side < 2; ++side) {
@@ -342,9 +346,8 @@ void Model3Machine::MakeSample() {
         }
         const float l = scsp.EffectLeft() * gain;
         const float r = scsp.EffectRight() * gain;
-        scratch_[kDspBase + chip].push_back(l + r);
-        block_left_[kDspBase + chip] += std::fabs(l);
-        block_right_[kDspBase + chip] += std::fabs(r);
+        scratch_[kDspBase + chip * 2].push_back(l);
+        scratch_[kDspBase + chip * 2 + 1].push_back(r);
     }
 }
 
@@ -386,7 +389,8 @@ void Model3Machine::RunTo(std::uint64_t targetCycles) {
 }
 
 void Model3Machine::UpdateStereoRouting() {
-    for (std::uint32_t i = 0; i < kScspChannelCount; ++i) {
+    // The DSP pairs stay hard panned; only the slots follow the pan their voices have in the block.
+    for (std::uint32_t i = 0; i < kDspBase; ++i) {
         LogicalChannel& channel = channels_[i];
         const double sum = block_left_[i] + block_right_[i];
         if (sum > 0.0 && !channel.PanOverridden) channel.Pan = static_cast<float>((block_right_[i] - block_left_[i]) / sum);

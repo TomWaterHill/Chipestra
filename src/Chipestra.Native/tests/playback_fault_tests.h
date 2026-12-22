@@ -16,3 +16,6 @@ void PlaybackFaultIsReportedThroughTheCAbi();
 // PlaybackPump alone: with a lead the first blocks are rendered at once and the pump stays ahead of real time; without
 // one it renders in step with real time. Blocks it had to give up are counted.
 void PlaybackPumpWithALeadRendersAheadOfRealTime();
+
+// PlaybackPump::Pause waits for a block that is being rendered, so that when it returns the pump is idle.
+void PlaybackPumpPauseWaitsForTheBlockInProgress();

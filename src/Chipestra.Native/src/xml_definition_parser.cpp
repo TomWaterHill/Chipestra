@@ -204,6 +204,18 @@ XmlParseResult ParseGameDefinition(std::string_view xml, std::size_t maxXmlSizeB
             }
         }
         track.Loops = std::string_view(trackNode.attribute("loops").as_string("true")) != "false";
+        // level_gain_db (optional): a number of dB in [-30, 0], added to the game's level_gain_db for this track.
+        if (pugi::xml_attribute gainAttr = trackNode.attribute("level_gain_db")) {
+            char* end = nullptr;
+            const float gain = std::strtof(gainAttr.value(), &end);
+            if (end == gainAttr.value() || *end != '\0' || !(gain >= -30.0f && gain <= 0.0f)) {
+                result.Status = XmlParseStatus::InvalidAttributeValue;
+                result.Detail = "<track id=\"" + track.Id + "\">: level_gain_db \"" + std::string(gainAttr.value()) +
+                                "\" is not a number of dB between -30 and 0";
+                return result;
+            }
+            track.LevelGainDb = gain;
+        }
         // unit (optional): "pwm" names the 32X's PWM sound unit as the one that plays the track (a game that has both; see 4f).
         bool pwmUnit = false;
         if (pugi::xml_attribute unitAttr = trackNode.attribute("unit")) {

@@ -1,6 +1,6 @@
 <chipestra>
   <game id="xevious" title="ゼビウス" manufacturer="Namco"
-        machine="NAMCO_XEVIOUS" variant="XEVIOUS_BASE" archive="xevious" level_gain_db="-4.7">
+        machine="NAMCO_XEVIOUS" variant="XEVIOUS_BASE" archive="xevious" level_gain_db="-3.3">
     <resources>
       <rom name="sub2" file="xvi_7.2c" archive="xevious" size="4096" crc32="dd35cf1c"/>
       <rom name="namco" file="xvi-2.7n" archive="xevious" size="256" crc32="550f06bc"/>

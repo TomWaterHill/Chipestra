@@ -15,9 +15,9 @@ namespace Chipestra.App.ViewModels
     /// </summary>
     public sealed class LibraryViewModel : ViewModelBase
     {
-        private readonly List<LibraryTreeNode> _hierarchyRoots;
+        private readonly MachineCatalogLookup _machines;
 
-        public IReadOnlyDictionary<string, GameDefinition> Catalog { get; }
+        public IReadOnlyDictionary<string, GameDefinition> Catalog { get; private set; }
 
         /// <summary>
         /// What <c>LibraryTreeView</c> shows: the hierarchy roots.
@@ -67,11 +67,70 @@ namespace Chipestra.App.ViewModels
         public LibraryViewModel(IReadOnlyDictionary<string, GameDefinition> catalog, MachineCatalogLookup machines)
         {
             Catalog = catalog;
-            _hierarchyRoots = BuildTree(catalog, machines);
-            foreach (LibraryTreeNode root in _hierarchyRoots)
+            _machines = machines;
+            foreach (LibraryTreeNode root in BuildTree(catalog, machines))
             {
                 DisplayNodes.Add(root);
             }
+        }
+
+        /// <summary>
+        /// Replaces the catalog and rebuilds the tree and the track list. The game that was selected stays selected
+        /// (with its new definition) if the new catalog still has its id; otherwise nothing is selected.
+        /// Returns whether the previously selected game was kept (false also when nothing was selected).
+        /// </summary>
+        public bool ReplaceCatalog(IReadOnlyDictionary<string, GameDefinition> catalog)
+        {
+            ArgumentNullException.ThrowIfNull(catalog);
+            string? selectedId = SelectedGame?.GameId;
+
+            SelectedNode = null;
+            Catalog = catalog;
+            OnPropertyChanged(nameof(Catalog));
+            DisplayNodes.Clear();
+            foreach (LibraryTreeNode root in BuildTree(catalog, _machines))
+            {
+                DisplayNodes.Add(root);
+            }
+
+            if (selectedId == null)
+            {
+                return false;
+            }
+            var path = new List<LibraryTreeNode>();
+            foreach (LibraryTreeNode root in DisplayNodes)
+            {
+                if (FindGame(root, selectedId, path))
+                {
+                    foreach (LibraryTreeNode ancestor in path.Take(path.Count - 1))
+                    {
+                        ancestor.IsExpanded = true;
+                    }
+                    LibraryTreeNode node = path[^1];
+                    node.IsSelected = true;
+                    SelectedNode = node;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool FindGame(LibraryTreeNode node, string gameId, List<LibraryTreeNode> path)
+        {
+            path.Add(node);
+            if (node.Game != null && string.Equals(node.Game.GameId, gameId, StringComparison.Ordinal))
+            {
+                return true;
+            }
+            foreach (LibraryTreeNode child in node.Children)
+            {
+                if (FindGame(child, gameId, path))
+                {
+                    return true;
+                }
+            }
+            path.RemoveAt(path.Count - 1);
+            return false;
         }
 
         private static List<LibraryTreeNode> BuildTree(

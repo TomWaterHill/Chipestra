@@ -126,12 +126,15 @@ void PlaybackPump::Start() {
 }
 
 void PlaybackPump::Pause() {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::unique_lock<std::mutex> lock(mutex_);
     if (!running_) {
         return;
     }
     paused_ = true;
     cv_.notify_all();
+    // A block that is already being rendered finishes first, so that when this returns nothing touches the machine, the
+    // resampler or the output any more until Resume().
+    cv_.wait(lock, [this] { return !rendering_; });
 }
 
 void PlaybackPump::Resume() {
@@ -242,10 +245,23 @@ void PlaybackPump::Run() {
             if (stop_requested_) {
                 return;
             }
+            rendering_ = true;
         }
 
+        struct RenderingDone {
+            PlaybackPump* pump;
+            ~RenderingDone() {
+                std::lock_guard<std::mutex> lock(pump->mutex_);
+                pump->rendering_ = false;
+                pump->cv_.notify_all();
+            }
+        };
+
         try {
-            render_block_();
+            {
+                RenderingDone done{this};
+                render_block_();
+            }
             std::lock_guard<std::mutex> lock(mutex_);
             fault_.ConsecutiveCount = 0;
         } catch (const std::exception& e) {

@@ -553,6 +553,7 @@ add_executable(chipestra_native_tests
     tests/system86_machine_tests.cpp
     tests/namco_galaga_machine_tests.cpp
     tests/namco_mappy_machine_tests.cpp
+    tests/mame_route_tests.cpp
     tests/namco_pacman_machine_tests.cpp
     tests/namco_polepos_machine_tests.cpp
     tests/namco_system2_machine_tests.cpp

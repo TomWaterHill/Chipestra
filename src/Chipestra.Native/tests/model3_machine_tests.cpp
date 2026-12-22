@@ -3,6 +3,7 @@
 // Tests of the Model 3 sound board: the machine's definition and, with the real ROMs and the recording of the original, the register
 // writes of the sound 68000.
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "model3_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -227,6 +228,22 @@ void Model3MachineIsRegisteredAndBuildsTheMessageOfATrack() {
     };
     Check(bytesOf(0x1B, 0x00) == std::vector<std::uint8_t>({0xA0, 0x10, 0x1B}), "a track without a request sends the default message");
     Check(bytesOf(0x01, 0x10) == std::vector<std::uint8_t>({0xA0, 0x21, 0x01}), "a track with a request sends that message");
+
+    // Each chip's DSP leaves as a left and a right channel, hard panned, so that the effect return keeps its stereo width.
+    Model3Machine machine(std::vector<std::uint8_t>(0x80000, 0), std::vector<std::uint8_t>(0x1000, 0), config, Model3Dsb::None, {}, {});
+    machine.Initialize();
+    const std::vector<LogicalChannel>& channels = machine.LogicalChannels();
+    Check(channels.size() == Model3Machine::kMpegBase, "without a digital sound board the channels are the 64 slots and four DSP channels");
+    if (channels.size() == Model3Machine::kMpegBase) {
+        bool paired = true;
+        for (std::uint32_t chip = 0; chip < Model3Machine::kScspCount; ++chip) {
+            const LogicalChannel& left = channels[Model3Machine::kDspBase + chip * 2];
+            const LogicalChannel& right = channels[Model3Machine::kDspBase + chip * 2 + 1];
+            paired = paired && left.ChannelName == "DSP Left" && right.ChannelName == "DSP Right" && left.DeviceName == right.DeviceName &&
+                     left.Pan == -1.0f && right.Pan == 1.0f && left.DefaultPan == -1.0f && right.DefaultPan == 1.0f;
+        }
+        Check(paired, "each chip's DSP is a hard-panned left and right pair");
+    }
 }
 
 void Model3ViaDefinitionXmlRealRomMatchesTheOriginal() {
@@ -270,7 +287,7 @@ void Model3ViaDefinitionXmlRealRomMatchesTheOriginal() {
             std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the SCSP writes are not compared with the original's\n");
             continue;
         }
-        const std::filesystem::path folder = std::filesystem::path(referenceEnv) / "model3" / game / "real_game";
+        const std::filesystem::path folder = ReferenceFolder("model3", game, "real_game");
         std::error_code ec;
         if (!std::filesystem::exists(folder / "midi_raw.txt", ec) || !std::filesystem::exists(folder / "scsp_writes.txt", ec)) {
             std::printf("  SKIP: %s has no recording\n", folder.string().c_str());

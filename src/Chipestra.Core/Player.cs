@@ -177,7 +177,9 @@ namespace Chipestra.Core
 
         private bool _levelMatching;
 
-        private ChipestraResult ApplyLevelMatching() => _session.SetLevelMatching(_levelMatching, _game?.LevelGainDb ?? 0.0f);
+        // The game's gain plus the selected track's cut, kept inside the range the native call accepts.
+        private ChipestraResult ApplyLevelMatching() =>
+            _session.SetLevelMatching(_levelMatching, Math.Clamp((_game?.LevelGainDb ?? 0.0f) + (_track?.LevelGainDb ?? 0.0f), -30.0f, 30.0f));
 
         /// <summary>Sets the master MUTE button.</summary>
         public ChipestraResult SetMasterMuted(bool muted) => _session.SetMasterMuted(muted);
@@ -349,6 +351,7 @@ namespace Chipestra.Core
                 return sendResult;
             }
             _track = track;
+            ApplyLevelMatching();   // the track's own cut; a playback start begins at this value without a slope
             ResetPositionBaseline();
             _silenceStreakStartUtc = null;  // fresh track: any earlier silence streak no longer applies
             _soundHeardSinceStart = false;

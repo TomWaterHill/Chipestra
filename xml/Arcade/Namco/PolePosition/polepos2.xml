@@ -1,6 +1,6 @@
 <chipestra>
   <game id="polepos2" title="ポールポジションII" manufacturer="Namco"
-        machine="NAMCO_POLEPOS" variant="POLEPOS2_BASE" archive="polepos2" level_gain_db="-8.5">
+        machine="NAMCO_POLEPOS" variant="POLEPOS2_BASE" archive="polepos2" level_gain_db="5.0">
     <resources>
       <rom name="prg1" file="pp4_9.6h" size="8192" crc32="bcf87004"/>
       <rom name="prg2" file="pp4_10.5h" size="4096" crc32="a9d4c380"/>
@@ -76,22 +76,22 @@
       <track id="W12" title="[SFX] WSG effect 12" command="13" loops="false"/>
       <track id="W13" title="[SFX] WSG effect 13" command="14" loops="false"/>
       <track id="W14" title="[SFX] WSG effect 14" command="15" loops="false"/>
-      <track id="N1" title="[SFX] 54XX one-shot" command="17" loops="false"/>
+      <track id="N1" title="[SFX] 54XX one-shot" command="17" loops="false" level_gain_db="-6"/>
       <track id="C01" title="[SFX] 54XX sound 01" command="18" repeat="true"/>
       <track id="C02" title="[SFX] 54XX sound 02" command="19" repeat="true"/>
       <track id="C03" title="[SFX] 54XX sound 03" command="20" repeat="true"/>
       <track id="C04" title="[SFX] 54XX sound 04" command="21" repeat="true"/>
-      <track id="C05" title="[SFX] 54XX sound 05" command="22" repeat="true"/>
-      <track id="C06" title="[SFX] 54XX sound 06" command="23" repeat="true"/>
-      <track id="C07" title="[SFX] 54XX sound 07" command="24" repeat="true"/>
-      <track id="C08" title="[SFX] 54XX sound 08" command="25" repeat="true"/>
-      <track id="C09" title="[SFX] 54XX sound 09" command="26" repeat="true"/>
-      <track id="C10" title="[SFX] 54XX sound 10" command="27" repeat="true"/>
-      <track id="C11" title="[SFX] 54XX sound 11" command="28" repeat="true"/>
-      <track id="C12" title="[SFX] 54XX sound 12" command="29" repeat="true"/>
-      <track id="C13" title="[SFX] 54XX sound 13" command="30" repeat="true"/>
-      <track id="C14" title="[SFX] 54XX sound 14" command="31" repeat="true"/>
-      <track id="C15" title="[SFX] 54XX sound 15" command="32" repeat="true"/>
+      <track id="C05" title="[SFX] 54XX sound 05" command="22" repeat="true" level_gain_db="-6"/>
+      <track id="C06" title="[SFX] 54XX sound 06" command="23" repeat="true" level_gain_db="-6"/>
+      <track id="C07" title="[SFX] 54XX sound 07" command="24" repeat="true" level_gain_db="-6"/>
+      <track id="C08" title="[SFX] 54XX sound 08" command="25" repeat="true" level_gain_db="-6"/>
+      <track id="C09" title="[SFX] 54XX sound 09" command="26" repeat="true" level_gain_db="-6"/>
+      <track id="C10" title="[SFX] 54XX sound 10" command="27" repeat="true" level_gain_db="-6"/>
+      <track id="C11" title="[SFX] 54XX sound 11" command="28" repeat="true" level_gain_db="-6"/>
+      <track id="C12" title="[SFX] 54XX sound 12" command="29" repeat="true" level_gain_db="-6"/>
+      <track id="C13" title="[SFX] 54XX sound 13" command="30" repeat="true" level_gain_db="-6"/>
+      <track id="C14" title="[SFX] 54XX sound 14" command="31" repeat="true" level_gain_db="-6"/>
+      <track id="C15" title="[SFX] 54XX sound 15" command="32" repeat="true" level_gain_db="-6"/>
       <track id="E0" title="[SFX] Engine 1" command="36" repeat="true"/>
       <track id="E1" title="[SFX] Engine 2" command="37" repeat="true"/>
       <track id="E2" title="[SFX] Engine 3" command="38" repeat="true"/>

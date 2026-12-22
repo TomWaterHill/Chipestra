@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "namco_polepos_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -268,7 +269,7 @@ void NamcoPoleposRealRomMatchesTheOriginalWrites() {
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the writes are not compared with the real game's\n");
         return;
     }
-    const std::filesystem::path dir = std::filesystem::path(*referenceDir) / "namco" / "polepos";
+    const std::filesystem::path dir = ReferenceFolder("namco_polepos", "", "real_game");
     struct Case {
         const char* id;
         std::uint32_t request;

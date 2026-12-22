@@ -5,6 +5,7 @@
 #include "chipestra_abi.h"
 #include "clock.h"
 #include "device_manager.h"
+#include "mame_route.h"
 #include "devices/cpu/hd63701/mame_derived_hd63701_adapter.h"
 #include "devices/sound/cus30/cus30_device_adapter.h"
 #include "devices/sound/ym2151/ym2151_device_adapter.h"
@@ -54,13 +55,12 @@ public:
     static constexpr std::uint64_t kBootWarmupFrames = 192'000ull;  // 1.0 s
     static constexpr std::uint64_t kBlockFrames = 256;
 
-    // The route gains of the MAME driver are YM2151 (right channel only) 0.60, CUS30 0.50 and sample player 1.0. The
-    // values below keep those ratios (the YM2151 of the Dragon Spirit board at route 0.50 being 1.0) and are scaled so
-    // that the output level of a song equals the level of MAME's recording of the same song (the root-mean-square level
-    // of one output channel against the mono recording, 1.00 over the windows of two songs).
-    static constexpr float kYm2151RoutingGain = 1.20f;
-    static constexpr float kCus30RoutingGain = 0.058f;
-    static constexpr float kPcmRoutingGain = 2.0f;
+    // The route gains of the MAME driver are YM2151 (right channel only) 0.60, CUS30 0.50 and sample player 1.0, all to one
+    // mono speaker; each speaker of a stereo host receives them at those gains.
+    static constexpr float kYm2151RoutingGain = mame_route::FromRoute({0.60f, mame_route::Speaker::Both}, 1.0f).gain;
+    static constexpr float kCus30RoutingGain =
+        mame_route::FromRoute({0.50f, mame_route::Speaker::Both}, mame_route::kNamco8VoiceScale).gain;
+    static constexpr float kPcmRoutingGain = mame_route::FromRoute({1.0f, mame_route::Speaker::Both}, 1.0f).gain;
 
     NamcoSystem86Machine(Board board, std::vector<std::uint8_t> internal_rom, std::vector<std::uint8_t> sub_rom,
                          std::vector<std::uint8_t> pcm_rom);

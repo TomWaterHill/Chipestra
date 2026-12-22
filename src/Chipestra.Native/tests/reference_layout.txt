@@ -1,0 +1,61 @@
+# Where the reference recordings live below CHIPESTRA_REFERENCE_DIR (read by reference_paths.h).
+#
+# Line format:  <logical name>  <folder below the reference directory>
+# The logical name is board/game/kind (an empty game is left out):
+#   <board>/<game>/<kind>     board = maker_board folder (namco_na1, model3, md, nes, ...)
+#                             kind  = real_game (the recordings the tests compare with), mamewav, snap, out, ...
+# A line applies to every path below its logical name (the longest line wins). A name without a line stands for itself,
+# and when the folder of a line does not exist, the logical name itself is tried. To move a folder, move it and change
+# the right-hand side of its line (or delete the line when the folder is now at its logical name).
+# The names that are the same on both sides are listed so that the recordings the tests read are in one place.
+
+# Namco boards
+namco_cus60/pacland/real_game        namco_cus60/pacland/real_game
+namco_galaga/xevious/real_game       namco_galaga/xevious/real_game
+namco_galaga/bosco/real_game         namco_galaga/bosco/real_game
+namco_galaga/digdug/real_game        namco_galaga/digdug/real_game
+namco_gaplus/real_game               namco_mappy/gaplus/real_game
+namco_grobda/real_game               namco_mappy/grobda/real_game
+namco_liblrabl/real_game            namco_mappy/liblrabl/real_game
+namco_mappy/real_game                namco_mappy/real_game
+namco_toypop/real_game               namco_mappy/toypop/real_game
+namco_todruaga/real_game            namco_mappy/todruaga/real_game
+namco_na1/real_game                  namco_na1/real_game
+namco_nb1/real_game                  namco_nb1/real_game
+namco_nb1/out                        namco_nb1/out
+namco_pacman/real_game               namco_pacman/real_game
+namco_polepos/real_game              namco/polepos
+namco_s1/pacmania/real_game          namco_s1/pacmania/real_game
+namco_s1/youkaidk2/real_game         namco_s1/youkaidk2/real_game
+namco_s2/out                         namco_s2/out
+namco_system2/real_game              namco_system2/real_game
+namco_s86/real_game                  namco_s86/real_game
+namco_tceptor/real_game              namco_tceptor/real_game
+namco_tceptor/out                    namco_tceptor/out
+
+# Sega boards
+sharrier_arcade/real_game            sharrier_arcade/real_game
+model1/vf/real_game                  model1/vf/real_game
+model1/vr/real_game                  model1/vr/real_game
+model2/daytona/real_game             model2/daytona/real_game
+model2/vf2/real_game                 model2/vf2/real_game
+model2/rchase2/real_game             model2/rchase2/real_game
+model3/vf3/real_game                 model3/vf3/real_game
+model3/scud/real_game                model3/scud/real_game
+model3/daytona2/real_game            model3/daytona2/real_game
+model3/srally2/real_game             model3/srally2/real_game
+md                                   md
+32x                                  32x
+
+# Nintendo (NES, Famicom Disk System)
+fds/metroid/real_game                fds/metroid/real_game
+nes/akumajou/real_game               nes/akumajou/real_game
+nes/gimmick/real_game                nes/gimmick/real_game
+nes/gimmick/s5b                      nes/gimmick/s5b
+nes/lagrange/real_game               nes/lagrange/real_game
+nes/lagrange/vrc7                    nes/lagrange/vrc7
+nes/rthunder/real_game               nes/rthunder/real_game
+nes/rthunder/n163                    nes/rthunder/n163
+nes/silversurfer/real_game           nes/silversurfer/real_game
+nes/smb3/real_game                   nes/smb3/real_game
+nes/starsoldier/real_game            nes/starsoldier

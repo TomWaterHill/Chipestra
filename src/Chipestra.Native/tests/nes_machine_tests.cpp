@@ -4,6 +4,7 @@
 // behind is worked out here from the instructions, not read back from the Machine.
 
 #include "nes_machine_tests.h"
+#include "reference_paths.h"
 
 #include "default_machine_catalog.h"
 #include "definition_xml_locator.h"
@@ -508,7 +509,7 @@ void NesMachineViaDefinitionXmlRealRomPlaysAllSongs() {
     // The reference logs live in one folder per game below CHIPESTRA_REFERENCE_DIR: nes/starsoldier/.
     const char* referenceRoot = GetEnvVar("CHIPESTRA_REFERENCE_DIR");
     const bool haveReference = referenceRoot != nullptr && referenceRoot[0] != '\0';
-    const std::filesystem::path referenceDir = haveReference ? std::filesystem::path(referenceRoot) / "nes" / "starsoldier" : std::filesystem::path();
+    const std::filesystem::path referenceDir = haveReference ? ReferenceFolder("nes", "starsoldier", "real_game") : std::filesystem::path();
     if (!haveReference) std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the APU write sequences are not compared with the MAME logs\n");
 
     constexpr std::uint64_t kFrames = 1500;

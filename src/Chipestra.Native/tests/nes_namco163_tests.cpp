@@ -4,6 +4,7 @@
 // from the instructions and the banks the Machine is asked to map, not read back from the Machine.
 
 #include "nes_namco163_tests.h"
+#include "reference_paths.h"
 
 #include "default_machine_catalog.h"
 #include "definition_xml_locator.h"
@@ -420,7 +421,7 @@ void RollingThunderViaDefinitionXmlRealRomMatchesTheRealGame() {
     const char* referenceRoot = GetEnvVar("CHIPESTRA_REFERENCE_DIR");
     const bool haveReference = referenceRoot != nullptr && referenceRoot[0] != '\0';
     const std::filesystem::path referenceDir =
-        haveReference ? std::filesystem::path(referenceRoot) / "nes" / "rthunder" / "real_game" : std::filesystem::path();
+        haveReference ? ReferenceFolder("nes", "rthunder", "real_game") : std::filesystem::path();
     if (!haveReference) std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the write sequences are not compared with the real game\n");
 
     constexpr std::uint64_t kFrames = 600;

@@ -3,6 +3,7 @@
 // MegaDrive68kMachine native tests.
 
 #include "megadrive68k_machine_tests.h"
+#include "reference_paths.h"
 
 #include "default_machine_catalog.h"
 #include "definition_xml_locator.h"
@@ -371,7 +372,7 @@ void MegaDrive68kRealCartridgeMatchesTheOriginalsChipWrites() {
     // between the CPUs every 68000 cycle). CHIPESTRA_REFERENCE_FLAVOR selects; the default is fine.
     const char* flavorEnv = GetEnvVar("CHIPESTRA_REFERENCE_FLAVOR");
     const std::string flavor = flavorEnv != nullptr ? flavorEnv : "fine";
-    const std::filesystem::path logPath = std::filesystem::path(referenceRoot) / "md" / "sonic1" / "real_game" / flavor / "boot_12s.txt";
+    const std::filesystem::path logPath = ReferenceFolder("md", "sonic1", "real_game") / flavor / "boot_12s.txt";
     if (!std::filesystem::exists(logPath)) {
         std::printf("  SKIP: %s is not there\n", logPath.string().c_str());
         return;
@@ -667,7 +668,7 @@ void CompareReplayWithRecording(const ReplayGame& game, double fromSeconds, doub
     auto resolve = [&](std::string relative) {
         const std::size_t at = relative.find("<flavor>");
         if (at != std::string::npos) relative.replace(at, 8, flavor);
-        return std::filesystem::path(referenceRoot) / relative;
+        return ReferencePath(relative);
     };
     const std::filesystem::path logPath = resolve(logRelativePath);
     const std::filesystem::path stimuliPath = resolve(stimuliRelativePath);
@@ -1115,7 +1116,7 @@ void MegaDrive68kVirtuaRacingDeluxeKeepsTheTempoOfTheOriginal() {
         std::printf("  SKIP: CHIPESTRA_ROM_ROOT and CHIPESTRA_REFERENCE_DIR are needed\n");
         return;
     }
-    std::ifstream reference(std::filesystem::path(referenceRoot) / "32x" / "vrdx" / "real_game" / "natural_81_keyons.txt");
+    std::ifstream reference(ReferenceFolder("32x", "vrdx", "real_game") / "natural_81_keyons.txt");
     if (!reference) { std::printf("  SKIP: 32x/vrdx/real_game/natural_81_keyons.txt is not there\n"); return; }
     std::vector<std::pair<double, int>> original;
     for (std::string line; std::getline(reference, line);) {

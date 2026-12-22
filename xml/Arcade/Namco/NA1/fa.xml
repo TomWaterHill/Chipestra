@@ -1,6 +1,6 @@
 <chipestra>
   <game id="fa" title="F/A" manufacturer="Namco"
-        machine="NAMCO_NA1" variant="FA_C69" archive="fa" level_gain_db="-8.6">
+        machine="NAMCO_NA1" variant="FA_C69" archive="fa" level_gain_db="-6.8">
     <resources>
       <rom name="bios" file="c69.bin" archive="namcoc69" size="16384" crc32="349134d9"/>
       <rom name="ep0l" file="fa1-ep0l.4c" archive="fa" size="524288" crc32="182eee5c"/>

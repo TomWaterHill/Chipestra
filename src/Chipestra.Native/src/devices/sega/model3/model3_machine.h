@@ -36,8 +36,9 @@ enum class Model3Dsb { None, Z80, M68k };
 // Switching: a command sent after another one starts the board again from power-on (the driver has no command that silences every
 // voice).
 //
-// LogicalChannels: the 32 slots of each SCSP ("PCM 1" to "PCM 32" of "YMF292-F #1" and "#2", ids 0-63), the two chips' DSPs (ids 64 and
-// 65) and, with a digital sound board, its MPEG decoder's left and right outputs (ids 66 and 67).
+// LogicalChannels: the 32 slots of each SCSP ("PCM 1" to "PCM 32" of "YMF292-F #1" and "#2", ids 0-63), the two chips' DSPs as stereo pairs
+// ("DSP Left" and "DSP Right", hard panned to the left and the right output; ids 64-65 for the first chip and 66-67 for the second) and,
+// with a digital sound board, its MPEG decoder's left and right outputs (ids 68 and 69).
 class Model3Machine final : public IMachine {
 public:
     static constexpr std::uint32_t kCpuHz = 11'289'600;
@@ -46,7 +47,7 @@ public:
     static constexpr std::uint32_t kSlotCount = ScspCore::kSlotCount;
     static constexpr std::uint32_t kScspCount = 2;
     static constexpr std::uint32_t kDspBase = kSlotCount * kScspCount;
-    static constexpr std::uint32_t kMpegBase = kDspBase + kScspCount;
+    static constexpr std::uint32_t kMpegBase = kDspBase + 2 * kScspCount;
     static constexpr std::uint32_t kScspChannelCount = kMpegBase;
     static constexpr std::uint32_t kRamSize = 0x80000;
     static constexpr std::uint32_t kProgramRomSize = 0x80000;

@@ -90,13 +90,17 @@ void Model2ScspMachine::Initialize() {
         channel.RoutingGain = kRoutingGain;
         channels_.push_back(std::move(channel));
     }
-    LogicalChannel dsp;
-    dsp.Id = kDspChannel;
-    dsp.DeviceName = "YMF292-F";
-    dsp.ChannelName = "DSP";
-    dsp.NativeSampleRate = kScspClockHz / ScspCore::kClockDivider;
-    dsp.RoutingGain = kRoutingGain;
-    channels_.push_back(std::move(dsp));
+    for (std::uint32_t side = 0; side < 2; ++side) {
+        LogicalChannel dsp;
+        dsp.Id = kDspLeftChannel + side;
+        dsp.DeviceName = "YMF292-F";
+        dsp.ChannelName = side == 0 ? "DSP Left" : "DSP Right";
+        dsp.NativeSampleRate = kScspClockHz / ScspCore::kClockDivider;
+        dsp.RoutingGain = kRoutingGain;
+        dsp.Pan = side == 0 ? -1.0f : 1.0f;
+        dsp.DefaultPan = dsp.Pan;
+        channels_.push_back(std::move(dsp));
+    }
     scratch_.assign(kChannelCount, {});
 
     Reset();
@@ -229,9 +233,8 @@ void Model2ScspMachine::MakeSample() {
     }
     const float l = scsp_->EffectLeft() * gain;
     const float r = scsp_->EffectRight() * gain;
-    scratch_[kDspChannel].push_back(l + r);
-    block_left_[kDspChannel] += std::fabs(l);
-    block_right_[kDspChannel] += std::fabs(r);
+    scratch_[kDspLeftChannel].push_back(l);
+    scratch_[kDspRightChannel].push_back(r);
 }
 
 void Model2ScspMachine::RunTo(std::uint64_t targetCycles) {
@@ -273,7 +276,8 @@ void Model2ScspMachine::RunTo(std::uint64_t targetCycles) {
 }
 
 void Model2ScspMachine::UpdateStereoRouting() {
-    for (std::uint32_t i = 0; i < kChannelCount; ++i) {
+    // The DSP pair stays hard panned; only the slots follow the pan their voices have in the block.
+    for (std::uint32_t i = 0; i < kSlotCount; ++i) {
         LogicalChannel& channel = channels_[i];
         const double sum = block_left_[i] + block_right_[i];
         if (sum > 0.0 && !channel.PanOverridden) channel.Pan = static_cast<float>((block_right_[i] - block_left_[i]) / sum);

@@ -1,6 +1,6 @@
 <chipestra>
   <game id="liblrabl" title="リブルラブル" manufacturer="Namco"
-        machine="NAMCO_LIBLRABL" variant="LIBLRABL_BASE" archive="liblrabl" level_gain_db="-0.4">
+        machine="NAMCO_LIBLRABL" variant="LIBLRABL_BASE" archive="liblrabl" level_gain_db="-6.6">
     <resources>
       <rom name="sub" file="2c.rom" size="8192" crc32="7c09e50a"/>
       <rom name="namco" file="lr1-4.3d" size="256" crc32="16a9166a"/>

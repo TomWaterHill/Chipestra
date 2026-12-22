@@ -68,8 +68,8 @@ namespace Chipestra.App.Tests
             var mixer = new ChannelMixerViewModel();
             mixer.Rebind(player);
 
-            // The strip row always has at least 68 slots; the slots beyond the Machine's channels are inactive.
-            Assert.Equal(Math.Max(68, count), mixer.Channels.Count);
+            // The strip row always has at least 70 slots; the slots beyond the Machine's channels are inactive.
+            Assert.Equal(Math.Max(70, count), mixer.Channels.Count);
             Assert.All(mixer.Channels.Take(count), c => Assert.True(c.IsActive));
             Assert.Equal(count - 1, mixer.Channels[count - 1].Index);
             player.Stop();

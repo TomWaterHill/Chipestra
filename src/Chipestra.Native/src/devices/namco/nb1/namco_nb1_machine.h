@@ -30,9 +30,14 @@ public:
         std::array<std::uint32_t, 3> programBases;  // where the program ROM appears (0 = unused)
         std::uint32_t requestSlot;  // the shared-RAM word the request is written to
         std::uint64_t bootFrames;   // how long the start-up of the sound program takes (192kHz frames)
+        // A shared-RAM word the game's main program sets once its sound set-up is done (0 = none): the sound program keeps its
+        // own start value until then, which changes how it pans the voices.
+        std::uint32_t setupWordAddress = 0;
+        std::uint16_t setupWordValue = 0;
     };
     static constexpr Config kNb1{8'064'000, 24'192'000, true, 0xFF, {0x200000, 0, 0}, 0x4000, 96'000};
     static constexpr Config kSystem11{8'467'200, 25'401'600, true, 0xFF, {0x080000, 0x200000, 0x280000}, 0x4000, 96'000};
+    static constexpr Config kSoulEdge{8'467'200, 25'401'600, true, 0xFF, {0x080000, 0x200000, 0x280000}, 0x4000, 96'000, 0x448A, 0x0000};
     static constexpr Config kSystem22{8'192'000, 24'576'000, false, 0x10, {0x200000, 0, 0}, 0x5000, 614'400};
     static constexpr std::uint32_t kC352Divider = 288;
     static constexpr std::uint64_t kCyclesPerC352Sample = 96;  // the same for every board above
@@ -80,6 +85,7 @@ private:
     void RunSlice(std::uint64_t sliceEndTicks);
     void UpdateChannelRouting();
     void RunBootWarmup();
+    void ApplyGameSetup();
     void CreateCpu();
     void ResetState();
 

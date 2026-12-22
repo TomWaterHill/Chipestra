@@ -9,6 +9,7 @@
 //   <name>_psg.f32     the PSG stream from sample startidx on (one float per sample)
 // The cycle is the emulated time of the write in Z80 cycles (3579545 Hz) from power-on.
 
+#include "reference_paths.h"
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
@@ -46,7 +47,7 @@ inline std::filesystem::path MdReferenceDir(const char* subdirectory, const char
 #pragma warning(pop)
 #endif
     if (root == nullptr || root[0] == '\0') return {};
-    return std::filesystem::path(root) / "md" / game / subdirectory;
+    return ReferenceFolder("md", game, subdirectory);
 }
 
 // The names (without "_writes.txt") of the stream recordings. False when CHIPESTRA_REFERENCE_DIR is not set.

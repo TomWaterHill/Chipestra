@@ -828,7 +828,7 @@ MachineRegistry BuildDefaultRegistry() {
             const std::vector<std::uint8_t> voice0 = take("voice0");
             std::copy(voice0.begin(), voice0.end(), samples.begin());
             if (variant.Value() == "SOULEDGE_BASE" && 0x800000 + voice0.size() <= samples.size()) std::copy(voice0.begin(), voice0.end(), samples.begin() + 0x800000);
-            return std::make_unique<NamcoNb1Machine>(NamcoNb1Machine::kSystem11, take("bios"), take("program"), std::move(samples));
+            return std::make_unique<NamcoNb1Machine>(variant.Value() == "SOULEDGE_BASE" ? NamcoNb1Machine::kSoulEdge : NamcoNb1Machine::kSystem11, take("bios"), take("program"), std::move(samples));
         };
         registry.Register(std::move(def));
     }

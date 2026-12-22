@@ -5,6 +5,7 @@
 #include "chipestra_abi.h"
 #include "clock.h"
 #include "device_manager.h"
+#include "mame_route.h"
 #include "devices/cpu/hd63701/mame_derived_hd63701_adapter.h"
 #include "devices/sound/cus30/cus30_device_adapter.h"
 
@@ -54,9 +55,10 @@ public:
     static constexpr std::uint64_t kBootWarmupFrames = 192'000ull;  // 1.0 s
     static constexpr std::uint64_t kBlockFrames = 256;
 
-    // Output gain of one voice at full volume. The chip drives a mono speaker at route gain 1.0 in the MAME drivers
-    // of these boards, twice the 0.5 per side that the stereo CUS30 of Dragon Spirit uses (0.179804 there).
-    static constexpr float kCus30RoutingGain = 0.232f;
+    // Output gain of one voice at full volume: the MAME drivers of these boards route the chip to a mono speaker at 1.0,
+    // so each speaker receives the voice at 1.0 times MAME's own scale.
+    static constexpr float kCus30RoutingGain =
+        mame_route::FromRoute({1.0f, mame_route::Speaker::Both}, mame_route::kNamco8VoiceScale).gain;
 
     NamcoCus60Machine(Board board, std::vector<std::uint8_t> internal_rom, std::vector<std::uint8_t> sub_rom);
     ~NamcoCus60Machine() override;

@@ -40,5 +40,8 @@ namespace Chipestra.Core
 
         /// <summary>Mirrors ChipestraTrackInfo::auxiliary - see <see cref="TrackDefinition.Auxiliary"/>.</summary>
         public byte Auxiliary;
+
+        /// <summary>Mirrors ChipestraTrackInfo::level_gain_db (dB) - see <see cref="TrackDefinition.LevelGainDb"/>.</summary>
+        public float LevelGainDb;
     }
 }

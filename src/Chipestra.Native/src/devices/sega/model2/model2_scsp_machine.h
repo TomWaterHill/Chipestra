@@ -30,15 +30,17 @@
 // Switching: a command sent after another one starts the board again from power-on (the driver has no command that silences every
 // voice).
 //
-// LogicalChannels: the 32 slots of the SCSP (ids 0-31, "PCM 1" to "PCM 32") and the DSP's effects (id 32, "DSP").
+// LogicalChannels: the 32 slots of the SCSP (ids 0-31, "PCM 1" to "PCM 32") and the DSP's effects as a stereo pair (id 32 "DSP Left" and
+// id 33 "DSP Right", hard panned to the left and the right output: the effect return keeps its left/right difference).
 class Model2ScspMachine final : public IMachine {
 public:
     static constexpr std::uint32_t kCpuHz = 11'289'600;
     static constexpr std::uint32_t kScspClockHz = 22'579'200;
     static constexpr std::uint32_t kCyclesPerSample = 256;   // 11,289,600 / 44,100
     static constexpr std::uint32_t kSlotCount = ScspCore::kSlotCount;
-    static constexpr std::uint32_t kDspChannel = kSlotCount;
-    static constexpr std::uint32_t kChannelCount = kSlotCount + 1;
+    static constexpr std::uint32_t kDspLeftChannel = kSlotCount;
+    static constexpr std::uint32_t kDspRightChannel = kSlotCount + 1;
+    static constexpr std::uint32_t kChannelCount = kSlotCount + 2;
     static constexpr std::uint32_t kRamSize = 0x80000;
     static constexpr std::uint32_t kProgramRomSize = 0x80000;
     static constexpr std::uint32_t kSampleRomSize = 0x800000;

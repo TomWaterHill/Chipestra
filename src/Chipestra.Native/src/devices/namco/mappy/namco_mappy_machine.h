@@ -5,6 +5,7 @@
 #include "chipestra_abi.h"
 #include "clock.h"
 #include "device_manager.h"
+#include "mame_route.h"
 #include "devices/cpu/m6809/mame_derived_m6809_adapter.h"
 #include "devices/sound/namco_wsg/namco_wsg_device_adapter.h"
 
@@ -56,8 +57,10 @@ public:
     static constexpr std::uint64_t kBootWarmupFrames = 192'000ull;  // 1.0 s
     static constexpr std::uint64_t kBlockFrames = 256;
 
-    // Output gain of one voice at full volume (see the audit notes: measured against MAME's output).
-    static constexpr float kRoutingGain = 0.1171875f;
+    // Output gain of one voice at full volume: the MAME drivers of these boards route the 15XX to a mono speaker at 1.0,
+    // so each speaker receives the voice at 1.0 times MAME's own scale.
+    static constexpr float kRoutingGain =
+        mame_route::FromRoute({1.0f, mame_route::Speaker::Both}, mame_route::kNamco8VoiceScale).gain;
 
     struct DriverConfig {
         std::uint32_t subResetMs = 0;    // 0: the sound CPU simply runs from the power-on

@@ -187,6 +187,7 @@ namespace Chipestra.Core
                     IsWsg = trackInfo.IsWsg != 0,
                     IsEffect = trackInfo.IsEffect != 0,
                     Auxiliary = trackInfo.Auxiliary,
+                    LevelGainDb = trackInfo.LevelGainDb,
                 });
             }
 

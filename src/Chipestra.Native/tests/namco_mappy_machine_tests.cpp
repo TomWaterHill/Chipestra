@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "namco_mappy_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -212,8 +213,8 @@ void CompareRequestsWithTheOriginal(const char* xml, const char* folder, unsigne
     }
     struct Write { std::uint16_t offset; std::uint8_t value; double time; };
     for (const RecordedRequest& request : requests) {
-        std::ifstream log(std::filesystem::path(referenceDir) / folder / "real_game" / request.file);
-        Check(log.good(), "reference record exists in <CHIPESTRA_REFERENCE_DIR>/<folder>/real_game");
+        std::ifstream log(ReferenceFolder(folder, "", "real_game") / request.file);
+        Check(log.good(), "reference record exists in <folder>/real_game");
         if (!log.good()) continue;
         auto machine = BuildMachine(xml);
         if (!machine) {

@@ -5,6 +5,7 @@
 #include "chipestra_abi.h"
 #include "clock.h"
 #include "device_manager.h"
+#include "mame_route.h"
 #include "devices/cpu/hd63701/mame_derived_hd63701_adapter.h"
 #include "devices/cpu/m6502/mame_derived_r65c02_adapter.h"
 #include "devices/sound/cus30/cus30_device_adapter.h"
@@ -58,14 +59,14 @@ public:
     static constexpr std::uint64_t kBootWarmupFrames = 307'200ull;  // 1.6 s
     static constexpr std::uint64_t kBlockFrames = 256;
 
-    // The route gains of the MAME driver are YM2151 1.0 (both speakers), CUS30 0.40 and DAC 0.40. The YM2151 and CUS30 gains are
-    // scaled so that the output level of a song equals the level of MAME's recording of the same song (one output channel
-    // against one channel of the recording, 1.00 over the windows of two songs). The mixer's centre pan gives each speaker
-    // half of a channel's gain, so the YM2151 (2.0, on both speakers) reaches each speaker at 1.0 times its raw level, and the
-    // DAC, whose raw output is the same -1..+1 as the MAME DAC's, takes 0.40 * 2 = 0.8 to reach each speaker at MAME's 0.40.
-    static constexpr float kYm2151RoutingGain = 2.0f;
-    static constexpr float kCus30RoutingGain = 0.144f;
-    static constexpr float kDacRoutingGain = 0.8f;
+    // The route gains of the MAME driver are YM2151 1.0 (left output to the left speaker, right to the right), CUS30 0.40 (the
+    // same, with a volume of its own for each side) and DAC 0.40 (to both speakers). The YM2151 and the DAC are mono per
+    // channel and reach both speakers, so each gets twice its route gain (the mixer's centre pan halves a channel's gain).
+    static constexpr float kYm2151RoutingGain = mame_route::FromRoute({1.0f, mame_route::Speaker::Both}, 1.0f).gain;
+    static constexpr float kCus30Route = 0.40f;
+    static constexpr float kCus30RoutingGain =
+        mame_route::FromStereoRoutes(kCus30Route, kCus30Route, mame_route::kNamco8VoiceScale, 1.0f, 1.0f).gain;
+    static constexpr float kDacRoutingGain = mame_route::FromRoute({0.40f, mame_route::Speaker::Both}, 1.0f).gain;
 
     NamcoTceptorMachine(std::vector<std::uint8_t> internal_rom, std::vector<std::uint8_t> sub_rom, std::vector<std::uint8_t> audio1_rom,
                         std::vector<std::uint8_t> audio2_rom);

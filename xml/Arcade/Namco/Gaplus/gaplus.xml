@@ -1,6 +1,6 @@
 <chipestra>
   <game id="gaplus" title="ギャプラス" manufacturer="Namco"
-        machine="NAMCO_GAPLUS" variant="GAPLUS_BASE" archive="gaplus" level_gain_db="-3.9">
+        machine="NAMCO_GAPLUS" variant="GAPLUS_BASE" archive="gaplus" level_gain_db="-10.1">
     <resources>
       <rom name="sub" file="gp2-1.4b" size="8192" crc32="ed8aa206"/>
       <rom name="namco" file="gp2-4.3f" size="256" crc32="2d9fbdd8"/>

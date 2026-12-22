@@ -1,6 +1,6 @@
 <chipestra>
   <game id="toypop" title="トイポップ" manufacturer="Namco"
-        machine="NAMCO_TOYPOP" variant="TOYPOP_BASE" archive="toypop" level_gain_db="-3.9">
+        machine="NAMCO_TOYPOP" variant="TOYPOP_BASE" archive="toypop" level_gain_db="-10.3">
     <resources>
       <rom name="sub" file="tp1-3.2c" size="8192" crc32="5f3bf6e2"/>
       <rom name="namco" file="tp1-6.3d" size="256" crc32="16a9166a"/>

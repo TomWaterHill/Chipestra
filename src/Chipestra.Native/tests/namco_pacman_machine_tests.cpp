@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "namco_pacman_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -161,7 +162,7 @@ void ComparePacmanTuneWithTheOriginal(const char* xml, const char* file, std::ui
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - %s is not compared with the original game's\n", file);
         return;
     }
-    std::ifstream log(std::filesystem::path(referenceDir) / "namco_pacman" / "real_game" / file);
+    std::ifstream log(ReferenceFolder("namco_pacman", "", "real_game") / file);
     Check(log.good(), "the recording of the original game exists");
     if (!log.good()) return;
     std::vector<SoundWrite> original;

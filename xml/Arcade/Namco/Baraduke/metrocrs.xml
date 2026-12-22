@@ -1,6 +1,6 @@
 ﻿<chipestra>
   <game id="metrocrs" title="メトロクロス" manufacturer="Namco"
-        machine="NAMCO_BARADUKE" variant="BARADUKE_BASE" archive="metrocrs" level_gain_db="-6.6">
+        machine="NAMCO_BARADUKE" variant="BARADUKE_BASE" archive="metrocrs" level_gain_db="-6.8">
     <resources>
       <rom name="mcu" file="cus60-60a1.mcu" size="4096" crc32="076ea82a"/>
       <rom name="mcusub" file="mc1-4.3b" size="8192" crc32="9c88f898"/>

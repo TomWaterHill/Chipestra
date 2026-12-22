@@ -11,7 +11,7 @@ namespace Chipestra.Core.Tests
         public void GetApiVersion_ReturnsExpectedVersion()
         {
             // Must match kApiVersion in chipestra_abi.h; bump both on a breaking ABI change.
-            uint expected = 4u;
+            uint expected = 6u;
             uint actual = ChipestraRuntime.GetApiVersion();
             Assert.Equal(expected, actual);
             Assert.Equal(ChipestraRuntime.ExpectedApiVersion, expected);
@@ -35,6 +35,41 @@ namespace Chipestra.Core.Tests
             var missing = new NativeVersionMismatchException(3, null);
             Assert.Null(missing.Actual);
             Assert.Contains("does not report", missing.Message);
+        }
+
+        [Fact]
+        public void NativeStructSizes_MatchTheManagedStructs()
+        {
+            var managed = ChipestraRuntime.ManagedStructSizes();
+            uint count = NativeMethods.chipestra_get_abi_struct_sizes(new uint[0], 0);
+            Assert.Equal((uint)managed.Length, count);
+            var native = new uint[count];
+            NativeMethods.chipestra_get_abi_struct_sizes(native, count);
+            for (int i = 0; i < managed.Length; i++)
+            {
+                Assert.True(managed[i].Size == native[i], $"{managed[i].Name}: native {native[i]}, managed {managed[i].Size}");
+            }
+        }
+
+        [Fact]
+        public void CheckStructSizes_ReportsTheFirstStructThatDiffers()
+        {
+            var managed = ChipestraRuntime.ManagedStructSizes();
+            var native = new uint[managed.Length];
+            for (int i = 0; i < managed.Length; i++) native[i] = managed[i].Size;
+            ChipestraRuntime.CheckStructSizes(native, managed);
+
+            native[9] += 7;
+            var different = Assert.Throws<NativeStructLayoutMismatchException>(() => ChipestraRuntime.CheckStructSizes(native, managed));
+            Assert.Equal("ChipestraTrackInfo", different.StructName);
+            Assert.Equal(managed[9].Size + 7, different.NativeSize);
+            Assert.Equal(managed[9].Size, different.ManagedSize);
+
+            var shortList = new uint[3];
+            for (int i = 0; i < 3; i++) shortList[i] = managed[i].Size;
+            var missing = Assert.Throws<NativeStructLayoutMismatchException>(() => ChipestraRuntime.CheckStructSizes(shortList, managed));
+            Assert.Null(missing.NativeSize);
+            Assert.Equal(managed[3].Name, missing.StructName);
         }
 
         [Fact]

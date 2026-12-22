@@ -1,6 +1,6 @@
 <chipestra>
   <game id="ordynej" title="オーダイン" manufacturer="Namco"
-        machine="NAMCO_SYSTEM2" variant="ORDYNE_BASE" archive="ordyne" level_gain_db="-3.1">
+        machine="NAMCO_SYSTEM2" variant="ORDYNE_BASE" archive="ordyne" level_gain_db="-2.9">
     <resources>
       <rom name="audio" file="or1_sd.snd0" size="131072" crc32="c41e5d22"/>
       <rom name="voice1" file="or_voi1.voice1" size="524288" crc32="369e0bca"/>

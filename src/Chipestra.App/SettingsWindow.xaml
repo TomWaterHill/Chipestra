@@ -4,7 +4,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Chipestra - Settings"
-        Height="600" Width="500"
+        SizeToContent="Height" Width="500"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
@@ -13,72 +13,114 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Text="ROM Root" FontWeight="Bold" Margin="0,0,0,8" />
-        <Grid Grid.Row="1" Margin="0,0,0,24">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <TextBox x:Name="RomRootTextBox"
-                     Grid.Column="0"
-                     Padding="4,4"
-                     VerticalContentAlignment="Center"
-                     Text="{Binding RomRoot, UpdateSourceTrigger=PropertyChanged}" />
-            <Button x:Name="BrowseButton"
-                    Grid.Column="1"
-                    Content="Browse..."
-                    Width="90"
-                    Margin="12,0,0,0"
-                    Click="BrowseButton_Click" />
-        </Grid>
+        <!-- One tab per purpose. The window always opens on the first tab (Folders); the OK button commits
+             the values of every tab. -->
+        <TabControl x:Name="SettingsTabs" Grid.Row="0" SelectedIndex="0">
+            <TabItem Header="Folders">
+                <StackPanel Margin="12">
+                    <TextBlock Text="ROM Root" FontWeight="Bold" Margin="0,0,0,8" />
+                    <Grid Margin="0,0,0,24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="RomRootTextBox"
+                                 Grid.Column="0"
+                                 Padding="4,4"
+                                 VerticalContentAlignment="Center"
+                                 Text="{Binding RomRoot, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button x:Name="BrowseButton"
+                                Grid.Column="1"
+                                Content="Browse..."
+                                Width="90"
+                                Margin="12,0,0,0"
+                                Click="BrowseButton_Click" />
+                    </Grid>
 
-        <StackPanel Grid.Row="2" VerticalAlignment="Top">
-            <TextBlock Text="Audio Output" FontWeight="Bold" Margin="0,0,0,8" />
-            <ComboBox x:Name="OutputKindComboBox"
-                      Width="200"
-                      Padding="4,4"
-                      HorizontalAlignment="Left"
-                      ItemsSource="{Binding AvailableOutputKinds}"
-                      SelectedItem="{Binding OutputKind, Mode=TwoWay}" />
+                    <TextBlock Text="XML Folder" FontWeight="Bold" Margin="0,0,0,8" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="XmlFolderTextBox"
+                                 Grid.Column="0"
+                                 Padding="4,4"
+                                 VerticalContentAlignment="Center"
+                                 Text="{Binding XmlFolder, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button x:Name="XmlFolderBrowseButton"
+                                Grid.Column="1"
+                                Content="Browse..."
+                                Width="90"
+                                Margin="12,0,0,0"
+                                Click="XmlFolderBrowseButton_Click" />
+                    </Grid>
+                    <TextBlock Text="{Binding XmlFolderNote}" TextWrapping="Wrap" Margin="0,8,0,0" Opacity="0.7" />
+                    <Button x:Name="ReloadXmlButton"
+                            Content="Reload XML"
+                            Width="120"
+                            HorizontalAlignment="Left"
+                            Margin="0,8,0,0"
+                            Click="ReloadXmlButton_Click" />
+                    <TextBlock x:Name="XmlReloadStatusText" Text="{Binding XmlReloadStatus}" TextWrapping="Wrap" Margin="0,8,0,0" Opacity="0.7" />
+                </StackPanel>
+            </TabItem>
 
-            <TextBlock Text="Output Sample Rate" FontWeight="Bold" Margin="0,16,0,8" />
-            <ComboBox x:Name="OutputRateComboBox"
-                      Width="200"
-                      Padding="4,4"
-                      HorizontalAlignment="Left"
-                      ItemsSource="{Binding AvailableOutputRates}"
-                      DisplayMemberPath="Label"
-                      SelectedValuePath="Hz"
-                      SelectedValue="{Binding OutputRateHz, Mode=TwoWay}" />
-            <!-- Always shown: shared mode opens at the Windows mixer's own rate, so this is a
-                 request, not a command. The per-session "actual vs requested" text is the
-                 Output field in the main window's INFORMATION row. -->
-            <TextBlock Text="{Binding OutputRateNote}" TextWrapping="Wrap" Margin="0,8,0,0" Opacity="0.7" />
+            <TabItem Header="Mega Drive">
+                <StackPanel Margin="12">
+                    <TextBlock Text="Mega Drive / Genesis" FontWeight="Bold" Margin="0,0,0,8" />
+                    <ComboBox x:Name="AnalogFilterComboBox"
+                              Width="320"
+                              Padding="4,4"
+                              HorizontalAlignment="Left"
+                              ItemsSource="{Binding AvailableAnalogFilters}"
+                              DisplayMemberPath="Label"
+                              SelectedValuePath="Mode"
+                              SelectedValue="{Binding MegaDriveAnalogFilter, Mode=TwoWay}" />
+                    <TextBlock Text="{Binding AnalogFilterNote}" TextWrapping="Wrap" Margin="0,8,0,0" Opacity="0.7" />
+                </StackPanel>
+            </TabItem>
 
-            <TextBlock Text="Loudness" FontWeight="Bold" Margin="0,16,0,8" />
-            <CheckBox x:Name="LevelMatchingCheckBox"
-                      Content="Level matching"
-                      IsChecked="{Binding LevelMatching, Mode=TwoWay}" />
-            <TextBlock Text="{Binding LevelMatchingNote}" TextWrapping="Wrap" Margin="0,8,0,0" Opacity="0.7" />
+            <TabItem Header="Loudness">
+                <StackPanel Margin="12">
+                    <CheckBox x:Name="LevelMatchingCheckBox"
+                              Content="Level matching"
+                              IsChecked="{Binding LevelMatching, Mode=TwoWay}" />
+                    <TextBlock Text="{Binding LevelMatchingNote}" TextWrapping="Wrap" Margin="0,8,0,0" Opacity="0.7" />
+                </StackPanel>
+            </TabItem>
 
-            <TextBlock Text="Mega Drive / Genesis" FontWeight="Bold" Margin="0,16,0,8" />
-            <ComboBox x:Name="AnalogFilterComboBox"
-                      Width="320"
-                      Padding="4,4"
-                      HorizontalAlignment="Left"
-                      ItemsSource="{Binding AvailableAnalogFilters}"
-                      DisplayMemberPath="Label"
-                      SelectedValuePath="Mode"
-                      SelectedValue="{Binding MegaDriveAnalogFilter, Mode=TwoWay}" />
-            <TextBlock Text="{Binding AnalogFilterNote}" TextWrapping="Wrap" Margin="0,8,0,0" Opacity="0.7" />
-        </StackPanel>
+            <TabItem Header="Audio">
+                <StackPanel Margin="12">
+                    <TextBlock Text="Audio Output" FontWeight="Bold" Margin="0,0,0,8" />
+                    <ComboBox x:Name="OutputKindComboBox"
+                              Width="200"
+                              Padding="4,4"
+                              HorizontalAlignment="Left"
+                              ItemsSource="{Binding AvailableOutputKinds}"
+                              SelectedItem="{Binding OutputKind, Mode=TwoWay}" />
+
+                    <TextBlock Text="Output Sample Rate" FontWeight="Bold" Margin="0,16,0,8" />
+                    <ComboBox x:Name="OutputRateComboBox"
+                              Width="200"
+                              Padding="4,4"
+                              HorizontalAlignment="Left"
+                              ItemsSource="{Binding AvailableOutputRates}"
+                              DisplayMemberPath="Label"
+                              SelectedValuePath="Hz"
+                              SelectedValue="{Binding OutputRateHz, Mode=TwoWay}" />
+                    <!-- Always shown: shared mode opens at the Windows mixer's own rate, so this is a
+                         request, not a command. The per-session "actual vs requested" text is the
+                         Output field in the main window's INFORMATION row. -->
+                    <TextBlock Text="{Binding OutputRateNote}" TextWrapping="Wrap" Margin="0,8,0,0" Opacity="0.7" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
 
         <!-- License is on the opposite side from OK/Cancel so it does not read as a third commit action. -->
-        <Grid Grid.Row="3" Margin="0,16,0,0">
+        <Grid Grid.Row="1" Margin="0,16,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />

@@ -8,6 +8,8 @@
 #include "../tests/definition_xml_locator.h"
 #include "player_switch_tests.h"
 
+#include "audio_output.h"
+#include "chipestra_test_hooks.h"
 #include "mixer.h"
 #include "test_support.h"
 #include "chipestra_abi.h"
@@ -17,7 +19,10 @@
 #include <chrono>
 #include <cstdint>
 #include <cstdio>
+#include <cmath>
+#include <condition_variable>
 #include <cstdlib>
+#include <mutex>
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -252,7 +257,8 @@ std::size_t WorkingSetBytes() {
 #endif
 
 // Loads the game of `xml` into a new instance (as RunOne does) and returns it with the first selectable command.
-ChipestraHandle LoadInstance(const std::filesystem::path& xml, const char* romRoot, std::pair<std::uint8_t, std::uint8_t>* firstCommand) {
+ChipestraHandle LoadInstance(const std::filesystem::path& xml, const char* romRoot, std::pair<std::uint8_t, std::uint8_t>* firstCommand,
+                             std::pair<std::uint8_t, std::uint8_t>* secondCommand = nullptr) {
     const auto text = ReadText(xml);
     if (!text) return nullptr;
     const XmlParseResult parsed = ParseGameDefinition(*text);
@@ -260,6 +266,7 @@ ChipestraHandle LoadInstance(const std::filesystem::path& xml, const char* romRo
     const auto commands = SelectableCommands(parsed.Definition);
     if (commands.empty()) return nullptr;
     *firstCommand = commands[0];
+    if (secondCommand != nullptr) *secondCommand = commands.size() > 1 ? commands[1] : commands[0];
     ChipestraGameDefinitionHandle gameHandle = nullptr;
     char detail[256] = {0};
     if (chipestra_parse_game_definition(text->c_str(), static_cast<std::uint32_t>(text->size()), &gameHandle, detail, sizeof(detail)) != CHIPESTRA_OK) return nullptr;
@@ -417,4 +424,209 @@ void ManyGameSwitchesOverTheEndpointKeepTheOverflowAndTheResourcesFlat() {
     Check(lastThreads <= baseThreads, "the thread count does not grow with the switches");
     Check(lastMemory < baseMemory + (48u << 20), "the working set does not keep growing with the switches");
 #endif
+}
+
+namespace {
+
+// An output that keeps every frame the playback pump submits.
+class CaptureOutput final : public IAudioOutput {
+public:
+    void Initialize() override {}
+    void Start() override {}
+    void Stop() override {}
+    void Flush() override {
+        std::lock_guard<std::mutex> lock(mutex_);
+        flushes_++;
+    }
+    void SubmitStereo(const StereoFrame* frames, std::size_t frameCount) override {
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            frames_.insert(frames_.end(), frames, frames + frameCount);
+        }
+        changed_.notify_all();
+    }
+    std::uint64_t SubmittedFrameCount() const override { return Size(); }
+    ChipestraAudioOutputDiagnostics GetDiagnostics() const override { return {}; }
+    void Shutdown() override {}
+
+    std::size_t Size() const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return frames_.size();
+    }
+    // Blocks until `count` frames have been submitted (or the timeout passes); returns whether they have.
+    bool WaitForSize(std::size_t count, int timeoutMs) {
+        std::unique_lock<std::mutex> lock(mutex_);
+        return changed_.wait_for(lock, std::chrono::milliseconds(timeoutMs), [&] { return frames_.size() >= count; });
+    }
+    std::vector<StereoFrame> From(std::size_t begin, std::size_t count) const {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (begin >= frames_.size()) return {};
+        const std::size_t end = std::min(frames_.size(), begin + count);
+        return std::vector<StereoFrame>(frames_.begin() + static_cast<std::ptrdiff_t>(begin), frames_.begin() + static_cast<std::ptrdiff_t>(end));
+    }
+
+private:
+    mutable std::mutex mutex_;
+    std::condition_variable changed_;
+    std::vector<StereoFrame> frames_;
+    int flushes_ = 0;
+};
+
+struct SongCommand {
+    std::uint8_t Value = 0;
+    std::uint8_t Auxiliary = 0;
+};
+
+// The first two songs a player would select (not controls, effects or WSG entries) with the auxiliary byte the player sends.
+bool FirstTwoSongs(const std::filesystem::path& xml, SongCommand* a, SongCommand* b) {
+    const auto text = ReadText(xml);
+    if (!text) return false;
+    const XmlParseResult parsed = ParseGameDefinition(*text);
+    if (parsed.Status != XmlParseStatus::Ok) return false;
+    std::vector<SongCommand> songs;
+    for (const TrackDefinition& track : parsed.Definition.Tracks) {
+        if (track.IsControlCommand || track.IsWsg || track.IsEffect) continue;
+        const unsigned long value = std::strtoul(track.Command.c_str(), nullptr, 0);
+        if (value > 0xFF) continue;
+        songs.push_back({static_cast<std::uint8_t>(value), track.Auxiliary});
+        if (songs.size() == 2) break;
+    }
+    if (songs.empty()) return false;
+    *a = songs[0];
+    *b = songs.size() > 1 ? songs[1] : songs[0];
+    return true;
+}
+
+// Loads `xml`, gives the instance a capture output and the same analog-filter and level-matching settings every time.
+ChipestraHandle LoadCapturing(const std::filesystem::path& xml, const char* romRoot, std::pair<std::uint8_t, std::uint8_t>* first,
+                              std::pair<std::uint8_t, std::uint8_t>* second, CaptureOutput** capture) {
+    ChipestraHandle handle = LoadInstance(xml, romRoot, first, second);
+    if (handle == nullptr) return nullptr;
+    auto output = std::make_unique<CaptureOutput>();
+    *capture = output.get();
+    if (ChipestraTestSelectOutput(handle, std::move(output)) != CHIPESTRA_OK) {
+        chipestra_destroy_instance(handle);
+        return nullptr;
+    }
+    chipestra_start_audio_output(handle);
+    chipestra_set_analog_filter_mode(handle, CHIPESTRA_ANALOG_FILTER_MODEL2);
+    chipestra_set_level_matching(handle, 1, 3.0f);
+    return handle;
+}
+
+void Unload(ChipestraHandle handle) {
+    chipestra_stop_playback(handle);
+    chipestra_stop_audio_output(handle);
+    chipestra_unload_machine(handle);
+    chipestra_destroy_instance(handle);
+}
+
+struct Difference {
+    std::size_t Frames = 0;      // frames compared
+    std::size_t Mismatched = 0;  // frames where either channel differs
+    std::size_t First = 0;       // index of the first mismatch
+    double MaxAbs = 0.0;
+};
+
+Difference Compare(const std::vector<StereoFrame>& a, const std::vector<StereoFrame>& b) {
+    Difference d;
+    d.Frames = std::min(a.size(), b.size());
+    bool seen = false;
+    for (std::size_t i = 0; i < d.Frames; ++i) {
+        const double dl = std::fabs(static_cast<double>(a[i].left) - b[i].left);
+        const double dr = std::fabs(static_cast<double>(a[i].right) - b[i].right);
+        if (dl != 0.0 || dr != 0.0) {
+            ++d.Mismatched;
+            if (!seen) { d.First = i; seen = true; }
+            d.MaxAbs = std::max(d.MaxAbs, std::max(dl, dr));
+        }
+    }
+    return d;
+}
+
+}  // namespace
+
+void SelectingATrackWhilePausedStartsTheNewSongFromAFreshPipeline() {
+    std::printf("SelectingATrackWhilePausedStartsTheNewSongFromAFreshPipeline\n");
+    const char* romRoot = RomRoot();
+    if (romRoot == nullptr || romRoot[0] == '\0') {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT is not set\n");
+        return;
+    }
+    // One game of each kind of machine: Namco WSG, Model 2 SCSP, Model 3 SCSP, NES, FDS, X-Board.
+    const char* kGames[] = {"puckman.xml", "vf2.xml", "vf3.xml", "smb3.xml", "metroid.xml", "afterburn2.xml"};
+    const std::size_t kHead = 38400;      // 200 ms at 192 kHz
+    const std::size_t kBefore = 96000;    // the first song plays this long before the switch
+    int exercised = 0;
+    for (const char* name : kGames) {
+        const auto xml = FindDefinitionXml(name);
+        if (!xml) { std::printf("  SKIP %s: xml not found\n", name); continue; }
+        std::pair<std::uint8_t, std::uint8_t> unusedA{}, unusedB{};
+        SongCommand a, b;
+        CaptureOutput* capture = nullptr;
+        if (!FirstTwoSongs(*xml, &a, &b)) { std::printf("  SKIP %s: no songs\n", name); continue; }
+
+        // Fresh instance: B from the start.
+        ChipestraHandle fresh = LoadCapturing(*xml, romRoot, &unusedA, &unusedB, &capture);
+        if (fresh == nullptr) { std::printf("  SKIP %s: ROMs not here\n", name); continue; }
+        chipestra_send_command(fresh, 2, b.Value, b.Auxiliary);
+        chipestra_start_playback(fresh);
+        const bool freshOk = capture->WaitForSize(kHead, 20000);
+        const std::vector<StereoFrame> freshHead = capture->From(0, kHead);
+        Unload(fresh);
+
+        // A normal switch: A plays, Stop, B.
+        ChipestraHandle normal = LoadCapturing(*xml, romRoot, &unusedA, &unusedB, &capture);
+        chipestra_send_command(normal, 2, a.Value, a.Auxiliary);
+        chipestra_start_playback(normal);
+        bool normalOk = capture->WaitForSize(kBefore, 20000);
+        chipestra_stop_playback(normal);
+        chipestra_send_command(normal, 2, b.Value, b.Auxiliary);
+        std::size_t mark = capture->Size();
+        chipestra_start_playback(normal);
+        normalOk = capture->WaitForSize(mark + kHead, 20000) && normalOk;
+        const std::vector<StereoFrame> normalHead = capture->From(mark, kHead);
+        Unload(normal);
+
+        // The switch while paused: A plays, Pause, B, Resume.
+        ChipestraHandle paused = LoadCapturing(*xml, romRoot, &unusedA, &unusedB, &capture);
+        chipestra_send_command(paused, 2, a.Value, a.Auxiliary);
+        chipestra_start_playback(paused);
+        bool pausedOk = capture->WaitForSize(kBefore, 20000);
+        const bool paused1 = pausedOk;
+        const ChipestraResult pauseResult = chipestra_pause_playback(paused);
+        pausedOk = pauseResult == CHIPESTRA_OK && pausedOk;
+        const ChipestraResult sendResult = chipestra_send_command(paused, 2, b.Value, b.Auxiliary);
+        pausedOk = sendResult == CHIPESTRA_OK && pausedOk;
+        mark = capture->Size();
+        const ChipestraResult resumeResult = chipestra_resume_playback(paused);
+        pausedOk = resumeResult == CHIPESTRA_OK && pausedOk;
+        const bool resumed = capture->WaitForSize(mark + kHead, 20000);
+        pausedOk = resumed && pausedOk;
+        if (!pausedOk) {
+            std::printf("  %s: paused run: first wait %d, pause %d, send %d, resume %d, after resume %d\n", name, paused1, pauseResult, sendResult, resumeResult, resumed);
+        }
+        const std::vector<StereoFrame> pausedHead = capture->From(mark, kHead);
+        Unload(paused);
+
+        double rms = 0.0;
+        for (const StereoFrame& f : pausedHead) rms += static_cast<double>(f.left) * f.left + static_cast<double>(f.right) * f.right;
+        rms = pausedHead.empty() ? 0.0 : std::sqrt(rms / (2.0 * static_cast<double>(pausedHead.size())));
+        std::printf("  %s: fresh %d normal %d paused %d, RMS of the new song's first 200 ms %.5f\n", name, freshOk, normalOk, pausedOk, rms);
+        Check(freshOk && normalOk && pausedOk, (std::string(name) + ": the three runs rendered 200 ms of the new song").c_str());
+        const Difference vsNormal = Compare(pausedHead, normalHead);
+        const Difference vsFresh = Compare(pausedHead, freshHead);
+        const Difference normalVsFresh = Compare(normalHead, freshHead);
+        std::printf("  %s: paused vs normal switch: %zu of %zu frames differ (first %zu, max %.6f); paused vs fresh: %zu (first %zu, max %.6f); normal vs fresh: %zu\n",
+                    name, vsNormal.Mismatched, vsNormal.Frames, vsNormal.First, vsNormal.MaxAbs, vsFresh.Mismatched, vsFresh.First,
+                    vsFresh.MaxAbs, normalVsFresh.Mismatched);
+        Check(vsNormal.Frames == kHead && vsNormal.Mismatched == 0,
+              (std::string(name) + ": a song selected while paused sounds exactly like the same selection from Stop").c_str());
+        // Where a normal switch itself differs from a fresh start, the machine keeps part of its own state across a
+        // selection (not the audio pipeline's doing), so only a game whose normal switch equals a fresh start is held to it.
+        Check(vsFresh.Frames == kHead && (normalVsFresh.Mismatched != 0 || vsFresh.Mismatched == 0),
+              (std::string(name) + ": a song selected while paused starts exactly like a fresh start (where the machine itself does)").c_str());
+        ++exercised;
+    }
+    std::printf("  %d games exercised\n", exercised);
 }

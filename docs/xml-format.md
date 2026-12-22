@@ -13,7 +13,7 @@ describes how to write or edit them.
   file with the extension `.xml` is read. Where a file sits has **no effect** on how the game is listed: the
   game list is built from what is written in the file. The files shipped with Chipestra are sorted into
   folders by board (see "Folders of the shipped files" below); your own files can go anywhere in the `xml` folder.
-- All files are read once, **when Chipestra starts**. Restart Chipestra after adding or changing a file.
+- All files are read **when Chipestra starts**, and again whenever you press "Reload XML" in Settings, so you do not need to restart Chipestra after adding or changing a file (see section 10, item 8).
 - Files are read in the order of their **path inside the `xml` folder**, written with `/` and compared by
   plain character code (so `Arcade/a.xml` comes before `Arcade/b.xml`, and `A/x.xml` before `B/x.xml`). The
   order matters only when two files use the same game ID (see section 3).
@@ -861,6 +861,7 @@ board that plays `type="wsg"` tracks, with the numbers `0x00` to `0x24`; it also
 | `command` | yes | The value sent to the game's sound program, from 0 to 255 (`0x00` to `0xFF`). The sound program of a few boards takes request numbers above 255 (the Namco NB-1, System 11 and System 22 boards take `0x100` to `0xFFFF`; on System 11 a track with `set="high"` and a command up to `0xFF` is the same request as the number plus `0x100`); write the number the same way. On any other board, a track with a number above 255 loads but cannot be played (the game reports that its sound driver does not support this kind of track). |
 | `type` | no | `control`, `wsg` or `sfx`. Omit it for an ordinary track. |
 | `loops` | no | `false` for a track that ends by itself. |
+| `level_gain_db` | no | A cut in decibels, from -30 to 0, added to the `level_gain_db` of the game while this track plays and Level matching is on (section 3). For a loud sound effect that would clip at the gain of the songs, for example `-6`. Omitted means 0. A value outside the range, or text that is not a number, is an error of the whole file. |
 | `unit` | no | `pwm`: the track is played by the 32X's PWM sound unit (4f). Any other value is an error of the whole file. |
 | `repeat` | no | `true` for a song that the game keeps requesting while it plays (the stage songs of Pac-Land, Dragon Buster and Metro-Cross): the request flag is written again at every frame, so the song starts over when it has played through. `false` or omitted: the request is written once. Any other value is an error of the whole file. |
 | `set` | no | Famicom Disk System, Mega Drive and the Model boards: the `id` of the `<driver><set>` used for this track (sections 4b, 4c and 4h to 4j). |
@@ -1034,5 +1035,11 @@ Things that most often go wrong when a game is added by writing its XML (a check
 7. **ROMs (section 4).** A ROM that is not found, or whose `size` or `crc32` does not match, makes that game fail to load;
    the message appears when you choose a track, not at start-up. Give `crc32` for the ROMs of a game that exists in more than one version, and `cart_crc32` where the driver
    section asks for it, so that the wrong version is not used with the right numbers.
-8. **Restart.** The files are read once at start-up. After a change, restart Chipestra; a file with an error is
-   listed in the "XML Load Errors" message and the other games still load.
+8. **Reading the files again without a restart.** The files are read at start-up and when you press "Reload XML" in
+   Settings. Settings also has an "XML Folder" item: it is empty by default, which means the `xml` folder next to
+   `Chipestra.exe`, and you can choose any other folder (for example the `xml` folder of your working copy), which is then
+   read with every folder below it and remembered for the next start. To try a change: save the file, open Settings and
+   press "Reload XML". Playback stops, the game list is built again, and the game that was selected stays selected (with its new
+   definition) if it still exists; choose a track again to hear the change. A file with an error is left out and listed in the
+   "XML Load Errors" message with the file name and the reason (they are also written to `xml.log` in the `logs` folder of
+   `%LOCALAPPDATA%\Chipestra`); the other games still load.

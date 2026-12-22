@@ -1,6 +1,6 @@
 <chipestra>
   <game id="puckman" title="パックマン" manufacturer="Namco"
-        machine="NAMCO_PACMAN" variant="PACMAN_BASE" archive="puckman" level_gain_db="-4.6">
+        machine="NAMCO_PACMAN" variant="PACMAN_BASE" archive="puckman" level_gain_db="-8.1">
     <resources>
       <rom name="prg1" file="pm1_prg1.6e" size="2048" crc32="f36e88ab"/>
       <rom name="prg2" file="pm1_prg2.6k" size="2048" crc32="618bd9b3"/>

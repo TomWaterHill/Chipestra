@@ -30,14 +30,21 @@ namespace Chipestra.App.ViewModels
         private string? _loadedGameId;
         private AppSettings _settings;
         private bool _disposed;
+        private string? _loadedXmlFolder;
+        private readonly Action<string> _log;
+        private readonly Action<AppSettings> _save;
 
         public LibraryViewModel Library { get; }
 
         /// <summary>Channel Meter panel state - see its own class remarks.</summary>
         public ChannelMixerViewModel ChannelMixer { get; } = new();
 
-        public MainViewModel(LibraryViewModel library, MachineCatalogLookup machines, AppSettings settings)
+        /// <param name="log">Receives one line per XML (re)load; null writes to logs\xml.log under %LOCALAPPDATA%\Chipestra.</param>
+        /// <param name="saveSettings">Persists the settings; null writes settings.json.</param>
+        public MainViewModel(LibraryViewModel library, MachineCatalogLookup machines, AppSettings settings, Action<string>? log = null, Action<AppSettings>? saveSettings = null)
         {
+            _save = saveSettings ?? AppSettingsStore.Save;
+            _log = log ?? XmlLoadLog.Append;
             Library = library;
             _machines = machines;
             _settings = settings;
@@ -277,12 +284,71 @@ namespace Chipestra.App.ViewModels
 
         public AppSettings CurrentSettings => _settings;
 
-        public void ApplySettings(AppSettings settings)
+        /// <summary>
+        /// Saves the settings and applies them. If the XML folder is not the one the library was read from, the XML is
+        /// read again from the new folder; the result is returned so the caller can show the files that failed
+        /// (null when nothing was read).
+        /// </summary>
+        public GameDefinitionLoadResult? ApplySettings(AppSettings settings)
         {
             _settings = settings;
-            AppSettingsStore.Save(settings);
+            _save(settings);
             _player?.SetAnalogFilterMode(AnalogFilterOptions.Normalize((int)settings.MegaDriveAnalogFilter));
             _player?.SetLevelMatching(settings.LevelMatching);
+
+            if (!string.Equals(XmlFolderSetting.Resolve(settings.XmlFolder), _loadedXmlFolder, StringComparison.OrdinalIgnoreCase))
+            {
+                return ReloadXml(settings.XmlFolder);
+            }
+            return null;
+        }
+
+        /// <summary>Records the folder the library was first read from, and logs the files that failed (called once at start-up).</summary>
+        public void NoteLoadedXmlFolder(string folder, GameDefinitionLoadResult result)
+        {
+            _loadedXmlFolder = folder;
+            LogXmlLoad("Loaded", folder, result);
+        }
+
+        /// <summary>
+        /// Reads the XML in <paramref name="xmlFolder"/> (null or empty: the folder next to the application) again and
+        /// rebuilds the library. Playback is stopped first. The selected game stays selected if it still exists, and is
+        /// loaded again from its new definition when a track is chosen. Files that failed are left out and listed in the
+        /// returned result and in the log; the other games load. The folder is saved to the settings.
+        /// </summary>
+        public GameDefinitionLoadResult ReloadXml(string? xmlFolder)
+        {
+            string folder = XmlFolderSetting.Resolve(xmlFolder);
+
+            // Drop the current player: this stops playback, and the next track selection loads the game afresh
+            // from the new definition.
+            _player?.Dispose();
+            _player = null;
+            _loadedGameId = null;
+            ChannelMixer.Rebind(null);
+            OutputFormatText = "-";
+            NoticeMessage = null;
+            ErrorMessage = null;
+
+            GameDefinitionLoadResult result = GameDefinitionCatalog.LoadDirectory(folder);
+            Library.ReplaceCatalog(result.Catalog);
+            _loadedXmlFolder = folder;
+
+            _settings.XmlFolder = string.IsNullOrWhiteSpace(xmlFolder) ? null : xmlFolder.Trim();
+            _save(_settings);
+
+            LogXmlLoad("Reloaded", folder, result);
+            RefreshStatus();
+            return result;
+        }
+
+        private void LogXmlLoad(string what, string folder, GameDefinitionLoadResult result)
+        {
+            _log($"{what} XML from {folder}: {result.Catalog.Count} games, {result.Failures.Count} files with errors");
+            foreach (GameDefinitionLoadFailure failure in result.Failures)
+            {
+                _log($"  {failure.FileName}: {failure.Reason}");
+            }
         }
 
         // --- Status polling ---

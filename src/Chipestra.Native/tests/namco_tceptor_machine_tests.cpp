@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "namco_tceptor_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -182,7 +183,7 @@ void NamcoTceptorMatchesTheOriginalWrites() {
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the writes are not compared with the real game's\n");
         return;
     }
-    const std::filesystem::path record = std::filesystem::path(*referenceDir) / "namco_tceptor" / "real_game" / "att_3s.txt";
+    const std::filesystem::path record = ReferenceFolder("namco_tceptor", "", "real_game") / "att_3s.txt";
     std::ifstream in(record);
     Check(in.good(), "reference record exists");
     if (!in.good()) return;
@@ -243,7 +244,7 @@ void NamcoTceptorSecondPortMatchesTheOriginalDacWrites() {
     for (const unsigned value : {0x03u, 0x04u}) {
         char name[64];
         std::snprintf(name, sizeof(name), "tceptor_s2nd%02x.txt", value);
-        std::ifstream in(std::filesystem::path(*referenceDir) / "namco_tceptor" / "out" / name);
+        std::ifstream in(ReferenceFolder("namco_tceptor", "", "out") / name);
         if (!in.good()) {
             std::printf("  SKIP: %s (no record)\n", name);
             continue;
@@ -373,7 +374,7 @@ void NamcoTceptorDacIsIdleWhileASongPlays() {
 // played after the gameplay song and a stop, the order the game uses.
 static void CompareNameEntrySong(const char* xml, const char* setName, const char* trackId, const char* songName, double seconds) {
     const auto referenceDir = EnvOrNull("CHIPESTRA_REFERENCE_DIR");
-    std::ifstream in(std::filesystem::path(*referenceDir) / "namco_tceptor" / "real_game" /
+    std::ifstream in(ReferenceFolder("namco_tceptor", "", "real_game") /
                      (std::string(setName) + "_c" + songName + "_keyons.txt"));
     if (!in.good()) {
         std::printf("  SKIP: no record of %s song %s\n", setName, songName);

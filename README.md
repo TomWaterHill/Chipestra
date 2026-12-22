@@ -229,6 +229,23 @@ The new Namco System 1 titles use the same sound hardware as Dragon Spirit (a 68
 
 - F/A (Namco NA-1): changing to another song or a voice (for example from 0x03 to 0x04 or 0x0A) played the new sound together with the rest of the old song, which sounded like noise, and stopping and playing again did not clear it. The old song is now stopped completely before the next request.
 
+#### Ver 1.014.00
+
+- You can now read edited XML files again without restarting Chipestra. Settings has a new "XML Folder" item (empty means the `xml` folder next to `Chipestra.exe`; you can choose another folder, which is remembered) and a "Reload XML" button. Pressing it stops playback, reads the XML in that folder (and the folders below it) again, and builds the game list again; the game you had selected stays selected if it still exists. A file with an error is left out and shown in the "XML Load Errors" message with the file name and the reason (also written to `xml.log` in the `logs` folder of `%LOCALAPPDATA%\Chipestra`), and the other games load normally. See `docs/xml-format.md`.
+- Settings is now divided into tabs (Folders, Mega Drive, Loudness, Audio) and opens on Folders.
+- The outer margin of the channel meter panel is narrower, so that 70 strips fit a window 1920 wide without scrolling.
+- When you select a song while playback is paused, the new song now starts from a clean audio pipeline, with nothing left over from the previous song.
+- Model 2 and Model 3: the output of the DSP of the SCSP is now a hard-panned left/right pair.
+- The output levels of the Namco CUS30 and 15XX are now derived from MAME's route values.
+- Soul Edge: the panning now matches MAME.
+- New Rally-X: fixed the output low-pass coefficient.
+- When the master gain is above 1, the output is now clamped to full scale.
+- The level matching gains of 32 titles have changed since 1.013.01. The gains are measured on songs only; voices and sound effects are left out.
+- Per-track level matching cuts: a `<track>` can have its own `level_gain_db` (a cut added to the game's gain while the track plays). It is used to lower the sound effects of Pole Position and Pole Position II (see `docs/xml-format.md`).
+- The 32X PWM effects of Star Wars Arcade and Virtua Fighter are no longer counted as songs when measuring their gains.
+- If the application and the DLL do not match, startup now stops with an error.
+- Reproduced the left-only phase inversion of the C352 sound chip. The left and right phase of four Ridge Racer tracks (C40, C43, C10, C29) and one Ridge Racer 2 track (C53) now follows MAME more closely.
+
 ### Features
 
 - Per-channel level meters, pan, mute and solo
@@ -563,6 +580,23 @@ NA-1 の基板には、C219（16 ボイスの PCM、サンプルを共有の作�
 - F/A（Namco NA-1）で、曲を鳴らしている間にゲーム自身のアトラクトデモが曲や効果音の要求を書き、16〜18 秒付近で音が乱れたり、47 秒すぎや 1 分 45 秒前後でデモの音が混ざったりする不具合を直しました。曲を鳴らしている間は、ゲームのプログラムを止めるようにしました（ニューマンアスレチックスは、もともと要求を書いていませんでした）。
 
 - F/A（Namco NA-1）で、別の曲や声へ切り替えたとき（たとえば 0x03 から 0x04 や 0x0A）、前の曲が止まりきらず、新しい音に混ざってノイズのように聞こえ、Stop してもう一度再生しても直らない不具合を直しました。次の要求の前に、前の曲を完全に止めるようにしました。
+
+#### Ver 1.014.00
+
+- 編集した XML ファイルを、Chipestra を再起動しないで読み直せるようにしました。設定に「XML Folder」の項目（空のときは `Chipestra.exe` の隣の `xml` フォルダ。ほかのフォルダを選ぶこともでき、選んだフォルダは覚えています）と「Reload XML」ボタンを足しました。押すと、再生を止めて、そのフォルダ（とその下のフォルダ）の XML を読み直し、ゲームの一覧を作り直します。選んでいたゲームが残っていれば、選んだままになります。エラーのあるファイルは一覧から外れ、「XML Load Errors」のメッセージにファイル名と理由が表示され（`%LOCALAPPDATA%\Chipestra` の `logs` フォルダの `xml.log` にも書かれます）、ほかのゲームは普通に読み込まれます。`docs/xml-format.ja.md` を見てください。
+- 設定ウィンドウをタブ式にしました（Folders、Mega Drive、Loudness、Audio）。開いたときは Folders が表示されます。
+- チャンネルメーターの外側の余白を縮め、70本のストリップが 1920 幅のウィンドウにスクロールなしで収まるようにしました。
+- 一時停止中に曲を選び直したとき、前の曲の終わりが混ざらないようにしました。
+- Model 2 と Model 3 の SCSP の DSP を、左右に振り分けた2本の組で出すようにしました。
+- ナムコの CUS30 と 15XX の音量を、MAME の値から導いた係数にしました。
+- Soul Edge の左右の定位を MAME に合わせました。
+- ニューラリーX の出力ローパスの係数を直しました。
+- マスター音量が 1 を超えたときは、出力を最大値でクリップするようにしました。
+- 1.013.01 から32作品の補正値が変わりました。補正値は曲だけで測り、声と効果音は除きました。
+- トラックごとに Level matching の補正を足せるようにしました（`<track>` の `level_gain_db`。曲を鳴らしている間、ゲームの補正値に足される減衰です）。ポールポジションとポールポジション II の効果音を下げています（`docs/xml-format.ja.md` を参照）。
+- スーパー32X のスターウォーズ アーケードとバーチャファイターの PWM 効果音を、補正値の測定から除きました。
+- exe と DLL の組み合わせが合わないときは、起動時にエラーで止まるようにしました。
+- C352 の左チャンネルだけの位相反転を再現しました。リッジレーサーの4トラック（C40、C43、C10、C29）と、リッジレーサー2 の C53 の左右の位相が MAME に近づきます。
 
 ### 機能
 

@@ -1,6 +1,6 @@
 <chipestra>
   <game id="digdug" title="ディグダグ" manufacturer="Namco"
-        machine="NAMCO_DIGDUG" variant="DIGDUG_BASE" archive="digdug" level_gain_db="-3.2">
+        machine="NAMCO_DIGDUG" variant="DIGDUG_BASE" archive="digdug" level_gain_db="-4.1">
     <resources>
       <rom name="sub2" file="dd1.7" archive="digdug" size="4096" crc32="a41bce72"/>
       <rom name="namco" file="136007.110" archive="digdug" size="256" crc32="7a2815b4"/>

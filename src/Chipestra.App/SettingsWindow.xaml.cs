@@ -6,6 +6,7 @@ using System.Windows;
 using Microsoft.Win32;
 using Chipestra.App.Settings;
 using Chipestra.App.ViewModels;
+using Chipestra.Core;
 
 namespace Chipestra.App
 {
@@ -22,7 +23,30 @@ namespace Chipestra.App
             InitializeComponent();
             _viewModel = viewModel;
             DataContext = _viewModel;
+            SettingsTabs.SelectedIndex = 0;
+            KeepTheHeightOfTheTallestTab();
         }
+
+        // The window is sized to its content once, so every tab gets the height of the tallest one:
+        // switching tabs then neither clips a tab nor moves the OK button.
+        private void KeepTheHeightOfTheTallestTab()
+        {
+            double tallest = 0;
+            foreach (object item in SettingsTabs.Items)
+            {
+                if (item is System.Windows.Controls.TabItem { Content: FrameworkElement content })
+                {
+                    content.Measure(new Size(TabContentWidth, double.PositiveInfinity));
+                    tallest = Math.Max(tallest, content.DesiredSize.Height);
+                }
+            }
+
+            SettingsTabs.MinHeight = tallest + TabHeaderAndBorderHeight;
+        }
+
+        // Window width 500 minus the window margin (2 x 24) and the tab border.
+        internal const double TabContentWidth = 500 - 48 - 2;
+        internal const double TabHeaderAndBorderHeight = 34;
 
         private void BrowseButton_Click(object sender, RoutedEventArgs e)
         {
@@ -38,6 +62,46 @@ namespace Chipestra.App
             if (dialog.ShowDialog(this) == true)
             {
                 _viewModel.RomRoot = dialog.FolderName;
+            }
+        }
+
+        private void XmlFolderBrowseButton_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new OpenFolderDialog
+            {
+                Title = "Select XML Folder",
+            };
+            string current = _viewModel.XmlFolderEffective;
+            if (Directory.Exists(current))
+            {
+                dialog.InitialDirectory = current;
+            }
+
+            if (dialog.ShowDialog(this) == true)
+            {
+                _viewModel.XmlFolder = dialog.FolderName;
+            }
+        }
+
+        // Reads the XML in the chosen folder again right away (playback stops, the Library is rebuilt). The folder is
+        // kept even if Cancel is pressed afterwards, because the Library now shows its games.
+        private void ReloadXmlButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (_viewModel.ReloadXmlHandler == null)
+            {
+                return;
+            }
+
+            GameDefinitionLoadResult result = _viewModel.ReloadXmlHandler(_viewModel.XmlFolder);
+            _viewModel.XmlReloadStatus = XmlLoadErrorMessage.BuildReloadStatus(result);
+            if (result.Failures.Count > 0)
+            {
+                MessageBox.Show(
+                    this,
+                    XmlLoadErrorMessage.Build(result.Failures),
+                    XmlLoadErrorMessage.Title,
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
             }
         }
 

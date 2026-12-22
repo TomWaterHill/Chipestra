@@ -1,6 +1,6 @@
 <chipestra>
   <game id="finallapjc" title="ファイナルラップ" manufacturer="Namco"
-        machine="NAMCO_SYSTEM2" variant="FINALLAP_BASE" archive="finallap" level_gain_db="-5.0">
+        machine="NAMCO_SYSTEM2" variant="FINALLAP_BASE" archive="finallap" level_gain_db="-5.5">
     <resources>
       <rom name="audio" file="fl1-s0b" size="131072" crc32="f5d76989"/>
       <rom name="voice1" file="fl1-v1" size="131072" crc32="86b21996"/>

@@ -22,9 +22,9 @@ namespace Chipestra.App.ViewModels
     public sealed class ChannelMixerViewModel : ViewModelBase
     {
         // The Channel Meter is always shown, even before a Machine is loaded, and renders at
-        // least this many strips (more if the loaded Machine has more): the 68 channels of a board with
-        // two SCSP chips (2 x 32 voices), two DSP outputs and the two outputs of a digital sound board. Unused strips are grayed out.
-        private const int MinDisplaySlots = 68;
+        // least this many strips (more if the loaded Machine has more): the 70 channels of a board with
+        // two SCSP chips (2 x 32 voices), their two stereo DSP pairs and the two outputs of a digital sound board. Unused strips are grayed out.
+        private const int MinDisplaySlots = 70;
 
         private Player? _player;
 

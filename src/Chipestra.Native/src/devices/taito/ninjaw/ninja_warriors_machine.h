@@ -64,9 +64,7 @@ public:
     static constexpr std::uint32_t kAdpcmBBase = Ym2610DeviceAdapter::kAdpcmBBase;
     static constexpr std::uint32_t kChannelCount = Ym2610DeviceAdapter::kChannelCount;
 
-    // Per-channel routing gain of the legacy mix, which Metal Black still uses (the
-    // Ninja Warriors mix below does not use these). Routing is expressed through
-    // LogicalChannel Pan/RoutingGain.
+    // Routing is expressed through LogicalChannel Pan/RoutingGain; the mix modes (see Mix below) set them.
     //
     // FM, ADPCM-A and ADPCM-B are summed by the chip onto one bus and clamped once (clamp16);
     // the Mixer's master clamp to [-1, 1] mirrors that, so hot content clamps as on hardware.

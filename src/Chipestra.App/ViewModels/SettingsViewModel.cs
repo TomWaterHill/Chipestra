@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
+using System;
 using System.Collections.Generic;
 using Chipestra.App.Settings;
 using Chipestra.Core;
@@ -20,6 +21,41 @@ namespace Chipestra.App.ViewModels
             get => _romRoot;
             set => SetField(ref _romRoot, value);
         }
+
+        private string? _xmlFolder;
+
+        /// <summary>The "XML Folder" setting. Null or empty means the xml folder next to the application.</summary>
+        public string? XmlFolder
+        {
+            get => _xmlFolder;
+            set
+            {
+                if (SetField(ref _xmlFolder, value))
+                {
+                    OnPropertyChanged(nameof(XmlFolderEffective));
+                }
+            }
+        }
+
+        /// <summary>The folder that is really read: the chosen one, or the default.</summary>
+        public string XmlFolderEffective => XmlFolderSetting.Resolve(_xmlFolder);
+
+        public string XmlFolderNote => "Folder the game definition XML files are read from, with every folder below it. Empty uses the xml folder next to Chipestra.exe.";
+
+        private string? _xmlReloadStatus;
+
+        /// <summary>The result of the last "Reload XML", shown under the button; null before the first one.</summary>
+        public string? XmlReloadStatus
+        {
+            get => _xmlReloadStatus;
+            set => SetField(ref _xmlReloadStatus, value);
+        }
+
+        /// <summary>
+        /// Called by the "Reload XML" button with the chosen folder (null for the default). Set by the code that opens
+        /// the dialog; the button is disabled while it is null.
+        /// </summary>
+        public Func<string?, GameDefinitionLoadResult>? ReloadXmlHandler { get; set; }
 
         private OutputKind _outputKind;
 
@@ -73,6 +109,7 @@ namespace Chipestra.App.ViewModels
         {
             _outputRateHz = OutputRateOptions.Normalize(current.OutputRateHz);
             _romRoot = current.RomRoot;
+            _xmlFolder = current.XmlFolder;
             _levelMatching = current.LevelMatching;
             _megaDriveAnalogFilter = AnalogFilterOptions.Normalize((int)current.MegaDriveAnalogFilter);
             _outputKind = current.OutputKind == OutputKind.None ? OutputKind.WasapiShared : current.OutputKind;
@@ -80,7 +117,7 @@ namespace Chipestra.App.ViewModels
 
         public AppSettings ToAppSettings()
         {
-            return new AppSettings { RomRoot = RomRoot, OutputKind = OutputKind, OutputRateHz = OutputRateOptions.Normalize(OutputRateHz), LevelMatching = LevelMatching, MegaDriveAnalogFilter = MegaDriveAnalogFilter };
+            return new AppSettings { RomRoot = RomRoot, XmlFolder = string.IsNullOrWhiteSpace(XmlFolder) ? null : XmlFolder.Trim(), OutputKind = OutputKind, OutputRateHz = OutputRateOptions.Normalize(OutputRateHz), LevelMatching = LevelMatching, MegaDriveAnalogFilter = MegaDriveAnalogFilter };
         }
     }
 }

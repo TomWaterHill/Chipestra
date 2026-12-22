@@ -165,6 +165,7 @@ void ResamplingMixerFeed::BuildRoutingCurve(const LogicalChannel& channel, const
         if (channelsMutex != nullptr) lock = std::unique_lock<std::mutex>(*channelsMutex);
         snapshot.gain = channel.RoutingGain;
         snapshot.pan = channel.Pan;
+        snapshot.invert_left = channel.InvertLeft;
         overridden = channel.PanOverridden;
     }
     if (!track.initialized) {
@@ -181,19 +182,21 @@ void ResamplingMixerFeed::BuildRoutingCurve(const LogicalChannel& channel, const
     };
     if (const auto* events = nativeSink.RoutingEvents(channel.Id)) {
         for (const LogicalChannelSink::RoutingEvent& event : *events) {
-            RoutingValue value{event.gain, overridden ? track.machine.pan : event.pan};
+            RoutingValue value{event.gain, overridden ? track.machine.pan : event.pan, track.machine.invert_left};
             queue(toFrame(track.native_position + event.position) + delay, value);
         }
     }
     // A change the Machine did not mark: in effect from the start of the block.
-    if (snapshot.gain != track.machine.gain || (!overridden && snapshot.pan != track.machine.pan)) {
-        RoutingValue value{snapshot.gain, overridden ? track.machine.pan : snapshot.pan};
+    if (snapshot.gain != track.machine.gain || (!overridden && snapshot.pan != track.machine.pan) ||
+        snapshot.invert_left != track.machine.invert_left) {
+        RoutingValue value{snapshot.gain, overridden ? track.machine.pan : snapshot.pan, snapshot.invert_left};
         queue(track.canonical_position + delay, value);
     }
 
     LogicalChannelSink::RoutingCurve curve;
     curve.startGain = track.output.gain;
     curve.startPan = track.output.pan;
+    curve.startInvertLeft = track.output.invert_left;
     const std::uint64_t end = track.canonical_position + canonicalFrameCount;
     while (!track.pending.empty() && track.pending.front().frame < end) {
         const PendingRouting change = track.pending.front();
@@ -202,9 +205,11 @@ void ResamplingMixerFeed::BuildRoutingCurve(const LogicalChannel& channel, const
         if (change.frame <= track.canonical_position) {
             curve.startGain = change.value.gain;
             curve.startPan = change.value.pan;
+            curve.startInvertLeft = change.value.invert_left;
         } else {
             curve.changes.push_back(LogicalChannelSink::RoutingChange{
-                static_cast<std::size_t>(change.frame - track.canonical_position), change.value.gain, change.value.pan});
+                static_cast<std::size_t>(change.frame - track.canonical_position), change.value.gain, change.value.pan,
+                change.value.invert_left});
         }
     }
     track.native_position += nativeCount;

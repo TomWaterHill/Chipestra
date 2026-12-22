@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "namco_nb1_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -179,7 +180,7 @@ static void CompareWithTheOriginal(const char* xml, const char* recordName, unsi
     }
     // The record is the C352 writes of the running original after request 0x7C was written into its sound mailbox. The
     // original was playing its attract mode already, so only the writes up to the first voice the other sound uses are compared.
-    const std::filesystem::path record = std::filesystem::path(*referenceDir) / "namco_nb1" / "out" / recordName;
+    const std::filesystem::path record = ReferenceFolder("namco_nb1", "", "out") / recordName;
     std::ifstream in(record);
     if (!in.good()) {
         std::printf("  SKIP: no record\n");
@@ -296,7 +297,7 @@ static void CompareKeyOnTimes(const char* xml, const char* recordName, unsigned 
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the tempo is not compared with the real game's\n");
         return;
     }
-    std::ifstream in(std::filesystem::path(*referenceDir) / "namco_nb1" / "real_game" / recordName);
+    std::ifstream in(ReferenceFolder("namco_nb1", "", "real_game") / recordName);
     if (!in.good()) {
         std::printf("  SKIP: no record\n");
         return;

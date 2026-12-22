@@ -3,6 +3,7 @@
 // Tests of the Model 2 sound board (a 68000 and an SCSP): the machine's definition and, with the real ROMs and the recording of the
 // original, the register writes of the sound 68000.
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "model2_scsp_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -129,6 +130,19 @@ void Model2ScspMachineBuildsTheMessageOfATrackAndItsSet() {
     Check(bytesOf(0x29, 0x00) == std::vector<std::uint8_t>({0xAD, 0x10, 0x29}), "a track without a request sends the default message");
     Check(bytesOf(0x29, 0x11) == std::vector<std::uint8_t>({0x9D, 0x29, 0x2D}), "a track with a set takes the status byte and the velocity of the set");
     Check(bytesOf(0x29, 0x10) == std::vector<std::uint8_t>({0x9E, 0x29, 0x7F}), "a track without a set has status 9E and velocity 7F");
+
+    // The DSP's effects leave as a left and a right channel, hard panned, so that the effect return keeps its stereo width.
+    Model2ScspMachine machine(std::vector<std::uint8_t>(0x80000, 0), std::vector<std::uint8_t>(0x1000, 0), config);
+    machine.Initialize();
+    const std::vector<LogicalChannel>& channels = machine.LogicalChannels();
+    Check(channels.size() == Model2ScspMachine::kSlotCount + 2, "the board has the 32 slots and two DSP channels");
+    if (channels.size() == Model2ScspMachine::kSlotCount + 2) {
+        const LogicalChannel& left = channels[Model2ScspMachine::kDspLeftChannel];
+        const LogicalChannel& right = channels[Model2ScspMachine::kDspRightChannel];
+        Check(left.ChannelName == "DSP Left" && right.ChannelName == "DSP Right", "the DSP channels are named Left and Right");
+        Check(left.Pan == -1.0f && right.Pan == 1.0f, "the DSP channels are hard panned to the left and to the right");
+        Check(left.DefaultPan == -1.0f && right.DefaultPan == 1.0f, "the pan a reset returns to is the hard pan");
+    }
 }
 
 void Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal() {
@@ -198,7 +212,7 @@ void Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal() {
             std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the SCSP writes are not compared with the original's\n");
             continue;
         }
-        const std::filesystem::path folder = std::filesystem::path(referenceEnv) / "model2" / game / "real_game";
+        const std::filesystem::path folder = ReferenceFolder("model2", game, "real_game");
         std::error_code ec;
         if (!std::filesystem::exists(folder / "midi.txt", ec) || !std::filesystem::exists(folder / "scsp_writes.txt", ec)) {
             std::printf("  SKIP: %s has no recording\n", folder.string().c_str());

@@ -19,6 +19,13 @@ namespace Chipestra.App.Settings
         /// </summary>
         public string? RomRoot { get; set; }
 
+        /// <summary>
+        /// Folder the game definition XML files are read from (the folder and everything below it).
+        /// Null or empty (also what a settings.json without this field gets) means the <c>xml</c> folder next to
+        /// the application - see <see cref="XmlFolderSetting"/>.
+        /// </summary>
+        public string? XmlFolder { get; set; }
+
         /// <summary>Which output <see cref="Player.SelectOutput"/> is called with after a successful LoadGame.</summary>
         public OutputKind OutputKind { get; set; } = OutputKind.WasapiShared;
 

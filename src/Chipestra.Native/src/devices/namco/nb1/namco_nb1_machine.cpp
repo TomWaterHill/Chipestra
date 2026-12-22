@@ -179,6 +179,7 @@ void NamcoNb1Machine::UpdateChannelRouting() {
         LogicalChannel& channel = channels_[v];
         const float sum = left + right;
         channel.RoutingGain = sum;
+        channel.InvertLeft = c352_->VoicePhaseInverted(v, 0);
         if (!channel.PanOverridden) channel.Pan = sum > 0.0f ? (right - left) / sum : 0.0f;
     }
 }
@@ -187,6 +188,11 @@ void NamcoNb1Machine::RunBootWarmup() {
     for (std::uint64_t rendered = 0; rendered < config_.bootFrames; rendered += kBlockFrames) {
         Render(EmuDuration{kBlockFrames}, nullptr);
     }
+    ApplyGameSetup();
+}
+
+void NamcoNb1Machine::ApplyGameSetup() {
+    if (config_.setupWordAddress != 0) SetSharedWord(config_.setupWordAddress, config_.setupWordValue);
 }
 
 void NamcoNb1Machine::SendCommand(const MusicCommand& command) {

@@ -1,6 +1,6 @@
 <chipestra>
   <game id="todruaga" title="ドルアーガの塔" manufacturer="Namco"
-        machine="NAMCO_MAPPY" variant="MAPPY_BASE" archive="todruaga" level_gain_db="-3.6">
+        machine="NAMCO_MAPPY" variant="MAPPY_BASE" archive="todruaga" level_gain_db="-10.1">
     <resources>
       <rom name="sub" file="td1_4.1k" size="8192" crc32="ae9d06d9"/>
       <rom name="namco" file="td1-3.3m" size="256" crc32="07104c40"/>

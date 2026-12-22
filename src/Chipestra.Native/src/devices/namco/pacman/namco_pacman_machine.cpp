@@ -357,7 +357,8 @@ void NamcoPacmanMachine::Render(EmuDuration duration, LogicalChannelSink* sink) 
     SyncChip(chip_block_end_samples_);
 
     if (board_ == Board::Rallyx) {
-        const float alpha = static_cast<float>(1.0 - std::exp(-6.283185307179586 * kRallyxLowPassHz / static_cast<double>(kChipClockRate.hz)));
+        // The scratch buffers hold the channels' native rate (clock x OutputSamplesPerClock), not the chip clock rate.
+        const float alpha = static_cast<float>(1.0 - std::exp(-6.283185307179586 * kRallyxLowPassHz / static_cast<double>(kChipClockRate.hz * chip_->OutputSamplesPerClock())));
         for (std::uint32_t v = 0; v < chip_->VoiceCount(); ++v) {
             float state = output_filter_state_[v];
             for (float& sample : chip_scratch_[v]) {

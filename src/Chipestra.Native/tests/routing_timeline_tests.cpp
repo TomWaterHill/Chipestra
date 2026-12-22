@@ -167,6 +167,20 @@ void RoutingTimelineUnmarkedChangeFollowsTheAudioDelay() {
     Check(h.mixed[change].left == 0.5f, "unmarked change: new gain from block start + delay");
 }
 
+void RoutingTimelineInvertLeftNegatesTheLeftSideAtTheDelayedFrame() {
+    Harness h(false);
+    h.channels[0].Pan = 0.0f;
+    for (int b = 0; b < 24; ++b) {
+        h.Block([&](LogicalChannelSink&) {
+            if (b == 3) h.channels[0].InvertLeft = true;  // not marked: in effect from the start of the block
+        });
+    }
+    const std::size_t change = 3 * kBlock + kDelay;
+    Check(h.mixed[change - 1].left == 0.5f && h.mixed[change - 1].right == 0.5f, "invert left: both sides positive before the change");
+    Check(h.mixed[change].left == -0.5f, "invert left: the left side is negated from block start + delay");
+    Check(h.mixed[change].right == 0.5f, "invert left: the right side is not touched");
+}
+
 void RoutingTimelineConstantRoutingMixesBitIdenticallyToTheDirectPath() {
     Harness h(false);
     h.channels[0].RoutingGain = 0.3f;

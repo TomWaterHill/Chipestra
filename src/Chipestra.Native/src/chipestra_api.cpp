@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 #include "chipestra_abi.h"
+#include "chipestra_test_hooks.h"
 
 #include "default_machine_catalog.h"
 #include "game_definition.h"
@@ -27,11 +28,38 @@
 #include <unordered_set>
 
 namespace {
-constexpr uint32_t kApiVersion = 4;  // bumped on any breaking C ABI change
+constexpr uint32_t kApiVersion = 6;  // bumped on any breaking C ABI change or struct size change
+
+// Order must match ChipestraRuntime.NativeStructSizes in the Managed Core.
+constexpr uint32_t kAbiStructSizes[] = {
+    sizeof(ChipestraResolvedResource),
+    sizeof(ChipestraAudioOutputFormat),
+    sizeof(ChipestraAudioOutputDiagnostics),
+    sizeof(ChipestraPlaybackFault),
+    sizeof(ChipestraLogicalChannelInfo),
+    sizeof(ChipestraMasterState),
+    sizeof(ChipestraMachineInfo),
+    sizeof(ChipestraGameInfo),
+    sizeof(ChipestraRequiredResourceInfo),
+    sizeof(ChipestraTrackInfo),
+    sizeof(ChipestraResolutionSummary),
+    sizeof(ChipestraResolutionFailure),
+    sizeof(ChipestraResolvedSource),
+};
 }
 
 extern "C" uint32_t chipestra_get_api_version(void) noexcept {
     return kApiVersion;
+}
+
+extern "C" uint32_t chipestra_get_abi_struct_sizes(uint32_t* out_sizes, uint32_t capacity) noexcept {
+    constexpr uint32_t count = static_cast<uint32_t>(sizeof(kAbiStructSizes) / sizeof(kAbiStructSizes[0]));
+    if (out_sizes != nullptr) {
+        for (uint32_t i = 0; i < count && i < capacity; ++i) {
+            out_sizes[i] = kAbiStructSizes[i];
+        }
+    }
+    return count;
 }
 
 // ChipestraInstanceOpaque is intentionally defined only here: the header forward-
@@ -296,6 +324,17 @@ extern "C" ChipestraResult chipestra_send_command_wide(ChipestraHandle handle, u
             return CHIPESTRA_E_UNSUPPORTED_COMMAND;
         }
         handle->machine->SendCommand(command);
+        // A new command starts a new song, so the audio pipeline starts from its initial state too: per-channel
+        // resamplers, delay lines, analog-stage filters, the level-matching ramp and what the output still holds.
+        // Playing is excluded above, so the pump thread is idle (or paused and idle: chipestra_pause_playback waits
+        // for a block in progress) and nothing else touches this state. Without it, a song selected while paused
+        // would begin with the tail of the previous one.
+        handle->resampler.Reset();
+        handle->level_ramp.Reset(handle->level_matching_enabled.load(std::memory_order_relaxed),
+                                 handle->level_matching_gain_db.load(std::memory_order_relaxed));
+        if (handle->state == ChipestraInstanceOpaque::State::Paused && handle->output) {
+            handle->output->Flush();
+        }
         // The level readings (Peak/RMS/SourcePeak...) are only rewritten by the next rendered block, so
         // until then they would still show the PREVIOUS song. Clear them: a new command starts a new
         // song, and the auto-stop-by-silence check must not take the old song's sound for the new one's.
@@ -538,8 +577,9 @@ extern "C" ChipestraResult chipestra_start_playback(ChipestraHandle handle) noex
             double sumSqLeft = 0.0;
             double sumSqRight = 0.0;
             for (StereoFrame& frame : out) {
-                frame.left *= masterGain;
-                frame.right *= masterGain;
+                // Master gain above 1 can push the mixed signal past full scale; the output stage needs [-1, 1].
+                frame.left = std::clamp(frame.left * masterGain, -1.0f, 1.0f);
+                frame.right = std::clamp(frame.right * masterGain, -1.0f, 1.0f);
                 peakLeft = std::max(peakLeft, std::fabs(frame.left));
                 peakRight = std::max(peakRight, std::fabs(frame.right));
                 sumSqLeft += static_cast<double>(frame.left) * frame.left;
@@ -978,6 +1018,7 @@ extern "C" ChipestraResult chipestra_game_definition_get_track(ChipestraGameDefi
     out_info->is_wsg = track.IsWsg ? 1 : 0;
     out_info->is_effect = track.IsEffect ? 1 : 0;
     out_info->auxiliary = track.Auxiliary;
+    out_info->level_gain_db = track.LevelGainDb;
     return CHIPESTRA_OK;
 }
 
@@ -1108,5 +1149,17 @@ extern "C" ChipestraResult chipestra_resource_resolution_get_source(ChipestraRes
     CopyTruncated(resource.LogicalName(), out_source->logical_name, sizeof(out_source->logical_name));
     out_source->found_by_crc = resource.FoundByCrcSearch() ? 1 : 0;
     CopyTruncated(resource.SourcePath(), out_source->path, sizeof(out_source->path));
+    return CHIPESTRA_OK;
+}
+
+ChipestraResult ChipestraTestSelectOutput(ChipestraHandle handle, std::unique_ptr<IAudioOutput> output) {
+    if (handle == nullptr || !output || !IsLiveInstance(handle)) {
+        return CHIPESTRA_E_INVALID_ARGUMENT;
+    }
+    if (handle->state != ChipestraInstanceOpaque::State::MachineLoaded || handle->output) {
+        return CHIPESTRA_E_INVALID_STATE;
+    }
+    output->Initialize();
+    handle->output = std::move(output);
     return CHIPESTRA_OK;
 }

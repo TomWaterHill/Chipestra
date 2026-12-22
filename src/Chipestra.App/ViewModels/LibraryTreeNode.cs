@@ -10,7 +10,7 @@ namespace Chipestra.App.ViewModels
     /// Category/Manufacturer/System (and, for consoles, publisher) nodes are pure grouping (<see cref="Game"/> is null); a Game
     /// node is always a leaf (<see cref="Children"/> stays empty).
     /// </summary>
-    public sealed class LibraryTreeNode
+    public sealed class LibraryTreeNode : ViewModelBase
     {
         public required string Header { get; init; }
 
@@ -20,6 +20,23 @@ namespace Chipestra.App.ViewModels
         public ObservableCollection<LibraryTreeNode> Children { get; } = new();
 
         public bool IsGame => Game != null;
+
+        private bool _isSelected;
+
+        /// <summary>Two-way with TreeViewItem.IsSelected, so the library can re-select a game after the list is rebuilt.</summary>
+        public bool IsSelected
+        {
+            get => _isSelected;
+            set => SetField(ref _isSelected, value);
+        }
+
+        private bool _isExpanded;
+
+        public bool IsExpanded
+        {
+            get => _isExpanded;
+            set => SetField(ref _isExpanded, value);
+        }
 
         // WPF's default TreeViewItem AutomationPeer falls back to DataContext.ToString() for its
         // accessible Name, so without this override every node would expose the C# type name.

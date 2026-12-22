@@ -1,6 +1,6 @@
 <chipestra>
   <game id="dirtfoxj" title="ダートフォックス" manufacturer="Namco"
-        machine="NAMCO_SYSTEM2" variant="DIRTFOX_BASE" archive="dirtfoxj" level_gain_db="-10.3">
+        machine="NAMCO_SYSTEM2" variant="DIRTFOX_BASE" archive="dirtfoxj" level_gain_db="-10.5">
     <resources>
       <rom name="audio" file="df1_snd0.bin" size="131072" crc32="66b4f3ab"/>
       <rom name="voice1" file="df1_voi1.bin" size="524288" crc32="15053904"/>

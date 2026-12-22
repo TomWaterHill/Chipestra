@@ -4,6 +4,7 @@
 // real ROM data). The real-ROM tests run only when CHIPESTRA_ROM_ROOT and CHIPESTRA_REFERENCE_DIR are set.
 
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "model1_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -626,7 +627,7 @@ void Model1ViaDefinitionXmlRealRomMatchesTheOriginal() {
             std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the MultiPCM writes are not compared with the original's\n");
             continue;
         }
-        const std::filesystem::path folder = std::filesystem::path(referenceEnv) / "model1" / game / "real_game";
+        const std::filesystem::path folder = ReferenceFolder("model1", game, "real_game");
         std::error_code ec;
         if (!std::filesystem::exists(folder / "midi.txt", ec) || !std::filesystem::exists(folder / "pcm_writes.txt", ec)) {
             std::printf("  SKIP: %s has no recording\n", folder.string().c_str());
@@ -747,7 +748,7 @@ void Model2DaytonaViaDefinitionXmlRealRomMatchesTheOriginal() {
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the MultiPCM writes are not compared with the original's\n");
         return;
     }
-    const std::filesystem::path folder = std::filesystem::path(referenceEnv) / "model2" / "daytona" / "real_game";
+    const std::filesystem::path folder = ReferenceFolder("model2", "daytona", "real_game");
     std::error_code ec;
     if (!std::filesystem::exists(folder / "midi.txt", ec) || !std::filesystem::exists(folder / "pcm_writes.txt", ec)) {
         std::printf("  SKIP: %s has no recording\n", folder.string().c_str());

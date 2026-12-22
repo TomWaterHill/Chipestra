@@ -1,6 +1,6 @@
 <chipestra>
   <game id="nrallyx" title="ニューラリーX" manufacturer="Namco"
-        machine="NAMCO_RALLYX" variant="RALLYX_BASE" archive="nrallyx" level_gain_db="-11.6">
+        machine="NAMCO_RALLYX" variant="RALLYX_BASE" archive="nrallyx" level_gain_db="-11.3">
     <resources>
       <rom name="prg1" file="nrx_prg1.1d" size="4096" crc32="ba7de9fc"/>
       <rom name="prg2" file="nrx_prg2.1e" size="4096" crc32="eedfccae"/>

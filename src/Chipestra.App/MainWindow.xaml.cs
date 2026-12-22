@@ -9,6 +9,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using Chipestra.App.Settings;
 using Chipestra.App.ViewModels;
+using Chipestra.Core;
 
 namespace Chipestra.App
 {
@@ -171,11 +172,21 @@ namespace Chipestra.App
         private void SettingsButton_Click(object sender, RoutedEventArgs e)
         {
             var settingsViewModel = new SettingsViewModel(_viewModel.CurrentSettings);
+            settingsViewModel.ReloadXmlHandler = folder => _viewModel.ReloadXml(folder);
             var settingsWindow = new SettingsWindow(settingsViewModel) { Owner = this };
             bool? result = settingsWindow.ShowDialog();
             if (result == true)
             {
-                _viewModel.ApplySettings(settingsViewModel.ToAppSettings());
+                GameDefinitionLoadResult? reloaded = _viewModel.ApplySettings(settingsViewModel.ToAppSettings());
+                if (reloaded != null && reloaded.Failures.Count > 0)
+                {
+                    MessageBox.Show(
+                        this,
+                        XmlLoadErrorMessage.Build(reloaded.Failures),
+                        XmlLoadErrorMessage.Title,
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                }
             }
         }
     }

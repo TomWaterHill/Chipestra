@@ -5,6 +5,7 @@
 // with the real disk compares the Machine with recordings of the real game.
 
 #include "fds_machine_tests.h"
+#include "reference_paths.h"
 
 #include "default_machine_catalog.h"
 #include "definition_xml_locator.h"
@@ -606,8 +607,8 @@ void FdsMachineViaDefinitionXmlRealDisk() {
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the sound-register writes are not compared with the real game's\n");
         return;
     }
-    const std::filesystem::path recordDir = std::filesystem::path(referenceEnv) / "fds" / "metroid" / "real_game";
-    Check(std::filesystem::is_directory(recordDir), "reference records: <CHIPESTRA_REFERENCE_DIR>/fds/metroid/real_game exists");
+    const std::filesystem::path recordDir = ReferenceFolder("fds", "metroid", "real_game");
+    Check(std::filesystem::is_directory(recordDir), "reference records: fds/metroid/real_game exists");
     if (!std::filesystem::is_directory(recordDir)) return;
 
     constexpr std::uint64_t kCompareFrames = 420;

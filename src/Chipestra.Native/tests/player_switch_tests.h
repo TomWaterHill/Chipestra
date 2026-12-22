@@ -15,3 +15,7 @@ void EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset();
 // a track playing for a moment, then teardown). The endpoint queue must not overflow, and the thread count and the working
 // set must not keep growing. Skipped without a render device or the ROMs.
 void ManyGameSwitchesOverTheEndpointKeepTheOverflowAndTheResourcesFlat();
+
+// Plays a song, pauses, selects another song and resumes, through the C ABI with a capturing output, for one game of several kinds of
+// machine. The first 200 ms of the new song must be bit-identical to the same selection after a Stop and to a fresh start.
+void SelectingATrackWhilePausedStartsTheNewSongFromAFreshPipeline();

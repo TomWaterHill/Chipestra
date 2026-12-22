@@ -53,13 +53,14 @@ namespace Chipestra.App
                 // below) instead of silently misbehaving on a changed C ABI signature.
                 ChipestraRuntime.EnsureCompatibleNativeVersion();
 
-                string definitionsDirectory = Path.Combine(AppContext.BaseDirectory, "xml");
+                AppSettings settings = AppSettingsStore.Load();
+                string definitionsDirectory = XmlFolderSetting.Resolve(settings.XmlFolder);
                 GameDefinitionLoadResult loadResult = GameDefinitionCatalog.LoadDirectory(definitionsDirectory);
                 var catalog = loadResult.Catalog;
                 var machines = new MachineCatalogLookup();
                 var library = new LibraryViewModel(catalog, machines);
-                AppSettings settings = AppSettingsStore.Load();
                 var mainViewModel = new MainViewModel(library, machines, settings);
+                mainViewModel.NoteLoadedXmlFolder(definitionsDirectory, loadResult);
 
                 var window = new MainWindow(mainViewModel);
                 MainWindow = window;

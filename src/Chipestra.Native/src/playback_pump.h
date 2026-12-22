@@ -54,6 +54,8 @@ public:
 
     // Pauses the loop: the worker thread stays alive but stops calling
     // renderBlock() until Resume(). No-op if not running or already paused.
+    // Waits for a block that is being rendered, so on return the worker is idle and the
+    // caller may touch what renderBlock() uses (until Resume()).
     void Pause();
 
     // Resumes a paused loop. No-op if not running or not paused.
@@ -94,4 +96,5 @@ private:
     bool running_ = false;
     bool paused_ = false;
     bool stop_requested_ = false;
+    bool rendering_ = false;  // a block is being rendered (set by the worker, under mutex_)
 };

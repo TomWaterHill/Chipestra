@@ -41,12 +41,14 @@ void Mixer::MixBlock(const LogicalChannelSink& sink,
         const LogicalChannelSink::RoutingCurve* curve = sink.GetRoutingCurve(channel.Id);
         float routingGain = channel.RoutingGain;
         float pan = channel.Pan;
+        bool invertLeft = channel.InvertLeft;
         if (curve != nullptr) {
             routingGain = curve->startGain;
             if (!channel.PanOverridden) pan = curve->startPan;
+            invertLeft = curve->startInvertLeft;
         }
         std::size_t nextChange = 0;
-        float leftGain = PanLeftGain(pan);
+        float leftGain = invertLeft ? -PanLeftGain(pan) : PanLeftGain(pan);
         float rightGain = PanRightGain(pan);
         float channelGain = channel.Gain * routingGain;
 
@@ -65,8 +67,9 @@ void Mixer::MixBlock(const LogicalChannelSink& sink,
                 while (nextChange < curve->changes.size() && curve->changes[nextChange].frame <= i) {
                     routingGain = curve->changes[nextChange].gain;
                     if (!channel.PanOverridden) pan = curve->changes[nextChange].pan;
+                    invertLeft = curve->changes[nextChange].invertLeft;
                     ++nextChange;
-                    leftGain = PanLeftGain(pan);
+                    leftGain = invertLeft ? -PanLeftGain(pan) : PanLeftGain(pan);
                     rightGain = PanRightGain(pan);
                     channelGain = channel.Gain * routingGain;
                 }

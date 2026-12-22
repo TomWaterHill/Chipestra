@@ -1,6 +1,6 @@
 <chipestra>
   <game id="grobda" title="グロブダー" manufacturer="Namco"
-        machine="NAMCO_SUPERPAC" variant="SUPERPAC_BASE" archive="grobda" level_gain_db="-2.2">
+        machine="NAMCO_SUPERPAC" variant="SUPERPAC_BASE" archive="grobda" level_gain_db="-11.3">
     <resources>
       <rom name="sub" file="gr1-4.1k" size="8192" crc32="3fe78c08"/>
       <rom name="namco" file="gr1-3.3m" size="256" crc32="66eb1467"/>

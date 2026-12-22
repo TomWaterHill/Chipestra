@@ -1,6 +1,6 @@
 <chipestra>
   <game id="bosco" title="ボスコニアン" manufacturer="Namco"
-        machine="NAMCO_BOSCO" variant="BOSCO_BASE" archive="bosco" level_gain_db="-3.3">
+        machine="NAMCO_BOSCO" variant="BOSCO_BASE" archive="bosco" level_gain_db="-2.7">
     <resources>
       <rom name="sub2" file="bos1_7.2c" archive="bosco" size="4096" crc32="d45a4911"/>
       <rom name="namco" file="bos1-1.1d" archive="bosco" size="256" crc32="de2316c6"/>

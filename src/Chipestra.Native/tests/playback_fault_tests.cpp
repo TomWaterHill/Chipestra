@@ -13,6 +13,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <future>
 #include <fstream>
 #include <mutex>
 #include <sstream>
@@ -185,4 +186,50 @@ void PlaybackPumpWithALeadRendersAheadOfRealTime() {
     const int ahead = blocksAfter(std::chrono::milliseconds(40));
     Check(ahead >= 28, "a pump with a 40 ms lead has rendered the lead at once");
     Check(ahead > inStep + 15, "a pump without a lead renders in step with real time");
+}
+
+void PlaybackPumpPauseWaitsForTheBlockInProgress() {
+    std::printf("PlaybackPumpPauseWaitsForTheBlockInProgress\n");
+
+    std::promise<void> entered;
+    std::promise<void> release;
+    std::shared_future<void> releaseSignal = release.get_future().share();
+    std::atomic<int> renders{0};
+    std::atomic<bool> first{true};
+    PlaybackPump pump([&] {
+        ++renders;
+        if (first.exchange(false)) {
+            entered.set_value();
+            releaseSignal.wait();   // the first block takes as long as the test wants
+        }
+    });
+    pump.Start();
+    entered.get_future().wait();
+
+    std::promise<void> pauseReturned;
+    std::future<void> pauseDone = pauseReturned.get_future();
+    std::thread pauser([&] {
+        pump.Pause();
+        pauseReturned.set_value();
+    });
+    Check(pauseDone.wait_for(std::chrono::milliseconds(100)) == std::future_status::timeout,
+          "Pause does not return while a block is being rendered");
+    release.set_value();
+    Check(pauseDone.wait_for(std::chrono::seconds(10)) == std::future_status::ready,
+          "Pause returns once that block is finished");
+    pauser.join();
+
+    // Idle now: nothing renders until Resume, and Resume starts rendering again.
+    const int atPause = renders.load();
+    std::promise<void> never;
+    never.get_future().wait_for(std::chrono::milliseconds(30));
+    Check(renders.load() == atPause, "no block is rendered while the pump is paused");
+    pump.Resume();
+    bool resumed = false;
+    for (int waited = 0; waited < 2000 && !resumed; waited += 2) {
+        resumed = renders.load() > atPause;
+        if (!resumed) std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    }
+    Check(resumed, "the pump renders again after Resume");
+    pump.Stop();
 }

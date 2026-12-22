@@ -399,9 +399,10 @@ void NamcoTceptorMachine::UpdateChannelRouting() {
         const int left = cus30_->VoiceVolumeLeft(v);
         const int right = cus30_->VoiceVolumeRight(v);
         LogicalChannel& channel = channels_[kCus30Base + v];
-        const int sum = left + right;
-        channel.RoutingGain = kCus30RoutingGain * (static_cast<float>(sum) / 30.0f);
-        if (!channel.PanOverridden) channel.Pan = sum > 0 ? static_cast<float>(right - left) / static_cast<float>(sum) : 0.0f;
+        const mame_route::Routed routed = mame_route::FromStereoRoutes(kCus30Route, kCus30Route, mame_route::kNamco8VoiceScale,
+                                                                       static_cast<float>(left) / 15.0f, static_cast<float>(right) / 15.0f);
+        channel.RoutingGain = routed.gain;
+        if (!channel.PanOverridden) channel.Pan = routed.pan;
     }
     if (!channels_[kDacBase].PanOverridden) channels_[kDacBase].Pan = 0.0f;
 }

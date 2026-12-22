@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "cus60_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -255,9 +256,9 @@ void NamcoCus60PacLandMatchesTheOriginalWrites() {
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the CUS30 writes are not compared with the real game's\n");
         return;
     }
-    const std::filesystem::path record = std::filesystem::path(*referenceDir) / "namco_cus60" / "pacland" / "real_game" / "coin_start_bgm.txt";
+    const std::filesystem::path record = ReferenceFolder("namco_cus60", "pacland", "real_game") / "coin_start_bgm.txt";
     std::ifstream in(record);
-    Check(in.good(), "reference record: <CHIPESTRA_REFERENCE_DIR>/namco_cus60/pacland/real_game/coin_start_bgm.txt exists");
+    Check(in.good(), "reference record: namco_cus60/pacland/real_game/coin_start_bgm.txt exists");
     if (!in.good()) return;
     auto machine = BuildMachine("pacland.xml");
     if (!machine) {

@@ -136,6 +136,10 @@ struct TrackDefinition {
     // (<track type="control">), bit 6 for a track of the 32X PWM unit, bit 5 for <track repeat="true"> (the Namco CUS60
     // boards write the request again every frame). Native carries it as MusicCommand::Auxiliary and never interprets it.
     std::uint8_t Auxiliary = 0;
+
+    // <track level_gain_db="..."> (optional, 0 when omitted) - a cut in dB, in [-30, 0], added to the game's
+    // level_gain_db while this track plays (for an effect that would otherwise clip at the game's gain).
+    float LevelGainDb = 0.0f;
 };
 
 // GameDefinition (<game>) - one Game's full definition: identity, which Machine/Variant it

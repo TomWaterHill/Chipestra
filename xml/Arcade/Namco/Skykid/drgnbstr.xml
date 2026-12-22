@@ -1,6 +1,6 @@
 <chipestra>
   <game id="drgnbstr" title="ドラゴンバスター" manufacturer="Namco"
-        machine="NAMCO_SKYKID" variant="SKYKID_BASE" archive="drgnbstr" level_gain_db="-8.3">
+        machine="NAMCO_SKYKID" variant="SKYKID_BASE" archive="drgnbstr" level_gain_db="-8.4">
     <resources>
       <rom name="mcu" file="cus60-60a1.mcu" size="4096" crc32="076ea82a"/>
       <rom name="mcusub" file="db1_4.3c" size="8192" crc32="8a0b1fc1"/>

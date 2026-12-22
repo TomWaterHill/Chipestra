@@ -6,6 +6,7 @@
 // the sound-latch reads, the Z80 RESET pulses and the YM2203 / SegaPCM writes of the original, with their times).
 
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "spaceharrier_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -478,7 +479,7 @@ void SpaceHarrierReplayMatchesTheOriginalBoard() {
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the writes are not compared with the original's\n");
         return;
     }
-    const std::filesystem::path logPath = std::filesystem::path(referenceEnv) / "sharrier_arcade" / "real_game" / "attract.txt";
+    const std::filesystem::path logPath = ReferenceFolder("sharrier_arcade", "", "real_game") / "attract.txt";
     std::error_code ec;
     if (!std::filesystem::exists(logPath, ec)) {
         std::printf("  SKIP: %s not found\n", logPath.string().c_str());

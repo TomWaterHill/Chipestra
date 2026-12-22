@@ -3,6 +3,7 @@
 // Konami VRC7 sound chip (Vrc7SoundDeviceAdapter) native tests.
 
 #include "vrc7_adapter_tests.h"
+#include "reference_paths.h"
 
 #include "devices/sound/vrc7/vrc7_sound_device_adapter.h"
 #include "resource_resolver.h"
@@ -343,7 +344,7 @@ void Vrc7ReplayMatchesTheRecordedStream() {
     // Recordings of a real game's requests: the VRC7 register writes (time in CPU cycles, fractional) and the
     // original emulator's own sound stream (one float per sample, 49715 Hz). The first song uses the user
     // instrument only; the second also uses built-in instruments.
-    const std::filesystem::path dir = std::filesystem::path(referenceRoot) / "nes" / "lagrange" / "vrc7";
+    const std::filesystem::path dir = ReferenceFolder("nes", "lagrange", "vrc7");
     const char* names[2] = {"5B", "73"};
     for (const char* name : names) {
         std::vector<RecordedWrite> writes;

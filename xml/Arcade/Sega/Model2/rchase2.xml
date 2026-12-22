@@ -1,5 +1,5 @@
 <chipestra>
-  <game id="rchase2" title="レイルチェイス2" manufacturer="Sega" machine="SEGA_MODEL2" variant="MODEL2_SCSP" archive="rchase2" level_gain_db="0.3">
+  <game id="rchase2" title="レイルチェイス2" manufacturer="Sega" machine="SEGA_MODEL2" variant="MODEL2_SCSP" archive="rchase2" level_gain_db="1.1">
     <resources>
       <rom name="audiocpu" file="epr-18047.31" size="524288" crc32="4c31d459"/>
       <rom name="smp0" file="mpr-18029.32" size="2097152" crc32="f6804150"/>

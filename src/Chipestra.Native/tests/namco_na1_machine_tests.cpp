@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "namco_na1_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -465,7 +466,7 @@ void NamcoNa1MatchesTheOriginalWrites() {
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the writes are not compared with the real game's\n");
         return;
     }
-    const std::filesystem::path dir = std::filesystem::path(*referenceDir) / "namco_na1" / "real_game";
+    const std::filesystem::path dir = ReferenceFolder("namco_na1", "", "real_game");
     // The game's own requests of Numan Athletics: number, sound set and request slot as the game uses them
     // (numanathj_game_<number>_s<set>_r<slot>.txt, recorded from the request on).
     struct Game {

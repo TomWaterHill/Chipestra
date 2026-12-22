@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Tom Water Hill
 
 #include "sega32x_pwm_machine_tests.h"
+#include "reference_paths.h"
 
 #include "default_machine_catalog.h"
 #include "definition_xml_locator.h"
@@ -478,7 +479,7 @@ void Sega32xMusicMachineMatchesTheGamesSongWrites() {
         char name[64];
         std::snprintf(name, sizeof(name), "32x/vf/song_%02X.txt", c.number);
         SongLog log;
-        if (!LoadSongLog(std::filesystem::path(referenceDir) / name, log)) { std::printf("  SKIP: %s is not there\n", name); continue; }
+        if (!LoadSongLog(ReferencePath(name), log)) { std::printf("  SKIP: %s is not there\n", name); continue; }
         std::unique_ptr<IMachine> machine = DefaultMachineRegistry().Create(MachineId(parsed.Definition.Machine), VariantId(parsed.Definition.Variant), res.Resources);
         machine->Initialize();
         auto* both = dynamic_cast<Sega32xMusicMachine*>(machine.get());
@@ -609,7 +610,7 @@ void Sega32xZ80MachineSendsTheEventsOfTheOriginal() {
     struct Event { double time; std::vector<int> bytes; };
     std::vector<Event> expected;
     {
-        std::ifstream in(std::filesystem::path(referenceDir) / "32x" / "sharrier" / "events_AD.txt");
+        std::ifstream in(ReferencePath("32x/sharrier/events_AD.txt"));
         Check(in.good(), "the recording of the original's events is present");
         std::string line;
         while (std::getline(in, line)) {
@@ -860,7 +861,7 @@ void Sega32xStarWarsArcadeMatchesTheOriginal() {
     struct Reference { const char* file; int number; };
     const Reference references[] = {{"song_01.txt", 1}, {"song_02.txt", 2}, {"song_03.txt", 3}, {"song_04.txt", 4}, {"song_06.txt", 6},
                                     {"effect_0D.txt", 0x0D}, {"effect_10.txt", 0x10}, {"effect_14.txt", 0x14}, {"effect_19.txt", 0x19}, {"effect_1E.txt", 0x1E}, {"effect_28.txt", 0x28}};
-    const std::filesystem::path dir = std::filesystem::path(referenceDir) / "32x" / "swa" / "real_game";
+    const std::filesystem::path dir = ReferenceFolder("32x", "swa", "real_game");
     for (const Reference& ref : references) {
         std::ifstream in(dir / ref.file);
         if (!in) { std::printf("  SKIP: %s is not in CHIPESTRA_REFERENCE_DIR\n", ref.file); continue; }
@@ -990,7 +991,7 @@ void Sega32xStarWarsArcadePwmMatchesTheOriginal() {
 
     struct Reference { const char* file; int number; };
     const Reference references[] = {{"pwm_02.txt", 2}, {"pwm_03.txt", 3}, {"pwm_24.txt", 0x24}, {"pwm_29.txt", 0x29}};
-    const std::filesystem::path dir = std::filesystem::path(referenceDir) / "32x" / "swa" / "real_game";
+    const std::filesystem::path dir = ReferenceFolder("32x", "swa", "real_game");
     for (const Reference& ref : references) {
         std::ifstream in(dir / ref.file);
         if (!in) { std::printf("  SKIP: %s is not in CHIPESTRA_REFERENCE_DIR\n", ref.file); continue; }
@@ -1045,7 +1046,7 @@ static void CheckStartUpLogo(const char* xmlName, const char* referenceGame, std
         std::printf("  SKIP: CHIPESTRA_ROM_ROOT and CHIPESTRA_REFERENCE_DIR are needed\n");
         return;
     }
-    std::ifstream in(std::filesystem::path(referenceDir) / "32x" / referenceGame / "real_game" / "logo_pwm_left.txt");
+    std::ifstream in(ReferenceFolder("32x", referenceGame, "real_game") / "logo_pwm_left.txt");
     if (!in) { std::printf("  SKIP: logo_pwm_left.txt is not in CHIPESTRA_REFERENCE_DIR\n"); return; }
     std::vector<int> expected;
     for (std::string line; std::getline(in, line);) {
@@ -1158,7 +1159,7 @@ void Sega32xMusicMachineHandsTheDriversSamplesToThePwmUnit() {
     struct Entry { double time; int number; };
     std::vector<Entry> expected;
     {
-        std::ifstream in(std::filesystem::path(referenceDir) / "32x" / "vf" / "real_game" / "song82_pwm_queue.txt");
+        std::ifstream in(ReferenceFolder("32x", "vf", "real_game") / "song82_pwm_queue.txt");
         Check(in.good(), "the recording of the original's queue is present");
         std::string line;
         while (std::getline(in, line)) {

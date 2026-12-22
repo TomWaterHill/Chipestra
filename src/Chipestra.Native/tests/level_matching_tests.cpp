@@ -191,6 +191,29 @@ void LevelMatchingGameDefinitionAttributeAndAbiFunction() {
     Check(parse("level_gain_db=\"31\"", gain) != CHIPESTRA_OK, "a gain beyond 30 dB is refused");
     Check(parse("level_gain_db=\"\"", gain) != CHIPESTRA_OK, "an empty value is refused");
 
+    // <track level_gain_db>: a cut in [-30, 0], carried in ChipestraTrackInfo.
+    auto parseTrack = [](const char* attribute, float& gain) {
+        const std::string xml = std::string("<chipestra><game id=\"t\" title=\"T\" machine=\"M\" variant=\"V\"><resources/><tracks><track id=\"1\" title=\"S\" command=\"1\" ") +
+                                attribute + "/></tracks></game></chipestra>";
+        ChipestraGameDefinitionHandle trackHandle = nullptr;
+        char text[256] = {};
+        const ChipestraResult r = chipestra_parse_game_definition(xml.c_str(), static_cast<uint32_t>(xml.size()), &trackHandle, text, sizeof(text));
+        gain = 99.0f;
+        if (r == CHIPESTRA_OK && trackHandle != nullptr) {
+            ChipestraTrackInfo info{};
+            chipestra_game_definition_get_track(trackHandle, 0, &info);
+            gain = info.level_gain_db;
+            chipestra_free_game_definition(trackHandle);
+        }
+        return r;
+    };
+    Check(parseTrack("", gain) == CHIPESTRA_OK && gain == 0.0f, "a track without level_gain_db has 0 dB");
+    Check(parseTrack("level_gain_db=\"-6\"", gain) == CHIPESTRA_OK && gain == -6.0f, "a track level_gain_db=-6 is read");
+    Check(parseTrack("level_gain_db=\"-30\"", gain) == CHIPESTRA_OK && gain == -30.0f, "a track level_gain_db=-30 is read");
+    Check(parseTrack("level_gain_db=\"0.5\"", gain) != CHIPESTRA_OK, "a track boost is refused");
+    Check(parseTrack("level_gain_db=\"-31\"", gain) != CHIPESTRA_OK, "a track cut beyond 30 dB is refused");
+    Check(parseTrack("level_gain_db=\"quiet\"", gain) != CHIPESTRA_OK, "a track text is refused");
+
     ChipestraHandle handle = nullptr;
     Check(chipestra_create_instance(&handle) == CHIPESTRA_OK, "setup: an instance");
     Check(chipestra_set_level_matching(handle, 1, -12.0f) == CHIPESTRA_OK, "chipestra_set_level_matching accepts a gain");

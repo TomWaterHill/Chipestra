@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "namco_galaga_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -240,10 +241,10 @@ static void CompareWithTheOriginalWrites(const char* testName, const char* xmlNa
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the sound CPU's writes are not compared with the real game's\n");
         return;
     }
-    const std::filesystem::path dir = std::filesystem::path(*referenceDir) / "namco_galaga" / folder / "real_game";
+    const std::filesystem::path dir = ReferenceFolder("namco_galaga", folder, "real_game");
     std::ifstream mainLog(dir / "main_writes.txt");
     std::ifstream soundLog(dir / "sound_writes.txt");
-    Check(mainLog.good() && soundLog.good(), "reference records: main_writes.txt and sound_writes.txt exist in <CHIPESTRA_REFERENCE_DIR>/namco_galaga/<game>/real_game");
+    Check(mainLog.good() && soundLog.good(), "reference records: main_writes.txt and sound_writes.txt exist in namco_galaga/<game>/real_game");
     if (!mainLog.good() || !soundLog.good()) return;
     auto machine = BuildMachine(xmlName);
     if (!machine) {
@@ -341,8 +342,8 @@ void NamcoGalagaXeviousRepeatedTuneMatchesTheOriginalWrites() {
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the repeated tune is not compared with the real game's\n");
         return;
     }
-    std::ifstream log(std::filesystem::path(*referenceDir) / "namco_galaga" / "xevious" / "real_game" / "repeat_0E_writes.txt");
-    Check(log.good(), "reference record: repeat_0E_writes.txt exists in <CHIPESTRA_REFERENCE_DIR>/namco_galaga/xevious/real_game");
+    std::ifstream log(ReferenceFolder("namco_galaga", "xevious", "real_game") / "repeat_0E_writes.txt");
+    Check(log.good(), "reference record: repeat_0E_writes.txt exists in namco_galaga/xevious/real_game");
     if (!log.good()) return;
     auto machine = BuildMachine("xevious.xml");
     if (!machine) {
@@ -418,10 +419,10 @@ void NamcoGalagaXeviousNoiseMatchesTheOriginalLevels() {
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the noise is not compared with the real game's\n");
         return;
     }
-    const std::filesystem::path dir = std::filesystem::path(*referenceDir) / "namco_galaga" / "xevious" / "real_game";
+    const std::filesystem::path dir = ReferenceFolder("namco_galaga", "xevious", "real_game");
     std::ifstream events(dir / "events54.txt");
     std::ifstream wav(dir / "noise.wav", std::ios::binary);
-    Check(events.good() && wav.good(), "reference records: events54.txt and noise.wav exist in <CHIPESTRA_REFERENCE_DIR>/namco_galaga/xevious/real_game");
+    Check(events.good() && wav.good(), "reference records: events54.txt and noise.wav exist in namco_galaga/xevious/real_game");
     if (!events.good() || !wav.good()) return;
     auto machine = BuildMachine("xevious.xml");
     if (!machine) {
@@ -514,11 +515,11 @@ void NamcoGalagaBosconianMatchesTheOriginalLevels() {
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the output is not compared with the real game's\n");
         return;
     }
-    const std::filesystem::path dir = std::filesystem::path(*referenceDir) / "namco_galaga" / "bosco" / "real_game";
+    const std::filesystem::path dir = ReferenceFolder("namco_galaga", "bosco", "real_game");
     std::ifstream mainLog(dir / "main_writes.txt");
     std::ifstream events(dir / "events.txt");
     std::ifstream wav(dir / "original.wav", std::ios::binary);
-    Check(mainLog.good() && events.good() && wav.good(), "reference records: main_writes.txt, events.txt and original.wav exist in <CHIPESTRA_REFERENCE_DIR>/namco_galaga/bosco/real_game");
+    Check(mainLog.good() && events.good() && wav.good(), "reference records: main_writes.txt, events.txt and original.wav exist in namco_galaga/bosco/real_game");
     if (!mainLog.good() || !events.good() || !wav.good()) return;
     auto machine = BuildMachine("bosco.xml");
     if (!machine) {
@@ -643,8 +644,8 @@ static void CompareDigDugGameRequest(const char* referenceFile, unsigned command
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - %s is not compared with the real game's\n", what);
         return;
     }
-    std::ifstream log(std::filesystem::path(*referenceDir) / "namco_galaga" / "digdug" / "real_game" / referenceFile);
-    Check(log.good(), "reference record exists in <CHIPESTRA_REFERENCE_DIR>/namco_galaga/digdug/real_game");
+    std::ifstream log(ReferenceFolder("namco_galaga", "digdug", "real_game") / referenceFile);
+    Check(log.good(), "reference record exists in namco_galaga/digdug/real_game");
     if (!log.good()) return;
     auto machine = BuildMachine("digdug.xml");
     if (!machine) {

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Tom Water Hill
 #include "../tests/definition_xml_locator.h"
+#include "reference_paths.h"
 #include "namco_system2_machine_tests.h"
 
 #include "default_machine_catalog.h"
@@ -217,7 +218,7 @@ void NamcoSystem2MatchesTheOriginalWrites() {
     // The recordings are of request 03 sent to the running original, 2.4 seconds of the YM2151 (Y) and C140 (C) writes.
     const char* const games[] = {"finallapjc", "ordynej", "valkyrie", "dirtfoxj", "metlhawkj", "starbladj", "winrun"};
     for (const char* game : games) {
-        const std::filesystem::path record = std::filesystem::path(*referenceDir) / "namco_system2" / "real_game" / (std::string(game) + "_03.txt");
+        const std::filesystem::path record = ReferenceFolder("namco_system2", "", "real_game") / (std::string(game) + "_03.txt");
         std::ifstream in(record);
         if (!in.good()) {
             std::printf("  SKIP: %s (no record)\n", game);
@@ -282,7 +283,7 @@ void NamcoSystem21SuzukaEffectsMatchTheOriginalWrites() {
     for (const unsigned effect : {0x20u, 0x10u}) {
         char name[64];
         std::snprintf(name, sizeof(name), "winrungp_e%02x.txt", effect);
-        const std::filesystem::path record = std::filesystem::path(*referenceDir) / "namco_s2" / "out" / name;
+        const std::filesystem::path record = ReferenceFolder("namco_s2", "", "out") / name;
         std::ifstream in(record);
         if (!in.good()) {
             std::printf("  SKIP: %s (no record)\n", name);
@@ -350,7 +351,7 @@ void NamcoSystem21SuzukaRaceMusicMatchesTheOriginalWrites() {
         std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the writes are not compared with the real game's\n");
         return;
     }
-    const std::filesystem::path record = std::filesystem::path(*referenceDir) / "namco_s2" / "out" / "winrungp_play.txt";
+    const std::filesystem::path record = ReferenceFolder("namco_s2", "", "out") / "winrungp_play.txt";
     std::ifstream in(record);
     if (!in.good()) {
         std::printf("  SKIP: winrungp_play.txt (no record)\n");

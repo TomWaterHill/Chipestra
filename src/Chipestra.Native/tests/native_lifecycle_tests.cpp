@@ -102,6 +102,7 @@
 #include "system86_machine_tests.h"
 #include "namco_galaga_machine_tests.h"
 #include "namco_mappy_machine_tests.h"
+#include "mame_route_tests.h"
 #include "namco_nb1_machine_tests.h"
 #include "namco_na1_machine_tests.h"
 #include "namco_pacman_machine_tests.h"
@@ -1081,7 +1082,18 @@ void AudioOutputDiagnosticsNullArgumentSafety() {
 void OutputRateSelectionAbi() {
     std::printf("OutputRateSelectionAbi\n");
 
-    Check(chipestra_get_api_version() == 4u, "chipestra_get_api_version() == 4");
+    Check(chipestra_get_api_version() == 6u, "chipestra_get_api_version() == 6");
+
+    {
+        const uint32_t count = chipestra_get_abi_struct_sizes(nullptr, 0);
+        Check(count == 13u, "chipestra_get_abi_struct_sizes(null, 0) returns the struct count");
+        uint32_t sizes[16] = {};
+        Check(chipestra_get_abi_struct_sizes(sizes, 16) == count, "chipestra_get_abi_struct_sizes returns the same count with a buffer");
+        Check(sizes[9] == sizeof(ChipestraTrackInfo), "chipestra_get_abi_struct_sizes lists ChipestraTrackInfo's size");
+        uint32_t two[2] = {7u, 7u};
+        Check(chipestra_get_abi_struct_sizes(two, 1) == count && two[0] == sizes[0] && two[1] == 7u,
+              "chipestra_get_abi_struct_sizes writes no more than capacity values");
+    }
 
     ChipestraAudioOutputFormat format{};
     Check(chipestra_get_audio_output_format(nullptr, &format) == CHIPESTRA_E_INVALID_ARGUMENT,
@@ -1701,6 +1713,7 @@ int main() {
         PlaybackPumpStopsRenderingAfterThreeExceptionsInARow();
         PlaybackFaultIsReportedThroughTheCAbi();
         PlaybackPumpWithALeadRendersAheadOfRealTime();
+        PlaybackPumpPauseWaitsForTheBlockInProgress();
         std::printf(g_failures == 0 ? "native lifecycle tests (playback fault only): all checks passed\n" : "native lifecycle tests (playback fault only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
@@ -1719,7 +1732,14 @@ int main() {
     if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "playerswitch") {
         EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset();
         ManyGameSwitchesOverTheEndpointKeepTheOverflowAndTheResourcesFlat();
+        SelectingATrackWhilePausedStartsTheNewSongFromAFreshPipeline();
         std::printf(g_failures == 0 ? "native lifecycle tests (player switch only): all checks passed\n" : "native lifecycle tests (player switch only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=pauseswitch runs only the selection-while-paused test.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "pauseswitch") {
+        SelectingATrackWhilePausedStartsTheNewSongFromAFreshPipeline();
+        std::printf(g_failures == 0 ? "native lifecycle tests (pause switch only): all checks passed\n" : "native lifecycle tests (pause switch only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
     // CHIPESTRA_TEST_GROUP=spaceharrier runs only the Space Harrier sound board tests (Space Harrier).
@@ -2245,6 +2265,7 @@ int main() {
     RUN_TEST(RoutingTimelinePanChangeSwitchesSidesAtTheSameFrame);
     RUN_TEST(RoutingTimelinePassedThroughChannelKeepsTimeWithTheConvertedOnes);
     RUN_TEST(RoutingTimelineUnmarkedChangeFollowsTheAudioDelay);
+    RUN_TEST(RoutingTimelineInvertLeftNegatesTheLeftSideAtTheDelayedFrame);
     RUN_TEST(RoutingTimelineConstantRoutingMixesBitIdenticallyToTheDirectPath);
     RUN_TEST(RoutingTimelineUiPanOverrideIsReadLive);
     RUN_TEST(LevelMatchingLimiterKeepsTheMixBelowFullScale);
@@ -2277,6 +2298,8 @@ int main() {
     RUN_TEST(SfViaDefinitionXmlRealRomBringUp);
     RUN_TEST(SfRealRomSwitchAndStopMatchAFreshMachine);
     RUN_TEST(SfResamplingFeedCompensatesYm2151AndMsm5205GroupDelay);
+    RUN_TEST(MameRouteGivesEachSpeakerTheMameWeight);
+    RUN_TEST(NamcoBoardGainsFollowTheMameRouteValues);
     RUN_TEST(NamcoCus60MachinesAreRegistered);
     RUN_TEST(NamcoSystem86MachinesAreRegistered);
     RUN_TEST(NamcoSystem86RealRomEveryListedTrackSounds);
@@ -2428,10 +2451,12 @@ int main() {
     RUN_TEST(SpaceHarrierReplayMatchesTheOriginalBoard);
     RUN_TEST(SpaceHarrierSongSwitchThroughTheCAbiKeepsPlaying);
     RUN_TEST(EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset);
+    RUN_TEST(SelectingATrackWhilePausedStartsTheNewSongFromAFreshPipeline);
     RUN_TEST(ManyGameSwitchesOverTheEndpointKeepTheOverflowAndTheResourcesFlat);
     RUN_TEST(PlaybackPumpStopsRenderingAfterThreeExceptionsInARow);
     RUN_TEST(PlaybackFaultIsReportedThroughTheCAbi);
     RUN_TEST(PlaybackPumpWithALeadRendersAheadOfRealTime);
+    RUN_TEST(PlaybackPumpPauseWaitsForTheBlockInProgress);
     RUN_TEST(SfSongSwitchThroughTheCAbiKeepsPlaying);
 
     RUN_TEST(Ym2151RegisterAccessAndStatusBusy);

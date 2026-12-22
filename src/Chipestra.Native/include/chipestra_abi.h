@@ -44,9 +44,17 @@ extern "C" {
 // startup and refuse to proceed if the returned value is not a version it
 // understands.
 //
-// Current value: 4. Changing a function signature or contract incompatibly bumps
-// this value; appending enum values or struct fields does not require it.
+// Current value: 6. Changing a function signature or contract, adding a function the
+// Managed Core calls at startup, or changing the size of a struct declared below
+// (appending a field included) bumps this value.
 CHIPESTRA_API uint32_t chipestra_get_api_version(void) CHIPESTRA_NOEXCEPT;
+
+// Reports sizeof() of every struct below that the caller allocates and this library
+// writes into, in a fixed order (the order of the list in chipestra_api.cpp). Writes
+// min(capacity, count) values to out_sizes (which may be null when capacity is 0) and
+// returns count, so the caller can compare the list with its own struct sizes at startup
+// and refuse to run when they differ.
+CHIPESTRA_API uint32_t chipestra_get_abi_struct_sizes(uint32_t* out_sizes, uint32_t capacity) CHIPESTRA_NOEXCEPT;
 
 // Opaque handle to one Native Runtime instance. Its pointee type is never defined
 // in this header. Managed Core must treat this as an opaque token and never
@@ -690,6 +698,9 @@ typedef struct ChipestraTrackInfo {
     // Appended: <track set="..." request="..."> resolved to one byte ((request number << 4) | set number, 0 when
     // absent); Managed Core passes it to chipestra_send_command as `auxiliary`. Native never interprets it.
     uint8_t auxiliary;
+    // Appended: <track level_gain_db="..."> in dB, [-30, 0]; 0 if the XML omitted it. Managed Core adds it to the
+    // game's level_gain_db for the selected track (see chipestra_set_level_matching).
+    float level_gain_db;
 } ChipestraTrackInfo;
 
 // Writes `handle`'s `index`-th declared track (0-based, matching
@@ -915,10 +926,12 @@ public:
         std::size_t frame;
         float gain;
         float pan;
+        bool invertLeft = false;
     };
     struct RoutingCurve {
         float startGain = 1.0f;
         float startPan = 0.0f;
+        bool startInvertLeft = false;
         std::vector<RoutingChange> changes;
     };
 
@@ -977,6 +990,9 @@ struct LogicalChannel {
     // The Pan this channel has when the UI has not touched it and the sound driver does not steer it (a channel
     // the board's wiring fixes to one side). Set by a Machine next to Pan; ALL RESET returns Pan to it.
     float DefaultPan{0.0f};
+    // True when the left output of this channel is phase inverted (a sound chip can flip the polarity of one
+    // output of a voice). The Mixer negates the left contribution; RoutingGain and Pan describe the magnitudes.
+    bool InvertLeft{false};
     // Which analog output-stage filter group this channel belongs to (see
     // chipestra_set_analog_filter_mode). Set by a Machine whose board has such a stage; None = the
     // channel is never filtered.
