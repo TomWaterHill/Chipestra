@@ -109,6 +109,10 @@ public:
     Ym2610DeviceAdapter& Ym2610ForTest() { return *ym2610_; }
     std::uint8_t ReadAudioCpuMemory(std::uint16_t address) const { return sound_memory_map_.Read8(address); }
 
+    // Test hook: every write of the audio CPU to the YM2610 ports, with the audio CPU cycle it happens at.
+    using YmWriteObserver = std::function<void(std::uint64_t cycles, std::uint32_t offset, std::uint8_t value)>;
+    void SetYmWriteObserverForTest(YmWriteObserver observer) { ym_write_observer_for_test_ = std::move(observer); }
+
     // Pre-Initialize() test hooks: audiocpu_ only exists once Initialize() has
     // constructed it, so the observer is stashed and applied inside Initialize()
     // before RunBootWarmup()/SendMasterBootHandshake() run, which is the only way
@@ -145,6 +149,7 @@ private:
     MameDerivedZ80Adapter::MemoryWriteObserver audiocpu_memory_write_observer_for_test_;
     MameDerivedZ80Adapter::OpcodeFetchObserver audiocpu_opcode_fetch_observer_for_test_;
 
+    YmWriteObserver ym_write_observer_for_test_;
     ClockConverter clock_converter_;  // canonical ticks -> 4,000,000Hz audiocpu cycles
 
     std::uint64_t cumulative_ticks_processed_ = 0;

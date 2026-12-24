@@ -1,0 +1,32 @@
+<chipestra>
+  <game id="cameltryj" title="キャメルトライ" manufacturer="Taito"
+        machine="TAITO_F2SYSTEM" variant="METALBLACK_BASE"
+        archive="cameltry" level_gain_db="6.5">
+    <resources>
+      <rom name="soundcpu" file="c38-08.bin" size="65536" crc32="7ff78873"/>
+      <rom name="adpcma" file="c38-03.bin" size="131072" crc32="59fa59a7"/>
+      <rom name="adpcmb" file="c38-03.bin" size="131072" crc32="59fa59a7"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C08" title="Credit" command="0x08" loops="false"/>
+      <track id="C09" title="Course Select" command="0x09"/>
+      <track id="C0A" title="Message" command="0x0a"/>
+      <track id="C0B" title="Pa.Ma.Day" command="0x0b"/>
+      <track id="C0C" title="Psychedelic Delicacy" command="0x0c"/>
+      <track id="C0D" title="Do Re Mi Fa Drug, Headache Pill" command="0x0d"/>
+      <track id="C0E" title="Mouse Circle" command="0x0e"/>
+      <track id="C0F" title="Goal In" command="0x0f" loops="false"/>
+      <track id="C10" title="Lucky Slot" command="0x10"/>
+      <track id="C11" title="Jackpot" command="0x11" loops="false"/>
+      <track id="C12" title="Lottery Win" command="0x12" loops="false"/>
+      <track id="C13" title="Lottery Lose" command="0x13" loops="false"/>
+      <track id="C14" title="Game Over" command="0x14" loops="false"/>
+      <track id="C15" title="Congratulations" command="0x15" loops="false"/>
+      <track id="C16" title="Ending" command="0x16"/>
+      <track id="C17" title="Hurry Up" command="0x17" loops="false"/>
+      <track id="C18" title="Rotation" command="0x18"/>
+      <track id="C4B" title="Final Round" command="0x4b" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

@@ -1,0 +1,24 @@
+<chipestra>
+  <game id="enduror1" title="エンデューロレーサー" manufacturer="Sega" machine="SEGA_SPACEHARRIER" variant="HANGON_BASE"
+        archive="enduror" level_gain_db="3.8">
+    <resources>
+      <rom name="soundcpu0" file="epr-7765.ic73" archive="enduror1" size="16384" crc32="81c82fc9"/>
+      <rom name="soundcpu1" file="epr-7764.ic72" archive="enduror1" size="16384" crc32="755bfdad"/>
+      <rom name="pcm1"      file="epr-7681.ic8"  size="32768" crc32="bc0c4d12"/>
+      <rom name="pcm2"      file="epr-7680.ic7"  size="32768" crc32="627b3c8c"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C83" title="Opening" command="0x83"/>
+      <track id="C81" title="Main Theme" command="0x81"/>
+      <track id="C82" title="Name Entry 1" command="0x82"/>
+      <track id="C85" title="Name Entry 2" command="0x85"/>
+      <track id="C84" title="BGM #1" command="0x84"/>
+      <track id="C86" title="BGM #2" command="0x86"/>
+      <track id="CA1" title="[Voice] Check Point!" command="0xa1" loops="false"/>
+      <track id="CA2" title="[Voice] Congratulations" command="0xa2" loops="false"/>
+      <track id="CA8" title="[Voice] Get Ready" command="0xa8" loops="false"/>
+      <track id="CA9" title="[Voice] Go!" command="0xa9" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

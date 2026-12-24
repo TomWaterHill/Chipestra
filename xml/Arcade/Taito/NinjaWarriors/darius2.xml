@@ -1,0 +1,32 @@
+<chipestra>
+  <game id="darius2" title="ダライアスII" manufacturer="Taito"
+        machine="TAITO_NINJAWARRIORS" variant="NINJAWARRIORS_BASE"
+        archive="darius2" level_gain_db="1.8">
+    <resources>
+      <rom name="soundcpu" file="c07-28" size="131072" crc32="da304bc5"/>
+      <rom name="adpcma1" file="c07-10.95" size="524288" crc32="4bbe0ed9"/>
+      <rom name="adpcma2" file="c07-11.96" size="524288" crc32="3c815699"/>
+      <rom name="adpcmb" file="c07-12.107" size="524288" crc32="e0b71258"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C1C" title="Opening" command="0x1c" loops="false"/>
+      <track id="C1B" title="Credit Inserted" command="0x1b" loops="false"/>
+      <track id="C0A" title="Olga Breeze [Sun]" command="0x0a"/>
+      <track id="C0B" title="Muse Vally [Mercury]" command="0x0b"/>
+      <track id="C0C" title="Jamming [Venus]" command="0x0c"/>
+      <track id="C1D" title="Warning!" command="0x1d"/>
+      <track id="C11" title="War Oh! [Boss 1]" command="0x11"/>
+      <track id="C15" title="Round Clear" command="0x15"/>
+      <track id="C0D" title="Cynthia [Moon]" command="0x0d"/>
+      <track id="C0E" title="Planet Blue [Earth]" command="0x0e"/>
+      <track id="C12" title="Boss 2" command="0x12"/>
+      <track id="C0F" title="To Nari [Mars]" command="0x0f"/>
+      <track id="C4F" title="Say Papa [Jupiter]" command="0x4f"/>
+      <track id="C17" title="All Cleared" command="0x17"/>
+      <track id="C16" title="Name Regist" command="0x16" loops="false"/>
+      <track id="C18" title="Ending #1" command="0x18" loops="false"/>
+      <track id="C10" title="Ending #2" command="0x10"/>
+    </tracks>
+  </game>
+</chipestra>

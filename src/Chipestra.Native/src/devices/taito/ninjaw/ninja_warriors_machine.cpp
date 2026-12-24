@@ -39,6 +39,11 @@ public:
             case kYm2610RegBase + 3:
                 owner_.SyncSoundDevices(owner_.audiocpu_->CyclesConsumedThisCall());
                 ym2610_.Write(static_cast<std::uint8_t>(offset - kYm2610RegBase), value);
+                if (owner_.ym_write_observer_for_test_) {
+                    owner_.ym_write_observer_for_test_(
+                        owner_.cumulative_cycles_executed_ + owner_.audiocpu_->CyclesConsumedThisCall(),
+                        static_cast<std::uint32_t>(offset - kYm2610RegBase), value);
+                }
                 owner_.UpdateChannelStereoRouting(true);
                 break;
             case kCiuSlavePortOffset:

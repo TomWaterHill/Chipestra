@@ -9,7 +9,7 @@ using Xunit;
 namespace Chipestra.Core.Tests
 {
     // The game definition files of the repository's xml folder sit in folders named after what the file says:
-    //   Arcade/<maker of the board>/<board>/<file>.xml
+    //   Arcade/<maker of the game>/<board>/<file>.xml    (the board's maker when the file names none)
     //   Console/<maker of the console>/<console>/<publisher>/<file>.xml
     // A folder name is the name with everything but letters and digits removed (a leading "The " is dropped from
     // the board or console name), compared without regard to case. The folder does not change what the Library
@@ -84,7 +84,12 @@ namespace Chipestra.Core.Tests
                         "Console", FolderName(machine.Manufacturer), BoardFolderName(machine),
                         FolderName(game.Manufacturer ?? string.Empty), Path.GetFileName(file),
                     }
-                    : new[] { "Arcade", FolderName(machine.Manufacturer), BoardFolderName(machine), Path.GetFileName(file) };
+                    : new[]
+                    {
+                        "Arcade",
+                        FolderName(string.IsNullOrWhiteSpace(game.Manufacturer) ? machine.Manufacturer : game.Manufacturer),
+                        BoardFolderName(machine), Path.GetFileName(file),
+                    };
 
                 bool same = parts.Length == expected.Length
                     && parts.Zip(expected, (a, b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase)).All(x => x);

@@ -13,7 +13,7 @@ It also plays the music of some Famicom / NES, Famicom Disk System and Mega Driv
 Chipestra is not a music composition tool, and it does not play VGM or other
 pre-recorded music files. No ROMs are included.
 
-Version: Ver 1.015.00
+Version: Ver 1.016.00
 
 ### Support history
 
@@ -250,7 +250,10 @@ The new Namco System 1 titles use the same sound hardware as Dragon Spirit (a 68
 
 | System | Verified titles |
 |---|---|
-| Sega Model 2 | Sega Rally Championship (セガラリーチャンピオンシップ), Dead or Alive (デッドオアアライブ), Zero Gunner (ゼロガンナー), Super GT 24h (スーパーGT24H), Over Rev (オーバーレブ): the music and sound effects of the sound board |
+| Sega Model 2 | Sega Rally Championship (セガラリーチャンピオンシップ): the music and sound effects of the sound board |
+| Tecmo (Sega Model 2) | Dead or Alive (デッドオアアライブ) |
+| Psikyo (Sega Model 2) | Zero Gunner (ゼロガンナー) |
+| Jaleco (Sega Model 2) | Super GT 24h (スーパーGT24H), Over Rev (オーバーレブ) |
 | Namco System 2 hardware | Burning Force (バーニングフォース), Dragon Saber (ドラゴンセイバー) |
 
 Sega Rally Championship (Model 2A), Dead or Alive (Model 2A), Zero Gunner (Model 2A), Super GT 24h (Model 2B) and Over Rev (Model 2C) have the same SCSP sound board as Virtua Fighter 2 (MAME's srallyc.zip, doaa.zip with doa.zip, zerogunaj.zip with zerogun.zip, sgt24h.zip and overrev.zip). The track names of Sega Rally Championship, Dead or Alive and Over Rev are the ones of the games' sound tests; the tracks of Zero Gunner and Super GT 24h are numbers.
@@ -263,6 +266,19 @@ Burning Force uses the set burnforc, and Dragon Saber the Japanese set dsaberj w
 - The track list and the line of the playing track now show each track as "ID | TITLE".
 - While Chipestra runs, each game keeps its selected track and the position of its track list.
 - XML: new `<game>` attributes `trim_lead` and `dc_block` (see [docs/xml-format.md](docs/xml-format.md)).
+
+#### Ver 1.016.00
+
+| System | Verified titles |
+|---|---|
+| Taito The Ninja Warriors hardware | Darius II (ダライアスII) |
+| Taito F2 System | Cameltry (キャメルトライ), Don Doko Don (ドンドコドン), PuLiRuLa (プリルラ), Gun Frontier (ガンフロンティア) |
+| Sega Space Harrier hardware | Hang-On (ハングオン), Enduro Racer (エンデューロレーサー) |
+
+Darius II has the same sound board as The Ninja Warriors (MAME's darius2.zip). The four F2 System games use the Japanese sets cameltryj, dondokodj, pulirulaj and gunfrontj, together with the zips of their parents (cameltry, dondokod, pulirula and gunfront), which hold the sound ROMs. Hang-On and Enduro Racer are the versions with a YM2203 sound chip, on the same sound board as Space Harrier (hangon.zip, and enduror1.zip with enduror.zip).
+
+- Fixed the maker of Dead or Alive (Tecmo), Zero Gunner (Psikyo), Super GT 24h and Over Rev (Jaleco): the game list now shows them under these companies instead of Sega.
+- The game list now groups an arcade game under its own maker (`<game manufacturer>` in XML), and under the maker of the board when the file names none.
 
 ### Features
 
@@ -390,7 +406,7 @@ Chipestra（チップエストラ。「チップ」と「オーケストラ」�
 
 Chipestra は作曲用のソフトではなく、VGM などの録音済みの音楽ファイルを再生するソフトでもありません。ROM は含まれていません。
 
-バージョン: Ver 1.015.00
+バージョン: Ver 1.016.00
 
 ### 対応の履歴
 
@@ -620,7 +636,10 @@ NA-1 の基板には、C219（16 ボイスの PCM、サンプルを共有の作�
 
 | システム | 確認したタイトル |
 |---|---|
-| Sega Model 2 | Sega Rally Championship（セガラリーチャンピオンシップ）、Dead or Alive（デッドオアアライブ）、Zero Gunner（ゼロガンナー）、Super GT 24h（スーパーGT24H）、Over Rev（オーバーレブ）: サウンドボードの BGM と効果音 |
+| Sega Model 2 | Sega Rally Championship（セガラリーチャンピオンシップ）: サウンドボードの BGM と効果音 |
+| Tecmo（Sega Model 2） | Dead or Alive（デッドオアアライブ） |
+| Psikyo（Sega Model 2） | Zero Gunner（ゼロガンナー） |
+| Jaleco（Sega Model 2） | Super GT 24h（スーパーGT24H）、Over Rev（オーバーレブ） |
 | ナムコ システム2のハードウェア | バーニングフォース（Burning Force）、ドラゴンセイバー（Dragon Saber） |
 
 Sega Rally Championship（Model 2A）、Dead or Alive（Model 2A）、Zero Gunner（Model 2A）、Super GT 24h（Model 2B）、Over Rev（Model 2C）は、Virtua Fighter 2 と同じ SCSP のサウンドボードです（MAME の srallyc.zip、doaa.zip と doa.zip、zerogunaj.zip と zerogun.zip、sgt24h.zip、overrev.zip）。Sega Rally Championship、Dead or Alive、Over Rev の曲名は、ゲームのサウンドテストの表記です。Zero Gunner と Super GT 24h は番号です。
@@ -633,6 +652,19 @@ Sega Rally Championship（Model 2A）、Dead or Alive（Model 2A）、Zero Gunne
 - 曲の一覧と再生中の曲の表示を「ID | TITLE」の形にしました。
 - Chipestra の起動中は、ゲームごとに、選んでいた曲と曲の一覧の位置を覚えています。
 - XML: `<game>` に `trim_lead` と `dc_block` の属性を足しました（[docs/xml-format.ja.md](docs/xml-format.ja.md) を参照）。
+
+#### Ver 1.016.00
+
+| システム | 確認したタイトル |
+|---|---|
+| タイトー ニンジャウォリアーズのハードウェア | ダライアスII（Darius II） |
+| Taito F2 System | キャメルトライ（Cameltry）、ドンドコドン（Don Doko Don）、プリルラ（PuLiRuLa）、ガンフロンティア（Gun Frontier） |
+| セガ スペースハリアーのハードウェア | ハングオン（Hang-On）、エンデューロレーサー（Enduro Racer） |
+
+ダライアスII は、ニンジャウォリアーズと同じサウンドボードです（MAME の darius2.zip）。F2 System の4作品は、日本版の cameltryj、dondokodj、pulirulaj、gunfrontj を使い、サウンド ROM が入っている親の zip（cameltry、dondokod、pulirula、gunfront）も必要です。ハングオンとエンデューロレーサーは、音源に YM2203 を使う版で、サウンドボードはスペースハリアーと同じです（hangon.zip、および enduror1.zip と enduror.zip）。
+
+- Dead or Alive（Tecmo）、Zero Gunner（Psikyo）、Super GT 24h と Over Rev（Jaleco）のメーカーの表記を直しました。ゲーム一覧では、Sega ではなく、それぞれの会社の下に表示されます。
+- ゲーム一覧のアーケードのゲームは、そのゲームのメーカー（XML の `<game manufacturer>`）の下に並びます。書かれていなければ、基板のメーカーの下です。
 
 ### 機能
 

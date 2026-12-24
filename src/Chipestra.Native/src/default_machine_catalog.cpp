@@ -112,11 +112,18 @@ MachineRegistry BuildDefaultRegistry() {
     spaceharrier_def.Category = MachineCategory::Arcade;
     spaceharrier_def.Manufacturer = "Sega";
     spaceharrier_def.Variants.push_back(MachineVariant{VariantId("SPACEHARRIER_BASE"), "Base"});
+    // The same sound board for drivers that restart a YM2203 timer in its interrupt handler
+    // (Hang-On): the chips are brought up to the Z80 every few cycles, so the interrupt is not late.
+    spaceharrier_def.Variants.push_back(MachineVariant{VariantId("HANGON_BASE"), "Hang-On"});
     // The game XML declares "soundcpu0"/"soundcpu1" and "pcm1"/"pcm2"; an empty `resources`
     // constructs a not-yet-playable SpaceHarrierMachine.
-    spaceharrier_def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+    spaceharrier_def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
         SpaceHarrierSoundRoms roms = AssembleSpaceHarrierSoundRoms(resources);
-        return std::make_unique<SpaceHarrierMachine>(std::move(roms.Z80Program), std::move(roms.SegaPcmSamples));
+        auto machine = std::make_unique<SpaceHarrierMachine>(std::move(roms.Z80Program), std::move(roms.SegaPcmSamples));
+        if (variant.Value() == "HANGON_BASE") {
+            machine->SetRunSliceCycles(SpaceHarrierMachine::kTimerRunSliceCycles);
+        }
+        return machine;
     };
     registry.Register(std::move(spaceharrier_def));
 

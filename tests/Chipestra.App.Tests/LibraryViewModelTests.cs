@@ -177,7 +177,7 @@ namespace Chipestra.App.Tests
         }
 
         [Fact]
-        public void DisplayNodes_ArcadeGame_IgnoresTheGamesManufacturerAndKeepsTheOldLevels()
+        public void DisplayNodes_ArcadeGame_HasNoPublisherLevel()
         {
             GameDefinition arcade = MakeGame("G1", "After Burner II");
             arcade = new GameDefinition
@@ -195,6 +195,38 @@ namespace Chipestra.App.Tests
 
             LibraryTreeNode system = library.DisplayNodes[0].Children[0].Children[0];
             Assert.True(Assert.Single(system.Children).IsGame);
+        }
+
+        [Fact]
+        public void DisplayNodes_ArcadeGames_AreListedUnderTheGamesOwnMaker()
+        {
+            GameDefinition Arcade(string id, string title, string? maker)
+            {
+                GameDefinition game = MakeGame(id, title);
+                return new GameDefinition
+                {
+                    GameId = game.GameId,
+                    Title = game.Title,
+                    MachineId = game.MachineId,
+                    VariantId = game.VariantId,
+                    Manufacturer = maker,
+                    RequiredResources = game.RequiredResources,
+                    Tracks = game.Tracks,
+                };
+            }
+            var catalog = new Dictionary<string, GameDefinition>(StringComparer.Ordinal)
+            {
+                { "G1", Arcade("G1", "Board Maker's Game", null) },
+                { "G2", Arcade("G2", "Another Maker's Game", "Another Maker") },
+            };
+            var library = new LibraryViewModel(catalog, new MachineCatalogLookup());
+
+            LibraryTreeNode category = Assert.Single(library.DisplayNodes);
+            Assert.Equal(2, category.Children.Count);
+            LibraryTreeNode other = category.Children.Single(n => n.Header == "Another Maker");
+            LibraryTreeNode board = category.Children.Single(n => n.Header != "Another Maker");
+            Assert.Equal(board.Children.Single().Header, other.Children.Single().Header);   // the same system name
+            Assert.Equal("Another Maker's Game", other.Children.Single().Children.Single().Header);
         }
 
         [Fact]

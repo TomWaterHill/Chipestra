@@ -15,5 +15,6 @@ void SpaceHarrierMachineSwitchRestartsFromPowerOn();
 void SpaceHarrierViaDefinitionXmlRealRomBringUp();
 void SpaceHarrierViaDefinitionXmlRealRomPlaysEverySong();
 void SpaceHarrierReplayMatchesTheOriginalBoard();
+void HangOnBoardRealRomWritesMatchTheOriginal();
 void SpaceHarrierSongSwitchThroughTheCAbiKeepsPlaying();
 void SfSongSwitchThroughTheCAbiKeepsPlaying();

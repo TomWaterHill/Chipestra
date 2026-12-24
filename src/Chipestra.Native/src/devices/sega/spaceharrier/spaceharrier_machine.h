@@ -52,6 +52,11 @@ public:
     SpaceHarrierMachine(std::vector<std::uint8_t> z80_rom, std::vector<std::uint8_t> pcm_rom,
                   std::uint64_t warmup_frames = kBootWarmupFrames);
 
+    // How often the YM2203 timers are looked at: 64 Z80 cycles are 16 microseconds.
+    static constexpr std::uint64_t kTimerRunSliceCycles = 64;
+    // 0 (the default) runs the Z80 a whole block at a time. Set before Initialize().
+    void SetRunSliceCycles(std::uint64_t cycles) { run_slice_cycles_ = cycles; }
+
     void Initialize() override;
     void Reset() override;
     void Shutdown() override;
@@ -112,6 +117,7 @@ private:
     std::uint64_t cumulative_cycles_executed_ = 0;
     std::uint64_t block_base_cycles_ = 0;
     std::uint64_t sound_sync_cursor_ = 0;
+    std::uint64_t run_slice_cycles_ = 0;
     std::vector<LogicalChannel> channels_;
     bool channels_registered_ = false;
     bool command_sent_since_reset_ = false;

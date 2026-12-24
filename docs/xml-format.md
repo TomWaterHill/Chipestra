@@ -26,7 +26,7 @@ The files shipped in `xml` follow one rule, so that a new file has an obvious pl
 the program ignores the folders.
 
 ```
-xml/Arcade/<maker of the board>/<board>/<file>.xml
+xml/Arcade/<maker of the game>/<board>/<file>.xml
 xml/Console/<maker of the console>/<console>/<publisher>/<file>.xml
 ```
 
@@ -34,7 +34,8 @@ xml/Console/<maker of the console>/<console>/<publisher>/<file>.xml
   are removed), keeping the capitals: `Data East` becomes `DataEast`, `68000 Based` becomes `68000Based`,
   `X-Board` becomes `XBoard`, `Caveman Ninja Hardware` becomes `CavemanNinjaHardware`. A leading `The ` of a board name is dropped (`The Ninja Warriors` is
   `NinjaWarriors`).
-- The maker and the board (or console) are the ones shown in the game list (section 3); the console's
+- The maker and the board (or console) are the ones shown in the game list (section 3): for an arcade game the
+  maker is the file's `manufacturer` (the board's maker when the file names none); the console's
   publisher is the file's `manufacturer`. The category is `Arcade` or `Console`.
 - The repository's tests check that each shipped file is in the folders its content names.
 
@@ -70,13 +71,13 @@ Examples: `Arcade/Sega/XBoard/gprider.xml`, `Arcade/Taito/F2System/metalblk.xml`
 | `title` | yes | Name shown in the game list. At most 127 bytes of UTF-8. |
 | `machine` | yes | The board (sound hardware) the game runs on. See the table below. At most 63 bytes. |
 | `variant` | yes | The variant of that board. See the table below. At most 63 bytes. |
-| `manufacturer` | no | Arcade: informational only (the manufacturer in the game list comes from the board). Console: the **publisher** of the game, shown as its own level in the game list (see below). At most 63 bytes. |
+| `manufacturer` | no | Arcade: the maker the game is listed under in the game list; without it, the maker of the board. Console: the **publisher** of the game, shown as its own level in the game list (see below). At most 63 bytes. |
 | `archive` | no | Name of the ROM set, used to find the ROM files (see section 4). At most 63 bytes. |
 | `level_gain_db` | no | The correction, in decibels, that brings the songs of this game to the common loudness (see below). A number between -30 and 30 (both included), for example `-7.5` or `+4.2`; the whole text must be the number (`3dB`, `nan` and `inf` are not numbers). Not written or empty: 0. A value that is not a number, or outside that range, is an error in this file: `<game>: level_gain_db "..." is not a number of dB between -30 and 30`. |
 | `dc_block` | no | `true` removes a constant offset from the sound of the game (see below). `false` or not written: the sound is not touched. Any other value is an error in this file: `<game>: dc_block "..." is not "true" or "false"`. |
 | `trim_lead` | no | `true` drops the silence between a song request and its first sound (see below). `false` or not written: the song plays as the board plays it. Any other value is an error in this file: `<game>: trim_lead "..." is not "true" or "false"`. |
 
-**Game list levels.** The list is `ARCADE` or `CONSOLE`, then the maker of the hardware, then the system, then the game. For a console game there is one more level between the system and the game, the publisher, taken from `manufacturer`: for example `CONSOLE > Nintendo > NES > Hudson > Star Soldier`. A console game without `manufacturer` (or with an empty one) is listed under a publisher named `Unknown`; it is not an error. Games of one publisher are listed together, publishers in alphabetical order. Arcade games are listed as before and ignore `manufacturer`.
+**Game list levels.** The list is `ARCADE` or `CONSOLE`, then the maker, then the system, then the game. For an arcade game the maker is `manufacturer` (the maker of the board without it), so a game by another company on a board is listed under that company (for example `ARCADE > Tecmo > Model 2`); for a console game it is the maker of the console. For a console game there is one more level between the system and the game, the publisher, taken from `manufacturer`: for example `CONSOLE > Nintendo > NES > Hudson > Star Soldier`. A console game without `manufacturer` (or with an empty one) is listed under a publisher named `Unknown`; it is not an error. Games of one publisher are listed together, publishers in alphabetical order. Arcade games have no publisher level.
 
 A required attribute that is missing or empty is an error. Values longer than the limits above are
 silently cut off (at the byte limit, which can split a multi-byte character).

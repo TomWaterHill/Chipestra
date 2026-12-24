@@ -1,0 +1,27 @@
+<chipestra>
+  <game id="hangon" title="ハングオン" manufacturer="Sega" machine="SEGA_SPACEHARRIER" variant="HANGON_BASE"
+        archive="hangon" level_gain_db="10.1">
+    <resources>
+      <rom name="soundcpu0" file="epr-6833.ic73" size="16384" crc32="3b942f5f"/>
+      <rom name="pcm1"      file="epr-6831.ic5"  size="32768" crc32="cfef5481"/>
+      <rom name="pcm2"      file="epr-6832.ic6"  size="32768" crc32="4165aea5"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C96" title="Title (タイトル)" command="0x96"/>
+      <track id="C9D" title="Main Theme (メインBGM)" command="0x9d"/>
+      <track id="C81" title="Goal Music (ゴール)" command="0x81"/>
+      <track id="C82" title="Name Entry (ネーミング)" command="0x82"/>
+      <track id="C8A" title="[SFX] Skid" command="0x8a"/>
+      <track id="C8C" title="[SFX] Safety Area" command="0x8c"/>
+      <track id="C89" title="[SFX] Rebound" command="0x89" loops="false"/>
+      <track id="C90" title="[SFX] Crash" command="0x90" loops="false"/>
+      <track id="C92" title="[SFX] Alarm 1" command="0x92" loops="false"/>
+      <track id="C93" title="[SFX] Alarm 2" command="0x93" loops="false"/>
+      <track id="C94" title="[SFX] Alarm 3" command="0x94" loops="false"/>
+      <track id="C95" title="[SFX] Alarm 4" command="0x95" loops="false"/>
+      <track id="C9B" title="[SFX] Bike Sound R" command="0x9b" loops="false"/>
+      <track id="C9C" title="[SFX] Bike Sound L" command="0x9c" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

@@ -1,0 +1,33 @@
+<chipestra>
+  <game id="dondokodj" title="ドンドコドン" manufacturer="Taito"
+        machine="TAITO_F2SYSTEM" variant="METALBLACK_BASE"
+        archive="dondokod" level_gain_db="-2.1">
+    <resources>
+      <rom name="soundcpu" file="b95-08.bin" size="65536" crc32="b5aa49e1"/>
+      <rom name="adpcma" file="b95-04.bin" size="524288" crc32="ac4c1716"/>
+      <rom name="adpcmb" file="b95-04.bin" size="524288" crc32="ac4c1716"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C07" title="Title Demo" command="0x07" loops="false"/>
+      <track id="C08" title="Opening Demo" command="0x08" loops="false"/>
+      <track id="C09" title="Sylvan Land [Round 1 BGM]" command="0x09"/>
+      <track id="C0F" title="Bonus Stage" command="0x0f" loops="false"/>
+      <track id="C0A" title="Sweet Land [Round 2 BGM]" command="0x0a"/>
+      <track id="C16" title="Hurry Up!! [Time Out]" command="0x16"/>
+      <track id="C15" title="Map Preview" command="0x15" loops="false"/>
+      <track id="C0B" title="Ice Land [Round 3 BGM]" command="0x0b"/>
+      <track id="C4D" title="Secret Room [Warp]" command="0x4d" loops="false"/>
+      <track id="C11" title="Secret Room" command="0x11"/>
+      <track id="C0C" title="Wonderland [Round 4 BGM]" command="0x0c"/>
+      <track id="C0D" title="Dungeon [Round 5 BGM]" command="0x0d"/>
+      <track id="C10" title="Boss Scene" command="0x10"/>
+      <track id="C13" title="Bad End" command="0x13"/>
+      <track id="C4F" title="Castle in The Sky [Intro]" command="0x4f" loops="false"/>
+      <track id="C0E" title="Castle in The Sky [Round 6 BGM]" command="0x0e"/>
+      <track id="C12" title="Happy End" command="0x12"/>
+      <track id="C19" title="Game Over" command="0x19" loops="false"/>
+      <track id="C14" title="Name Register" command="0x14"/>
+    </tracks>
+  </game>
+</chipestra>

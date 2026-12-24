@@ -1,0 +1,44 @@
+<chipestra>
+  <game id="pulirulaj" title="プリルラ" manufacturer="Taito"
+        machine="TAITO_F2SYSTEM" variant="METALBLACK_BASE"
+        archive="pulirula" level_gain_db="1.9">
+    <resources>
+      <rom name="soundcpu" file="c98-14.rom" size="131072" crc32="a858e17c"/>
+      <rom name="adpcma" file="c98-01.rom" size="1048576" crc32="197f66f5"/>
+      <rom name="adpcmb" file="c98-01.rom" size="1048576" crc32="197f66f5"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C0A" title="Attract Mode" command="0x0a" loops="false"/>
+      <track id="C09" title="Radish Land -Prologue-" command="0x09"/>
+      <track id="C08" title="Credit" command="0x08" loops="false"/>
+      <track id="C21" title="Selection" command="0x21"/>
+      <track id="C0B" title="Grandfather&#x27;s Room" command="0x0b"/>
+      <track id="C0D" title="BGM 1 - Town of Zak &amp; Mell" command="0x0d"/>
+      <track id="C0C" title="Underearth - Radio Tone (unused)" command="0x0c"/>
+      <track id="C17" title="Boss - Normal Version" command="0x17"/>
+      <track id="C0F" title="BGM 2 - Stuck of Cristals" command="0x0f"/>
+      <track id="C3E" title="Boss - Cliff Failure" command="0x3e"/>
+      <track id="C61" title="Round Clear" command="0x61" loops="false"/>
+      <track id="C6E" title="Foolish Code" command="0x6e"/>
+      <track id="C10" title="BGM 3 - Town of Noids" command="0x10"/>
+      <track id="C64" title="Boss - Kagamijishi" command="0x64"/>
+      <track id="C1D" title="Intermission" command="0x1d" loops="false"/>
+      <track id="C11" title="BGM 4 - Desert" command="0x11"/>
+      <track id="C1C" title="Special Magic - Rapman" command="0x1c"/>
+      <track id="C1B" title="Special Magic - Mr. Mikata" command="0x1b"/>
+      <track id="C12" title="BGM 5 - Exhausted Town" command="0x12"/>
+      <track id="C65" title="Boss - Shaman" command="0x65"/>
+      <track id="C13" title="BGM 6 - Escher World" command="0x13"/>
+      <track id="C16" title="BGM 7 - The Sky, Above the Clouds (unused)" command="0x16"/>
+      <track id="C6F" title="Lively Code" command="0x6f"/>
+      <track id="C15" title="BGM 8 - Snow Field, Bosket of Memory" command="0x15"/>
+      <track id="C1A" title="Special Magic - Cradlesong (unused)" command="0x1a"/>
+      <track id="C14" title="BGM 9 - Messed-up Cave" command="0x14"/>
+      <track id="C19" title="All Rounds Clear" command="0x19" loops="false"/>
+      <track id="C1E" title="Ending" command="0x1e"/>
+      <track id="C20" title="Game Over" command="0x20" loops="false"/>
+      <track id="C1F" title="Name Regist" command="0x1f"/>
+    </tracks>
+  </game>
+</chipestra>

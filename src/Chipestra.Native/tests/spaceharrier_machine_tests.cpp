@@ -296,7 +296,8 @@ void SpaceHarrierMachineRegisteredInDefaultCatalog() {
     Check(def->Category == MachineCategory::Arcade, "catalog: SEGA_SPACEHARRIER Category == Arcade");
     Check(def->Manufacturer == "Sega", "catalog: SEGA_SPACEHARRIER Manufacturer == Sega");
     Check(def->DisplayName == "Space Harrier", "catalog: SEGA_SPACEHARRIER DisplayName == Space Harrier");
-    Check(def->Variants.size() == 1 && def->Variants[0].Id == VariantId("SPACEHARRIER_BASE"), "catalog: the only variant is SPACEHARRIER_BASE");
+    Check(def->Variants.size() == 2 && def->Variants[0].Id == VariantId("SPACEHARRIER_BASE") && def->Variants[1].Id == VariantId("HANGON_BASE"),
+          "catalog: the variants are SPACEHARRIER_BASE and HANGON_BASE");
     std::unique_ptr<IMachine> machine = DefaultMachineRegistry().Create(MachineId("SEGA_SPACEHARRIER"), VariantId("SPACEHARRIER_BASE"), MachineResources{});
     Check(machine != nullptr, "catalog: Create() builds a Machine even with no resources");
     if (!machine) return;
@@ -470,6 +471,102 @@ void SpaceHarrierViaDefinitionXmlRealRomPlaysEverySong() {
         }
     }
     Check(played > 0 && silent == 0, "every track of sharrier_arcade.xml makes sound within 3 seconds");
+}
+
+void HangOnBoardRealRomWritesMatchTheOriginal() {
+    std::printf("HangOnBoardRealRomWritesMatchTheOriginal\n");
+    const char* romRootEnv = GetEnvVar("CHIPESTRA_ROM_ROOT");
+    const char* referenceEnv = GetEnvVar("CHIPESTRA_REFERENCE_DIR");
+    if (romRootEnv == nullptr || romRootEnv[0] == '\0' || referenceEnv == nullptr || referenceEnv[0] == '\0') {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT and CHIPESTRA_REFERENCE_DIR are needed\n");
+        return;
+    }
+    // The references hold the YM2203 ("Y register value") and SegaPCM ("P address value") writes of the original
+    // boards after one command. Hang-On's two songs are compared write for write (their tempo comes from a timer
+    // that the handler restarts); Enduro Racer's by the number of YM2203 writes in two seconds.
+    struct Case {
+        const char* game;
+        const char* track;
+        std::uint8_t command;
+        std::size_t writes;
+    };
+    for (const Case& test : {Case{"hangon", "C81", 0x81, 3000}, Case{"hangon", "C90", 0x90, 3000},
+                             Case{"enduror1", "C81", 0x81, 0}, Case{"enduror1", "C85", 0x85, 0}}) {
+        const std::filesystem::path logPath =
+            ReferenceFolder("sega_hangon", "", "real_game") / test.game / (std::string(test.track) + ".txt");
+        std::ifstream log(logPath);
+        if (!log) {
+            std::printf("  SKIP: %s not found\n", logPath.string().c_str());
+            return;
+        }
+        std::vector<std::string> original;
+        std::vector<double> originalTimes;
+        std::string line;
+        while (std::getline(log, line)) {
+            double t = 0;
+            char kind = 0;
+            unsigned a = 0, b = 0;
+            if (std::sscanf(line.c_str(), "%lf %c %x %x", &t, &kind, &a, &b) != 4) continue;
+            char text[16];
+            std::snprintf(text, sizeof(text), "%c %02X %02X", kind, a, b);
+            original.push_back(text);
+            originalTimes.push_back(t);
+        }
+        Check(!original.empty(), "the recording of the original board is read");
+        if (original.empty()) return;
+
+        const auto xml = FindDefinitionXml((std::string(test.game) + ".xml").c_str());
+        Check(xml.has_value(), "the game definition is found");
+        if (!xml.has_value()) return;
+        const XmlParseResult parsed = ParseGameDefinition(*ReadFileText(*xml));
+        const ResourceResolver resolver{std::filesystem::path(romRootEnv)};
+        const ResourceResolutionResult resources = resolver.Resolve(parsed.Definition.BuildRequiredResources());
+        if (!resources.Ok) {
+            std::printf("  SKIP: the ROMs of %s are not available\n", test.game);
+            return;
+        }
+        SpaceHarrierSoundRoms roms = AssembleSpaceHarrierSoundRoms(resources.Resources);
+        SpaceHarrierMachine machine(std::move(roms.Z80Program), std::move(roms.SegaPcmSamples));
+        machine.SetRunSliceCycles(SpaceHarrierMachine::kTimerRunSliceCycles);
+        machine.Initialize();
+
+        std::vector<std::string> played;
+        std::vector<double> playedTimes;
+        bool started = false;
+        machine.SetBusObserverForTest([&](const SpaceHarrierMachine::BusEvent& e) {
+            using Kind = SpaceHarrierMachine::BusEvent::Kind;
+            if (e.kind == Kind::LatchRead && e.value == test.command) started = true;
+            if (!started || (e.kind != Kind::YmData && e.kind != Kind::PcmWrite)) return;
+            char text[16];
+            std::snprintf(text, sizeof(text), "%c %02X %02X", e.kind == Kind::YmData ? 'Y' : 'P', e.address, e.value);
+            played.push_back(text);
+            playedTimes.push_back(static_cast<double>(e.z80Cycle) / kZ80Hz);
+        });
+        MusicCommand command{};
+        command.Kind = MusicCommandKind::Raw;
+        command.Value = test.command;
+        machine.SendCommand(command);
+        RenderBlocks(machine, 192000 * 4);
+
+        if (test.writes != 0) {
+            const bool enough = original.size() >= test.writes && played.size() >= test.writes;
+            Check(enough, "both boards write enough to be compared");
+            if (!enough) continue;
+            Check(std::equal(original.begin(), original.begin() + test.writes, played.begin()),
+                  "the first writes after the command are the original's, in the same order");
+            const double ratio = (playedTimes[test.writes - 1] - playedTimes[0]) /
+                                 (originalTimes[test.writes - 1] - originalTimes[0]);
+            Check(ratio > 0.99 && ratio < 1.01, "and they take as long as on the original board");
+        } else {
+            auto inTwoSeconds = [](const std::vector<std::string>& w, const std::vector<double>& t) {
+                std::size_t n = 0;
+                for (std::size_t i = 0; i < w.size() && t[i] - t[0] < 2.0; ++i) n += w[i][0] == 'Y';
+                return static_cast<double>(n);
+            };
+            const double ratio = inTwoSeconds(played, playedTimes) / inTwoSeconds(original, originalTimes);
+            Check(ratio > 0.97 && ratio < 1.03, "the music runs at the original's pace");
+        }
+    }
 }
 
 void SpaceHarrierReplayMatchesTheOriginalBoard() {

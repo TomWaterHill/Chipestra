@@ -197,15 +197,19 @@ namespace Chipestra.App.ViewModels
             foreach (GameDefinition game in catalog.Values.OrderBy(g => g.Title, StringComparer.OrdinalIgnoreCase))
             {
                 MachineInfo? machine = machines.Find(game.MachineId);
-            // MachineInfo is authoritative for grouping, not GameDefinition.Manufacturer
-            // (informational only). Falls back to something reasonable if the machine isn't registered.
+            // An arcade game is listed under its own maker (<game manufacturer="...">), which may not be the maker
+            // of the board; without one, under the board's maker. A console game is listed under the console's maker.
                 string category = !string.IsNullOrEmpty(machine?.Category) ? machine.Value.Category : "ARCADE";
                 string manufacturer = !string.IsNullOrEmpty(machine?.Manufacturer) ? machine.Value.Manufacturer : "Unknown";
+                if (!string.Equals(category, "CONSOLE", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(game.Manufacturer))
+                {
+                    manufacturer = game.Manufacturer.Trim();
+                }
                 string system = game.SystemName(!string.IsNullOrEmpty(machine?.DisplayName) ? machine.Value.DisplayName : game.MachineId);
 
                 if (!categories.TryGetValue(category, out Dictionary<string, Dictionary<string, LibraryTreeNode>>? manufacturers))
                 {
-                    manufacturers = new Dictionary<string, Dictionary<string, LibraryTreeNode>>(StringComparer.Ordinal);
+                    manufacturers = new Dictionary<string, Dictionary<string, LibraryTreeNode>>(StringComparer.OrdinalIgnoreCase);
                     categories[category] = manufacturers;
                 }
                 if (!manufacturers.TryGetValue(manufacturer, out Dictionary<string, LibraryTreeNode>? systems))

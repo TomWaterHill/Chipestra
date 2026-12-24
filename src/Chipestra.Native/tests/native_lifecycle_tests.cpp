@@ -57,6 +57,7 @@
 #include "ninja_warriors_reference_tests.h"
 #include "metalblack_machine_tests.h"
 #include "metalblack_reference_tests.h"
+#include "taito_ym2610_reference_tests.h"
 #include "z80_adapter_tests.h"
 #include "m68000_adapter_tests.h"
 #include "model2_scsp_machine_tests.h"
@@ -1588,6 +1589,18 @@ int main() {
         std::printf(g_failures == 0 ? "native lifecycle tests (Ninja Warriors only): all checks passed\n" : "native lifecycle tests (Ninja Warriors only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
+    // CHIPESTRA_TEST_GROUP=taitoym2610 runs only the comparison of the Taito YM2610 games with the original.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "taitoym2610") {
+        TaitoYm2610RealRomWritesMatchTheOriginal();
+        std::printf(g_failures == 0 ? "native lifecycle tests (Taito YM2610 only): all checks passed\n" : "native lifecycle tests (Taito YM2610 only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
+    // CHIPESTRA_TEST_GROUP=hangon runs only the comparison of the Hang-On sound board with the original.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "hangon") {
+        HangOnBoardRealRomWritesMatchTheOriginal();
+        std::printf(g_failures == 0 ? "native lifecycle tests (Hang-On only): all checks passed\n" : "native lifecycle tests (Hang-On only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
     // CHIPESTRA_TEST_GROUP=tceptor runs only the Namco Thunder Ceptor board tests.
     if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "tceptor") {
         NamcoTceptorMachineIsRegistered();
@@ -1755,6 +1768,7 @@ int main() {
         SpaceHarrierViaDefinitionXmlRealRomBringUp();
         SpaceHarrierViaDefinitionXmlRealRomPlaysEverySong();
         SpaceHarrierReplayMatchesTheOriginalBoard();
+        HangOnBoardRealRomWritesMatchTheOriginal();
         SpaceHarrierSongSwitchThroughTheCAbiKeepsPlaying();
         SfSongSwitchThroughTheCAbiKeepsPlaying();
         std::printf(g_failures == 0 ? "native lifecycle tests (Space Harrier only): all checks passed\n" : "native lifecycle tests (Space Harrier only): %d check(s) FAILED\n", g_failures);
@@ -2457,6 +2471,7 @@ int main() {
     RUN_TEST(SpaceHarrierViaDefinitionXmlRealRomBringUp);
     RUN_TEST(SpaceHarrierViaDefinitionXmlRealRomPlaysEverySong);
     RUN_TEST(SpaceHarrierReplayMatchesTheOriginalBoard);
+    RUN_TEST(HangOnBoardRealRomWritesMatchTheOriginal);
     RUN_TEST(SpaceHarrierSongSwitchThroughTheCAbiKeepsPlaying);
     RUN_TEST(EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset);
     RUN_TEST(SelectingATrackWhilePausedStartsTheNewSongFromAFreshPipeline);
@@ -2545,6 +2560,7 @@ int main() {
     RUN_TEST(MetalBlackAudiocpuPollingDiagnostic);
     RUN_TEST(MetalBlackYm2610RegisterTraceDiagnostic);
     RUN_TEST(MetalBlackKeyOnSweepDiagnostic);
+    RUN_TEST(TaitoYm2610RealRomWritesMatchTheOriginal);
 
     RUN_TEST(SegaPcmVoiceRegisterReadback);
     RUN_TEST(SegaPcmVoiceEnableAndBankSelect);

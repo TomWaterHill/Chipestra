@@ -1,0 +1,31 @@
+<chipestra>
+  <game id="gunfrontj" title="ガンフロンティア" manufacturer="Taito"
+        machine="TAITO_F2SYSTEM" variant="METALBLACK_BASE"
+        archive="gunfront" level_gain_db="1.1">
+    <resources>
+      <rom name="soundcpu" file="c71-12.ic49" size="65536" crc32="0038c7f8"/>
+      <rom name="adpcma" file="c71-01.ic29" size="1048576" crc32="0e73105a"/>
+      <rom name="adpcmb" file="c71-01.ic29" size="1048576" crc32="0e73105a"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C34" title="Red &amp; Yellow [Attract Mode]" command="0x34"/>
+      <track id="C3D" title="Credit" command="0x3d" loops="false"/>
+      <track id="C09" title="[SFX] Take Off" command="0x09" loops="false"/>
+      <track id="C37" title="Desert Mountain Storm [BGM 1]" command="0x37"/>
+      <track id="C3B" title="Welcome to Heaven [Boss]" command="0x3b"/>
+      <track id="C3E" title="In the Sky [BGM 5 &amp; 6]" command="0x3e"/>
+      <track id="C38" title="Ka.Ra.Me.Te [BGM 3]" command="0x38"/>
+      <track id="C42" title="Moai [Bad Ending]" command="0x42" loops="false"/>
+      <track id="C26" title="[SFX] Wind" command="0x26" loops="false"/>
+      <track id="C3A" title="To the Wildness [BGM 4]" command="0x3a"/>
+      <track id="C3F" title="Yunfore [BGM 7]" command="0x3f"/>
+      <track id="C40" title="Maspy [Last Boss]" command="0x40"/>
+      <track id="C41" title="Overcast [Good Ending - Later Part]" command="0x41" loops="false"/>
+      <track id="C43" title="Unprost [Name Regist]" command="0x43" loops="false"/>
+      <track id="C39" title="Ka.Ra.Me.Te [BGM 3] - w/o intro" command="0x39"/>
+      <track id="C22" title="Title Screen" command="0x22" loops="false"/>
+      <track id="C3C" title="Unused" command="0x3c" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

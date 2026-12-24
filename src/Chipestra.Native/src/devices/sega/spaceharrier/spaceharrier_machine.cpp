@@ -206,12 +206,20 @@ void SpaceHarrierMachine::Render(EmuDuration duration, LogicalChannelSink* sink)
         clock_converter_.TicksToCycles(EmuDuration(cumulative_ticks_processed_));
     const std::uint64_t cycles =
         targetCumulativeCycles > cumulative_cycles_executed_ ? targetCumulativeCycles - cumulative_cycles_executed_ : 0;
-    block_base_cycles_ = cumulative_cycles_executed_;
-    sound_sync_cursor_ = 0;
-    z80_->Execute(cycles);
-    const std::uint64_t consumed = z80_->CyclesConsumedThisCall();
-    SyncSoundDevices(consumed > cycles ? consumed : cycles);
-    cumulative_cycles_executed_ += consumed;
+    // A timer interrupt reaches the Z80 when the YM2203 is next advanced, so a board whose driver
+    // restarts the timer in its handler is run in short slices.
+    std::uint64_t done = 0;
+    do {
+        const std::uint64_t slice =
+            run_slice_cycles_ != 0 && run_slice_cycles_ < cycles - done ? run_slice_cycles_ : cycles - done;
+        block_base_cycles_ = cumulative_cycles_executed_;
+        sound_sync_cursor_ = 0;
+        z80_->Execute(slice);
+        const std::uint64_t consumed = z80_->CyclesConsumedThisCall();
+        SyncSoundDevices(consumed > slice ? consumed : slice);
+        cumulative_cycles_executed_ += consumed;
+        done += run_slice_cycles_ != 0 && consumed < slice ? slice : consumed;
+    } while (run_slice_cycles_ != 0 && done < cycles);
 
     UpdateChannelStereoRouting();
 

@@ -577,6 +577,7 @@ add_executable(chipestra_native_tests
     tests/ninja_warriors_reference_tests.cpp
     tests/metalblack_machine_tests.cpp
     tests/metalblack_reference_tests.cpp
+    tests/taito_ym2610_reference_tests.cpp
 )
 
 target_include_directories(chipestra_native_tests PRIVATE include src ${CMAKE_CURRENT_SOURCE_DIR}/../../thirdparty)
