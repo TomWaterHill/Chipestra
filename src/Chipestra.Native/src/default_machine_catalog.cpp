@@ -757,7 +757,8 @@ MachineRegistry BuildDefaultRegistry() {
         def.DisplayName = "System 2";
         def.Category = MachineCategory::Arcade;
         def.Manufacturer = "Namco";
-        for (const char* variant : {"FINALLAP_BASE", "ORDYNE_BASE", "VALKYRIE_BASE", "DIRTFOX_BASE", "METLHAWK_BASE"}) {
+        for (const char* variant : {"FINALLAP_BASE", "ORDYNE_BASE", "VALKYRIE_BASE", "DIRTFOX_BASE", "METLHAWK_BASE",
+                                    "BURNFORCE_BASE", "DSABER_BASE"}) {
             def.Variants.push_back(MachineVariant{VariantId(variant), variant});
         }
         def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
@@ -768,9 +769,27 @@ MachineRegistry BuildDefaultRegistry() {
             };
             // The route gains of the MAME configurations: the YM2151 and the C140 to each speaker.
             NamcoSystem2Machine::Mix mix{0.80f, 0.75f};
-            if (variant.Value() == "VALKYRIE_BASE") mix = {1.0f, 0.45f};
+            if (variant.Value() == "VALKYRIE_BASE" || variant.Value() == "BURNFORCE_BASE" || variant.Value() == "DSABER_BASE") {
+                mix = {1.0f, 0.45f};
+            }
             else if (variant.Value() == "DIRTFOX_BASE" || variant.Value() == "METLHAWK_BASE") mix = {0.80f, 1.0f};
-            return std::make_unique<NamcoSystem2Machine>(take("audio"), take("voice1"), take("voice2"), mix);
+            std::vector<std::uint8_t> program = take("audio");
+            const std::vector<std::uint8_t> program2 = take("audio2");  // the second program ROM, at 0x20000
+            if (!program2.empty()) {
+                program.resize(NamcoSystem2Machine::kAudioRomSize, 0);
+                program.insert(program.end(), program2.begin(), program2.end());
+            }
+            auto machine = std::make_unique<NamcoSystem2Machine>(std::move(program), take("voice1"), take("voice2"), mix);
+            // Request slots, observed from the writes of each game's main CPU.
+            if (variant.Value() == "BURNFORCE_BASE") {
+                machine->SetRequestSlots(0x110, 0x210);
+                machine->SetStartupByte(0x7FD, 0xA6, 0x6A);
+            }
+            else if (variant.Value() == "DSABER_BASE") {
+                machine->SetRequestSlots(0x111, 0x211);
+                machine->SetArrangeBank(0x80);  // the Dragon Spirit arrange songs (command numbers 0x1NN)
+            }
+            return machine;
         };
         registry.Register(std::move(def));
     }

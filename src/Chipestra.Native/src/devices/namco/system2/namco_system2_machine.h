@@ -44,9 +44,12 @@ public:
     static constexpr std::uint16_t kHandshakeOffset = 0x3A;
     static constexpr std::uint8_t kHandshakeValue = 0xA6;
     static constexpr std::uint8_t kRequestFlag = 0x40;
+    static constexpr std::uint16_t kBankOffsetByte = 0x7F9;
     static constexpr std::uint8_t kControlTrackBit = 0x80;
 
+    // The program ROM: 128 KB (eight 16 KB banks) or, for a game with two program ROMs, 256 KB (sixteen banks).
     static constexpr std::size_t kAudioRomSize = 0x20000;
+    static constexpr std::size_t kLargeAudioRomSize = 0x40000;
     static constexpr std::uint64_t kBootWarmupFrames = 96'000ull;  // 0.5 s
     static constexpr std::uint64_t kBlockFrames = 256;
 
@@ -65,9 +68,30 @@ public:
     // A byte of the dual-port RAM that the main board sets up before the sound program starts (Winning Run: Suzuka Grand Prix
     // sets the sample bank number its effects use). Applied at every start of the board.
     void SetDualPortPreset(std::uint16_t offset, std::uint8_t value) { dpram_preset_.emplace_back(offset, value); }
+    // A byte the main board changes while the sound program starts: it holds `first` until the program has read it, then
+    // `then`. Burning Force waits for 0xA6 and then for 0x6A at offset 0x7FD before it starts.
+    void SetStartupByte(std::uint16_t offset, std::uint8_t first, std::uint8_t then) {
+        SetDualPortPreset(offset, first);
+        startup_offset_ = offset & 0x7ff;
+        startup_first_ = first;
+        startup_then_ = then;
+        has_startup_byte_ = true;
+    }
     // The sound program of Winning Run: Suzuka Grand Prix has a third request slot (effect requests 0x02-0x0F start its race
     // music); the sound programs of the other games do not.
     void EnableThirdSlot() { third_slot_enabled_ = true; }
+    // Where the game's main CPU writes its requests. The default is the song slot 0x100 and the effect slot 0x200, each a number
+    // followed by the request flag.
+    void SetRequestSlots(std::uint16_t song, std::uint16_t effect) {
+        song_slot_ = song;
+        effect_slot_ = effect;
+    }
+
+    // Dragon Saber's sound program adds the byte at offset 0x7F9 (set by the game's main CPU) to the bank numbers of its
+    // song and sample tables: 0 is the game's own set, `bank` the arranged songs of Dragon Spirit under the same numbers. A
+    // command number with the high byte 1 selects the arranged set.
+    void SetArrangeBank(std::uint8_t bank) { arrange_bank_ = bank; }
+    bool AcceptsWideCommand() const override { return arrange_bank_ != 0; }
 
     void Initialize() override;
     void Reset() override;
@@ -115,8 +139,16 @@ private:
     Mix mix_;
     bool system21_ = false;
     bool third_slot_enabled_ = false;
+    std::uint16_t song_slot_ = kSongSlot;
+    std::uint16_t effect_slot_ = kEffectSlot;
+    std::uint8_t arrange_bank_ = 0;
     std::array<std::uint8_t, 0x800> dpram_{};
     std::vector<std::pair<std::uint16_t, std::uint8_t>> dpram_preset_;
+    bool has_startup_byte_ = false;
+    bool startup_byte_pending_ = false;
+    std::uint16_t startup_offset_ = 0;
+    std::uint8_t startup_first_ = 0;
+    std::uint8_t startup_then_ = 0;
     std::array<std::uint8_t, 0x2000> ram_{};
     std::uint32_t bank_ = 0;
 

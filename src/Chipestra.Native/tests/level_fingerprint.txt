@@ -7,12 +7,15 @@ battlemania.xml BGM_16 -31.59 -17.53
 battlemania2.xml BGM_01 -29.95 -15.78
 bosco.xml F0D -46.01 -19.97
 bubsys.xml 2 -28.20 -14.77
+burnforc.xml E29 -35.77 -17.93
 darius.xml 35 -41.32 -20.23
 daytona.xml 8 -24.52 -8.19
 daytona2.xml MPEG_01 -21.61 -4.80
 digdug.xml 80 -41.89 -22.74
 dirtfoxj.xml C01 -32.12 -23.06
+doa.xml 00 -34.04 -18.38
 drgnbstr.xml 05 -23.36 -8.26
+dsaberj.xml E08 -31.89 -14.93
 dspirit.xml 1 -16.19 -4.66
 fa.xml N04 -34.29 -10.06
 finallapjc.xml C05 -23.44 -10.51
@@ -39,6 +42,7 @@ numanathj.xml N70 -16.36 -3.93
 ordynej.xml C01 -35.36 -21.98
 outfxiesj.xml C9C -32.15 -13.90
 outrun.xml 1 -28.07 -9.94
+overrev.xml 00 -45.78 -31.47
 pacland.xml 05 -35.34 -11.91
 pacmania.xml 00 -26.13 -6.19
 pacmaniaj.xml 00 -25.41 -5.04
@@ -47,13 +51,14 @@ polepos2.xml W07 -40.25 -19.77
 pstar4.xml BGM_AC -31.21 -17.03
 puckman.xml E1_02 -36.87 -15.36
 raveracej.xml C5D -34.34 -20.57
-rchase2.xml 1 -28.51 -9.99
+rchase2.xml 1 -30.14 -9.99
 ridgera2j.xml C5C -36.44 -18.44
 ridgeracj.xml C40 -35.53 -17.02
 rthunder.xml BGM_9A -26.81 -10.61
 rthunder_arcade.xml S05 -37.66 -17.36
-scud.xml SCSP_00 -33.68 -17.67
+scud.xml SCSP_00 -33.65 -17.72
 sf.xml 1 -34.27 -13.62
+sgt24h.xml 00 -46.96 -30.67
 sharrier.xml PWM_LOGO -27.93 -8.64
 sharrier_arcade.xml BGM_AD -31.23 -18.48
 silversurfer.xml BGM_00 -25.26 -12.13
@@ -63,6 +68,7 @@ sorcerian.xml BGM_01 -37.61 -20.90
 souledgeja.xml C10 -38.76 -22.98
 spaceharrier2.xml BGM_24 -42.44 -17.57
 srally2.xml MPEG_02 -18.52 -3.41
+srallyc.xml 03 -47.40 -30.88
 starbladj.xml C02 -58.78 -33.00
 starcruiser.xml BGM_00 -43.64 -26.05
 starsoldier.xml 1 -24.37 -9.24
@@ -78,8 +84,8 @@ toypop.xml 5B -35.10 -11.81
 valkyrie.xml C05 -36.83 -15.38
 vaportra.xml 2 -18.02 -4.64
 vf.xml BGM_82 -34.51 -17.53
-vf2.xml 1 -22.36 -8.09
-vf3.xml A01000 -27.00 -12.76
+vf2.xml 2 -32.51 -18.44
+vf3.xml A01000 -27.00 -12.71
 vf_arcade.xml 16 -30.66 -12.23
 vr_arcade.xml 65 -24.85 -8.97
 vrdx.xml PWM_06 -25.75 -6.14
@@ -87,3 +93,4 @@ winrun.xml C03 -45.25 -26.19
 winrungp.xml C01 -30.73 -22.02
 xevious.xml 00 -35.73 -15.05
 youkaidk2.xml 00 -27.79 -6.93
+zerogun.xml 00 -36.64 -22.09

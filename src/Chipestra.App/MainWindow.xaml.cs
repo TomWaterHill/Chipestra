@@ -38,6 +38,22 @@ namespace Chipestra.App
                     ChannelStripsScrollViewer.ScrollToHorizontalOffset(0);
                 }
             };
+            // Each game keeps its own place in the track list: report the position when its list is left and go back to it.
+            _viewModel.Library.TrackListLeaving += gameId =>
+            {
+                if (FindScrollViewer(TrackListView) is ScrollViewer viewer)
+                {
+                    _viewModel.Library.RememberScrollOffset(gameId, viewer.VerticalOffset);
+                }
+            };
+            _viewModel.Library.TrackListShown += offset =>
+            {
+                TrackListView.UpdateLayout();
+                if (FindScrollViewer(TrackListView) is ScrollViewer viewer)
+                {
+                    viewer.ScrollToVerticalOffset(offset);
+                }
+            };
             SourceInitialized += (_, _) => (PresentationSource.FromVisual(this) as HwndSource)?.AddHook(WindowHook);
             Closed += (_, _) => _viewModel.Dispose();
             Closing += (_, _) =>
@@ -45,6 +61,36 @@ namespace Chipestra.App
                 SaveWindowBounds();
                 SaveLibraryColumnWidth();
             };
+        }
+
+        private static ScrollViewer? FindScrollViewer(DependencyObject parent)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(parent, i);
+                if ((child as ScrollViewer ?? FindScrollViewer(child)) is ScrollViewer found)
+                {
+                    return found;
+                }
+            }
+            return null;
+        }
+
+        private void TrackItem_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is FrameworkElement { DataContext: TrackDefinition track })
+            {
+                _viewModel.ActivateTrack(track);
+            }
+        }
+
+        private void TrackListView_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter && _viewModel.Library.SelectedTrack is TrackDefinition track)
+            {
+                _viewModel.ActivateTrack(track);
+                e.Handled = true;
+            }
         }
 
         // Restores the previous session's window size/position if saved (all four properties are null on first run).

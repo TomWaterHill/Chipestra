@@ -189,6 +189,22 @@ namespace Chipestra.App.ViewModels
 
         // --- Track selection -> LoadGame (if needed) + SelectTrack ---
 
+        // A track whose selection was put back without playing it: a click on it plays it.
+        private TrackDefinition? _shownNotPlayed;
+        private string? _playedGameId;
+        private string? _playedTrackId;
+
+        /// <summary>A click or Enter on a track of the list. A newly selected track is already played by the selection;
+        /// this plays a track that was only highlighted again after switching games.</summary>
+        public void ActivateTrack(TrackDefinition track)
+        {
+            if (ReferenceEquals(track, _shownNotPlayed))
+            {
+                _shownNotPlayed = null;
+                OnTrackSelected(track);
+            }
+        }
+
         private void OnTrackSelected(TrackDefinition? track)
         {
             if (track == null || Library.SelectedGame == null)
@@ -197,6 +213,13 @@ namespace Chipestra.App.ViewModels
             }
 
             GameDefinition game = Library.SelectedGame;
+            if (Library.IsRestoringSelection)
+            {
+                bool isPlayed = _loadedGameId == game.GameId && _playedGameId == game.GameId && _playedTrackId == track.Id;
+                _shownNotPlayed = isPlayed ? null : track;
+                return;
+            }
+            _shownNotPlayed = null;
             if (_player == null || _loadedGameId != game.GameId)
             {
                 if (!TryLoadGame(game))
@@ -206,10 +229,12 @@ namespace Chipestra.App.ViewModels
             }
 
             ChipestraResult result = _player!.SelectTrack(track.Id);
+            _playedGameId = game.GameId;
+            _playedTrackId = track.Id;
             ErrorMessage = result == ChipestraResult.Ok
                 ? null
                 : result == ChipestraResult.UnsupportedCommand
-                    ? $"Cannot play \"{track.DisplayName}\": this game's sound driver does not support this kind of track."
+                    ? $"Cannot play \"{TrackLabel.Format(track)}\": this game's sound driver does not support this kind of track."
                     : $"Failed to select track: {result}";
             RefreshStatus();
         }
@@ -380,7 +405,7 @@ namespace Chipestra.App.ViewModels
 
             PlaybackStatus status = _player.Status;
             GameText = status.Game?.Title ?? "-";
-            MusicText = status.Track?.DisplayName ?? "-";
+            MusicText = status.Track != null ? TrackLabel.Format(status.Track) : "-";
             SystemText = status.Game != null
                 ? status.Game.SystemName(_machines.Find(status.Game.MachineId)?.DisplayName ?? status.Game.MachineId)
                 : "-";

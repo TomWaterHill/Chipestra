@@ -802,8 +802,12 @@ void ScspCore::w16(u32 addr, u16 val)
 			*((u16 *) (m_DSP.COEF + (addr - 0x700) / 2)) = val;
 		else if (addr < 0x7c0)
 			*((u16 *) (m_DSP.MADRS + (addr - 0x780) / 2)) = val;
-		else if (addr < 0x800) // MADRS is mirrored twice
-			*((u16 *) (m_DSP.MADRS + (addr - 0x7c0) / 2)) = val;
+		else if (addr < 0x800)
+		{
+			// Writes to 0x7C0-0x7FF are ignored. The SCSP User's Manual (address map, table 4.5) puts the delay
+			// address table (MADRS, 32 words) at 0x780-0x7BF and describes no mirror of it after that. Some sound
+			// programs clear 0x7C0-0x7FF after they set the table, so a mirror would zero every delay address.
+		}
 		else if (addr < 0xC00)
 		{
 			*((uint16_t *) (m_DSP.MPRO + (addr - 0x800) / 2)) = val;

@@ -123,6 +123,26 @@ XmlParseResult ParseGameDefinition(std::string_view xml, std::size_t maxXmlSizeB
         }
         def.LevelGainDb = gain;
     }
+    // dc_block is optional: "true" or "false".
+    if (pugi::xml_attribute dcAttr = gameNode.attribute("dc_block")) {
+        const std::string_view value = dcAttr.value();
+        if (value != "true" && value != "false") {
+            result.Status = XmlParseStatus::InvalidAttributeValue;
+            result.Detail = "<game>: dc_block \"" + std::string(value) + "\" is not \"true\" or \"false\"";
+            return result;
+        }
+        def.DcBlock = value == "true";
+    }
+    // trim_lead is optional: "true" or "false".
+    if (pugi::xml_attribute trimAttr = gameNode.attribute("trim_lead")) {
+        const std::string_view value = trimAttr.value();
+        if (value != "true" && value != "false") {
+            result.Status = XmlParseStatus::InvalidAttributeValue;
+            result.Detail = "<game>: trim_lead \"" + std::string(value) + "\" is not \"true\" or \"false\"";
+            return result;
+        }
+        def.TrimLead = value == "true";
+    }
 
     for (pugi::xml_node romNode : gameNode.child("resources").children("rom")) {
         RomResourceDefinition rom;

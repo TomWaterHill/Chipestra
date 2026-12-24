@@ -1,0 +1,303 @@
+<chipestra>
+  <game id="doa" title="デッドオアアライブ" manufacturer="Tecmo" machine="SEGA_MODEL2" variant="MODEL2_SCSP" archive="doaa" level_gain_db="3.5">
+    <resources>
+      <rom name="audiocpu" file="epr-19328.30" size="524288" crc32="400bdbfb" archive="doa"/>
+      <rom name="smp0" file="mpr-19329.31" size="2097152" crc32="8fd2708a" archive="doa"/>
+      <rom name="smp1" file="mpr-19330.32" size="2097152" crc32="0c69787d" archive="doa"/>
+      <rom name="smp2" file="mpr-19331.33" size="2097152" crc32="c18ea0b8" archive="doa"/>
+      <rom name="smp3" file="mpr-19332.34" size="2097152" crc32="2877f96f" archive="doa"/>
+    </resources>
+    <!-- The messages of the sound test; the names and their order are the ones it shows. -->
+    <driver midi="A0 00 01 A0 10 $S" midi1="A0 11 $S" midi2="A0 12 $S" midi3="A0 13 $S" midi4="A0 14 $S" midi5="A0 15 $S" requests="1 2 3 4 5" warmup_ms="4000"/>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="00" title="BGM_KASUMI2" command="0x00"/>
+      <track id="01" title="BGM_TINA" command="0x01"/>
+      <track id="02" title="BGM_ZACK" command="0x02"/>
+      <track id="03" title="BGM_GENFU" command="0x03"/>
+      <track id="04" title="BGM_RYU" command="0x04"/>
+      <track id="05" title="BGM_LEIFANG" command="0x05"/>
+      <track id="06" title="BGM_LOO" command="0x06"/>
+      <track id="08" title="BGM_GATBY" command="0x08"/>
+      <track id="0A" title="BGM_OPENING" command="0x0a" loops="false"/>
+      <track id="0B" title="BGM_SELECT" command="0x0b"/>
+      <track id="0C" title="BGM_APPEAL" command="0x0c" loops="false"/>
+      <track id="0D" title="BGM_CONTI" command="0x0d" loops="false"/>
+      <track id="0E" title="BGM_NAME" command="0x0e" loops="false"/>
+      <track id="10" title="BGM_BOSS" command="0x10"/>
+      <track id="11" title="BGM_STAFF" command="0x11" loops="false"/>
+      <track id="20" title="BGM_STGCLR" command="0x20" loops="false"/>
+      <track id="21" title="BGM_LOGO" command="0x21" loops="false"/>
+      <track id="SE017" title="[SFX] SE_P_CNT" command="0x00" request="1" loops="false"/>
+      <track id="SE018" title="[SFX] SE_K_CNT" command="0x01" request="1" loops="false"/>
+      <track id="SE019" title="[SFX] SE_GUARD1" command="0x02" request="1" loops="false"/>
+      <track id="SE020" title="[SFX] SE_DOWN1" command="0x06" request="1" loops="false"/>
+      <track id="SE021" title="[SFX] SE_DOWN2" command="0x07" request="1" loops="false"/>
+      <track id="SE022" title="[SFX] SE_DOWN3" command="0x08" request="1" loops="false"/>
+      <track id="SE023" title="[SFX] SE_KNEE_DOWN" command="0x09" request="1" loops="false"/>
+      <track id="SE024" title="[SFX] SE_P_KAZE1" command="0x19" request="1" loops="false"/>
+      <track id="SE025" title="[SFX] SE_P_KAZE2" command="0x1a" request="1" loops="false"/>
+      <track id="SE026" title="[SFX] SE_P_KAZE3" command="0x1b" request="1" loops="false"/>
+      <track id="SE027" title="[SFX] SE_P_KAZE4" command="0x1c" request="1" loops="false"/>
+      <track id="SE028" title="[SFX] SE_K_KAZE1" command="0x1d" request="1" loops="false"/>
+      <track id="SE029" title="[SFX] SE_K_KAZE2" command="0x1e" request="1" loops="false"/>
+      <track id="SE030" title="[SFX] SE_K_KAZE3" command="0x1f" request="1" loops="false"/>
+      <track id="SE031" title="[SFX] SE_K_KAZE4" command="0x20" request="1" loops="false"/>
+      <track id="SE032" title="[SFX] SE_K_KAZE5" command="0x21" request="1" loops="false"/>
+      <track id="SE033" title="[SFX] SE_BINTA1" command="0x22" request="1" loops="false"/>
+      <track id="SE034" title="[SFX] SE_BINTA2" command="0x23" request="1" loops="false"/>
+      <track id="SE035" title="[SFX] SE_PUNCH1" command="0x24" request="1" loops="false"/>
+      <track id="SE036" title="[SFX] SE_PUNCH2" command="0x25" request="1" loops="false"/>
+      <track id="SE037" title="[SFX] SE_KICK1" command="0x26" request="1" loops="false"/>
+      <track id="SE038" title="[SFX] SE_KICK2" command="0x27" request="1" loops="false"/>
+      <track id="SE039" title="[SFX] SE_TACKLE1" command="0x28" request="1" loops="false"/>
+      <track id="SE040" title="[SFX] SE_TACKLE2" command="0x29" request="1" loops="false"/>
+      <track id="SE041" title="[SFX] SE_FALL_ATK" command="0x2a" request="1" loops="false"/>
+      <track id="SE042" title="[SFX] SE_SUMMER" command="0x2b" request="1" loops="false"/>
+      <track id="SE043" title="[SFX] SE_SINKYAKU" command="0x2c" request="1" loops="false"/>
+      <track id="SE044" title="[SFX] SE_THROW1" command="0x2d" request="1" loops="false"/>
+      <track id="SE045" title="[SFX] SE_THROW2" command="0x2e" request="1" loops="false"/>
+      <track id="SE046" title="[SFX] SE_SUBMIT1" command="0x2f" request="1" loops="false"/>
+      <track id="SE047" title="[SFX] SE_SUBMIT2" command="0x30" request="1" loops="false"/>
+      <track id="SE048" title="[SFX] SE_STOMP" command="0x33" request="1" loops="false"/>
+      <track id="SE049" title="[SFX] SE_DOWN_LT" command="0x35" request="1" loops="false"/>
+      <track id="SE050" title="[SFX] SE_SONIC1" command="0x36" request="1" loops="false"/>
+      <track id="SE051" title="[SFX] SE_SONIC2" command="0x37" request="1" loops="false"/>
+      <track id="SE052" title="[SFX] SE_BANG" command="0x38" request="1" loops="false"/>
+      <track id="SE053" title="[SFX] SE_JUMP1" command="0x3a" request="1" loops="false"/>
+      <track id="SE054" title="[SFX] SE_JUMP2" command="0x3b" request="1" loops="false"/>
+      <track id="SE055" title="[SFX] SE_CHAKUTI1" command="0x3c" request="1" loops="false"/>
+      <track id="SE056" title="[SFX] SE_CHAKUTI2" command="0x3d" request="1" loops="false"/>
+      <track id="SE057" title="[SFX] SE_COIN" command="0x3f" request="1" loops="false"/>
+      <track id="SE058" title="[SFX] SE_START" command="0x40" request="1" loops="false"/>
+      <track id="SE059" title="[SFX] SE_CURSOL" command="0x41" request="1" loops="false"/>
+      <track id="SE060" title="[SFX] SE_NAME_ENT" command="0x42" request="1" loops="false"/>
+      <track id="SE061" title="[SFX] SE_TIMER" command="0x43" request="1" loops="false"/>
+      <track id="SE062" title="[SFX] SE_KAMINARI" command="0x44" request="1" loops="false"/>
+      <track id="SE063" title="[SFX] SE_BKTEN" command="0x45" request="1" loops="false"/>
+      <track id="SE064" title="[SFX] SE_KETTEI" command="0x46" request="1" loops="false"/>
+      <track id="SE065" title="[SFX] SE_P_CNT1" command="0x50" request="1" loops="false"/>
+      <track id="SE066" title="[SFX] SE_K_CNT1" command="0x51" request="1" loops="false"/>
+      <track id="SE067" title="[SFX] SE_K_KAZE6" command="0x52" request="1" loops="false"/>
+      <track id="SE068" title="[SFX] SE_K_KAZE7" command="0x53" request="1" loops="false"/>
+      <track id="SE069" title="[SFX] SE_TSUKAMI" command="0x54" request="1" loops="false"/>
+      <track id="SE070" title="[SFX] SE_BINTA3" command="0x55" request="1" loops="false"/>
+      <track id="SE071" title="[SFX] SE_READY" command="0x0a" request="2" loops="false"/>
+      <track id="SE072" title="[SFX] SE_KO" command="0x0b" request="2" loops="false"/>
+      <track id="SE073" title="[SFX] SE_TIMEUP" command="0x0c" request="2" loops="false"/>
+      <track id="SE074" title="[SFX] SE_RINGOUT" command="0x0d" request="2" loops="false"/>
+      <track id="SE075" title="[SFX] SE_DRAW" command="0x0e" request="2" loops="false"/>
+      <track id="SE076" title="[SFX] SE_GREAT" command="0x0f" request="2" loops="false"/>
+      <track id="SE077" title="[SFX] SE_WINNER" command="0x10" request="2" loops="false"/>
+      <track id="SE078" title="[SFX] SE_YOU_LOSE" command="0x11" request="2" loops="false"/>
+      <track id="SE079" title="[SFX] SE_GAMEOVER" command="0x12" request="2" loops="false"/>
+      <track id="SE080" title="[SFX] SE_CONTINUE" command="0x13" request="2" loops="false"/>
+      <track id="SE081" title="[SFX] SE_CONGRA" command="0x14" request="2" loops="false"/>
+      <track id="SE082" title="[SFX] SE_FIGHT" command="0x15" request="2" loops="false"/>
+      <track id="SE083" title="[SFX] SE_CHALLENG" command="0x25" request="2" loops="false"/>
+      <track id="SE084" title="[SFX] SE_W_KO" command="0x28" request="2" loops="false"/>
+      <track id="SE085" title="[SFX] SE_GREATEST" command="0x29" request="2" loops="false"/>
+      <track id="SE086" title="[SFX] SE_TN_0" command="0x30" request="2" loops="false"/>
+      <track id="SE087" title="[SFX] SE_TN_1" command="0x31" request="2" loops="false"/>
+      <track id="SE088" title="[SFX] SE_TN_5" command="0x35" request="2" loops="false"/>
+      <track id="SE089" title="[SFX] SE_TN_6" command="0x36" request="2" loops="false"/>
+      <track id="SE090" title="[SFX] SE_TN_8" command="0x38" request="2" loops="false"/>
+      <track id="SE091" title="[SFX] SE_TN_9" command="0x39" request="2" loops="false"/>
+      <track id="SE092" title="[SFX] SE_TN_A" command="0x3a" request="2" loops="false"/>
+      <track id="SE093" title="[SFX] SE_TN_B" command="0x3b" request="2" loops="false"/>
+      <track id="SE094" title="[SFX] SE_TN_C" command="0x3c" request="2" loops="false"/>
+      <track id="SE095" title="[SFX] SE_TN_D" command="0x3d" request="2" loops="false"/>
+      <track id="SE096" title="[SFX] SE_TN_E" command="0x3e" request="2" loops="false"/>
+      <track id="SE097" title="[SFX] SE_LU_11" command="0x40" request="2" loops="false"/>
+      <track id="SE098" title="[SFX] SE_LU_1" command="0x41" request="2" loops="false"/>
+      <track id="SE099" title="[SFX] SE_LU_4" command="0x44" request="2" loops="false"/>
+      <track id="SE100" title="[SFX] SE_LU_5" command="0x45" request="2" loops="false"/>
+      <track id="SE101" title="[SFX] SE_LU_7" command="0x47" request="2" loops="false"/>
+      <track id="SE102" title="[SFX] SE_LU_8" command="0x48" request="2" loops="false"/>
+      <track id="SE103" title="[SFX] SE_LU_9" command="0x49" request="2" loops="false"/>
+      <track id="SE104" title="[SFX] SE_LU_C" command="0x4c" request="2" loops="false"/>
+      <track id="SE105" title="[SFX] SE_LU_D" command="0x4d" request="2" loops="false"/>
+      <track id="SE106" title="[SFX] SE_LU_F" command="0x4f" request="2" loops="false"/>
+      <track id="SE107" title="[SFX] SE_KM_0" command="0x50" request="2" loops="false"/>
+      <track id="SE108" title="[SFX] SE_KM_1" command="0x51" request="2" loops="false"/>
+      <track id="SE109" title="[SFX] SE_KM_2" command="0x52" request="2" loops="false"/>
+      <track id="SE110" title="[SFX] SE_KM_3" command="0x53" request="2" loops="false"/>
+      <track id="SE111" title="[SFX] SE_KM_4" command="0x54" request="2" loops="false"/>
+      <track id="SE112" title="[SFX] SE_KM_5" command="0x55" request="2" loops="false"/>
+      <track id="SE113" title="[SFX] SE_KM_6" command="0x56" request="2" loops="false"/>
+      <track id="SE114" title="[SFX] SE_KM_7" command="0x57" request="2" loops="false"/>
+      <track id="SE115" title="[SFX] SE_KM_8" command="0x58" request="2" loops="false"/>
+      <track id="SE116" title="[SFX] SE_KM_9" command="0x59" request="2" loops="false"/>
+      <track id="SE117" title="[SFX] SE_KS_0" command="0x00" request="3" loops="false"/>
+      <track id="SE118" title="[SFX] SE_KS_1" command="0x01" request="3" loops="false"/>
+      <track id="SE119" title="[SFX] SE_KS_3" command="0x03" request="3" loops="false"/>
+      <track id="SE120" title="[SFX] SE_KS_4" command="0x04" request="3" loops="false"/>
+      <track id="SE121" title="[SFX] SE_KS_5" command="0x05" request="3" loops="false"/>
+      <track id="SE122" title="[SFX] SE_KS_6" command="0x06" request="3" loops="false"/>
+      <track id="SE123" title="[SFX] SE_KS_7" command="0x07" request="3" loops="false"/>
+      <track id="SE124" title="[SFX] SE_KS_8" command="0x08" request="3" loops="false"/>
+      <track id="SE125" title="[SFX] SE_KS_C" command="0x0c" request="3" loops="false"/>
+      <track id="SE126" title="[SFX] SE_KS_F" command="0x0f" request="3" loops="false"/>
+      <track id="SE127" title="[SFX] SE_GY_0" command="0x10" request="3" loops="false"/>
+      <track id="SE128" title="[SFX] SE_GY_1" command="0x11" request="3" loops="false"/>
+      <track id="SE129" title="[SFX] SE_GY_2" command="0x12" request="3" loops="false"/>
+      <track id="SE130" title="[SFX] SE_GY_3" command="0x13" request="3" loops="false"/>
+      <track id="SE131" title="[SFX] SE_GY_4" command="0x14" request="3" loops="false"/>
+      <track id="SE132" title="[SFX] SE_GY_5" command="0x15" request="3" loops="false"/>
+      <track id="SE133" title="[SFX] SE_GY_9" command="0x19" request="3" loops="false"/>
+      <track id="SE134" title="[SFX] SE_GY_A" command="0x1a" request="3" loops="false"/>
+      <track id="SE135" title="[SFX] SE_GY_D" command="0x1d" request="3" loops="false"/>
+      <track id="SE136" title="[SFX] SE_GY_E" command="0x1e" request="3" loops="false"/>
+      <track id="SE137" title="[SFX] SE_LE_0" command="0x20" request="3" loops="false"/>
+      <track id="SE138" title="[SFX] SE_LE_1" command="0x21" request="3" loops="false"/>
+      <track id="SE139" title="[SFX] SE_LE_2" command="0x22" request="3" loops="false"/>
+      <track id="SE140" title="[SFX] SE_LE_3" command="0x23" request="3" loops="false"/>
+      <track id="SE141" title="[SFX] SE_LE_4" command="0x24" request="3" loops="false"/>
+      <track id="SE142" title="[SFX] SE_LE_5" command="0x25" request="3" loops="false"/>
+      <track id="SE143" title="[SFX] SE_LE_6" command="0x26" request="3" loops="false"/>
+      <track id="SE144" title="[SFX] SE_LE_7" command="0x27" request="3" loops="false"/>
+      <track id="SE145" title="[SFX] SE_LE_8" command="0x28" request="3" loops="false"/>
+      <track id="SE146" title="[SFX] SE_LE_9" command="0x29" request="3" loops="false"/>
+      <track id="SE147" title="[SFX] SE_LE_A" command="0x2a" request="3" loops="false"/>
+      <track id="SE148" title="[SFX] SE_LE_D" command="0x2d" request="3" loops="false"/>
+      <track id="SE149" title="[SFX] SE_KL_0" command="0x30" request="3" loops="false"/>
+      <track id="SE150" title="[SFX] SE_KL_2" command="0x32" request="3" loops="false"/>
+      <track id="SE151" title="[SFX] SE_KL_3" command="0x33" request="3" loops="false"/>
+      <track id="SE152" title="[SFX] SE_KL_4" command="0x34" request="3" loops="false"/>
+      <track id="SE153" title="[SFX] SE_KL_5" command="0x35" request="3" loops="false"/>
+      <track id="SE154" title="[SFX] SE_KL_6" command="0x36" request="3" loops="false"/>
+      <track id="SE155" title="[SFX] SE_KL_7" command="0x37" request="3" loops="false"/>
+      <track id="SE156" title="[SFX] SE_KL_8" command="0x38" request="3" loops="false"/>
+      <track id="SE157" title="[SFX] SE_FA_0" command="0x40" request="3" loops="false"/>
+      <track id="SE158" title="[SFX] SE_FA_2" command="0x42" request="3" loops="false"/>
+      <track id="SE159" title="[SFX] SE_FA_3" command="0x43" request="3" loops="false"/>
+      <track id="SE160" title="[SFX] SE_FA_4" command="0x44" request="3" loops="false"/>
+      <track id="SE161" title="[SFX] SE_FA_6" command="0x46" request="3" loops="false"/>
+      <track id="SE162" title="[SFX] SE_FA_A" command="0x4a" request="3" loops="false"/>
+      <track id="SE163" title="[SFX] SE_RD_8" command="0x4f" request="3" loops="false"/>
+      <track id="SE164" title="[SFX] SE_LU_10" command="0x50" request="3" loops="false"/>
+      <track id="SE165" title="[SFX] SE_RD_1" command="0x51" request="3" loops="false"/>
+      <track id="SE166" title="[SFX] SE_RD_2" command="0x52" request="3" loops="false"/>
+      <track id="SE167" title="[SFX] SE_LU_13" command="0x53" request="3" loops="false"/>
+      <track id="SE168" title="[SFX] SE_RD_4" command="0x54" request="3" loops="false"/>
+      <track id="SE169" title="[SFX] SE_RD_5" command="0x55" request="3" loops="false"/>
+      <track id="SE170" title="[SFX] SE_LE_10" command="0x56" request="3" loops="false"/>
+      <track id="SE171" title="[SFX] SE_RD_7" command="0x57" request="3" loops="false"/>
+      <track id="SE172" title="[SFX] SE_LE_12" command="0x58" request="3" loops="false"/>
+      <track id="SE173" title="[SFX] SE_RD_9" command="0x59" request="3" loops="false"/>
+      <track id="SE174" title="[SFX] SE_RD_A" command="0x5a" request="3" loops="false"/>
+      <track id="SE175" title="[SFX] SE_RD_B" command="0x5b" request="3" loops="false"/>
+      <track id="SE176" title="[SFX] SE_RD_C" command="0x5c" request="3" loops="false"/>
+      <track id="SE177" title="[SFX] SE_RD_D" command="0x5d" request="3" loops="false"/>
+      <track id="SE178" title="[SFX] SE_RD_E" command="0x5e" request="3" loops="false"/>
+      <track id="SE179" title="[SFX] SE_RD_F" command="0x5f" request="3" loops="false"/>
+      <track id="SE180" title="[SFX] SE_RD_0" command="0x60" request="3" loops="false"/>
+      <track id="SE181" title="[SFX] SE_RD_3" command="0x61" request="3" loops="false"/>
+      <track id="SE182" title="[SFX] SE_RD_6" command="0x62" request="3" loops="false"/>
+      <track id="SE183" title="[SFX] SE_FA_WIN_3_C" command="0x02" request="4" loops="false"/>
+      <track id="SE184" title="[SFX] SE_FA_WIN_4_A" command="0x03" request="4" loops="false"/>
+      <track id="SE185" title="[SFX] SE_FA_WIN_4_B" command="0x04" request="4" loops="false"/>
+      <track id="SE186" title="[SFX] SE_FA_WIN_9" command="0x05" request="4" loops="false"/>
+      <track id="SE187" title="[SFX] SE_GY_WIN_11" command="0x06" request="4" loops="false"/>
+      <track id="SE188" title="[SFX] SE_GY_WIN_3" command="0x08" request="4" loops="false"/>
+      <track id="SE189" title="[SFX] SE_GY_WIN_8_A" command="0x09" request="4" loops="false"/>
+      <track id="SE190" title="[SFX] SE_KM_WIN_6" command="0x0b" request="4" loops="false"/>
+      <track id="SE191" title="[SFX] SE_KS_WIN_5" command="0x0c" request="4" loops="false"/>
+      <track id="SE192" title="[SFX] SE_LE_WIN_4" command="0x0e" request="4" loops="false"/>
+      <track id="SE193" title="[SFX] SE_LU_WIN_1" command="0x0f" request="4" loops="false"/>
+      <track id="SE194" title="[SFX] SE_LU_WIN_8" command="0x11" request="4" loops="false"/>
+      <track id="SE195" title="[SFX] SE_TN_WIN_1" command="0x12" request="4" loops="false"/>
+      <track id="SE196" title="[SFX] SE_TN_WIN_12" command="0x13" request="4" loops="false"/>
+      <track id="SE197" title="[SFX] SE_TN_WIN_9_A" command="0x14" request="4" loops="false"/>
+      <track id="SE198" title="[SFX] SE_TN_WIN_9_B" command="0x15" request="4" loops="false"/>
+      <track id="SE199" title="[SFX] SE_LU_WIN_24" command="0x16" request="4" loops="false"/>
+      <track id="SE200" title="[SFX] SE_KS_WIN_11_A" command="0x17" request="4" loops="false"/>
+      <track id="SE201" title="[SFX] SE_KS_WIN_11_B" command="0x18" request="4" loops="false"/>
+      <track id="SE202" title="[SFX] SE_KS_WIN_11_C" command="0x19" request="4" loops="false"/>
+      <track id="SE203" title="[SFX] SE_KS_WIN_4_A" command="0x1a" request="4" loops="false"/>
+      <track id="SE204" title="[SFX] SE_KS_WIN_4_B" command="0x1b" request="4" loops="false"/>
+      <track id="SE205" title="[SFX] SE_LE_WIN_2_A" command="0x1c" request="4" loops="false"/>
+      <track id="SE206" title="[SFX] SE_LE_WIN_2_B" command="0x1d" request="4" loops="false"/>
+      <track id="SE207" title="[SFX] SE_KM_WIN_1" command="0x1e" request="4" loops="false"/>
+      <track id="SE208" title="[SFX] SE_LE_WIN_11_A" command="0x20" request="4" loops="false"/>
+      <track id="SE209" title="[SFX] SE_LE_WIN_11_B" command="0x21" request="4" loops="false"/>
+      <track id="SE210" title="[SFX] SE_FA_WIN_11_A" command="0x22" request="4" loops="false"/>
+      <track id="SE211" title="[SFX] SE_FA_WIN_11_B" command="0x23" request="4" loops="false"/>
+      <track id="SE212" title="[SFX] SE_GY_WIN_5" command="0x26" request="4" loops="false"/>
+      <track id="SE213" title="[SFX] SE_LU_WIN_5" command="0x28" request="4" loops="false"/>
+      <track id="SE214" title="[SFX] SE_KS_WIN_10" command="0x2a" request="4" loops="false"/>
+      <track id="SE215" title="[SFX] SE_KS_WIN_2_A" command="0x2b" request="4" loops="false"/>
+      <track id="SE216" title="[SFX] SE_KS_WIN_2_B" command="0x2c" request="4" loops="false"/>
+      <track id="SE217" title="[SFX] SE_KS_WIN_7_A" command="0x2d" request="4" loops="false"/>
+      <track id="SE218" title="[SFX] SE_KS_WIN_7_B" command="0x2e" request="4" loops="false"/>
+      <track id="SE219" title="[SFX] SE_KS_WIN_9_A" command="0x2f" request="4" loops="false"/>
+      <track id="SE220" title="[SFX] SE_KS_WIN_9_B" command="0x30" request="4" loops="false"/>
+      <track id="SE221" title="[SFX] SE_KL_WIN_2" command="0x31" request="4" loops="false"/>
+      <track id="SE222" title="[SFX] SE_KL_WIN_9" command="0x32" request="4" loops="false"/>
+      <track id="SE223" title="[SFX] SE_KL_WIN_10" command="0x33" request="4" loops="false"/>
+      <track id="SE224" title="[SFX] SE_KL_WIN_11" command="0x34" request="4" loops="false"/>
+      <track id="SE225" title="[SFX] SE_TN_WIN_3_A" command="0x35" request="4" loops="false"/>
+      <track id="SE226" title="[SFX] SE_TN_WIN_3_B" command="0x36" request="4" loops="false"/>
+      <track id="SE227" title="[SFX] SE_TN_WIN_10" command="0x37" request="4" loops="false"/>
+      <track id="SE228" title="[SFX] SE_RD_WIN_2_A" command="0x38" request="4" loops="false"/>
+      <track id="SE229" title="[SFX] SE_RD_WIN_2_B" command="0x39" request="4" loops="false"/>
+      <track id="SE230" title="[SFX] SE_RD_WIN_6_A" command="0x3a" request="4" loops="false"/>
+      <track id="SE231" title="[SFX] SE_RD_WIN_6_B" command="0x3b" request="4" loops="false"/>
+      <track id="SE232" title="[SFX] SE_RD_WIN_7" command="0x3c" request="4" loops="false"/>
+      <track id="SE233" title="[SFX] SE_RD_WIN_9" command="0x3d" request="4" loops="false"/>
+      <track id="SE234" title="[SFX] SE_RD_WIN_11_A" command="0x3e" request="4" loops="false"/>
+      <track id="SE235" title="[SFX] SE_RD_WIN_11_B" command="0x3f" request="4" loops="false"/>
+      <track id="SE236" title="[SFX] SE_KM_WIN_14" command="0x40" request="4" loops="false"/>
+      <track id="SE237" title="[SFX] SE_KM_WIN_13" command="0x41" request="4" loops="false"/>
+      <track id="SE238" title="[SFX] SE_KM_WIN_12" command="0x42" request="4" loops="false"/>
+      <track id="SE239" title="[SFX] SE_KM_WIN_10" command="0x43" request="4" loops="false"/>
+      <track id="SE240" title="[SFX] SE_TN_WIN_2_A" command="0x44" request="4" loops="false"/>
+      <track id="SE241" title="[SFX] SE_TN_WIN_2_B" command="0x45" request="4" loops="false"/>
+      <track id="SE242" title="[SFX] SE_TN_WIN_11" command="0x46" request="4" loops="false"/>
+      <track id="SE243" title="[SFX] SE_TN_WIN_13" command="0x47" request="4" loops="false"/>
+      <track id="SE244" title="[SFX] SE_KS_WIN_1_A" command="0x48" request="4" loops="false"/>
+      <track id="SE245" title="[SFX] SE_KS_WIN_1_B" command="0x49" request="4" loops="false"/>
+      <track id="SE246" title="[SFX] SE_KS_WIN_12" command="0x4a" request="4" loops="false"/>
+      <track id="SE247" title="[SFX] SE_KL_WIN_5" command="0x4b" request="4" loops="false"/>
+      <track id="SE248" title="[SFX] SE_TN_WIN_6" command="0x4c" request="4" loops="false"/>
+      <track id="SE249" title="[SFX] SE_TN_WIN_7" command="0x4d" request="4" loops="false"/>
+      <track id="SE250" title="[SFX] SE_KL_WIN_1" command="0x4e" request="4" loops="false"/>
+      <track id="SE251" title="[SFX] SE_KL_WIN_3_A" command="0x4f" request="4" loops="false"/>
+      <track id="SE252" title="[SFX] SE_KL_WIN_3_B" command="0x50" request="4" loops="false"/>
+      <track id="SE253" title="[SFX] SE_KL_WIN_12_A" command="0x51" request="4" loops="false"/>
+      <track id="SE254" title="[SFX] SE_KL_WIN_12_B" command="0x52" request="4" loops="false"/>
+      <track id="SE255" title="[SFX] SE_KS_WIN_3_A" command="0x53" request="4" loops="false"/>
+      <track id="SE256" title="[SFX] SE_KS_WIN_3_B" command="0x54" request="4" loops="false"/>
+      <track id="SE257" title="[SFX] SE_KS_WIN_8_A" command="0x55" request="4" loops="false"/>
+      <track id="SE258" title="[SFX] SE_KS_WIN_8_B" command="0x56" request="4" loops="false"/>
+      <track id="SE259" title="[SFX] SE_LU_WIN_10_A" command="0x57" request="4" loops="false"/>
+      <track id="SE260" title="[SFX] SE_LU_WIN_10_B" command="0x58" request="4" loops="false"/>
+      <track id="SE261" title="[SFX] SE_RD_WIN_3" command="0x59" request="4" loops="false"/>
+      <track id="SE262" title="[SFX] SE_RD_WIN_10" command="0x5a" request="4" loops="false"/>
+      <track id="SE263" title="[SFX] SE_RD_WIN_12" command="0x5b" request="4" loops="false"/>
+      <track id="SE264" title="[SFX] SE_KM_WIN_3_A" command="0x5c" request="4" loops="false"/>
+      <track id="SE265" title="[SFX] SE_KM_WIN_3_B" command="0x5d" request="4" loops="false"/>
+      <track id="SE266" title="[SFX] SE_KM_WIN_4_A" command="0x5e" request="4" loops="false"/>
+      <track id="SE267" title="[SFX] SE_KM_WIN_4_B" command="0x5f" request="4" loops="false"/>
+      <track id="SE268" title="[SFX] SE_FA_A_S" command="0x60" request="4" loops="false"/>
+      <track id="SE269" title="[SFX] SE_GY_4_S" command="0x61" request="4" loops="false"/>
+      <track id="SE270" title="[SFX] SE_LE_0_S" command="0x62" request="4" loops="false"/>
+      <track id="SE271" title="[SFX] SE_LE_2_S" command="0x63" request="4" loops="false"/>
+      <track id="SE272" title="[SFX] SE_TN_6_S" command="0x64" request="4" loops="false"/>
+      <track id="SE273" title="[SFX] SE_TN_9_S" command="0x65" request="4" loops="false"/>
+      <track id="SE274" title="[SFX] SE_LU_10_S" command="0x66" request="4" loops="false"/>
+      <track id="SE275" title="[SFX] SE_FA_LOSE" command="0x00" request="5" loops="false"/>
+      <track id="SE276" title="[SFX] SE_GY_LOSE" command="0x01" request="5" loops="false"/>
+      <track id="SE277" title="[SFX] SE_KL_LOSE" command="0x02" request="5" loops="false"/>
+      <track id="SE278" title="[SFX] SE_KM_LOSE" command="0x03" request="5" loops="false"/>
+      <track id="SE279" title="[SFX] SE_KS_LOSE" command="0x04" request="5" loops="false"/>
+      <track id="SE280" title="[SFX] SE_LE_LOSE" command="0x05" request="5" loops="false"/>
+      <track id="SE281" title="[SFX] SE_LU_LOSE" command="0x06" request="5" loops="false"/>
+      <track id="SE282" title="[SFX] SE_RD_LOSE" command="0x07" request="5" loops="false"/>
+      <track id="SE283" title="[SFX] SE_TN_LOSE" command="0x08" request="5" loops="false"/>
+      <track id="SE284" title="[SFX] SE_KM_LOSE_2" command="0x09" request="5" loops="false"/>
+      <track id="SE285" title="[SFX] SE_LE_LOSE_2" command="0x0a" request="5" loops="false"/>
+      <track id="SE286" title="[SFX] SE_HI_MI_TSU" command="0x11" request="5" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

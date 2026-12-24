@@ -185,12 +185,11 @@ void ScspDsp::Step()
 
 		INPUTS = Sext(INPUTS, 24);
 
+		// The word of an earlier MRD goes to MEMS. This step already read its input, so with IRA == IWA it sees the old
+		// value: the new one is not passed on to INPUTS. Passing it on turns a feedback loop of Virtua Fighter 3's
+		// program into an integrator, and the offset of its waveforms builds up until the output sits at the limit.
 		if (IWT)
-		{
-			MEMS[IWA] = MEMVAL;  // MEMVAL was selected in previous MRD
-			if (IRA == IWA)
-				INPUTS = MEMVAL;
-		}
+			MEMS[IWA] = MEMVAL;
 
 		//Operand sel
 		s32 B; // 26-bit

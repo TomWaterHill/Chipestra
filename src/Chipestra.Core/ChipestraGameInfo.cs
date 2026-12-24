@@ -39,5 +39,11 @@ namespace Chipestra.Core
 
         /// <summary>&lt;game level_gain_db="..."&gt; in dB; 0 if the XML omitted it.</summary>
         public float LevelGainDb;
+
+        /// <summary>&lt;game dc_block="true"&gt;; 0 if the XML omitted it.</summary>
+        public byte DcBlock;
+
+        /// <summary>&lt;game trim_lead="true"&gt;; 0 if the XML omitted it.</summary>
+        public byte TrimLead;
     }
 }

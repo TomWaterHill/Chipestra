@@ -145,6 +145,40 @@ void Model2ScspMachineBuildsTheMessageOfATrackAndItsSet() {
     }
 }
 
+void ScspWritesAfterTheDelayAddressTableAreIgnored() {
+    std::vector<std::uint8_t> ram(0x80000, 0);
+    const auto core = std::make_unique<ScspCore>(22579200, ScspMemory(&ram), [](auto...) {});
+    // The offsets are in words.
+    for (std::uint32_t entry = 0; entry < 32; ++entry) core->Write(0x780 / 2 + entry, static_cast<std::uint16_t>(0x100 + entry));
+    for (std::uint32_t entry = 0; entry < 32; ++entry) core->Write(0x7C0 / 2 + entry, 0);
+    bool kept = true;
+    for (std::uint32_t entry = 0; entry < 32; ++entry) kept = kept && core->Read(0x780 / 2 + entry) == 0x100 + entry;
+    Check(kept, "writes to 0x7C0-0x7FF leave the delay address table as it was set");
+}
+
+void ScspDspDoesNotPassTheWrittenMemsWordOnInTheSameStep() {
+    std::vector<std::uint8_t> ram(0x80000, 0);
+    ram[0x200] = 0x20;   // the delay memory word 0x100 is 0x2000
+    const auto dsp = std::make_unique<ScspDsp>();
+    dsp->Space = ScspMemory(&ram);
+    dsp->Init();
+    dsp->MADRS[0] = 0x100;
+    dsp->MEMS[0] = 0x100000;
+    dsp->COEF[0] = 0x4000;   // one half
+    // Step 1: read the delay memory (MRD), a 16-bit word (NOFL), at the address as it is (TABLE).
+    dsp->MPRO[1 * 4 + 2] = 0xA000;
+    dsp->MPRO[1 * 4 + 3] = 0x8000;
+    // Step 2: write that word to MEMS 0 (IWT) and multiply MEMS 0, the input, by the coefficient (XSEL, YSEL 1, ZERO).
+    dsp->MPRO[2 * 4 + 1] = 0xA020;
+    dsp->MPRO[2 * 4 + 2] = 0x0002;
+    // Step 3: the product goes to effect output 0 (EWT).
+    dsp->MPRO[3 * 4 + 2] = 0x1000;
+    dsp->Start();
+    dsp->Step();
+    Check(dsp->EFREG[0] == 0x0800, "the step that writes a MEMS word still reads the value from before");
+    Check(dsp->MEMS[0] == 0x200000, "the word read from the delay memory is in MEMS after the step");
+}
+
 void Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal() {
     std::printf("Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal\n");
     const char* romRootEnv = GetEnvVar("CHIPESTRA_ROM_ROOT");
@@ -153,7 +187,16 @@ void Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal() {
         return;
     }
     const char* referenceEnv = GetEnvVar("CHIPESTRA_REFERENCE_DIR");
-    for (const char* game : {"vf2", "rchase2"}) {
+    // The games with a recording of the original, with the seconds of it that are compared (long enough to reach the first songs) and
+    // how far the time of a write may drift from the original's per second. The later five poll the monitor register 0x408 in their
+    // main loop, so the writes to it are not matched one to one, and the times of the registers the interrupt routines write (0x418, 0x41A,
+    // 0x422) are not compared. Their windows end before the point where a voice is first allocated differently (which
+    // voice is free depends on a few microseconds).
+    struct Recorded { const char* game; double seconds; double driftPerSecond; bool pollsMonitor; };
+    for (const Recorded recorded : {Recorded{"vf2", 6.0, 0.0006, false}, Recorded{"rchase2", 6.0, 0.0006, false}, Recorded{"srallyc", 19.5, 0.002, true},
+                                    Recorded{"doa", 13.5, 0.002, true}, Recorded{"zerogun", 6.0, 0.002, true}, Recorded{"sgt24h", 15.5, 0.002, true},
+                                    Recorded{"overrev", 22.0, 0.002, true}}) {
+        const char* game = recorded.game;
         const auto xmlPath = FindDefinitionXml(std::string(game) + ".xml");
         Check(xmlPath.has_value(), "the game's XML is in the repository's xml folder (run from the repo root)");
         if (!xmlPath) continue;
@@ -171,7 +214,9 @@ void Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal() {
             r.SizeBytes = rom.SizeBytes;
             r.Crc32 = rom.Crc32;
             r.Sha1 = rom.Sha1;
-            if (!definition.Archive.empty()) r.Archive = definition.Archive;
+            // a file of the parent set names its own archive
+            if (!rom.Archive.empty()) r.Archive = rom.Archive;
+            else if (!definition.Archive.empty()) r.Archive = definition.Archive;
             required.push_back(std::move(r));
         }
         const ResourceResolver resolver{std::filesystem::path(romRootEnv)};
@@ -218,7 +263,7 @@ void Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal() {
             std::printf("  SKIP: %s has no recording\n", folder.string().c_str());
             continue;
         }
-        const double kCompared = std::getenv("CHIPESTRA_SCSP_COMPARE_SECONDS") != nullptr ? std::atof(std::getenv("CHIPESTRA_SCSP_COMPARE_SECONDS")) : 6.0;
+        const double kCompared = std::getenv("CHIPESTRA_SCSP_COMPARE_SECONDS") != nullptr ? std::atof(std::getenv("CHIPESTRA_SCSP_COMPARE_SECONDS")) : recorded.seconds;
         const auto midi = ReadMidiLog(folder / "midi.txt");
         const std::vector<ScspWrite> expected = ReadScspLog(folder / "scsp_writes.txt", kCompared);
         Check(!midi.empty() && !expected.empty(), "the recording has serial bytes and writes");
@@ -239,12 +284,15 @@ void Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal() {
         // the interrupt routine and a write of the main program that fall that close can come in the other order.
         std::map<std::uint32_t, std::vector<const ScspWrite*>> expectedBy, actualBy;
         for (const ScspWrite& w : expected) expectedBy[w.offset].push_back(&w);
-        for (const ScspWrite& w : actual) actualBy[w.offset].push_back(&w);
+        // the recording starts at the original's first video frame: a write made before it is not in the recording
+        constexpr double kFirstFrame = 0.016;
+        for (const ScspWrite& w : actual) if (w.seconds >= kFirstFrame) actualBy[w.offset].push_back(&w);
         std::size_t wrong = 0, missing = 0, firstWrongOffset = static_cast<std::size_t>(-1);
         std::map<std::uint32_t, std::size_t> wrongByRegister;
         double worstSkew = 0.0;
         for (const auto& entry : expectedBy) {
             const auto& made = actualBy[entry.first];
+            if (recorded.pollsMonitor && entry.first == 0x408) continue;
             for (std::size_t i = 0; i < entry.second.size(); ++i) {
                 if (i >= made.size()) { ++missing; continue; }
                 // 0x422 (SCIRE) is the interrupt routines' acknowledge of the timers: which timer's routine comes first depends on a few
@@ -257,7 +305,7 @@ void Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal() {
                                                entry.second[i]->mask, made[i]->seconds, made[i]->data, made[i]->mask);
                     ++wrong;
                 }
-                worstSkew = std::max(worstSkew, std::fabs(entry.second[i]->seconds - made[i]->seconds));
+                if (!(recorded.pollsMonitor && (entry.first == 0x418 || entry.first == 0x41A || entry.first == 0x422))) worstSkew = std::max(worstSkew, std::fabs(entry.second[i]->seconds - made[i]->seconds));
             }
         }
         std::printf("  %s: %zu recorded SCSP writes, %zu made, %zu values differ, %zu missing, worst time difference %.3f ms\n", game, expected.size(), actual.size(), wrong, missing,
@@ -275,6 +323,6 @@ void Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal() {
         }
         Check(missing == 0, "the Machine makes every SCSP write the original made in that time");
         Check(wrong == 0, "the data of every SCSP write is the original's (register by register)");
-        Check(worstSkew < 0.0005 + 0.0006 * kCompared, "every write is within half a millisecond plus 0.06 percent of the time (the sound 68000 takes its timer interrupts a few cycles sooner or later) of the original's");
+        Check(worstSkew < 0.0005 + recorded.driftPerSecond * kCompared, "every write is as close to the original's time as the drift allowed for the game (the sound 68000 takes its timer interrupts a few cycles sooner or later)");
     }
 }

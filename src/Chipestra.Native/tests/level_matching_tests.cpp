@@ -3,8 +3,10 @@
 #include "level_matching_tests.h"
 
 #include "chipestra_abi.h"
+#include "lead_trim.h"
 #include "level_matching.h"
 #include "mixer.h"
+#include "resampling_mixer_feed.h"
 #include "test_support.h"
 #include "xml_definition_parser.h"
 
@@ -166,6 +168,46 @@ void LevelMatchingDoesNotChangeTheSongEndJudgement() {
     Check(plainPeak == matchedPeak && plainPeak > 0.0f, "SourcePeak (the song-end judgement) is the same with level matching");
 }
 
+void DcBlockRemovesAConstantOffsetOnlyWhenItIsOn() {
+    std::vector<LogicalChannel> channels(1);
+    channels[0].Id = 0;
+    channels[0].NativeSampleRate = 0;   // not converted: what comes out is what the filter makes of the input
+    const std::vector<float> block(Mixer::kBlockSizeFrames, 0.5f);
+
+    for (const bool on : {false, true}) {
+        ResamplingMixerFeed feed;
+        feed.SetDcBlock(on);
+        LogicalChannelSink native;
+        native.RegisterChannel(0);
+        float peak = 0.0f;
+        float first = 0.0f;
+        for (int i = 0; i < 750; ++i) {   // one second of a constant offset that is there from the start
+            native.ClearAll();
+            native.WriteSamples(0, block.data(), block.size());
+            const LogicalChannelSink& out = feed.Resample(native, channels, Mixer::kBlockSizeFrames);
+            if (i == 0) first = out.ChannelBuffer(0).Data()[0];
+            for (std::uint32_t n = 0; n < Mixer::kBlockSizeFrames; ++n) peak = std::max(peak, std::fabs(out.ChannelBuffer(0).Data()[n]));
+        }
+        if (!on) {
+            Check(first == 0.5f && peak == 0.5f, "with the DC block off, the samples are not touched");
+            continue;
+        }
+        Check(peak == 0.0f, "with the DC block on, an offset that is there from the start is never heard");
+        const std::vector<float> raised(Mixer::kBlockSizeFrames, 0.75f);
+        float step = 0.0f;
+        float last = 0.0f;
+        for (int i = 0; i < 750; ++i) {
+            native.ClearAll();
+            native.WriteSamples(0, raised.data(), raised.size());
+            const LogicalChannelSink& out = feed.Resample(native, channels, Mixer::kBlockSizeFrames);
+            if (i == 0) step = out.ChannelBuffer(0).Data()[0];
+            last = out.ChannelBuffer(0).Data()[Mixer::kBlockSizeFrames - 1];
+        }
+        Check(step == 0.25f, "after the start, a change of the signal passes at its own height");
+        Check(std::fabs(last) < 0.001f, "and the new offset is gone after a second");
+    }
+}
+
 void LevelMatchingGameDefinitionAttributeAndAbiFunction() {
     std::printf("LevelMatchingGameDefinitionAttributeAndAbiFunction\n");
     auto parse = [](const char* attribute, float& gain) {
@@ -190,6 +232,17 @@ void LevelMatchingGameDefinitionAttributeAndAbiFunction() {
     Check(parse("level_gain_db=\"loud\"", gain) != CHIPESTRA_OK, "a text is refused");
     Check(parse("level_gain_db=\"31\"", gain) != CHIPESTRA_OK, "a gain beyond 30 dB is refused");
     Check(parse("level_gain_db=\"\"", gain) != CHIPESTRA_OK, "an empty value is refused");
+
+    // <game dc_block>: "true" or "false", carried in ChipestraGameInfo.
+    {
+        float unused = 0.0f;
+        Check(parse("dc_block=\"true\"", unused) == CHIPESTRA_OK, "dc_block=true is read");
+        Check(parse("dc_block=\"false\"", unused) == CHIPESTRA_OK, "dc_block=false is read");
+        Check(parse("dc_block=\"yes\"", unused) != CHIPESTRA_OK, "another dc_block value is refused");
+        Check(parse("trim_lead=\"true\"", unused) == CHIPESTRA_OK, "trim_lead=true is read");
+        Check(parse("trim_lead=\"false\"", unused) == CHIPESTRA_OK, "trim_lead=false is read");
+        Check(parse("trim_lead=\"yes\"", unused) != CHIPESTRA_OK, "another trim_lead value is refused");
+    }
 
     // <track level_gain_db>: a cut in [-30, 0], carried in ChipestraTrackInfo.
     auto parseTrack = [](const char* attribute, float& gain) {
@@ -223,4 +276,37 @@ void LevelMatchingGameDefinitionAttributeAndAbiFunction() {
     Check(chipestra_set_level_matching(nullptr, 1, 0.0f) == CHIPESTRA_E_INVALID_ARGUMENT, "a null handle is an invalid argument");
     chipestra_destroy_instance(handle);
     Check(chipestra_set_level_matching(handle, 1, 0.0f) == CHIPESTRA_E_INVALID_STATE, "a destroyed instance is an invalid state");
+}
+
+// Silent blocks are dropped until a channel reaches the threshold; after that nothing is dropped until the next Arm.
+void LeadTrimDropsOnlyTheSilenceBeforeTheFirstSound() {
+    std::vector<LogicalChannel> channels(1);
+    channels[0].Id = 0;
+    channels[0].RoutingGain = 0.5f;
+    LogicalChannelSink sink;
+    sink.RegisterChannel(0);
+    const std::size_t frames = 256;
+    auto block = [&](float value) {
+        sink.ClearAll();
+        const std::vector<float> samples(frames, value);
+        sink.WriteSamples(0, samples.data(), samples.size());
+    };
+
+    LeadTrim trim;
+    block(0.0f);
+    Check(!trim.ShouldSkip(sink, channels, frames), "a trim that was not armed drops nothing");
+    trim.Arm();
+    Check(trim.ShouldSkip(sink, channels, frames), "a silent block is dropped");
+    block(LeadTrim::kThreshold);   // times the routing gain 0.5: still below
+    Check(trim.ShouldSkip(sink, channels, frames), "a block below -70 dBFS is dropped");
+    block(LeadTrim::kThreshold * 3.0f);
+    Check(!trim.ShouldSkip(sink, channels, frames) && !trim.Armed(), "the block with the first sound is kept");
+    block(0.0f);
+    Check(!trim.ShouldSkip(sink, channels, frames), "a later rest in the song is not dropped");
+    Check(trim.SkippedFrames() == 2 * frames, "the dropped length is counted");
+
+    trim.Arm();
+    std::uint64_t dropped = 0;
+    while (trim.ShouldSkip(sink, channels, frames) && dropped <= LeadTrim::kMaxSkipFrames) dropped += frames;
+    Check(dropped <= LeadTrim::kMaxSkipFrames && !trim.Armed(), "a song that stays silent is dropped for at most 10 s");
 }

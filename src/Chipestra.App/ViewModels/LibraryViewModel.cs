@@ -58,11 +58,59 @@ namespace Chipestra.App.ViewModels
         private TrackDefinition? _selectedTrack;
 
         /// <summary>Bound TwoWay to TrackListView.SelectedItem (ListView.SelectedItem does support binding, unlike TreeView's).</summary>
+        /// <summary>
+        /// The longest track id of the listed game. The list reserves its width (in a fixed-pitch font) for every row,
+        /// so the titles start in one column.
+        /// </summary>
+        public string TrackIdSample
+        {
+            get => _trackIdSample;
+            private set => SetField(ref _trackIdSample, value);
+        }
+
+        private string _trackIdSample = "";
+
         public TrackDefinition? SelectedTrack
         {
             get => _selectedTrack;
-            set => SetField(ref _selectedTrack, value);
+            set
+            {
+                if (SetField(ref _selectedTrack, value) && value != null && !IsRestoringSelection && SelectedGame != null)
+                {
+                    ViewOf(SelectedGame.GameId).TrackId = value.Id;
+                }
+            }
         }
+
+        // The last selected track and the scroll position of the track list, per game, while the application runs.
+        private sealed class TrackListState
+        {
+            public string? TrackId;
+            public double ScrollOffset;
+        }
+
+        private readonly Dictionary<string, TrackListState> _trackLists = new(StringComparer.Ordinal);
+
+        private TrackListState ViewOf(string gameId)
+        {
+            if (!_trackLists.TryGetValue(gameId, out TrackListState? state))
+            {
+                state = new TrackListState();
+                _trackLists[gameId] = state;
+            }
+            return state;
+        }
+
+        /// <summary>True while <see cref="SelectedTrack"/> is being put back to the game's last one: that only shows the selection, it does not play it.</summary>
+        public bool IsRestoringSelection { get; private set; }
+
+        /// <summary>Raised with the game id before its track list is replaced, so that the view can report its scroll position.</summary>
+        public event Action<string>? TrackListLeaving;
+
+        /// <summary>Raised after a game's track list is shown, with the scroll position to go to (0 for a game shown the first time).</summary>
+        public event Action<double>? TrackListShown;
+
+        public void RememberScrollOffset(string gameId, double offset) => ViewOf(gameId).ScrollOffset = offset;
 
         public LibraryViewModel(IReadOnlyDictionary<string, GameDefinition> catalog, MachineCatalogLookup machines)
         {
@@ -223,6 +271,11 @@ namespace Chipestra.App.ViewModels
 
         private void OnSelectedNodeChanged()
         {
+            if (SelectedGame != null)
+            {
+                TrackListLeaving?.Invoke(SelectedGame.GameId);
+            }
+            SelectedTrack = null;
             Tracks.Clear();
             if (_selectedNode?.Game is GameDefinition game)
             {
@@ -236,7 +289,15 @@ namespace Chipestra.App.ViewModels
             {
                 SelectedGame = null;
             }
-            SelectedTrack = null;
+            TrackIdSample = Tracks.Select(t => t.Id).OrderByDescending(id => id.Length).FirstOrDefault() ?? "";
+            if (SelectedGame != null)
+            {
+                TrackListState state = ViewOf(SelectedGame.GameId);
+                IsRestoringSelection = true;
+                SelectedTrack = SelectedGame.Tracks.FirstOrDefault(t => t.Id == state.TrackId);
+                IsRestoringSelection = false;
+                TrackListShown?.Invoke(state.ScrollOffset);
+            }
         }
     }
 }

@@ -36,6 +36,12 @@ namespace Chipestra.Core
         /// </summary>
         public float LevelGainDb { get; init; }
 
+        /// <summary>&lt;game dc_block="true"&gt;: a constant offset in the sound of the game's board is removed.</summary>
+        public bool DcBlock { get; init; }
+
+        /// <summary>&lt;game trim_lead="true"&gt;: the silence before a song's first sound is dropped.</summary>
+        public bool TrimLead { get; init; }
+
         /// <summary>
         /// The text of the game's <c>&lt;driver&gt;</c> element (the settings of a game whose sound driver is called
         /// as routines of the game program, e.g. a console cartridge), or null if the XML has none. It is handed to

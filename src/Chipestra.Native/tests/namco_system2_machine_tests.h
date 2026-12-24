@@ -11,5 +11,6 @@ void NamcoSystem2RealRomEveryListedTrackSounds();
 void NamcoSystem2RealRomEffectsSoundThroughTheC140();
 void NamcoSystem2RealRomSwitchingSongsMatchesAFreshMachine();
 void NamcoSystem2MatchesTheOriginalWrites();
+void NamcoSystem2BurningForceAndDragonSaberMatchTheOriginalWrites();
 void NamcoSystem21SuzukaEffectsMatchTheOriginalWrites();
 void NamcoSystem21SuzukaRaceMusicMatchesTheOriginalWrites();

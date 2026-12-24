@@ -229,6 +229,8 @@ namespace Chipestra.Core
             _game = game;
             _track = null;
             _state = PlaybackState.MachineLoaded;
+            _session.SetDcBlock(game.DcBlock);
+            _session.SetTrimLead(game.TrimLead);
             ApplyLevelMatching();
             return ChipestraResult.Ok;
         }

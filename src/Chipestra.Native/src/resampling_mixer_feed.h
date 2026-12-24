@@ -70,6 +70,15 @@ public:
     void SetAnalogFilterMode(std::uint32_t mode);
     static constexpr std::size_t kAnalogFilterFadeFrames = 3840;  // 20 ms at the canonical rate
 
+    // DC block: a first-order high-pass on every channel, after resampling, for a board whose sound carries a constant
+    // offset. Off (the initial state) leaves the samples untouched. Not thread-safe: as SetAnalogFilterMode().
+    void SetDcBlock(bool enabled) { dc_block_ = enabled; }
+    static constexpr double kDcBlockCutoffHz = 5.0;
+    // For this long after a start (Reset) the filter only follows the signal and the channel is silent: a board's effect
+    // program switches the offset on in one step about 52 ms into the stream, which a high-pass alone would turn into a
+    // click. The first sound of a board comes after 55 ms.
+    static constexpr std::uint64_t kDcBlockSettleFrames = 10368;   // 54 ms at the canonical rate
+
     // Total canonical samples that the converters had to fill with silence
     // because they had not delivered enough output (including converters
     // dropped by Reset()). Any shortfall delays that channel against the others
@@ -84,6 +93,7 @@ private:
                            std::size_t targetDelaySamples, std::size_t canonicalFrameCount, std::mutex* channelsMutex);
     void ApplyAnalogFilter(const LogicalChannel& channel, float* data, std::size_t count);
     void AdvanceAnalogFilterFade(std::size_t count);
+    void ApplyDcBlock(ChannelId id, float* data, std::size_t count);
 
     SampleRateConverter& ConverterFor(ChannelId id, std::uint32_t nativeRate, std::size_t leadingSilenceSamples);
 
@@ -126,6 +136,14 @@ private:
         std::size_t position = 0;
     };
     std::unordered_map<ChannelId, PassthroughDelay> passthrough_delays_;
+
+    struct DcState {
+        double input = 0.0;
+        double output = 0.0;
+        std::uint64_t frames = 0;   // frames seen since the start
+    };
+    bool dc_block_ = false;
+    std::unordered_map<ChannelId, DcState> dc_states_;
 
     // Analog filter: weights of {Off, Model 1, Model 2} at the start of the current fade and the
     // target mode; analog_fade_pos_ counts the canonical frames already faded.

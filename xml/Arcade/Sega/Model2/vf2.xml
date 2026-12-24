@@ -1,5 +1,5 @@
 <chipestra>
-  <game id="vf2" title="バーチャファイター2" manufacturer="Sega" machine="SEGA_MODEL2" variant="MODEL2_SCSP" archive="vf2" level_gain_db="-7.4">
+  <game id="vf2" title="バーチャファイター2" manufacturer="Sega" machine="SEGA_MODEL2" variant="MODEL2_SCSP" archive="vf2" level_gain_db="2.8">
     <resources>
       <rom name="audiocpu" file="epr-17574.30" size="524288" crc32="4d4c3a55"/>
       <rom name="smp0" file="mpr-17573.31" size="2097152" crc32="e43557fe"/>

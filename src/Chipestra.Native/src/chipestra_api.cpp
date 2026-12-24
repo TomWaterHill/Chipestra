@@ -6,6 +6,7 @@
 #include "default_machine_catalog.h"
 #include "game_definition.h"
 #include "machine_registry.h"
+#include "lead_trim.h"
 #include "level_matching.h"
 #include "mixer.h"
 #include "native_log.h"
@@ -28,7 +29,7 @@
 #include <unordered_set>
 
 namespace {
-constexpr uint32_t kApiVersion = 6;  // bumped on any breaking C ABI change or struct size change
+constexpr uint32_t kApiVersion = 7;  // bumped on any breaking C ABI change or struct size change
 
 // Order must match ChipestraRuntime.NativeStructSizes in the Managed Core.
 constexpr uint32_t kAbiStructSizes[] = {
@@ -94,6 +95,9 @@ struct ChipestraInstanceOpaque {
     std::atomic<bool> level_matching_enabled{false};
     std::atomic<float> level_matching_gain_db{0.0f};
     LevelMatchingRamp level_ramp;
+    std::atomic<bool> dc_block{false};   // chipestra_set_dc_block, read by the PlaybackPump thread
+    std::atomic<bool> trim_lead{false};  // chipestra_set_trim_lead, read by the PlaybackPump thread
+    LeadTrim lead_trim;                  // armed by a command while the pump is idle, then used by the pump thread
     std::atomic<float> master_gain{1.0f};
     std::atomic<bool> master_muted{false};
     std::atomic<float> master_peak_left{0.0f};
@@ -324,6 +328,7 @@ extern "C" ChipestraResult chipestra_send_command_wide(ChipestraHandle handle, u
             return CHIPESTRA_E_UNSUPPORTED_COMMAND;
         }
         handle->machine->SendCommand(command);
+        handle->lead_trim.Arm();
         // A new command starts a new song, so the audio pipeline starts from its initial state too: per-channel
         // resamplers, delay lines, analog-stage filters, the level-matching ramp and what the output still holds.
         // Playing is excluded above, so the pump thread is idle (or paused and idle: chipestra_pause_playback waits
@@ -548,10 +553,20 @@ extern "C" ChipestraResult chipestra_start_playback(ChipestraHandle handle) noex
             // the resampler brings every channel up to the canonical rate before the Mixer.
             handle->sink.ClearAll();
             handle->resampler.SetAnalogFilterMode(handle->analog_filter_mode.load(std::memory_order_relaxed));
+            handle->resampler.SetDcBlock(handle->dc_block.load(std::memory_order_relaxed));
             handle->machine->Render(EmuDuration(Mixer::kBlockSizeFrames), &handle->sink);
 
-            const LogicalChannelSink& canonical = handle->resampler.Resample(
+            const LogicalChannelSink* resampled = &handle->resampler.Resample(
                 handle->sink, handle->machine->LogicalChannels(), Mixer::kBlockSizeFrames, &handle->channels_mutex);
+            // The silence before a song's first sound is rendered and dropped at once (chipestra_set_trim_lead).
+            while (handle->trim_lead.load(std::memory_order_relaxed) &&
+                   handle->lead_trim.ShouldSkip(*resampled, handle->machine->LogicalChannels(), Mixer::kBlockSizeFrames)) {
+                handle->sink.ClearAll();
+                handle->machine->Render(EmuDuration(Mixer::kBlockSizeFrames), &handle->sink);
+                resampled = &handle->resampler.Resample(handle->sink, handle->machine->LogicalChannels(),
+                                                        Mixer::kBlockSizeFrames, &handle->channels_mutex);
+            }
+            const LogicalChannelSink& canonical = *resampled;
 
             std::vector<StereoFrame> out;
             {
@@ -886,6 +901,28 @@ extern "C" ChipestraResult chipestra_set_level_matching(ChipestraHandle handle, 
     return CHIPESTRA_OK;
 }
 
+extern "C" ChipestraResult chipestra_set_dc_block(ChipestraHandle handle, uint8_t enabled) noexcept {
+    if (handle == nullptr) {
+        return CHIPESTRA_E_INVALID_ARGUMENT;
+    }
+    if (!IsLiveInstance(handle)) {
+        return CHIPESTRA_E_INVALID_STATE;
+    }
+    handle->dc_block.store(enabled != 0, std::memory_order_relaxed);
+    return CHIPESTRA_OK;
+}
+
+extern "C" ChipestraResult chipestra_set_trim_lead(ChipestraHandle handle, uint8_t enabled) noexcept {
+    if (handle == nullptr) {
+        return CHIPESTRA_E_INVALID_ARGUMENT;
+    }
+    if (!IsLiveInstance(handle)) {
+        return CHIPESTRA_E_INVALID_STATE;
+    }
+    handle->trim_lead.store(enabled != 0, std::memory_order_relaxed);
+    return CHIPESTRA_OK;
+}
+
 extern "C" ChipestraResult chipestra_set_master_muted(ChipestraHandle handle, uint8_t muted) noexcept {
     if (handle == nullptr) {
         return CHIPESTRA_E_INVALID_ARGUMENT;
@@ -964,6 +1001,8 @@ extern "C" ChipestraResult chipestra_game_definition_get_info(ChipestraGameDefin
     out_info->track_count = static_cast<uint32_t>(definition.Tracks.size());
     CopyTruncated(definition.Archive, out_info->archive, sizeof(out_info->archive));
     out_info->level_gain_db = definition.LevelGainDb;
+    out_info->dc_block = definition.DcBlock ? 1 : 0;
+    out_info->trim_lead = definition.TrimLead ? 1 : 0;
     return CHIPESTRA_OK;
 }
 

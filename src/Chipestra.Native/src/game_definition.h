@@ -165,6 +165,14 @@ struct GameDefinition {
     // target (see chipestra_set_level_matching). 0 when the attribute is omitted.
     float LevelGainDb = 0.0f;
 
+    // <game dc_block="true"> - a constant offset in the sound of the game's board is removed from every channel
+    // (see chipestra_set_dc_block). False when the attribute is omitted.
+    bool DcBlock = false;
+
+    // <game trim_lead="true"> - the silence between a song command and the first sound is dropped
+    // (see chipestra_set_trim_lead). False when the attribute is omitted.
+    bool TrimLead = false;
+
     std::vector<RomResourceDefinition> Resources;
     std::vector<TrackDefinition> Tracks;
 

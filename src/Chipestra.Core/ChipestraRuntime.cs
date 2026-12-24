@@ -9,7 +9,7 @@ namespace Chipestra.Core
     public static class ChipestraRuntime
     {
         /// <summary>The C ABI version this Core is built against (chipestra_abi.h / chipestra_api.cpp kApiVersion).</summary>
-        public const uint ExpectedApiVersion = 6;
+        public const uint ExpectedApiVersion = 7;
 
         public static uint GetApiVersion() => NativeMethods.chipestra_get_api_version();
 

@@ -58,7 +58,7 @@ Examples: `Arcade/Sega/XBoard/gprider.xml`, `Arcade/Taito/F2System/metalblk.xml`
 - Unknown elements and unknown attributes are ignored without any message. A misspelled optional
   attribute (for example `loop="false"`) therefore has no effect and is not reported. An attribute that Chipestra
   does read is checked, and a value it cannot use is an error of the whole file: `type`, `unit`, `command`, `set` and
-  `request` of a track; `size`, `crc32`, `crc_search`, `search_crc32` and `search_size` of a ROM; `level_gain_db`; and
+  `request` of a track; `size`, `crc32`, `crc_search`, `search_crc32` and `search_size` of a ROM; `level_gain_db`; `dc_block`; `trim_lead`; and
   the attributes of `<driver>` of each board (sections 4a to 4j).
 - Attribute names and values are case-sensitive.
 
@@ -73,6 +73,8 @@ Examples: `Arcade/Sega/XBoard/gprider.xml`, `Arcade/Taito/F2System/metalblk.xml`
 | `manufacturer` | no | Arcade: informational only (the manufacturer in the game list comes from the board). Console: the **publisher** of the game, shown as its own level in the game list (see below). At most 63 bytes. |
 | `archive` | no | Name of the ROM set, used to find the ROM files (see section 4). At most 63 bytes. |
 | `level_gain_db` | no | The correction, in decibels, that brings the songs of this game to the common loudness (see below). A number between -30 and 30 (both included), for example `-7.5` or `+4.2`; the whole text must be the number (`3dB`, `nan` and `inf` are not numbers). Not written or empty: 0. A value that is not a number, or outside that range, is an error in this file: `<game>: level_gain_db "..." is not a number of dB between -30 and 30`. |
+| `dc_block` | no | `true` removes a constant offset from the sound of the game (see below). `false` or not written: the sound is not touched. Any other value is an error in this file: `<game>: dc_block "..." is not "true" or "false"`. |
+| `trim_lead` | no | `true` drops the silence between a song request and its first sound (see below). `false` or not written: the song plays as the board plays it. Any other value is an error in this file: `<game>: trim_lead "..." is not "true" or "false"`. |
 
 **Game list levels.** The list is `ARCADE` or `CONSOLE`, then the maker of the hardware, then the system, then the game. For a console game there is one more level between the system and the game, the publisher, taken from `manufacturer`: for example `CONSOLE > Nintendo > NES > Hudson > Star Soldier`. A console game without `manufacturer` (or with an empty one) is listed under a publisher named `Unknown`; it is not an error. Games of one publisher are listed together, publishers in alphabetical order. Arcade games are listed as before and ignore `manufacturer`.
 
@@ -87,6 +89,17 @@ over its songs, each measured over its length (a looping song over its first loo
 cut short so that the loudest measured sample of the game stays at or below -1 dBFS. The limiter leaves everything up to
 -1 dBFS as it is. With the setting off, nothing is applied, and the sound is exactly the sound without the setting. The
 values are written into the files by a measuring tool, not by hand.
+
+**Trim lead (`trim_lead`).** Some sound programs take a long time to start a song: after the request, nothing is heard
+for one or two seconds. With `trim_lead="true"` that silence is emulated as fast as possible and not played. It ends at the
+first moment any channel reaches -70 dBFS, so a fade-in or a soft attack above that level is kept whole. At most 10 seconds
+are dropped. It applies after every song request, including Stop followed by Play, not after Pause.
+
+**DC block (`dc_block`).** Some boards put a constant offset into their sound: the wave does not swing around zero, so
+loud parts clip and a track never becomes silent (which keeps a `loops="false"` track from stopping by itself). With
+`dc_block="true"` every channel goes through a first-order high-pass at 5 Hz before the mix, which removes the offset and
+leaves what can be heard as it is. The first 54 ms after a track starts are silent: that is where the offset switches on,
+before the first sound, and leaving them out avoids a click. It applies with Level matching on or off. Use it only for a game that needs it.
 
 `machine` and `variant` must match one of the following pairs **exactly** (upper case, as written). They are not
 checked when the file is read, so the game is listed whatever they say; an unknown value makes the game fail to

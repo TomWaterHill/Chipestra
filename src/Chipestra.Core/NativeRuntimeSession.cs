@@ -399,6 +399,28 @@ namespace Chipestra.Core
             return NativeMethods.chipestra_set_level_matching(_handle, enabled ? (byte)1 : (byte)0, gainDb);
         }
 
+        /// <summary>Drops the silence before a song's first sound (<see cref="GameDefinition.TrimLead"/>). Set it before playback starts.</summary>
+        public ChipestraResult SetTrimLead(bool enabled)
+        {
+            if (_disposed)
+            {
+                throw new ObjectDisposedException(nameof(NativeRuntimeSession));
+            }
+
+            return NativeMethods.chipestra_set_trim_lead(_handle, enabled ? (byte)1 : (byte)0);
+        }
+
+        /// <summary>Removes a constant offset from every channel (<see cref="GameDefinition.DcBlock"/>). Set it before playback starts.</summary>
+        public ChipestraResult SetDcBlock(bool enabled)
+        {
+            if (_disposed)
+            {
+                throw new ObjectDisposedException(nameof(NativeRuntimeSession));
+            }
+
+            return NativeMethods.chipestra_set_dc_block(_handle, enabled ? (byte)1 : (byte)0);
+        }
+
         /// <summary>Sets the master MUTE flag.</summary>
         public ChipestraResult SetMasterMuted(bool muted)
         {

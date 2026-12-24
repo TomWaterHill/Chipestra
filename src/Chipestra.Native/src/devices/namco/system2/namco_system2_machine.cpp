@@ -15,7 +15,7 @@ constexpr std::uint64_t kHalfWords = 0x80000;
 NamcoSystem2Machine::NamcoSystem2Machine(std::vector<std::uint8_t> audio_rom, std::vector<std::uint8_t> voice1,
                                          std::vector<std::uint8_t> voice2, Mix mix)
     : audio_rom_(std::move(audio_rom)), mix_(mix), clock_converter_(kNativeRuntimeTickRateHz, kAudioCpuClockRate) {
-    audio_rom_.resize(kAudioRomSize, 0);
+    audio_rom_.resize(audio_rom_.size() > kAudioRomSize ? kLargeAudioRomSize : kAudioRomSize, 0);
     // The sample ROM's words: the high byte of each word comes from the first voice ROM (words 0 to 0x7FFFF) or the second
     // (words 0x80000 on); a ROM smaller than its half repeats.
     voice_words_.assign(2 * kHalfWords, 0);
@@ -67,7 +67,14 @@ std::uint8_t NamcoSystem2Machine::AudioRead(std::uint16_t address) {
         SyncC140ToCpu();
         return c140_->Read8(static_cast<std::uint16_t>(address & 0x1ff));
     }
-    if (address >= 0x7000 && address < 0x8000) return dpram_[address & 0x7ff];
+    if (address >= 0x7000 && address < 0x8000) {
+        const std::uint8_t value = dpram_[address & 0x7ff];
+        if (startup_byte_pending_ && (address & 0x7ff) == startup_offset_ && value == startup_first_) {
+            dpram_[startup_offset_] = startup_then_;
+            startup_byte_pending_ = false;
+        }
+        return value;
+    }
     if (address >= 0x8000 && address < 0xA000) return ram_[address - 0x8000];
     if (address >= 0xC000) {
         const std::uint8_t value = audio_rom_[address - 0xC000];
@@ -150,6 +157,7 @@ void NamcoSystem2Machine::ResetState() {
     // The start-up handshake the main CPU leaves: the sound program waits for this byte before it begins.
     dpram_[kHandshakeOffset] = kHandshakeValue;
     for (const auto& [offset, value] : dpram_preset_) dpram_[offset & 0x7ff] = value;
+    startup_byte_pending_ = has_startup_byte_;
     ram_.fill(std::uint8_t{0});
     bank_ = 0;
     c140_->Reset();
@@ -306,13 +314,14 @@ void NamcoSystem2Machine::SendCommand(const MusicCommand& command) {
     // once something has been requested.
     if (command_sent_since_reset_) Reset();
     if ((command.Auxiliary & kControlTrackBit) != 0) return;
-    std::uint16_t slot = command.Kind == MusicCommandKind::Effect ? kEffectSlot : kSongSlot;
+    std::uint16_t slot = command.Kind == MusicCommandKind::Effect ? effect_slot_ : song_slot_;
     if (third_slot_enabled_ && command.Kind == MusicCommandKind::Effect && command.Value >= kThirdSlotFirst && command.Value < kThirdSlotLimit) {
         slot = kThirdSlot;
         frame_writes_active_ = true;
         frame_write_count_ = 0;
         frame_write_next_tick_ = cumulative_ticks_;
     }
+    if (command.High != 0) dpram_[kBankOffsetByte] = arrange_bank_;
     dpram_[slot] = command.Value;
     dpram_[slot + 1] = kRequestFlag;
     command_sent_since_reset_ = true;
@@ -320,7 +329,7 @@ void NamcoSystem2Machine::SendCommand(const MusicCommand& command) {
 
 bool NamcoSystem2Machine::AcceptsCommand(const MusicCommand& command) const {
     if ((command.Auxiliary & kControlTrackBit) != 0) return true;
-    return command.Kind != MusicCommandKind::Wsg;
+    return command.Kind != MusicCommandKind::Wsg && command.High <= 1;
 }
 
 void NamcoSystem2Machine::OnPanOverrideCleared(std::uint32_t) {}

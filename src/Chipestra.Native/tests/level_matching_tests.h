@@ -8,3 +8,5 @@ void LevelMatchingLimiterIsDeterministicAndLeavesQuietSignalsAlone();
 void LevelMatchingRampSwitchesWithoutAStepAndEndsInBypass();
 void LevelMatchingDoesNotChangeTheSongEndJudgement();
 void LevelMatchingGameDefinitionAttributeAndAbiFunction();
+void DcBlockRemovesAConstantOffsetOnlyWhenItIsOn();
+void LeadTrimDropsOnlyTheSilenceBeforeTheFirstSound();

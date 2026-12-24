@@ -49,6 +49,59 @@ namespace Chipestra.App.Tests
             Assert.Equal("After Burner II", game.Header);
         }
 
+        private static GameDefinition MakeTwoTrackGame(string id, string title)
+        {
+            return new GameDefinition
+            {
+                GameId = id,
+                Title = title,
+                MachineId = "TEST_MACHINE",
+                VariantId = "STANDARD",
+                RequiredResources = Array.Empty<RomResource>(),
+                Tracks = new List<TrackDefinition>
+                {
+                    new TrackDefinition { Id = "T1", DisplayName = "Track 1", Command = 1 },
+                    new TrackDefinition { Id = "T2", DisplayName = "Track 2", Command = 2 },
+                },
+            };
+        }
+
+        [Fact]
+        public void SwitchingGames_PutsBackEachGamesTrackAndScrollPosition()
+        {
+            var catalog = new Dictionary<string, GameDefinition>(StringComparer.Ordinal)
+            {
+                { "G1", MakeTwoTrackGame("G1", "First") },
+                { "G2", MakeTwoTrackGame("G2", "Second") },
+            };
+            var library = new LibraryViewModel(catalog, new MachineCatalogLookup());
+            List<LibraryTreeNode> games = library.DisplayNodes[0].Children[0].Children[0].Children.ToList();
+            var shownAt = new List<double>();
+            var restored = new List<bool>();
+            double position = 0;
+            library.TrackListLeaving += id => library.RememberScrollOffset(id, position);
+            library.TrackListShown += offset => shownAt.Add(offset);
+            library.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(LibraryViewModel.SelectedTrack) && library.SelectedTrack != null)
+                {
+                    restored.Add(library.IsRestoringSelection);
+                }
+            };
+
+            library.SelectedNode = games[0];
+            library.SelectedTrack = library.Tracks[1];
+            position = 7;
+            library.SelectedNode = games[1];
+            Assert.Null(library.SelectedTrack);          // a game shown the first time starts at the top, nothing selected
+            position = 3;
+            library.SelectedNode = games[0];
+
+            Assert.Equal("T2", library.SelectedTrack?.Id);
+            Assert.Equal(new double[] { 0, 0, 7 }, shownAt);
+            Assert.Equal(new[] { false, true }, restored);   // the user's selection, then the one put back
+        }
+
         private static GameDefinition MakeConsoleGame(string id, string title, string? publisher)
         {
             return new GameDefinition

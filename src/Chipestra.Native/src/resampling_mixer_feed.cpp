@@ -6,6 +6,7 @@
 #include "soxr_sample_rate_converter.h"
 
 #include <algorithm>
+#include <cmath>
 #include <utility>
 
 // Default converter: SoxrSampleRateConverter (libsoxr, LGPL-2.1-or-later,
@@ -131,6 +132,9 @@ const LogicalChannelSink& ResamplingMixerFeed::Resample(const LogicalChannelSink
                 .Process(input, inputCount, scratch_.data(), canonicalFrameCount);
         }
 
+        if (dc_block_) {
+            ApplyDcBlock(channel.Id, scratch_.data(), scratch_.size());
+        }
         if (channel.AnalogFilterGroup != AnalogFilterGroupId::None) {
             ApplyAnalogFilter(channel, scratch_.data(), scratch_.size());
         }
@@ -229,6 +233,18 @@ void ResamplingMixerFeed::Reset() {
     // across a Reset(), and re-measuring on every track switch would be costly.
     converters_.clear();
     filter_states_.clear();
+    dc_states_.clear();
+}
+
+void ResamplingMixerFeed::ApplyDcBlock(ChannelId id, float* data, std::size_t count) {
+    static const double pole = std::exp(-2.0 * 3.14159265358979323846 * kDcBlockCutoffHz / Mixer::kCanonicalSampleRateHz);
+    DcState& state = dc_states_[id];
+    for (std::size_t i = 0; i < count; ++i) {
+        const double x = data[i];
+        state.output = state.frames++ < kDcBlockSettleFrames ? 0.0 : x - state.input + pole * state.output;
+        state.input = x;
+        data[i] = static_cast<float>(state.output);
+    }
 }
 
 void ResamplingMixerFeed::SetAnalogFilterMode(std::uint32_t mode) {

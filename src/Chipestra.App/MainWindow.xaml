@@ -488,17 +488,41 @@
                           Grid.Column="2"
                           Margin="6,0,0,0"
                           ItemsSource="{Binding Library.Tracks}"
-                          SelectedItem="{Binding Library.SelectedTrack, Mode=TwoWay}">
+                          SelectedItem="{Binding Library.SelectedTrack, Mode=TwoWay}"
+                          KeyDown="TrackListView_KeyDown">
                     <ListView.View>
                         <GridView>
-                            <GridViewColumn Header="Track" DisplayMemberBinding="{Binding DisplayName}" Width="260" />
+                            <GridViewColumn Header="Track" Width="760">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Grid>
+                                                <!-- Never seen: gives every row the width of the game's longest id. -->
+                                                <TextBlock FontFamily="Consolas" Visibility="Hidden"
+                                                           Text="{Binding DataContext.Library.TrackIdSample, RelativeSource={RelativeSource AncestorType=ListView}}" />
+                                                <TextBlock FontFamily="Consolas" Text="{Binding Id}" />
+                                            </Grid>
+                                            <TextBlock Text=" | " />
+                                            <TextBlock Text="{Binding DisplayName}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                         </GridView>
                     </ListView.View>
                     <!-- Explicit accessible Name (otherwise it falls back to TrackDefinition.ToString()); BasedOn keeps the
                          app-wide dark ListViewItem style. -->
                     <ListView.ItemContainerStyle>
                         <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
-                            <Setter Property="automation:AutomationProperties.Name" Value="{Binding DisplayName}" />
+                            <EventSetter Event="MouseLeftButtonUp" Handler="TrackItem_MouseLeftButtonUp" />
+                            <Setter Property="automation:AutomationProperties.Name">
+                                <Setter.Value>
+                                    <MultiBinding StringFormat="{}{0} | {1}">
+                                        <Binding Path="Id" />
+                                        <Binding Path="DisplayName" />
+                                    </MultiBinding>
+                                </Setter.Value>
+                            </Setter>
                         </Style>
                     </ListView.ItemContainerStyle>
                 </ListView>

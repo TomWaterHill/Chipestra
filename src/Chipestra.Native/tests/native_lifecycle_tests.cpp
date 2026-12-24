@@ -1082,7 +1082,7 @@ void AudioOutputDiagnosticsNullArgumentSafety() {
 void OutputRateSelectionAbi() {
     std::printf("OutputRateSelectionAbi\n");
 
-    Check(chipestra_get_api_version() == 6u, "chipestra_get_api_version() == 6");
+    Check(chipestra_get_api_version() == 7u, "chipestra_get_api_version() == 7");
 
     {
         const uint32_t count = chipestra_get_abi_struct_sizes(nullptr, 0);
@@ -1607,6 +1607,7 @@ int main() {
         NamcoSystem2RealRomEffectsSoundThroughTheC140();
         NamcoSystem2RealRomSwitchingSongsMatchesAFreshMachine();
         NamcoSystem2MatchesTheOriginalWrites();
+        NamcoSystem2BurningForceAndDragonSaberMatchTheOriginalWrites();
         NamcoSystem21SuzukaEffectsMatchTheOriginalWrites();
         NamcoSystem21SuzukaRaceMusicMatchesTheOriginalWrites();
         std::printf(g_failures == 0 ? "native lifecycle tests (System 2 only): all checks passed\n" : "native lifecycle tests (System 2 only): %d check(s) FAILED\n", g_failures);
@@ -1721,6 +1722,8 @@ int main() {
     if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "model2scsp") {
         Model2ScspMachineIsRegisteredAndPlaysFromRealRoms();
         Model2ScspMachineBuildsTheMessageOfATrackAndItsSet();
+        ScspWritesAfterTheDelayAddressTableAreIgnored();
+        ScspDspDoesNotPassTheWrittenMemsWordOnInTheSameStep();
         Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal();
         Model3MachineIsRegisteredAndBuildsTheMessageOfATrack();
         Model3ViaDefinitionXmlRealRomMatchesTheOriginal();
@@ -1838,6 +1841,8 @@ int main() {
     RUN_TEST(ChannelMeterInfoAndSettersRoundTrip);
     RUN_TEST(AllResetReturnsAChannelToItsDefaultPan);
     RUN_TEST(SendCommandClearsChannelLevelReadings);
+    RUN_TEST(DcBlockRemovesAConstantOffsetOnlyWhenItIsOn);
+    RUN_TEST(LeadTrimDropsOnlyTheSilenceBeforeTheFirstSound);
     RUN_TEST(ChannelMeterAndMasterAffectMixedOutput);
 
     RUN_TEST(ResourceResolverLooseFileResolved);
@@ -2277,6 +2282,8 @@ int main() {
     RUN_TEST(Model2DaytonaViaDefinitionXmlRealRomMatchesTheOriginal);
     RUN_TEST(Model2ScspMachineIsRegisteredAndPlaysFromRealRoms);
     RUN_TEST(Model2ScspMachineBuildsTheMessageOfATrackAndItsSet);
+    RUN_TEST(ScspWritesAfterTheDelayAddressTableAreIgnored);
+    RUN_TEST(ScspDspDoesNotPassTheWrittenMemsWordOnInTheSameStep);
     RUN_TEST(Model2ScspViaDefinitionXmlRealRomMatchesTheOriginal);
     RUN_TEST(Model3MachineIsRegisteredAndBuildsTheMessageOfATrack);
     RUN_TEST(Model3MpegChannelsKeepTheirSides);
@@ -2336,6 +2343,7 @@ int main() {
     RUN_TEST(NamcoSystem2RealRomEffectsSoundThroughTheC140);
     RUN_TEST(NamcoSystem2RealRomSwitchingSongsMatchesAFreshMachine);
     RUN_TEST(NamcoSystem2MatchesTheOriginalWrites);
+    RUN_TEST(NamcoSystem2BurningForceAndDragonSaberMatchTheOriginalWrites);
     RUN_TEST(NamcoSystem21SuzukaEffectsMatchTheOriginalWrites);
     RUN_TEST(NamcoSystem21SuzukaRaceMusicMatchesTheOriginalWrites);
     RUN_TEST(NewRallyXTune3DoesNotDependOnWhatSoundedBefore);

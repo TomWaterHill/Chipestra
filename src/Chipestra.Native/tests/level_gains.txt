@@ -7,12 +7,15 @@ battlemania.xml 3.5
 battlemania2.xml 0
 bosco.xml -2.7
 bubsys.xml 2.7
+burnforc.xml -0.4
 darius.xml -1.3
 daytona.xml -2.6
 daytona2.xml -8.2
 digdug.xml -4.1
 dirtfoxj.xml -10.5
+doa.xml 3.5
 drgnbstr.xml -8.4
+dsaberj.xml 0.8
 dspirit.xml -10.8
 fa.xml -6.8
 finallapjc.xml -5.5
@@ -39,6 +42,7 @@ numanathj.xml -9.8
 ordynej.xml -2.9
 outfxiesj.xml -0.6
 outrun.xml -1.6
+overrev.xml 19.3
 pacland.xml -9
 pacmania.xml -7.2
 pacmaniaj.xml -8.1
@@ -47,13 +51,14 @@ polepos2.xml 5 N1=-6 C05=-6 C06=-6 C07=-6 C08=-6 C09=-6 C10=-6 C11=-6 C12=-6 C13
 pstar4.xml 5.6
 puckman.xml -8.1
 raveracej.xml 10
-rchase2.xml 1.1
+rchase2.xml 3.2
 ridgera2j.xml 10.1
 ridgeracj.xml 8.2
 rthunder.xml -4.4
 rthunder_arcade.xml -3.9
 scud.xml -0.6
 sf.xml -1.5
+sgt24h.xml 14.8
 sharrier.xml -1.9
 sharrier_arcade.xml 3.9
 silversurfer.xml -3.9
@@ -63,6 +68,7 @@ sorcerian.xml 4
 souledgeja.xml 9.5
 spaceharrier2.xml 6
 srally2.xml -10.5
+srallyc.xml 18.1
 starbladj.xml -1.1
 starcruiser.xml 6.3
 starsoldier.xml -6.8
@@ -78,8 +84,8 @@ toypop.xml -10.3
 valkyrie.xml -5
 vaportra.xml -9.9
 vf.xml 4.2
-vf2.xml -7.4
-vf3.xml 5.4
+vf2.xml 2.8
+vf3.xml 5.3
 vf_arcade.xml -7.7
 vr_arcade.xml -4.8
 vrdx.xml 0.3
@@ -87,3 +93,4 @@ winrun.xml -0.7
 winrungp.xml -1.7
 xevious.xml -3.3
 youkaidk2.xml -5.2
+zerogun.xml 9.5

@@ -1,0 +1,179 @@
+<chipestra>
+  <game id="srallyc" title="セガラリーチャンピオンシップ" manufacturer="Sega" machine="SEGA_MODEL2" variant="MODEL2_SCSP" archive="srallyc" level_gain_db="18.1">
+    <resources>
+      <rom name="audiocpu" file="epr-17890a.30" size="262144" crc32="5bac3fa1"/>
+      <rom name="smp0" file="mpr-17756.31" size="2097152" crc32="7725f111"/>
+      <rom name="smp1" file="mpr-17757.32" size="2097152" crc32="1616e649"/>
+      <rom name="smp2" file="mpr-17886.36" size="2097152" crc32="54a72923"/>
+      <rom name="smp3" file="mpr-17887.37" size="2097152" crc32="38c31fdd"/>
+    </resources>
+    <!-- The messages of the sound test: "AE 10" starts a song, "AE 21" an effect, "AE 20" a voice. The names are the ones of the sound test. -->
+    <driver midi="AE 10 $S" midi1="AE 21 $S" midi2="AE 20 $S" midi3="9C 4B 7F" requests="1 2 3" warmup_ms="2000"/>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="01" title="GettingMuddy" command="0x01" loops="false"/>
+      <track id="02" title="PowerGames" command="0x02" loops="false"/>
+      <track id="03" title="Judgement" command="0x03"/>
+      <track id="04" title="EndRoadOfMonaco" command="0x04" loops="false"/>
+      <track id="05" title="Ignition" command="0x05"/>
+      <track id="06" title="AroundLetter" command="0x06"/>
+      <track id="07" title="MyDearFriendLarry" command="0x07" loops="false"/>
+      <track id="08" title="DesertLand" command="0x08"/>
+      <track id="09" title="Fanfare" command="0x09" loops="false"/>
+      <track id="0A" title="MyDearFriendLarryF" command="0x0a"/>
+      <track id="0B" title="ConditionedReflex" command="0x0b"/>
+      <track id="0C" title="GameOver" command="0x0c" loops="false"/>
+      <track id="0D" title="PutASign" command="0x0d" loops="false"/>
+      <track id="0E" title="RecklessRunning" command="0x0e"/>
+      <track id="0F" title="CondReflexAdv" command="0x0f" loops="false"/>
+      <track id="10" title="GettingMuddyRef" command="0x10"/>
+      <track id="11" title="WaitEntry" command="0x11"/>
+      <track id="SE00" title="[SFX] Crash1" command="0x00" request="1" loops="false"/>
+      <track id="SE01" title="[SFX] Crash2" command="0x01" request="1" loops="false"/>
+      <track id="SE02" title="[SFX] Crash3" command="0x02" request="1" loops="false"/>
+      <track id="SE03" title="[SFX] Crash4" command="0x03" request="1" loops="false"/>
+      <track id="SE04" title="[SFX] Hit1" command="0x04" request="1" loops="false"/>
+      <track id="SE05" title="[SFX] Hit2" command="0x05" request="1" loops="false"/>
+      <track id="SE06" title="[SFX] Hit3" command="0x06" request="1" loops="false"/>
+      <track id="SE07" title="[SFX] Stone1" command="0x07" request="1" loops="false"/>
+      <track id="SE08" title="[SFX] Stone2" command="0x08" request="1" loops="false"/>
+      <track id="SE09" title="[SFX] Stone3" command="0x09" request="1" loops="false"/>
+      <track id="SE10" title="[SFX] Stone4" command="0x0a" request="1" loops="false"/>
+      <track id="SE11" title="[SFX] Stone5" command="0x0b" request="1" loops="false"/>
+      <track id="SE12" title="[SFX] Stone6" command="0x2d" request="1" loops="false"/>
+      <track id="SE13" title="[SFX] Stone7" command="0x2e" request="1" loops="false"/>
+      <track id="SE14" title="[SFX] Stone8" command="0x2f" request="1" loops="false"/>
+      <track id="SE15" title="[SFX] Stone9" command="0x30" request="1" loops="false"/>
+      <track id="SE16" title="[SFX] Stone10" command="0x31" request="1" loops="false"/>
+      <track id="SE17" title="[SFX] Stone11" command="0x32" request="1" loops="false"/>
+      <track id="SE18" title="[SFX] Stone12" command="0x33" request="1" loops="false"/>
+      <track id="SE19" title="[SFX] Stone13" command="0x34" request="1" loops="false"/>
+      <track id="SE20" title="[SFX] Stone14" command="0x35" request="1" loops="false"/>
+      <track id="SE21" title="[SFX] Stone15" command="0x36" request="1" loops="false"/>
+      <track id="SE22" title="[SFX] Stone16" command="0x37" request="1" loops="false"/>
+      <track id="SE23" title="[SFX] Stone17" command="0x38" request="1" loops="false"/>
+      <track id="SE24" title="[SFX] Stone18" command="0x39" request="1" loops="false"/>
+      <track id="SE25" title="[SFX] Stone19" command="0x3a" request="1" loops="false"/>
+      <track id="SE26" title="[SFX] Stone20" command="0x3b" request="1" loops="false"/>
+      <track id="SE27" title="[SFX] Stone21" command="0x3c" request="1" loops="false"/>
+      <track id="SE28" title="[SFX] Stone22" command="0x3d" request="1" loops="false"/>
+      <track id="SE29" title="[SFX] Stone23" command="0x3e" request="1" loops="false"/>
+      <track id="SE30" title="[SFX] Stone24" command="0x3f" request="1" loops="false"/>
+      <track id="SE31" title="[SFX] Stone25" command="0x40" request="1" loops="false"/>
+      <track id="SE32" title="[SFX] Stone26" command="0x41" request="1" loops="false"/>
+      <track id="SE33" title="[SFX] Stone27" command="0x42" request="1" loops="false"/>
+      <track id="SE34" title="[SFX] Stone28" command="0x43" request="1" loops="false"/>
+      <track id="SE35" title="[SFX] Stone29" command="0x44" request="1" loops="false"/>
+      <track id="SE36" title="[SFX] Stone30" command="0x45" request="1" loops="false"/>
+      <track id="SE37" title="[SFX] Wastegate" command="0x0c" request="1" loops="false"/>
+      <track id="SE38" title="[SFX] BackFire1" command="0x0d" request="1" loops="false"/>
+      <track id="SE39" title="[SFX] BackFire2" command="0x0e" request="1" loops="false"/>
+      <track id="SE40" title="[SFX] BackFire3" command="0x0f" request="1" loops="false"/>
+      <track id="SE41" title="[SFX] BackFire4" command="0x10" request="1" loops="false"/>
+      <track id="SE42" title="[SFX] BackFire5" command="0x11" request="1" loops="false"/>
+      <track id="SE43" title="[SFX] BackFire6" command="0x12" request="1" loops="false"/>
+      <track id="SE44" title="[SFX] BackFire7" command="0x13" request="1" loops="false"/>
+      <track id="SE45" title="[SFX] NBackFire1" command="0x14" request="1" loops="false"/>
+      <track id="SE46" title="[SFX] NBackFire2" command="0x15" request="1" loops="false"/>
+      <track id="SE47" title="[SFX] NBackFire3" command="0x16" request="1" loops="false"/>
+      <track id="SE48" title="[SFX] NBackFire4" command="0x17" request="1" loops="false"/>
+      <track id="SE49" title="[SFX] NBackFire5" command="0x18" request="1" loops="false"/>
+      <track id="SE50" title="[SFX] NBackFire6" command="0x19" request="1" loops="false"/>
+      <track id="SE51" title="[SFX] NBackFire7" command="0x1a" request="1" loops="false"/>
+      <track id="SE52" title="[SFX] WaterJump" command="0x1b" request="1" loops="false"/>
+      <track id="SE53" title="[SFX] WaterRun" command="0x1c" request="1" loops="false"/>
+      <track id="SE54" title="[SFX] Select" command="0x1d" request="1" loops="false"/>
+      <track id="SE55" title="[SFX] Decide" command="0x1e" request="1" loops="false"/>
+      <track id="SE56" title="[SFX] CheckPoint" command="0x1f" request="1" loops="false"/>
+      <track id="SE57" title="[SFX] Warning" command="0x20" request="1" loops="false"/>
+      <track id="SE58" title="[SFX] Credit1" command="0x21" request="1" loops="false"/>
+      <track id="SE59" title="[SFX] Credit2" command="0x22" request="1" loops="false"/>
+      <track id="SE60" title="[SFX] Sine" command="0x23" request="1" loops="false"/>
+      <track id="SE61" title="[SFX] Sine2" command="0x46" request="1" loops="false"/>
+      <track id="SE62" title="[SFX] Sine3" command="0x47" request="1" loops="false"/>
+      <track id="SE63" title="[SFX] Sine4" command="0x48" request="1" loops="false"/>
+      <track id="SE64" title="[SFX] Sine5" command="0x49" request="1" loops="false"/>
+      <track id="SE65" title="[SFX] Sine6" command="0x4a" request="1" loops="false"/>
+      <track id="SE66" title="[SFX] Sine7" command="0x4b" request="1" loops="false"/>
+      <track id="SE67" title="[SFX] Sine8" command="0x4c" request="1" loops="false"/>
+      <track id="SE68" title="[SFX] Sine9" command="0x4d" request="1" loops="false"/>
+      <track id="SE69" title="[SFX] Sine10" command="0x4e" request="1" loops="false"/>
+      <track id="SE70" title="[SFX] Sine11" command="0x4f" request="1" loops="false"/>
+      <track id="SE71" title="[SFX] Sine12" command="0x50" request="1" loops="false"/>
+      <track id="SE72" title="[SFX] Sine13" command="0x51" request="1" loops="false"/>
+      <track id="SE73" title="[SFX] NameRot" command="0x28" request="1" loops="false"/>
+      <track id="SE74" title="[SFX] NameDecide" command="0x29" request="1" loops="false"/>
+      <track id="SE75" title="[SFX] NameBara" command="0x2a" request="1" loops="false"/>
+      <track id="SE76" title="[SFX] NameDecide1" command="0x2b" request="1" loops="false"/>
+      <track id="SE77" title="[SFX] AddTime" command="0x2c" request="1" loops="false"/>
+      <track id="SE78" title="[SFX] Heli" command="0x7f" request="3"/>
+      <track id="VO00" title="[SFX] Voice Three" command="0x00" request="2" loops="false"/>
+      <track id="VO01" title="[SFX] Voice Two" command="0x01" request="2" loops="false"/>
+      <track id="VO02" title="[SFX] Voice One" command="0x02" request="2" loops="false"/>
+      <track id="VO03" title="[SFX] Voice Go" command="0x03" request="2" loops="false"/>
+      <track id="VO04" title="[SFX] Voice CheckPoint" command="0x04" request="2" loops="false"/>
+      <track id="VO05" title="[SFX] Voice Finish" command="0x05" request="2" loops="false"/>
+      <track id="VO06" title="[SFX] Voice Caution" command="0x06" request="2" loops="false"/>
+      <track id="VO07" title="[SFX] Voice TurnAround" command="0x07" request="2" loops="false"/>
+      <track id="VO08" title="[SFX] Voice HurryUp" command="0x08" request="2" loops="false"/>
+      <track id="VO09" title="[SFX] Voice Jump" command="0x09" request="2" loops="false"/>
+      <track id="VO10" title="[SFX] Voice OverJump" command="0x0a" request="2" loops="false"/>
+      <track id="VO11" title="[SFX] Voice Oh1" command="0x0b" request="2" loops="false"/>
+      <track id="VO12" title="[SFX] Voice Oh2" command="0x0c" request="2" loops="false"/>
+      <track id="VO13" title="[SFX] Voice Oh3" command="0x0d" request="2" loops="false"/>
+      <track id="VO14" title="[SFX] Voice Wow1" command="0x0e" request="2" loops="false"/>
+      <track id="VO15" title="[SFX] Voice Wow2" command="0x0f" request="2" loops="false"/>
+      <track id="VO16" title="[SFX] Voice Wow3" command="0x10" request="2" loops="false"/>
+      <track id="VO17" title="[SFX] Voice OhGod" command="0x11" request="2" loops="false"/>
+      <track id="VO18" title="[SFX] Voice KeepRight" command="0x12" request="2" loops="false"/>
+      <track id="VO19" title="[SFX] Voice KeepLeft" command="0x13" request="2" loops="false"/>
+      <track id="VO20" title="[SFX] Voice EasyRight" command="0x14" request="2" loops="false"/>
+      <track id="VO21" title="[SFX] Voice EasyLeft" command="0x15" request="2" loops="false"/>
+      <track id="VO22" title="[SFX] Voice EasyRightMaybe" command="0x16" request="2" loops="false"/>
+      <track id="VO23" title="[SFX] Voice EasyLeftMaybe" command="0x17" request="2" loops="false"/>
+      <track id="VO24" title="[SFX] Voice LongEasyRight" command="0x18" request="2" loops="false"/>
+      <track id="VO25" title="[SFX] Voice LongEasyLeft" command="0x19" request="2" loops="false"/>
+      <track id="VO26" title="[SFX] Voice LongEasyRightMaybe" command="0x1a" request="2" loops="false"/>
+      <track id="VO27" title="[SFX] Voice LongEasyLeftMaybe" command="0x1b" request="2" loops="false"/>
+      <track id="VO28" title="[SFX] Voice VeryLongEasyRight" command="0x1c" request="2" loops="false"/>
+      <track id="VO29" title="[SFX] Voice VeryLongEasyLeft" command="0x1d" request="2" loops="false"/>
+      <track id="VO30" title="[SFX] Voice VeryLongEasyRightMaybe" command="0x1e" request="2" loops="false"/>
+      <track id="VO31" title="[SFX] Voice VeryLongEasyLeftMaybe" command="0x1f" request="2" loops="false"/>
+      <track id="VO32" title="[SFX] Voice EasyREasyL" command="0x20" request="2" loops="false"/>
+      <track id="VO33" title="[SFX] Voice EasyLEasyR" command="0x21" request="2" loops="false"/>
+      <track id="VO34" title="[SFX] Voice EasyREasyLEasyR" command="0x22" request="2" loops="false"/>
+      <track id="VO35" title="[SFX] Voice MidRight" command="0x23" request="2" loops="false"/>
+      <track id="VO36" title="[SFX] Voice MidLeft" command="0x24" request="2" loops="false"/>
+      <track id="VO37" title="[SFX] Voice MidRightMaybe" command="0x25" request="2" loops="false"/>
+      <track id="VO38" title="[SFX] Voice MidLeftMaybe" command="0x26" request="2" loops="false"/>
+      <track id="VO39" title="[SFX] Voice LongMidRight" command="0x27" request="2" loops="false"/>
+      <track id="VO40" title="[SFX] Voice LongMidLeft" command="0x28" request="2" loops="false"/>
+      <track id="VO41" title="[SFX] Voice LongMidRightMaybe" command="0x29" request="2" loops="false"/>
+      <track id="VO42" title="[SFX] Voice LongMidLeftMaybe" command="0x2a" request="2" loops="false"/>
+      <track id="VO43" title="[SFX] Voice MidRightMidLeft" command="0x2b" request="2" loops="false"/>
+      <track id="VO44" title="[SFX] Voice CMidRightMidLeft" command="0x2c" request="2" loops="false"/>
+      <track id="VO45" title="[SFX] Voice KRight" command="0x2d" request="2" loops="false"/>
+      <track id="VO46" title="[SFX] Voice KLeft" command="0x2e" request="2" loops="false"/>
+      <track id="VO47" title="[SFX] Voice LongKRight" command="0x2f" request="2" loops="false"/>
+      <track id="VO48" title="[SFX] Voice LongKLeft" command="0x30" request="2" loops="false"/>
+      <track id="VO49" title="[SFX] Voice CautionKRight" command="0x31" request="2" loops="false"/>
+      <track id="VO50" title="[SFX] Voice CautionKLeft" command="0x32" request="2" loops="false"/>
+      <track id="VO51" title="[SFX] Voice CLongKRight" command="0x33" request="2" loops="false"/>
+      <track id="VO52" title="[SFX] Voice CLongKLeft" command="0x34" request="2" loops="false"/>
+      <track id="VO53" title="[SFX] Voice HairpinRight" command="0x35" request="2" loops="false"/>
+      <track id="VO54" title="[SFX] Voice HairpinLeft" command="0x36" request="2" loops="false"/>
+      <track id="VO55" title="[SFX] Voice CHairpinRight" command="0x37" request="2" loops="false"/>
+      <track id="VO56" title="[SFX] Voice CHairpinLeft" command="0x38" request="2" loops="false"/>
+      <track id="VO57" title="[SFX] Voice LongRight" command="0x39" request="2" loops="false"/>
+      <track id="VO58" title="[SFX] Voice LongLeft" command="0x3a" request="2" loops="false"/>
+      <track id="VO59" title="[SFX] Voice SRC0" command="0x3b" request="2" loops="false"/>
+      <track id="VO60" title="[SFX] Voice SRC1" command="0x3c" request="2" loops="false"/>
+      <track id="VO61" title="[SFX] Voice SRC2" command="0x3d" request="2" loops="false"/>
+      <track id="VO62" title="[SFX] Voice SRC3" command="0x3e" request="2" loops="false"/>
+      <track id="VO63" title="[SFX] Voice Cheer1" command="0x3f" request="2"/>
+      <track id="VO64" title="[SFX] Voice Cheer2" command="0x40" request="2"/>
+      <track id="VO65" title="[SFX] Voice Cheer3" command="0x41" request="2"/>
+      <track id="VO66" title="[SFX] Voice Cheer" command="0x46" request="2"/>
+    </tracks>
+  </game>
+</chipestra>

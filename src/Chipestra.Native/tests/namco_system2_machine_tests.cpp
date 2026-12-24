@@ -91,7 +91,8 @@ std::vector<float> RenderWeighted(IMachine& machine, LogicalChannelSink& sink, s
     return out;
 }
 
-const char* const kXmls[] = {"finallapjc.xml", "ordynej.xml", "valkyrie.xml", "dirtfoxj.xml", "metlhawkj.xml", "starbladj.xml", "winrun.xml", "winrungp.xml"};
+const char* const kXmls[] = {"finallapjc.xml", "ordynej.xml", "valkyrie.xml", "dirtfoxj.xml", "metlhawkj.xml", "starbladj.xml", "winrun.xml", "winrungp.xml",
+                             "burnforc.xml", "dsaberj.xml"};
 
 }  // namespace
 
@@ -261,6 +262,74 @@ void NamcoSystem2MatchesTheOriginalWrites() {
         ym.resize(std::min(ym.size(), originalYm.size()));
         Check(ym == originalYm, label);
         std::snprintf(label, sizeof(label), "%s: the C140 writes are the original's, in the same order", game);
+        Check(c140.size() >= originalC140.size(), label);
+        c140.resize(std::min(c140.size(), originalC140.size()));
+        Check(c140 == originalC140, label);
+    }
+}
+
+void NamcoSystem2BurningForceAndDragonSaberMatchTheOriginalWrites() {
+    std::printf("NamcoSystem2BurningForceAndDragonSaberMatchTheOriginalWrites\n");
+    if (!EnvOrNull("CHIPESTRA_ROM_ROOT")) {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT is not set\n");
+        return;
+    }
+    if (!EnvOrNull("CHIPESTRA_REFERENCE_DIR")) {
+        std::printf("  SKIP: CHIPESTRA_REFERENCE_DIR is not set - the writes are not compared with the real game's\n");
+        return;
+    }
+    // Recordings of effect-slot songs sent to the running original: every YM2151 (Y) write and every C140 voice register
+    // (C, below 0x180) write after the request. The registers above are the interrupt timer, whose phase differs. `high` 1
+    // is a Dragon Spirit arrange song of Dragon Saber (command number 0x1NN, recorded as <game>_ANN).
+    struct Case { const char* game; std::uint8_t command; std::uint8_t high; };
+    const Case cases[] = {{"burnforc", 0x1b, 0}, {"burnforc", 0x36, 0}, {"dsaberj", 0x21, 0}, {"dsaberj", 0x09, 0},
+                          {"dsaberj", 0x21, 1}, {"dsaberj", 0x26, 1}};
+    for (const Case& c : cases) {
+        char name[64];
+        std::snprintf(name, sizeof(name), "%s_%c%02x.txt", c.game, c.high != 0 ? 'A' : 'E', c.command);
+        std::ifstream in(ReferenceFolder("namco_system2", "", "real_game") / name);
+        if (!in.good()) {
+            std::printf("  SKIP: %s (no record)\n", name);
+            continue;
+        }
+        std::vector<std::pair<unsigned, unsigned>> originalYm, originalC140;
+        std::string line;
+        while (std::getline(in, line)) {
+            char kind = 0;
+            double t = 0.0;
+            unsigned a = 0, v = 0;
+            if (std::sscanf(line.c_str(), "%c %lf %x %x", &kind, &t, &a, &v) != 4) continue;
+            if (kind == 'Y') originalYm.emplace_back(a, v);
+            else if ((a & 0x1ffu) < 0x180u) originalC140.emplace_back(a & 0x1ffu, v);
+        }
+        auto built = Build((std::string(c.game) + ".xml").c_str());
+        if (!built) {
+            std::printf("  SKIP: %s.xml (ROM set not found)\n", c.game);
+            continue;
+        }
+        auto* board = dynamic_cast<NamcoSystem2Machine*>(built->machine.get());
+        Check(board != nullptr, "the machine is a System 2 board");
+        if (board == nullptr) continue;
+        std::vector<std::pair<unsigned, unsigned>> ym, c140;
+        board->SetWriteObserverForTest([&](bool isYm, std::uint16_t offset, std::uint8_t value, std::uint64_t) {
+            if (isYm) ym.emplace_back(0x4000u + offset, value);
+            else if ((offset & 0x1ffu) < 0x180u) c140.emplace_back(offset & 0x1ffu, value);
+        });
+        MusicCommand cmd;
+        cmd.Kind = MusicCommandKind::Effect;
+        cmd.Value = c.command;
+        cmd.High = c.high;
+        built->machine->SendCommand(cmd);
+        for (std::uint64_t done = 0; done < 4.1 * 192000; done += Mixer::kBlockSizeFrames) {
+            built->machine->Render(EmuDuration{Mixer::kBlockSizeFrames}, nullptr);
+        }
+        char label[160];
+        Check(originalYm.size() > 1000, "(precondition) the record has YM2151 writes");
+        std::snprintf(label, sizeof(label), "%s %02x: the YM2151 writes are the original's, in the same order", c.game, c.command);
+        Check(ym.size() >= originalYm.size(), label);
+        ym.resize(std::min(ym.size(), originalYm.size()));
+        Check(ym == originalYm, label);
+        std::snprintf(label, sizeof(label), "%s %02x: the C140 voice writes are the original's, in the same order", c.game, c.command);
         Check(c140.size() >= originalC140.size(), label);
         c140.resize(std::min(c140.size(), originalC140.size()));
         Check(c140 == originalC140, label);

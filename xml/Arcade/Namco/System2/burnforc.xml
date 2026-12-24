@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<chipestra>
+  <game id="burnforc" title="バーニングフォース" manufacturer="Namco"
+        machine="NAMCO_SYSTEM2" variant="BURNFORCE_BASE" archive="burnforc" level_gain_db="-0.4">
+    <resources>
+      <rom name="audio" file="bu1_snd0.bin" size="131072" crc32="fabb1150"/>
+      <rom name="voice1" file="bu_voi-1.bin" size="524288" crc32="99d8a239"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C0D" title="Credit (コイン)" command="0x0d" loops="false"/>
+      <track id="E0A" title="Mothership Appearing (母艦登場)" command="0x0a" type="sfx" loops="false"/>
+      <track id="E29" title="Stage Select" command="0x29" type="sfx"/>
+      <track id="E00" title="Taking Off" command="0x00" type="sfx"/>
+      <track id="E1B" title="Bay Yard I (1st Day)" command="0x1b" type="sfx"/>
+      <track id="E36" title="Bay Yard II (1st Day)" command="0x36" type="sfx"/>
+      <track id="E0B" title="Sarinuka Sands I (2nd Day)" command="0x0b" type="sfx"/>
+      <track id="E32" title="Sarinuka Sands II (2nd Day)" command="0x32" type="sfx"/>
+      <track id="E13" title="Aero Space I (3rd day)" command="0x13" type="sfx"/>
+      <track id="E34" title="Aero Space II (3rd day)" command="0x34" type="sfx"/>
+      <track id="E0D" title="Grass Land I (4th Day)" command="0x0d" type="sfx"/>
+      <track id="E30" title="Grass Land II (4th Day)" command="0x30" type="sfx"/>
+      <track id="E11" title="Another World I (5th Day)" command="0x11" type="sfx"/>
+      <track id="E38" title="Another World II (5th Day)" command="0x38" type="sfx"/>
+      <track id="E05" title="Lunar Spaceport (Final Day)" command="0x05" type="sfx"/>
+      <track id="E17" title="Bonus Stage" command="0x17" type="sfx"/>
+      <track id="E09" title="Stage Clear" command="0x09" type="sfx" loops="false"/>
+      <track id="E1F" title="Boss I" command="0x1f" type="sfx"/>
+      <track id="E0F" title="Boss II" command="0x0f" type="sfx"/>
+      <track id="E27" title="Graduation" command="0x27" type="sfx"/>
+      <track id="E02" title="Closing Theme" command="0x02" type="sfx"/>
+      <track id="E15" title="Winners" command="0x15" type="sfx"/>
+      <track id="E07" title="Continue" command="0x07" type="sfx"/>
+      <track id="E19" title="Game Over" command="0x19" type="sfx" loops="false"/>
+      <track id="E21" title="Unknown #21" command="0x21" type="sfx"/>
+      <track id="E23" title="Unknown #23" command="0x23" type="sfx"/>
+      <track id="E01" title="Effect 01" command="0x01" type="sfx"/>
+      <track id="E03" title="Effect 03" command="0x03" type="sfx" loops="false"/>
+      <track id="E04" title="Effect 04" command="0x04" type="sfx" loops="false"/>
+      <track id="E06" title="Effect 06" command="0x06" type="sfx"/>
+      <track id="E08" title="Effect 08" command="0x08" type="sfx"/>
+      <track id="E0C" title="Effect 0C" command="0x0c" type="sfx"/>
+      <track id="E0E" title="Effect 0E" command="0x0e" type="sfx"/>
+      <track id="E10" title="Effect 10" command="0x10" type="sfx"/>
+      <track id="E12" title="Effect 12" command="0x12" type="sfx"/>
+      <track id="E14" title="Effect 14" command="0x14" type="sfx"/>
+      <track id="E16" title="Effect 16" command="0x16" type="sfx"/>
+      <track id="E18" title="Effect 18" command="0x18" type="sfx"/>
+      <track id="E1A" title="Effect 1A" command="0x1a" type="sfx" loops="false"/>
+      <track id="E1C" title="Effect 1C" command="0x1c" type="sfx"/>
+      <track id="E1D" title="Effect 1D" command="0x1d" type="sfx"/>
+      <track id="E1E" title="Effect 1E" command="0x1e" type="sfx"/>
+      <track id="E20" title="Effect 20" command="0x20" type="sfx"/>
+      <track id="E22" title="Effect 22" command="0x22" type="sfx"/>
+      <track id="E24" title="Effect 24" command="0x24" type="sfx"/>
+      <track id="E26" title="Effect 26" command="0x26" type="sfx" loops="false"/>
+      <track id="E28" title="Effect 28" command="0x28" type="sfx"/>
+      <track id="E2A" title="Effect 2A" command="0x2a" type="sfx"/>
+      <track id="E2B" title="Effect 2B" command="0x2b" type="sfx"/>
+      <track id="E2C" title="Effect 2C" command="0x2c" type="sfx"/>
+      <track id="E2D" title="Effect 2D" command="0x2d" type="sfx"/>
+      <track id="E2E" title="Effect 2E" command="0x2e" type="sfx" loops="false"/>
+      <track id="E2F" title="Effect 2F" command="0x2f" type="sfx"/>
+      <track id="E31" title="Effect 31" command="0x31" type="sfx"/>
+      <track id="E33" title="Effect 33" command="0x33" type="sfx"/>
+      <track id="E35" title="Effect 35" command="0x35" type="sfx"/>
+      <track id="E37" title="Effect 37" command="0x37" type="sfx"/>
+      <track id="E39" title="Effect 39" command="0x39" type="sfx"/>
+    </tracks>
+  </game>
+</chipestra>

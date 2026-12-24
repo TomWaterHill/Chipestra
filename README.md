@@ -13,7 +13,7 @@ It also plays the music of some Famicom / NES, Famicom Disk System and Mega Driv
 Chipestra is not a music composition tool, and it does not play VGM or other
 pre-recorded music files. No ROMs are included.
 
-Version: Ver 1.012.00
+Version: Ver 1.015.00
 
 ### Support history
 
@@ -246,6 +246,24 @@ The new Namco System 1 titles use the same sound hardware as Dragon Spirit (a 68
 - If the application and the DLL do not match, startup now stops with an error.
 - Reproduced the left-only phase inversion of the C352 sound chip. The left and right phase of four Ridge Racer tracks (C40, C43, C10, C29) and one Ridge Racer 2 track (C53) now follows MAME more closely.
 
+#### Ver 1.015.00
+
+| System | Verified titles |
+|---|---|
+| Sega Model 2 | Sega Rally Championship (セガラリーチャンピオンシップ), Dead or Alive (デッドオアアライブ), Zero Gunner (ゼロガンナー), Super GT 24h (スーパーGT24H), Over Rev (オーバーレブ): the music and sound effects of the sound board |
+| Namco System 2 hardware | Burning Force (バーニングフォース), Dragon Saber (ドラゴンセイバー) |
+
+Sega Rally Championship (Model 2A), Dead or Alive (Model 2A), Zero Gunner (Model 2A), Super GT 24h (Model 2B) and Over Rev (Model 2C) have the same SCSP sound board as Virtua Fighter 2 (MAME's srallyc.zip, doaa.zip with doa.zip, zerogunaj.zip with zerogun.zip, sgt24h.zip and overrev.zip). The track names of Sega Rally Championship, Dead or Alive and Over Rev are the ones of the games' sound tests; the tracks of Zero Gunner and Super GT 24h are numbers.
+
+Burning Force uses the set burnforc, and Dragon Saber the Japanese set dsaberj with the sound ROMs of its parent dsaber; their track titles are the songs' names. Dragon Saber also lists the arranged songs of Dragon Spirit ("Dragon Spirit II").
+
+- Fixed two errors in the DSP of the SCSP (the sound chip of Sega Model 2 and Model 3). The reverb of Virtua Fighter 2, Virtua Fighter 3 and other games on these boards now sounds in its intended form.
+- With Level matching off, Virtua Fighter 2 now sounds about 10 dB quieter than in the earlier version, because the error in its reverb is fixed.
+- The level matching gains of Virtua Fighter 2, Virtua Fighter 3 and Rail Chase 2 have changed.
+- The track list and the line of the playing track now show each track as "ID | TITLE".
+- While Chipestra runs, each game keeps its selected track and the position of its track list.
+- XML: new `<game>` attributes `trim_lead` and `dc_block` (see [docs/xml-format.md](docs/xml-format.md)).
+
 ### Features
 
 - Per-channel level meters, pan, mute and solo
@@ -372,7 +390,7 @@ Chipestra（チップエストラ。「チップ」と「オーケストラ」�
 
 Chipestra は作曲用のソフトではなく、VGM などの録音済みの音楽ファイルを再生するソフトでもありません。ROM は含まれていません。
 
-バージョン: Ver 1.012.00
+バージョン: Ver 1.015.00
 
 ### 対応の履歴
 
@@ -597,6 +615,24 @@ NA-1 の基板には、C219（16 ボイスの PCM、サンプルを共有の作�
 - スーパー32X のスターウォーズ アーケードとバーチャファイターの PWM 効果音を、補正値の測定から除きました。
 - exe と DLL の組み合わせが合わないときは、起動時にエラーで止まるようにしました。
 - C352 の左チャンネルだけの位相反転を再現しました。リッジレーサーの4トラック（C40、C43、C10、C29）と、リッジレーサー2 の C53 の左右の位相が MAME に近づきます。
+
+#### Ver 1.015.00
+
+| システム | 確認したタイトル |
+|---|---|
+| Sega Model 2 | Sega Rally Championship（セガラリーチャンピオンシップ）、Dead or Alive（デッドオアアライブ）、Zero Gunner（ゼロガンナー）、Super GT 24h（スーパーGT24H）、Over Rev（オーバーレブ）: サウンドボードの BGM と効果音 |
+| ナムコ システム2のハードウェア | バーニングフォース（Burning Force）、ドラゴンセイバー（Dragon Saber） |
+
+Sega Rally Championship（Model 2A）、Dead or Alive（Model 2A）、Zero Gunner（Model 2A）、Super GT 24h（Model 2B）、Over Rev（Model 2C）は、Virtua Fighter 2 と同じ SCSP のサウンドボードです（MAME の srallyc.zip、doaa.zip と doa.zip、zerogunaj.zip と zerogun.zip、sgt24h.zip、overrev.zip）。Sega Rally Championship、Dead or Alive、Over Rev の曲名は、ゲームのサウンドテストの表記です。Zero Gunner と Super GT 24h は番号です。
+
+バーニングフォースは burnforc、ドラゴンセイバーは日本版の dsaberj を使い、サウンド ROM は親の dsaber のものを読みます。この2作品の曲名は曲の名前です。ドラゴンセイバーには、「ドラゴンスピリット II」のアレンジ曲も載せています。
+
+- SCSP（セガ Model 2・Model 3 の音源）の DSP の誤りを2つ直しました。バーチャファイター2、バーチャファイター3 などで、残響が本来の形で鳴るようになりました。
+- バーチャファイター2は、残響の誤りを直したため、Level matching を無効にすると以前の版より約10 dB 小さく聞こえます。
+- バーチャファイター2、バーチャファイター3、レイルチェイス2の補正値が変わりました。
+- 曲の一覧と再生中の曲の表示を「ID | TITLE」の形にしました。
+- Chipestra の起動中は、ゲームごとに、選んでいた曲と曲の一覧の位置を覚えています。
+- XML: `<game>` に `trim_lead` と `dc_block` の属性を足しました（[docs/xml-format.ja.md](docs/xml-format.ja.md) を参照）。
 
 ### 機能
 

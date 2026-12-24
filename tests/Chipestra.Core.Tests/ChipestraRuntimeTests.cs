@@ -11,7 +11,7 @@ namespace Chipestra.Core.Tests
         public void GetApiVersion_ReturnsExpectedVersion()
         {
             // Must match kApiVersion in chipestra_abi.h; bump both on a breaking ABI change.
-            uint expected = 6u;
+            uint expected = 7u;
             uint actual = ChipestraRuntime.GetApiVersion();
             Assert.Equal(expected, actual);
             Assert.Equal(ChipestraRuntime.ExpectedApiVersion, expected);

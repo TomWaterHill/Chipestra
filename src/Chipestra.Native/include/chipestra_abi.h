@@ -543,6 +543,20 @@ CHIPESTRA_API ChipestraResult chipestra_set_analog_filter_mode(ChipestraHandle h
 // Returns CHIPESTRA_E_INVALID_STATE if handle is not a live instance.
 CHIPESTRA_API ChipestraResult chipestra_set_level_matching(ChipestraHandle handle, uint8_t enabled, float gain_db) CHIPESTRA_NOEXCEPT;
 
+// DC block: when `enabled` is not 0, a first-order high-pass of a few hertz removes a constant offset from every channel
+// before the mix, for a game whose board puts one in its sound (the dc_block of its XML); the channels are silent for the first
+// 54 ms after a start, where the offset switches on. When `enabled` is 0 (the initial
+// state) the channels are not touched. Takes effect from the next block; set it before playback starts. Valid in every
+// state of a live instance (remembered across Machine loads).
+//
+// Returns CHIPESTRA_E_INVALID_ARGUMENT if handle is null.
+// Returns CHIPESTRA_E_INVALID_STATE if handle is not a live instance.
+CHIPESTRA_API ChipestraResult chipestra_set_dc_block(ChipestraHandle handle, uint8_t enabled) CHIPESTRA_NOEXCEPT;
+
+// Trim lead: when `enabled` is not 0, the silence between a song command and the first sound (no channel at -70 dBFS
+// or above, at most 10 s) is emulated and dropped, so the song starts at once (the trim_lead of its XML).
+CHIPESTRA_API ChipestraResult chipestra_set_trim_lead(ChipestraHandle handle, uint8_t enabled) CHIPESTRA_NOEXCEPT;
+
 // Metadata for one registered MachineDefinition. Fixed-size, null-terminated,
 // UTF-8 buffers; a name longer than its buffer is truncated (still
 // null-terminated) rather than overflowing.
@@ -636,6 +650,10 @@ typedef struct ChipestraGameInfo {
     // <game level_gain_db="..."> in dB (appended); 0 if the XML omitted it. The gain that brings the
     // loudness of the game's songs to the common target; see chipestra_set_level_matching.
     float level_gain_db;
+    // <game dc_block="true"> (appended); 0 if the XML omitted it. A caller passes it to chipestra_set_dc_block.
+    uint8_t dc_block;
+    // <game trim_lead="true"> (appended); 0 if the XML omitted it. A caller passes it to chipestra_set_trim_lead.
+    uint8_t trim_lead;
 } ChipestraGameInfo;
 
 // Writes `handle`'s GameDefinition-level metadata to *out_info.
