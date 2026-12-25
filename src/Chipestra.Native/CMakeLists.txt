@@ -167,6 +167,8 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/sega/outrun/outrun_machine.cpp
     src/devices/sega/outrun/outrun_rom_layout.h
     src/devices/sega/outrun/outrun_rom_layout.cpp
+    src/devices/sega/pcmboard/segapcm_board_machine.h
+    src/devices/sega/pcmboard/segapcm_board_machine.cpp
     src/devices/sega/spaceharrier/spaceharrier_machine.h
     src/devices/sega/spaceharrier/spaceharrier_machine.cpp
     src/devices/sega/spaceharrier/spaceharrier_rom_layout.h
@@ -532,6 +534,7 @@ add_executable(chipestra_native_tests
     tests/xboard_machine_tests.cpp
     tests/outrun_machine_tests.cpp
     tests/spaceharrier_machine_tests.cpp
+    tests/segapcm_board_tests.cpp
     tests/player_switch_tests.cpp
     tests/playback_fault_tests.cpp
     tests/model2_scsp_machine_tests.cpp

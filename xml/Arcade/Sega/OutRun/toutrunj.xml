@@ -1,0 +1,73 @@
+<chipestra>
+  <game id="toutrunj" title="ターボアウトラン" manufacturer="Sega" machine="SEGA_OUTRUN" variant="TOUTRUN_BOARD"
+        archive="toutrun" level_gain_db="-3.0">
+    <resources>
+      <rom name="soundcpu" file="epr-12300.88" size="65536" crc32="e8ff7011"/>
+      <rom name="pcm1" file="opr-12301.66" size="65536" crc32="6e78ad15"/>
+      <rom name="pcm2" file="opr-12302.67" size="65536" crc32="e72928af"/>
+      <rom name="pcm3" file="opr-12303.68" size="65536" crc32="8384205c"/>
+      <rom name="pcm4" file="opr-12304.69" size="65536" crc32="e1762ac3"/>
+      <rom name="pcm5" file="opr-12305.70" size="65536" crc32="ba9ce677"/>
+      <rom name="pcm6" file="opr-12306.71" size="65536" crc32="e49249fd"/>
+    </resources>
+    <tracks>
+      <track id="C00" title="Music Stop" command="0x00" type="control"/>
+      <track id="C91" title="Vivacious (Opening)" command="0x91"/>
+      <track id="C96" title="Shake the Street (BGM1)" command="0x96"/>
+      <track id="C93" title="A Huge Pile of Parts (Equipment Select)" command="0x93"/>
+      <track id="C90" title="Rush a Difficulty (BGM2)" command="0x90"/>
+      <track id="C95" title="Who are You (BGM3)" command="0x95"/>
+      <track id="C92" title="Keep Your Heart (BGM4)" command="0x92"/>
+      <track id="C97" title="Checker Flag (Ending)" command="0x97"/>
+      <track id="C94" title="Easy going (Name Entry)" command="0x94"/>
+      <track id="C81" title="[SFX] #81" command="0x81" loops="false"/>
+      <track id="C82" title="[SFX] #82" command="0x82" loops="false"/>
+      <track id="C83" title="[SFX] #83" command="0x83" loops="false"/>
+      <track id="C84" title="[SFX] #84" command="0x84" loops="false"/>
+      <track id="C85" title="[SFX] #85" command="0x85" loops="false"/>
+      <track id="C86" title="[SFX] #86" command="0x86" loops="false"/>
+      <track id="C87" title="[SFX] #87" command="0x87" loops="false"/>
+      <track id="C88" title="[SFX] #88" command="0x88" loops="false"/>
+      <track id="C89" title="[SFX] #89" command="0x89" loops="false"/>
+      <track id="C8A" title="[SFX] #8A" command="0x8A" loops="false"/>
+      <track id="C8B" title="[SFX] #8B" command="0x8B" loops="false"/>
+      <track id="C8C" title="[SFX] #8C" command="0x8C" loops="false"/>
+      <track id="C8F" title="[SFX] #8F" command="0x8F" loops="false"/>
+      <track id="C99" title="[SFX] #99" command="0x99" loops="false"/>
+      <track id="C9A" title="[SFX] #9A" command="0x9A" loops="false"/>
+      <track id="C9B" title="[SFX] #9B" command="0x9B" loops="false"/>
+      <track id="C9C" title="[SFX] #9C" command="0x9C" loops="false"/>
+      <track id="C9D" title="[SFX] #9D" command="0x9D" loops="false"/>
+      <track id="CA0" title="[SFX] #A0" command="0xA0" loops="false"/>
+      <track id="CA1" title="[SFX] #A1" command="0xA1" loops="false"/>
+      <track id="CA2" title="[SFX] #A2" command="0xA2" loops="false"/>
+      <track id="CA3" title="[SFX] #A3" command="0xA3" loops="false"/>
+      <track id="CA4" title="[SFX] #A4" command="0xA4" loops="false"/>
+      <track id="CA5" title="[SFX] #A5" command="0xA5" loops="false"/>
+      <track id="CA8" title="[Voice] Checkpoint" command="0xA8" loops="false"/>
+      <track id="CA9" title="[Voice] Very good" command="0xA9" loops="false"/>
+      <track id="CAA" title="[Voice] Excellent" command="0xAA" loops="false"/>
+      <track id="CAB" title="[Voice] Challenge again" command="0xAB" loops="false"/>
+      <track id="CAC" title="[Voice] Welcome to the car" command="0xAC" loops="false"/>
+      <track id="CAD" title="[Voice] Congratulations" command="0xAD" loops="false"/>
+      <track id="CAE" title="[Voice] Ouch" command="0xAE" loops="false"/>
+      <track id="CAF" title="[Voice] Special turbo" command="0xAF" loops="false"/>
+      <track id="CB0" title="[Voice] High-grip tire" command="0xB0" loops="false"/>
+      <track id="CB1" title="[Voice] Get ready" command="0xB1" loops="false"/>
+      <track id="CB2" title="[Voice] Good luck" command="0xB2" loops="false"/>
+      <track id="CB3" title="[Voice] High-power engine" command="0xB3" loops="false"/>
+      <track id="CB4" title="[Voice] Re-fit your car" command="0xB4" loops="false"/>
+      <track id="CB5" title="[Voice] Arrest the red car. Roger." command="0xB5" loops="false"/>
+      <track id="CB6" title="[Voice] Auch" command="0xB6" loops="false"/>
+      <track id="CB7" title="[Voice] Aughh" command="0xB7" loops="false"/>
+      <track id="CBF" title="[Voice] Select transmission" command="0xBF" loops="false"/>
+      <track id="CBC" title="[Voice] Automatic" command="0xBC" loops="false"/>
+      <track id="CBD" title="[Voice] Manual" command="0xBD" loops="false"/>
+      <track id="CBE" title="[Voice] All right&quot; #1" command="0xBE" loops="false"/>
+      <track id="CC0" title="[Voice] All right&quot; #2" command="0xC0" loops="false"/>
+      <track id="CC1" title="[Voice] Take a hike, pal" command="0xC1" loops="false"/>
+      <track id="CC2" title="[Voice] Ugh&quot; #1" command="0xC2" loops="false"/>
+      <track id="CC3" title="[Voice] Ugh&quot; #2" command="0xC3" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

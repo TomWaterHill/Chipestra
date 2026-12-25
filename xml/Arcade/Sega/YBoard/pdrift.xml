@@ -1,0 +1,60 @@
+<chipestra>
+  <game id="pdrift" title="パワードリフト" manufacturer="Sega" machine="SEGA_YBOARD" variant="YBOARD_BASE"
+        archive="pdrift" level_gain_db="-4.0">
+    <resources>
+      <rom name="soundcpu" file="epr-11899.102" size="65536" crc32="ed9fa889"/>
+      <rom name="pcm1" file="mpr-11754.107" size="524288" crc32="ebeb8484"/>
+      <rom name="pcm2" file="epr-11756.106" size="131072" crc32="12e43f8a"/>
+      <rom name="pcm3" file="epr-11755.105" size="131072" crc32="c2db1244"/>
+    </resources>
+    <tracks>
+      <track id="C00" title="Music Stop" command="0x00" type="control"/>
+      <track id="C94" title="Poker Face [Opening]" command="0x94"/>
+      <track id="C96" title="Side Street [A Course]" command="0x96"/>
+      <track id="C97" title="Like the Wind [B Course]" command="0x97"/>
+      <track id="C95" title="Silent Language [C Course]" command="0x95"/>
+      <track id="C93" title="Adjustment Mind [D Course]" command="0x93"/>
+      <track id="C92" title="Artistic Traps [E Course]" command="0x92"/>
+      <track id="C90" title="Diversity [Ending]" command="0x90"/>
+      <track id="C91" title="Demo" command="0x91"/>
+      <track id="CA5" title="[Voice] Welcome to our exciting circuit" command="0xA5" loops="false"/>
+      <track id="CAC" title="[Voice] Do your best, and good luck" command="0xAC" loops="false"/>
+      <track id="CA8" title="[Voice] Three" command="0xA8" loops="false"/>
+      <track id="CA9" title="[Voice] Two" command="0xA9" loops="false"/>
+      <track id="CAA" title="[Voice] One" command="0xAA" loops="false"/>
+      <track id="CAB" title="[Voice] Go!" command="0xAB" loops="false"/>
+      <track id="CA0" title="[Voice] 1st lap" command="0xA0" loops="false"/>
+      <track id="CA1" title="[Voice] 2nd lap" command="0xA1" loops="false"/>
+      <track id="CA2" title="[Voice] 3rd lap" command="0xA2" loops="false"/>
+      <track id="CA4" title="[Voice] Final lap" command="0xA4" loops="false"/>
+      <track id="CA3" title="[Voice] Hurry up" command="0xA3" loops="false"/>
+      <track id="CAE" title="[Voice] Hey, move over" command="0xAE" loops="false"/>
+      <track id="CAF" title="[Voice] Ouch" command="0xAF" loops="false"/>
+      <track id="CAD" title="[Voice] Good for you" command="0xAD" loops="false"/>
+      <track id="CB0" title="[Voice] You're great" command="0xB0" loops="false"/>
+      <track id="C99" title="[SFX] シグナル1" command="0x99" loops="false"/>
+      <track id="C9A" title="[SFX] シグナル2" command="0x9A" loops="false"/>
+      <track id="C9D" title="[SFX] 順位変動" command="0x9D" loops="false"/>
+      <track id="C8A" title="[SFX] エンジン音1" command="0x8A" loops="false"/>
+      <track id="C8B" title="[SFX] エンジン音2" command="0x8B" loops="false"/>
+      <track id="C8E" title="[SFX] エンジン音3" command="0x8E" loops="false"/>
+      <track id="C8F" title="[SFX] エンジン音4" command="0x8F" loops="false"/>
+      <track id="C81" title="[SFX] スキール音1" command="0x81" loops="false"/>
+      <track id="C83" title="[SFX] スキール音2" command="0x83" loops="false"/>
+      <track id="C87" title="[SFX] スキール音3" command="0x87" loops="false"/>
+      <track id="C61" title="[SFX] クラクション1" command="0x61" loops="false"/>
+      <track id="C62" title="[SFX] クラクション2" command="0x62" loops="false"/>
+      <track id="C63" title="[SFX] クラクション3" command="0x63" loops="false"/>
+      <track id="C82" title="[SFX] イグニッション" command="0x82" loops="false"/>
+      <track id="C89" title="[SFX] クラッシュ" command="0x89" loops="false"/>
+      <track id="C84" title="[SFX] コース落下" command="0x84" loops="false"/>
+      <track id="C8C" title="[SFX] タイヤバリア" command="0x8C" loops="false"/>
+      <track id="C88" title="[SFX] 歓声" command="0x88" loops="false"/>
+      <track id="C85" title="[SFX] 落水?" command="0x85" loops="false"/>
+      <track id="C9B" title="[SFX] ?1" command="0x9B" loops="false"/>
+      <track id="C9C" title="[SFX] ?2" command="0x9C" loops="false"/>
+      <track id="C9E" title="[SFX] ?3" command="0x9E" loops="false"/>
+      <track id="C9F" title="[SFX] ?4" command="0x9F" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

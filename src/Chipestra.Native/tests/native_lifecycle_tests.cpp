@@ -40,6 +40,7 @@
 #include "sample_rate_converter_tests.h"
 #include "segapcm_adapter_tests.h"
 #include "spaceharrier_machine_tests.h"
+#include "segapcm_board_tests.h"
 #include "player_switch_tests.h"
 #include "playback_fault_tests.h"
 #include "outrun_machine_tests.h"
@@ -1595,6 +1596,14 @@ int main() {
         std::printf(g_failures == 0 ? "native lifecycle tests (Taito YM2610 only): all checks passed\n" : "native lifecycle tests (Taito YM2610 only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
+    // CHIPESTRA_TEST_GROUP=segapcm runs only the comparison of the Sega PCM boards with the original.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "segapcm") {
+        SegaPcmBoardRealRomWritesMatchTheOriginal();
+        SegaPcmBoardRealRomTurboOutRunRequestsEachSongOnce();
+        SegaPcmBoardRealRomGlocSongsMatchTheOriginal();
+        std::printf(g_failures == 0 ? "native lifecycle tests (Sega PCM boards only): all checks passed\n" : "native lifecycle tests (Sega PCM boards only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
     // CHIPESTRA_TEST_GROUP=hangon runs only the comparison of the Hang-On sound board with the original.
     if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "hangon") {
         HangOnBoardRealRomWritesMatchTheOriginal();
@@ -2472,6 +2481,9 @@ int main() {
     RUN_TEST(SpaceHarrierViaDefinitionXmlRealRomPlaysEverySong);
     RUN_TEST(SpaceHarrierReplayMatchesTheOriginalBoard);
     RUN_TEST(HangOnBoardRealRomWritesMatchTheOriginal);
+    RUN_TEST(SegaPcmBoardRealRomWritesMatchTheOriginal);
+    RUN_TEST(SegaPcmBoardRealRomTurboOutRunRequestsEachSongOnce);
+    RUN_TEST(SegaPcmBoardRealRomGlocSongsMatchTheOriginal);
     RUN_TEST(SpaceHarrierSongSwitchThroughTheCAbiKeepsPlaying);
     RUN_TEST(EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset);
     RUN_TEST(SelectingATrackWhilePausedStartsTheNewSongFromAFreshPipeline);

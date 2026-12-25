@@ -1,0 +1,25 @@
+<chipestra>
+  <game id="strkfgtrj" title="ストライクファイター" manufacturer="Sega" machine="SEGA_YBOARD" variant="YBOARD_BASE"
+        archive="strkfgtr" level_gain_db="-3.8">
+    <resources>
+      <rom name="soundcpu" file="epr-13831.102" size="65536" crc32="dabbcea1"/>
+      <rom name="pcm1" file="mpr-13036.107" size="524288" crc32="7890c26c"/>
+      <rom name="pcm2" file="mpr-13035.106" size="524288" crc32="009fa13e"/>
+      <rom name="pcm3" file="mpr-13034.105" size="524288" crc32="cd22d95d"/>
+    </resources>
+    <tracks>
+      <track id="C00" title="Music Stop" command="0x00" type="control"/>
+      <track id="C9A" title="Opening" command="0x9A"/>
+      <track id="C91" title="Funky Bomb" command="0x91"/>
+      <track id="C93" title="Shuffle Cannon" command="0x93"/>
+      <track id="C90" title="Burn Out" command="0x90"/>
+      <track id="C94" title="K-City" command="0x94"/>
+      <track id="C9B" title="Lunar Ground" command="0x9B"/>
+      <track id="C95" title="Hyper Hopper" command="0x95"/>
+      <track id="C96" title="Ending" command="0x96"/>
+      <track id="C92" title="What's Your Name?" command="0x92"/>
+      <track id="C98" title="One More Time" command="0x98"/>
+      <track id="C97" title="Unused (CD未収録曲)" command="0x97"/>
+    </tracks>
+  </game>
+</chipestra>

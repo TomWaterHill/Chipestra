@@ -26,7 +26,9 @@ finallapjc.xml -5.5
 gaplus.xml -10.1
 gauntlet4.xml 6.4
 genpeitd.xml -4.2
+gforce2j.xml 0.6
 gimmick.xml -4.1
+glocj.xml -3.1
 gprider.xml 5
 gradius.xml -8.6
 grobda.xml -11.3
@@ -52,6 +54,7 @@ overrev.xml 19.3
 pacland.xml -9
 pacmania.xml -7.2
 pacmaniaj.xml -8.1
+pdrift.xml -4
 polepos.xml 5.6 N1=-6 C04=-1 C05=-6 C06=-6 C07=-6 C08=-6 C09=-6 C10=-6 C11=-6 C12=-6 C13=-6 C14=-6 C15=-6 V1=-2 V2=-3 V3=-3
 polepos2.xml 5 N1=-6 C05=-6 C06=-6 C07=-6 C08=-6 C09=-6 C10=-6 C11=-6 C12=-6 C13=-6 C14=-6 C15=-6
 pstar4.xml 5.6
@@ -59,6 +62,7 @@ puckman.xml -8.1
 pulirulaj.xml 1.9
 raveracej.xml 10
 rchase2.xml 3.2
+rchasej.xml 3.9
 ridgera2j.xml 10.1
 ridgeracj.xml 8.2
 rthunder.xml -4.4
@@ -66,6 +70,7 @@ rthunder_arcade.xml -3.9
 scud.xml -0.6
 sf.xml -1.5
 sgt24h.xml 14.8
+shangon.xml -1.6
 sharrier.xml -1.9
 sharrier_arcade.xml 3.9
 silversurfer.xml -3.9
@@ -80,6 +85,7 @@ starbladj.xml -1.1
 starcruiser.xml 6.3
 starsoldier.xml -6.8
 stellar.xml 9
+strkfgtrj.xml -3.8
 swa.xml 4.5
 tceptor.xml -9.5
 tceptor2.xml -9.5
@@ -87,6 +93,7 @@ tekkenjb.xml 0.9
 thndrbld.xml 4.8
 timetrax.xml -3.2
 todruaga.xml -10.1
+toutrunj.xml -3
 toypop.xml -10.3
 valkyrie.xml -5
 vaportra.xml -9.9

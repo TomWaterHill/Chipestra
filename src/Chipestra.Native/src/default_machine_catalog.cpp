@@ -33,6 +33,7 @@
 #include "devices/sega/spaceharrier/spaceharrier_rom_layout.h"
 #include "devices/sega/outrun/outrun_machine.h"
 #include "devices/sega/outrun/outrun_rom_layout.h"
+#include "devices/sega/pcmboard/segapcm_board_machine.h"
 #include "devices/sega/xboard/xboard_machine.h"
 #include "devices/sega/xboard/xboard_rom_layout.h"
 #include "devices/capcom/sf/sf_machine.h"
@@ -97,14 +98,39 @@ MachineRegistry BuildDefaultRegistry() {
     outrun_def.Category = MachineCategory::Arcade;
     outrun_def.Manufacturer = "Sega";
     outrun_def.Variants.push_back(MachineVariant{VariantId("OUTRUN_BASE"), "Base"});
+    // The same board in the games that run on it after Out Run (Super Hang-On, Turbo OutRun).
+    outrun_def.Variants.push_back(MachineVariant{VariantId("SHANGON_BOARD"), "Super Hang-On"});
+    outrun_def.Variants.push_back(MachineVariant{VariantId("TOUTRUN_BOARD"), "Turbo OutRun"});
     // Same pattern as SEGA_XBOARD: the game XML declares the resources
     // ("soundcpu"/"pcm1".."pcm6"); an empty `resources` constructs a
     // not-yet-playable OutRunMachine.
-    outrun_def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+    outrun_def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        // Super Hang-On's main processor writes eight bytes at each frame (the request or 0x80, then the engine's
+        // values); Turbo OutRun's writes one value about every 7.9 ms. The sound programs rely on that rhythm.
+        static constexpr SegaPcmBoardConfig kSuperHangOn{4'000'000, false, SegaPcmDeviceAdapter::kBank512, 0x10000,
+                                                         192000, 66'611, 8, 184, 0x80};
+        static constexpr SegaPcmBoardConfig kTurboOutRun{4'000'000, false, SegaPcmDeviceAdapter::kBank512, 0x10000,
+                                                         192000 / 4, 31'740, 1, 0, 0x00};
+        if (variant == VariantId("SHANGON_BOARD")) return SegaPcmBoardMachine::Create(kSuperHangOn, resources);
+        if (variant == VariantId("TOUTRUN_BOARD")) return SegaPcmBoardMachine::Create(kTurboOutRun, resources);
         OutRunSoundRoms roms = AssembleOutRunSoundRoms(resources);
         return std::make_unique<OutRunMachine>(std::move(roms.Z80Program), std::move(roms.SegaPcmSamples));
     };
     registry.Register(std::move(outrun_def));
+
+    MachineDefinition yboard_def;
+    yboard_def.Id = MachineId("SEGA_YBOARD");
+    yboard_def.DisplayName = "Y-Board";
+    yboard_def.Category = MachineCategory::Arcade;
+    yboard_def.Manufacturer = "Sega";
+    yboard_def.Variants.push_back(MachineVariant{VariantId("YBOARD_BASE"), "Base"});
+    yboard_def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        // 32.2159 MHz / 8; the YM2151's interrupt is wired; 12M banks with the mask 0xF8.
+        static constexpr SegaPcmBoardConfig kYBoard{4'026'988, true, SegaPcmDeviceAdapter::kBank12M | (0xF8 << 16), 0x80000,
+                                                    192000 / 4};
+        return SegaPcmBoardMachine::Create(kYBoard, resources);
+    };
+    registry.Register(std::move(yboard_def));
 
     MachineDefinition spaceharrier_def;
     spaceharrier_def.Id = MachineId("SEGA_SPACEHARRIER");

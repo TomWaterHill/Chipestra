@@ -1,0 +1,22 @@
+<chipestra>
+  <game id="shangon" title="スーパーハングオン" manufacturer="Sega" machine="SEGA_OUTRUN" variant="SHANGON_BOARD"
+        archive="shangon" level_gain_db="-1.6">
+    <resources>
+      <rom name="soundcpu" file="epr-10649c.88" size="32768" crc32="f6c1ce71"/>
+      <rom name="pcm1" file="epr-10643.66" size="32768" crc32="06f55364"/>
+      <rom name="pcm2" file="epr-10644.67" size="32768" crc32="b41d541d"/>
+      <rom name="pcm3" file="epr-10645.68" size="32768" crc32="a60dabff"/>
+      <rom name="pcm4" file="epr-10646.69" size="32768" crc32="473cc411"/>
+    </resources>
+    <tracks>
+      <track id="C00" title="Music Stop" command="0x00" type="control"/>
+      <track id="C9E" title="Opening" command="0x9E"/>
+      <track id="C81" title="Hard Road" command="0x81"/>
+      <track id="C9D" title="Outride a Crisis" command="0x9D"/>
+      <track id="C82" title="Sprinter" command="0x82"/>
+      <track id="C96" title="Winning Run" command="0x96"/>
+      <track id="C92" title="Goal" command="0x92"/>
+      <track id="C83" title="Name Entry" command="0x83" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

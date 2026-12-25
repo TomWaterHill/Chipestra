@@ -1,0 +1,76 @@
+<chipestra>
+  <game id="rchasej" title="レイルチェイス" manufacturer="Sega" machine="SEGA_YBOARD" variant="YBOARD_BASE"
+        archive="rchase" level_gain_db="3.9">
+    <resources>
+      <rom name="soundcpu" file="epr-13993.102" size="65536" crc32="7cc3b543"/>
+      <rom name="pcm1" file="mpr-13996.107" size="524288" crc32="345f5a41"/>
+      <rom name="pcm2" file="mpr-13995.106" size="524288" crc32="f604c270"/>
+      <rom name="pcm3" file="mpr-13994.105" size="524288" crc32="76095538"/>
+    </resources>
+    <tracks>
+      <track id="C00" title="Music Stop" command="0x00" type="control"/>
+      <track id="C30" title="Title" command="0x30" loops="false"/>
+      <track id="C33" title="Credit" command="0x33" loops="false"/>
+      <track id="C83" title="Guaramure Joyas [Start Demo]" command="0x83"/>
+      <track id="C81" title="Quechua Civilizacion [1-1,4-1,4-3]" command="0x81"/>
+      <track id="C88" title="Tres es Salvajes [Round 1 Boss]" command="0x88"/>
+      <track id="C84" title="Pueblo de Fuego [2-1,3-1]" command="0x84"/>
+      <track id="C82" title="Desinfectar [Round 2 Boss]" command="0x82"/>
+      <track id="C86" title="Catapulta una Mujer [Round 3 Boss]" command="0x86"/>
+      <track id="C87" title="Falso Ankh [2-2,3-2,4-2]" command="0x87"/>
+      <track id="C8A" title="Hierro Mascara [Round 4 Boss]" command="0x8A"/>
+      <track id="C85" title="Amonestar [CAUTION!]" command="0x85"/>
+      <track id="C89" title="Nuevo Inca [Ending]" command="0x89" loops="false"/>
+      <track id="C34" title="[Voice] #34" command="0x34" loops="false"/>
+      <track id="C35" title="[Voice] Hey, hey, hey" command="0x35" loops="false"/>
+      <track id="C36" title="[Voice] #36" command="0x36" loops="false"/>
+      <track id="C37" title="[Voice] Shoot it" command="0x37" loops="false"/>
+      <track id="C38" title="[Voice] What the..." command="0x38" loops="false"/>
+      <track id="C39" title="[Voice] This is it, the jewels of Gallamure" command="0x39" loops="false"/>
+      <track id="C3A" title="[Voice] Look out, behind us" command="0x3A" loops="false"/>
+      <track id="C3B" title="[Voice] #3B" command="0x3B" loops="false"/>
+      <track id="C3C" title="[Voice] Come on, hurry up" command="0x3C" loops="false"/>
+      <track id="C3D" title="[Voice] #3D" command="0x3D" loops="false"/>
+      <track id="C3E" title="[Voice] #3E" command="0x3E" loops="false"/>
+      <track id="C3F" title="[Voice] Oh my dear, behind us" command="0x3F" loops="false"/>
+      <track id="C40" title="[Voice] Help me" command="0x40" loops="false"/>
+      <track id="C41" title="[Voice] #41" command="0x41" loops="false"/>
+      <track id="C42" title="[Voice] #42" command="0x42" loops="false"/>
+      <track id="C18" title="[SFX] #18" command="0x18" loops="false"/>
+      <track id="C19" title="[SFX] #19" command="0x19" loops="false"/>
+      <track id="C1A" title="[SFX] #1A" command="0x1A" loops="false"/>
+      <track id="C1B" title="[SFX] #1B" command="0x1B" loops="false"/>
+      <track id="C1C" title="[SFX] #1C" command="0x1C" loops="false"/>
+      <track id="C1D" title="[SFX] #1D" command="0x1D" loops="false"/>
+      <track id="C1E" title="[SFX] #1E" command="0x1E" loops="false"/>
+      <track id="C1F" title="[SFX] #1F" command="0x1F" loops="false"/>
+      <track id="C20" title="[SFX] #20" command="0x20" loops="false"/>
+      <track id="C21" title="[SFX] #21" command="0x21" loops="false"/>
+      <track id="C22" title="[SFX] #22" command="0x22" loops="false"/>
+      <track id="C23" title="[SFX] #23" command="0x23" loops="false"/>
+      <track id="C24" title="[SFX] #24" command="0x24" loops="false"/>
+      <track id="C25" title="[SFX] #25" command="0x25" loops="false"/>
+      <track id="C26" title="[SFX] #26" command="0x26" loops="false"/>
+      <track id="C27" title="[SFX] #27" command="0x27" loops="false"/>
+      <track id="C28" title="[SFX] #28" command="0x28" loops="false"/>
+      <track id="C29" title="[SFX] #29" command="0x29" loops="false"/>
+      <track id="C2A" title="[SFX] #2A" command="0x2A" loops="false"/>
+      <track id="C2B" title="[SFX] #2B" command="0x2B" loops="false"/>
+      <track id="C2C" title="[SFX] #2C" command="0x2C" loops="false"/>
+      <track id="C2D" title="[SFX] #2D" command="0x2D" loops="false"/>
+      <track id="C2E" title="[SFX] #2E" command="0x2E" loops="false"/>
+      <track id="C2F" title="[SFX] #2F" command="0x2F" loops="false"/>
+      <track id="C31" title="[SFX] #31" command="0x31" loops="false"/>
+      <track id="C32" title="[SFX] #32" command="0x32" loops="false"/>
+      <track id="C43" title="[SFX] #43" command="0x43" loops="false"/>
+      <track id="C44" title="[SFX] #44" command="0x44" loops="false"/>
+      <track id="C45" title="[SFX] #45" command="0x45" loops="false"/>
+      <track id="C46" title="[SFX] #46" command="0x46" loops="false"/>
+      <track id="C47" title="[SFX] #47" command="0x47" loops="false"/>
+      <track id="C48" title="[SFX] #48" command="0x48" loops="false"/>
+      <track id="C49" title="[SFX] #49" command="0x49" loops="false"/>
+      <track id="C4A" title="[SFX] #4A" command="0x4A" loops="false"/>
+      <track id="C4B" title="[SFX] #4B" command="0x4B" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

@@ -1,0 +1,29 @@
+<chipestra>
+  <game id="glocj" title="G-LOC" manufacturer="Sega" machine="SEGA_YBOARD" variant="YBOARD_BASE"
+        archive="gloc" level_gain_db="-3.1">
+    <resources>
+      <rom name="soundcpu" file="epr-13033.102" size="65536" crc32="6df5e827"/>
+      <rom name="pcm1" file="epr-13036.107" size="524288" crc32="7890c26c"/>
+      <rom name="pcm2" file="epr-13035.106" size="524288" crc32="009fa13e"/>
+      <rom name="pcm3" file="epr-13034.105" size="524288" crc32="cd22d95d"/>
+    </resources>
+    <tracks>
+      <track id="C00" title="Music Stop" command="0x00" type="control"/>
+      <track id="C9A" title="Opening" command="0x9A"/>
+      <track id="C98" title="Landing" command="0x98"/>
+      <track id="C91" title="BGM A" command="0x91"/>
+      <track id="C92" title="BGM B" command="0x92"/>
+      <track id="C95" title="BGM C" command="0x95"/>
+      <track id="C97" title="BGM D" command="0x97"/>
+      <track id="C90" title="Battle in the Valley (谷間の空中戦 BGM)" command="0x90"/>
+      <track id="C96" title="Ground Attack (地上攻撃 BGM)" command="0x96"/>
+      <track id="C99" title="Last Mission" command="0x99"/>
+      <track id="C94" title="Congratulations" command="0x94"/>
+      <track id="C9E" title="Fanfare &quot;Hiro&quot;" command="0x9E" loops="false"/>
+      <track id="C93" title="Continue" command="0x93"/>
+      <track id="C9B" title="Name Entry" command="0x9B"/>
+      <track id="C9C" title="Fanfare (Unused) (未使用曲)" command="0x9C" loops="false"/>
+      <track id="C9D" title="Phrase (Unused) (未使用曲)" command="0x9D"/>
+    </tracks>
+  </game>
+</chipestra>

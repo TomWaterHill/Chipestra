@@ -13,7 +13,7 @@ It also plays the music of some Famicom / NES, Famicom Disk System and Mega Driv
 Chipestra is not a music composition tool, and it does not play VGM or other
 pre-recorded music files. No ROMs are included.
 
-Version: Ver 1.016.00
+Version: Ver 1.017.00
 
 ### Support history
 
@@ -280,6 +280,15 @@ Darius II has the same sound board as The Ninja Warriors (MAME's darius2.zip). T
 - Fixed the maker of Dead or Alive (Tecmo), Zero Gunner (Psikyo), Super GT 24h and Over Rev (Jaleco): the game list now shows them under these companies instead of Sega.
 - The game list now groups an arcade game under its own maker (`<game manufacturer>` in XML), and under the maker of the board when the file names none.
 
+#### Ver 1.017.00
+
+| System | Verified titles |
+|---|---|
+| Sega Out Run hardware | Super Hang-On (スーパーハングオン), Turbo OutRun (ターボアウトラン) |
+| Sega Y-Board | G-LOC, Galaxy Force II (ギャラクシーフォースII), Power Drift (パワードリフト), Rail Chase (レイルチェイス), Strike Fighter (ストライクファイター) |
+
+These games have a Z80 with a YM2151 and a SegaPCM sound chip. Chipestra runs the sound board's own program and gives it the sound commands that the game's main processor sends. The ROM files are in MAME's shangon.zip, toutrun.zip, gloc.zip, gforce2.zip, pdrift.zip, rchase.zip and strkfgtr.zip (for the Japanese versions listed here, the sound ROMs are in these zips of the parent sets). The engine sounds of Super Hang-On and Turbo OutRun, which the main processor makes as the game runs, are not played.
+
 ### Features
 
 - Per-channel level meters, pan, mute and solo
@@ -406,7 +415,7 @@ Chipestra（チップエストラ。「チップ」と「オーケストラ」�
 
 Chipestra は作曲用のソフトではなく、VGM などの録音済みの音楽ファイルを再生するソフトでもありません。ROM は含まれていません。
 
-バージョン: Ver 1.016.00
+バージョン: Ver 1.017.00
 
 ### 対応の履歴
 
@@ -665,6 +674,15 @@ Sega Rally Championship（Model 2A）、Dead or Alive（Model 2A）、Zero Gunne
 
 - Dead or Alive（Tecmo）、Zero Gunner（Psikyo）、Super GT 24h と Over Rev（Jaleco）のメーカーの表記を直しました。ゲーム一覧では、Sega ではなく、それぞれの会社の下に表示されます。
 - ゲーム一覧のアーケードのゲームは、そのゲームのメーカー（XML の `<game manufacturer>`）の下に並びます。書かれていなければ、基板のメーカーの下です。
+
+#### Ver 1.017.00
+
+| システム | 確認したタイトル |
+|---|---|
+| セガ アウトランのハードウェア | スーパーハングオン（Super Hang-On）、ターボアウトラン（Turbo OutRun） |
+| セガ Y-Board | G-LOC、ギャラクシーフォースII（Galaxy Force II）、パワードリフト（Power Drift）、レイルチェイス（Rail Chase）、ストライクファイター（Strike Fighter） |
+
+これらのゲームのサウンドボードは、Z80 に YM2151 と SegaPCM の音源を載せたものです。Chipestra は、ボードのプログラムをそのまま動かし、ゲームのメインプロセッサーが送るサウンドコマンドを与えます。ROM のファイルは、MAME の shangon.zip、toutrun.zip、gloc.zip、gforce2.zip、pdrift.zip、rchase.zip、strkfgtr.zip に入っているものを使います（日本版として一覧に出る作品も、サウンド ROM はこれらの親セットの zip にあります）。スーパーハングオンとターボアウトランのエンジン音は、メインプロセッサーがゲームの進行に合わせて作る音なので、鳴らしません。
 
 ### 機能
 

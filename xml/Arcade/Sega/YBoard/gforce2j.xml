@@ -1,0 +1,153 @@
+<chipestra>
+  <game id="gforce2j" title="ギャラクシーフォースII" manufacturer="Sega" machine="SEGA_YBOARD" variant="YBOARD_BASE"
+        archive="gforce2" level_gain_db="0.6">
+    <resources>
+      <rom name="soundcpu" file="epr-11693.102" size="65536" crc32="0497785c"/>
+      <rom name="pcm1" file="mpr-11465.107" size="524288" crc32="e1436dab"/>
+      <rom name="pcm2" file="epr-11516.106" size="131072" crc32="19d0e17f"/>
+      <rom name="pcm3" file="epr-11814.105" size="131072" crc32="0b05d376"/>
+    </resources>
+    <tracks>
+      <track id="C00" title="Music Stop" command="0x00" type="control"/>
+      <track id="CBF" title="Stage Select" command="0xBF"/>
+      <track id="CB6" title="Beyond the Galaxy [Stage 1]" command="0xB6"/>
+      <track id="CB5" title="Defeat [Stage 2]" command="0xB5"/>
+      <track id="CBC" title="Take Back [Stage 3]" command="0xBC"/>
+      <track id="CBD" title="Alone Fighter [Stage 4]" command="0xBD"/>
+      <track id="CBE" title="Try-Z [Stage 5]" command="0xBE"/>
+      <track id="CB7" title="Stage Clear" command="0xB7" loops="false"/>
+      <track id="CC5" title="Name Entry" command="0xC5" loops="false"/>
+      <track id="C41" title="[Voice] Check" command="0x41" loops="false"/>
+      <track id="C42" title="[Voice] Weapon Check" command="0x42" loops="false"/>
+      <track id="C43" title="[Voice] Control Check" command="0x43" loops="false"/>
+      <track id="C44" title="[Voice] Fuel Check" command="0x44" loops="false"/>
+      <track id="C45" title="[Voice] Roger" command="0x45" loops="false"/>
+      <track id="C46" title="[Voice] Take her out of here" command="0x46" loops="false"/>
+      <track id="C47" title="[Voice] The enemy headquarters" command="0x47" loops="false"/>
+      <track id="C48" title="[Voice] In" command="0x48" loops="false"/>
+      <track id="C49" title="[Voice] Refueling finished" command="0x49" loops="false"/>
+      <track id="C4A" title="[Voice] You're doin' great" command="0x4A" loops="false"/>
+      <track id="C4B" title="[Voice] Round two" command="0x4B" loops="false"/>
+      <track id="C4C" title="[Voice] Seatbelt fastened Check" command="0x4C" loops="false"/>
+      <track id="C4D" title="[Voice] One" command="0x4D" loops="false"/>
+      <track id="C4E" title="[Voice] Two" command="0x4E" loops="false"/>
+      <track id="C4F" title="[Voice] Three" command="0x4F" loops="false"/>
+      <track id="C50" title="[Voice] Four" command="0x50" loops="false"/>
+      <track id="C51" title="[Voice] Five" command="0x51" loops="false"/>
+      <track id="C52" title="[Voice] Six" command="0x52" loops="false"/>
+      <track id="C53" title="[Voice] Last mission" command="0x53" loops="false"/>
+      <track id="C54" title="[Voice] Mission" command="0x54" loops="false"/>
+      <track id="C55" title="[Voice] Danger" command="0x55" loops="false"/>
+      <track id="C56" title="[Voice] Fire" command="0x56" loops="false"/>
+      <track id="C57" title="[Voice] Target destroyed" command="0x57" loops="false"/>
+      <track id="C58" title="[Voice] Direct Hit!" command="0x58" loops="false"/>
+      <track id="C59" title="[Voice] You have crashed" command="0x59" loops="false"/>
+      <track id="C5A" title="[Voice] Go up" command="0x5A" loops="false"/>
+      <track id="C5B" title="[Voice] Go down" command="0x5B" loops="false"/>
+      <track id="C5C" title="[Voice] Right turn" command="0x5C" loops="false"/>
+      <track id="C5D" title="[Voice] Left turn" command="0x5D" loops="false"/>
+      <track id="C5E" title="[Voice] Extra energy" command="0x5E" loops="false"/>
+      <track id="C5F" title="[Voice] Lift Off" command="0x5F" loops="false"/>
+      <track id="C60" title="[Voice] Caution" command="0x60" loops="false"/>
+      <track id="C61" title="[Voice] Careful" command="0x61" loops="false"/>
+      <track id="C62" title="[Voice] Destroyer. Begin take off countdown" command="0x62" loops="false"/>
+      <track id="C63" title="[Voice] Starship command to destroyer. Begin take off countdown" command="0x63" loops="false"/>
+      <track id="C67" title="[Voice] System Check" command="0x67" loops="false"/>
+      <track id="C69" title="[Voice] Clear" command="0x69" loops="false"/>
+      <track id="C6A" title="[Voice] All System Check" command="0x6A" loops="false"/>
+      <track id="C6B" title="[Voice] Strength maximum" command="0x6B" loops="false"/>
+      <track id="C6C" title="[Voice] Engine" command="0x6C" loops="false"/>
+      <track id="C6D" title="[Voice] Maximum" command="0x6D" loops="false"/>
+      <track id="C6E" title="[Voice] Headquarters" command="0x6E" loops="false"/>
+      <track id="C6F" title="[Voice] Fortress" command="0x6F" loops="false"/>
+      <track id="C70" title="[Voice] Commence operation" command="0x70" loops="false"/>
+      <track id="C71" title="[Voice] Good luck commander" command="0x71" loops="false"/>
+      <track id="C72" title="[Voice] Crash warning" command="0x72" loops="false"/>
+      <track id="C73" title="[Voice] Hurry up" command="0x73" loops="false"/>
+      <track id="C74" title="[Voice] Shield broken" command="0x74" loops="false"/>
+      <track id="C75" title="[Voice] Broken" command="0x75" loops="false"/>
+      <track id="C76" title="[Voice] Warp" command="0x76" loops="false"/>
+      <track id="C78" title="[Voice] Turn" command="0x78" loops="false"/>
+      <track id="C79" title="[Voice] Take off" command="0x79" loops="false"/>
+      <track id="C7A" title="[Voice] Countdown" command="0x7A" loops="false"/>
+      <track id="C7B" title="[Voice] Commander" command="0x7B" loops="false"/>
+      <track id="CD2" title="[Voice] Mission one" command="0xD2" loops="false"/>
+      <track id="CD3" title="[Voice] Mission two" command="0xD3" loops="false"/>
+      <track id="CD4" title="[Voice] Mission three" command="0xD4" loops="false"/>
+      <track id="CD5" title="[Voice] Mission four" command="0xD5" loops="false"/>
+      <track id="CD6" title="[Voice] Mission five" command="0xD6" loops="false"/>
+      <track id="CD7" title="[Voice] Mission six" command="0xD7" loops="false"/>
+      <track id="CD8" title="[Voice] Roger. Refueling finished" command="0xD8" loops="false"/>
+      <track id="CD9" title="[Voice] Clear Check" command="0xD9" loops="false"/>
+      <track id="CDA" title="[Voice] Shield strength maximum" command="0xDA" loops="false"/>
+      <track id="CDB" title="[Voice] Destroy the enemy headquarters" command="0xDB" loops="false"/>
+      <track id="CDC" title="[Voice] The enemy fortress" command="0xDC" loops="false"/>
+      <track id="CDD" title="[Voice] Destroy the enemy fortress" command="0xDD" loops="false"/>
+      <track id="CDE" title="[Voice] Ground troop clear. Check" command="0xDE" loops="false"/>
+      <track id="CDF" title="[Voice] Ground troop. Commence operation" command="0xDF" loops="false"/>
+      <track id="CE0" title="[Voice] Starship command to Ground troop. Commence operation" command="0xE0" loops="false"/>
+      <track id="CE2" title="[Voice] Take her in" command="0xE2" loops="false"/>
+      <track id="CE3" title="[Voice] Control lost" command="0xE3" loops="false"/>
+      <track id="CE4" title="[Voice] Shield lost" command="0xE4" loops="false"/>
+      <track id="C81" title="[SFX] Coin&quot; (Galaxy Force)" command="0x81" loops="false"/>
+      <track id="C82" title="[SFX] Coin&quot; (Galaxy Force 2)" command="0x82" loops="false"/>
+      <track id="C83" title="[SFX] #83" command="0x83" loops="false"/>
+      <track id="C84" title="[SFX] #84" command="0x84" loops="false"/>
+      <track id="C85" title="[SFX] #85" command="0x85" loops="false"/>
+      <track id="C86" title="[SFX] #86" command="0x86" loops="false"/>
+      <track id="C87" title="[SFX] #87" command="0x87" loops="false"/>
+      <track id="C88" title="[SFX] #88" command="0x88" loops="false"/>
+      <track id="C89" title="[SFX] #89" command="0x89" loops="false"/>
+      <track id="C8A" title="[SFX] #8A" command="0x8A" loops="false"/>
+      <track id="C8B" title="[SFX] #8B" command="0x8B" loops="false"/>
+      <track id="C8C" title="[SFX] #8C" command="0x8C" loops="false"/>
+      <track id="C8D" title="[SFX] #8D" command="0x8D" loops="false"/>
+      <track id="C8E" title="[SFX] #8E" command="0x8E" loops="false"/>
+      <track id="C8F" title="[SFX] #8F" command="0x8F" loops="false"/>
+      <track id="C90" title="[SFX] #90" command="0x90" loops="false"/>
+      <track id="C91" title="[SFX] #91" command="0x91" loops="false"/>
+      <track id="C92" title="[SFX] #92" command="0x92" loops="false"/>
+      <track id="C93" title="[SFX] #93" command="0x93" loops="false"/>
+      <track id="C94" title="[SFX] #94" command="0x94" loops="false"/>
+      <track id="C95" title="[SFX] #95" command="0x95" loops="false"/>
+      <track id="C96" title="[SFX] #96" command="0x96" loops="false"/>
+      <track id="C97" title="[SFX] #97" command="0x97" loops="false"/>
+      <track id="C99" title="[SFX] #99" command="0x99" loops="false"/>
+      <track id="C9A" title="[SFX] #9A" command="0x9A" loops="false"/>
+      <track id="C9B" title="[SFX] #9B" command="0x9B" loops="false"/>
+      <track id="C9C" title="[SFX] #9C" command="0x9C" loops="false"/>
+      <track id="C9D" title="[SFX] #9D" command="0x9D" loops="false"/>
+      <track id="C9E" title="[SFX] #9E" command="0x9E" loops="false"/>
+      <track id="C9F" title="[SFX] #9F" command="0x9F" loops="false"/>
+      <track id="CA0" title="[SFX] #A0" command="0xA0" loops="false"/>
+      <track id="CA1" title="[SFX] #A1" command="0xA1" loops="false"/>
+      <track id="CA2" title="[SFX] #A2" command="0xA2" loops="false"/>
+      <track id="CA3" title="[SFX] #A3" command="0xA3" loops="false"/>
+      <track id="CA4" title="[SFX] #A4" command="0xA4" loops="false"/>
+      <track id="CA5" title="[SFX] #A5" command="0xA5" loops="false"/>
+      <track id="CA6" title="[SFX] #A6" command="0xA6" loops="false"/>
+      <track id="CA7" title="[SFX] #A7" command="0xA7" loops="false"/>
+      <track id="CA9" title="[SFX] #A9" command="0xA9" loops="false"/>
+      <track id="CAA" title="[SFX] #AA" command="0xAA" loops="false"/>
+      <track id="CAB" title="[SFX] #AB" command="0xAB" loops="false"/>
+      <track id="CAC" title="[SFX] #AC" command="0xAC" loops="false"/>
+      <track id="CAD" title="[SFX] #AD" command="0xAD" loops="false"/>
+      <track id="CAE" title="[SFX] #AE" command="0xAE" loops="false"/>
+      <track id="CAF" title="[SFX] #AF" command="0xAF" loops="false"/>
+      <track id="CB0" title="[SFX] #B0" command="0xB0" loops="false"/>
+      <track id="CB1" title="[SFX] #B1" command="0xB1" loops="false"/>
+      <track id="CB2" title="[SFX] #B2" command="0xB2" loops="false"/>
+      <track id="CB3" title="[SFX] #B3" command="0xB3" loops="false"/>
+      <track id="CB4" title="[SFX] #B4" command="0xB4" loops="false"/>
+      <track id="CCC" title="[SFX] #CC" command="0xCC" loops="false"/>
+      <track id="CCD" title="[SFX] #CD" command="0xCD" loops="false"/>
+      <track id="CCE" title="[SFX] #CE" command="0xCE" loops="false"/>
+      <track id="CCF" title="[SFX] #CF" command="0xCF" loops="false"/>
+      <track id="CD0" title="[SFX] #D0" command="0xD0" loops="false"/>
+      <track id="CD1" title="[SFX] #D1" command="0xD1" loops="false"/>
+      <track id="CEC" title="[SFX] #EC" command="0xEC" loops="false"/>
+      <track id="CED" title="[SFX] #ED" command="0xED" loops="false"/>
+      <track id="CEE" title="[SFX] #EE" command="0xEE" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>
