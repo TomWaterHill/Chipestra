@@ -130,8 +130,7 @@ see section 4):
 | `NAMCO_SYSTEM22` | `RIDGERACER_BASE`, `RIDGERACER2_BASE`, `RAVERACER_BASE` | Namco System 22 hardware (Ridge Racer, Ridge Racer 2, Rave Racer) |
 | `NAMCO_NA1` | `NUMANATH_C70`, `FA_C69` | Namco NA-1 hardware (Numan Athletics, F/A) |
 | `NAMCO_SUPERPAC` | `SUPERPAC_BASE` | Namco Super Pac-Man hardware |
-| `NAMCO_TOYPOP` | `TOYPOP_BASE` | Namco Toypop hardware |
-| `NAMCO_LIBLRABL` | `LIBLRABL_BASE` | Namco Libble Rabble hardware |
+| `NAMCO_LIBLRABL` | `LIBLRABL_BASE`, `TOYPOP_BASE` | Namco Libble Rabble hardware (`TOYPOP_BASE`: Toypop) |
 | `NAMCO_GAPLUS` | `GAPLUS_BASE` | Namco Gaplus hardware |
 | `NAMCO_DIGDUG` | `DIGDUG_BASE` | Namco Dig Dug hardware (Dig Dug) |
 | `NAMCO_XEVIOUS` | `XEVIOUS_BASE` | Namco Xevious hardware (Xevious) |
@@ -145,6 +144,28 @@ see section 4):
 | `NAMCO_BARADUKE` | `BARADUKE_BASE` | Namco Baraduke hardware (Metro-Cross) |
 | `NAMCO_TCEPTOR` | `TCEPTOR_BASE` | Namco Thunder Ceptor hardware (Thunder Ceptor, Thunder Ceptor II) |
 | `CAPCOM_68000` | `SF_BASE` | Capcom 68000 Based (Street Fighter) |
+| `CAPCOM_CPS1` | `CPS1_BASE` | Capcom CPS-1 sound hardware |
+| `CAPCOM_CPS1` | `CPS_CHANGER` | Capcom CPS-1 sound hardware, CPS Changer games |
+| `JALECO_MEGASYS1` | `MEGASYS1A_BASE` | Jaleco Mega System 1 (type A) sound hardware |
+| `CAPCOM_BIONICC` | `BIONICC_BASE` | Capcom Bionic Commando sound hardware |
+| `CAPCOM_1942` | `1942_BASE` | Capcom 1942 sound hardware |
+| `KONAMI_TIMEPILOT` | `TIMEPILOT_BASE` | Konami Time Pilot sound board |
+| `CAPCOM_1943` | `1943_BASE` | Capcom 1943 sound hardware |
+| `CAPCOM_GNG` | `GNG_BASE` | Capcom Ghosts'n Goblins sound hardware |
+| `CAPCOM_LWINGS` | `LWINGS_BASE` | Capcom Legendary Wings sound hardware |
+| `SEGA_SPACEHARRIER` | `HANGON_BASE` | Sega Space Harrier hardware: Hang-On and Enduro Racer (YM2203 version) |
+| `SEGA_OUTRUN` | `SHANGON_BOARD`, `TOUTRUN_BOARD`, `ENDUROR_YM2151` | Sega Super Hang-On and Turbo OutRun sound boards; Enduro Racer with a YM2151 |
+| `SEGA_YBOARD` | `YBOARD_BASE` | Sega Y-Board (G-LOC, Power Drift and others) |
+| `NAMCO_SYSTEM2` | `BURNFORCE_BASE`, `DSABER_BASE` | Namco System 2 hardware (Burning Force, Dragon Saber) |
+| `TAITO_AIRSYSTEM` | `AIRSYSTEM_BASE` | Taito Air System (Air Inferno, Top Landing) |
+| `TAITO_BSYSTEM` | `BSYSTEM_BASE` | Taito B System (Rastan Saga II) |
+| `TAITO_HSYSTEM` | `HSYSTEM_BASE` | Taito H System (Syvalion) |
+| `TAITO_LSYSTEM` | `LSYSTEM_BASE` | Taito L System (Raimais) |
+| `TAITO_OTHUNDER` | `OTHUNDER_BASE` | Taito Operation Thunderbolt hardware |
+| `TAITO_ZSYSTEM` | `ZSYSTEM_BASE`, `ZSYSTEM_GAIN2` | Taito Z System (Chase H.Q.; Continental Circus and Night Striker) |
+| `SNK_NEOGEO` | `NEOGEO_BASE` | SNK Neo Geo sound program; an optional `<driver>`, see section 4l |
+| `PSIKYO_GUNBIRD` | `GUNBIRD_BASE` | Psikyo Gunbird sound hardware (Strikers 1945) |
+| `VSYSTEM_AEROFIGHTERS` | `AEROFIGHTERS_BASE` | Video System Aero Fighters sound hardware (Sonic Wings) |
 | `NINTENDO_NES` | `NES_BASE` | Nintendo Famicom / NES cartridge (Star Soldier); needs a `<driver>` element, see section 4a |
 | `NINTENDO_FDS` | `FDS_BASE` | Famicom Disk System (Metroid); needs a `<driver>` element with disk files, see sections 4a and 4b |
 | `SEGA_MEGADRIVE` | `MEGADRIVE_BASE` | Mega Drive / Genesis, music made by a Z80 program; needs a `<driver>`, see section 4c |
@@ -280,7 +301,7 @@ sound is missing; some other boards refuse to load. Always use the names in the 
 | `NAMCO_PACLAND`, `NAMCO_SKYKID`, `NAMCO_BARADUKE` | `mcu`, `mcusub` |
 | `NAMCO_SYSTEM86_GENPEI`, `NAMCO_SYSTEM86_RTHUNDER` | `mcu`, `mcusub`, `pcm0` to `pcm7` |
 | `NAMCO_TCEPTOR` | `mcu`, `mcusub`, `audio1`, `audio2` |
-| `NAMCO_MAPPY`, `NAMCO_SUPERPAC`, `NAMCO_TOYPOP`, `NAMCO_LIBLRABL`, `NAMCO_GAPLUS` | `sub`, `namco` |
+| `NAMCO_MAPPY`, `NAMCO_SUPERPAC`, `NAMCO_LIBLRABL`, `NAMCO_GAPLUS` | `sub`, `namco` |
 | `NAMCO_NB1` | `bios`, `program`, `voice0`, `voice1` |
 | `NAMCO_SYSTEM11` | `bios`, `program`, `voice0` |
 | `NAMCO_SYSTEM22` | `bios`, `program`, `voice0`, `voice1`, `voice2`, `voice3` |
@@ -293,6 +314,24 @@ sound is missing; some other boards refuse to load. Always use the names in the 
 | `NAMCO_SYSTEM2` | `audio`, `voice1`, `voice2` |
 | `NAMCO_SYSTEM21` | `audio`, `voice0` to `voice3` |
 | `CAPCOM_68000` | `soundcpu`, `samples0`, `samples1` |
+| `CAPCOM_CPS1` | `soundcpu`, `oki0`, `oki1` |
+| `JALECO_MEGASYS1` | `sndcpu_even`, `sndcpu_odd`, `oki1a`, `oki1b`, `oki2a`, `oki2b` |
+| `CAPCOM_BIONICC` | `soundcpu` |
+| `CAPCOM_1942` | `soundcpu`, `irqprom` |
+| `KONAMI_TIMEPILOT` | `soundcpu` |
+| `CAPCOM_1943` | `soundcpu` |
+| `CAPCOM_GNG` | `soundcpu` |
+| `CAPCOM_LWINGS` | `soundcpu` |
+| `SEGA_SPACEHARRIER` / `HANGON_BASE` | `soundcpu0`, `soundcpu1`, `pcm1`, `pcm2` |
+| `SEGA_OUTRUN` / `ENDUROR_YM2151` | `soundcpu`, `pcm1`, `pcm2` |
+| `SEGA_OUTRUN` / `SHANGON_BOARD` | `soundcpu`, `pcm1` to `pcm4` |
+| `SEGA_OUTRUN` / `TOUTRUN_BOARD`, `SEGA_YBOARD` | `soundcpu`, `pcm1` to `pcm6` (Y-Board: `pcm1` to `pcm3`) |
+| `NAMCO_SYSTEM2` / `BURNFORCE_BASE`, `DSABER_BASE` | `audio`, `voice1` (Dragon Saber also `audio2`, `voice2`) |
+| `TAITO_AIRSYSTEM` | `soundcpu`, `adpcma1` to `adpcma5`, `adpcmb` |
+| `TAITO_BSYSTEM`, `TAITO_HSYSTEM`, `TAITO_LSYSTEM`, `TAITO_OTHUNDER` | `soundcpu`, `adpcma1`, `adpcmb` |
+| `TAITO_ZSYSTEM` | `soundcpu`, `adpcma1` to `adpcma3` (as many as the game has), `adpcmb` |
+| `SNK_NEOGEO` | `soundcpu`, `adpcma1` to `adpcma3` (the sample ROMs, in order; as many as the game has) |
+| `PSIKYO_GUNBIRD`, `VSYSTEM_AEROFIGHTERS` | `soundcpu`, `adpcma1`, `adpcmb` |
 | `KONAMI_BUBBLESYSTEM_GRADIUS` (with the cartridge) | `soundcpu`, `wave0`, `wave1`, `bootcode`, `bubblememory` |
 | `NINTENDO_NES` | `cart` (the whole `.nes` file); a VRC7 game also `instruments` |
 | `NINTENDO_FDS` | `disk` (the whole `.fds` file, with or without the 16-byte header) |
@@ -834,6 +873,15 @@ unless the table says otherwise. Names are exact (section 4).
 | `KONAMI_GYRUSS` / `GYRUSS_BASE` | `soundcpu_lo`, `soundcpu_hi`, `audio2` | |
 | `TAITO_DARIUS` / `DARIUS_BASE` | `soundcpu`, `adpcm` | |
 | `CAPCOM_68000` / `SF_BASE` | `soundcpu`, `samples0`, `samples1` | |
+| `CAPCOM_CPS1` / `CPS1_BASE` | `soundcpu`, `oki0`, `oki1` | |
+| `CAPCOM_CPS1` / `CPS_CHANGER` | `soundcpu`, `oki0`, `oki1` | |
+| `JALECO_MEGASYS1` / `MEGASYS1A_BASE` | `sndcpu_even`, `sndcpu_odd`, `oki1a`, `oki1b`, `oki2a`, `oki2b` | |
+| `CAPCOM_BIONICC` / `BIONICC_BASE` | `soundcpu` | |
+| `CAPCOM_1942` / `1942_BASE` | `soundcpu`, `irqprom` | |
+| `KONAMI_TIMEPILOT` / `TIMEPILOT_BASE` | `soundcpu` | |
+| `CAPCOM_1943` / `1943_BASE` | `soundcpu` | |
+| `CAPCOM_GNG` / `GNG_BASE` | `soundcpu` | |
+| `CAPCOM_LWINGS` / `LWINGS_BASE` | `soundcpu` | |
 | `TAITO_NINJAWARRIORS` / `NINJAWARRIORS_BASE` | `soundcpu`, `adpcma1`, `adpcma2`, `adpcma3`, `adpcmb` | |
 | `TAITO_F2SYSTEM` / `METALBLACK_BASE` | `soundcpu`, `adpcma` (one 1 MB file), `adpcmb` | |
 | `DATAEAST_VAPORTRAIL` / `VAPORTRAIL_BASE` | `soundcpu`, `oki1`, `oki2` | All three are required as soon as ROMs are given. |
@@ -841,7 +889,7 @@ unless the table says otherwise. Names are exact (section 4).
 | `NAMCO_SYSTEM1` / `SYSTEM1_BASE` | `soundcpu0`, `soundcpu1`, `mcu`, `voice0` to `voice4` | `soundcpu0`, `soundcpu1`, `mcu` and `voice0` are required; `voice1` to `voice4` are optional (a board has as many voice ROM chips as the game needs). A `voice0` of 64 KB is mirrored over the first 128 KB slot; a `voice0` of 128 KB fills it. |
 | `NAMCO_PACLAND` / `PACLAND_BASE`, `NAMCO_SKYKID` / `SKYKID_BASE`, `NAMCO_BARADUKE` / `BARADUKE_BASE` | `mcu` (the 4 KB internal ROM of the sound processor), `mcusub` (its 8 KB program ROM) | Both are required. The track `command` is the request number (the game's main processor sets the byte at offset 0x280 + the number of the sound processor's shared RAM). |
 | `NAMCO_TCEPTOR` / `TCEPTOR_BASE` | `mcu` (the 4 KB internal ROM of the sound processor), `mcusub` (its 16 KB program ROM), `audio1` (the program ROM of the first R65C02, 32 KB), `audio2` (the program ROM of the second R65C02, 32 KB) | All four are required. The track `command` is a request on the song port (the byte the game's main processor writes to the CUS30's shared RAM at 0x3A1, with the strobe at 0x3A0 set for two frames): 0x00 to 0xFF. `type="sfx"` sets the request flag of that number (0 to 0x1F); `repeat="true"` writes it again at every frame. |
-| `NAMCO_MAPPY` / `MAPPY_BASE`, `NAMCO_SUPERPAC` / `SUPERPAC_BASE`, `NAMCO_TOYPOP` / `TOYPOP_BASE`, `NAMCO_LIBLRABL` / `LIBLRABL_BASE`, `NAMCO_GAPLUS` / `GAPLUS_BASE` | `sub` (the sound processor's 8 KB program ROM), `namco` (the 256-byte waveform PROM) | Both are required. The track `command` is the byte offset (0x40 to 0x3FF) of the request in the shared RAM of the sound processor (the offset the game's main processor writes at the board's base address + the offset: 0x4000 for Mappy and Grobda, 0x6800 for Toypop, 0x6000 for Libble Rabble and Gaplus); the number written there is 1, or the low four bits of the track's `set` number when it has one. `<driver sub_reset_ms=".." sub_release_ms=".."/>` (optional): the game's main processor resets the sound processor once more shortly after releasing it at power-on; the two values are the times (in milliseconds after the first release) of that reset and of the release that follows. `handshake="true"` (optional, Grobda): the sound program waits for a start-up exchange with the main processor (two words written to offsets 0x40 and 0x41, answered at 0x42 and 0x43), which the Machine performs itself; the sets declared by `<driver><set id=".."/>` give the number written (the position of the set, counted from 1). `repeat="true"` writes the number again at every frame. `<driver requests="0x7F"/>` (optional, Grobda) names one more slot of the shared RAM, and a track with `request="0x7F"` writes 1 to it together with its own request (the game's sound test does this for number 0C). |
+| `NAMCO_MAPPY` / `MAPPY_BASE`, `NAMCO_SUPERPAC` / `SUPERPAC_BASE`, `NAMCO_LIBLRABL` / `LIBLRABL_BASE` or `TOYPOP_BASE`, `NAMCO_GAPLUS` / `GAPLUS_BASE` | `sub` (the sound processor's 8 KB program ROM), `namco` (the 256-byte waveform PROM) | Both are required. The track `command` is the byte offset (0x40 to 0x3FF) of the request in the shared RAM of the sound processor (the offset the game's main processor writes at the board's base address + the offset: 0x4000 for Mappy and Grobda, 0x6800 for Toypop, 0x6000 for Libble Rabble and Gaplus); the number written there is 1, or the low four bits of the track's `set` number when it has one. `<driver sub_reset_ms=".." sub_release_ms=".."/>` (optional): the game's main processor resets the sound processor once more shortly after releasing it at power-on; the two values are the times (in milliseconds after the first release) of that reset and of the release that follows. `handshake="true"` (optional, Grobda): the sound program waits for a start-up exchange with the main processor (two words written to offsets 0x40 and 0x41, answered at 0x42 and 0x43), which the Machine performs itself; the sets declared by `<driver><set id=".."/>` give the number written (the position of the set, counted from 1). `repeat="true"` writes the number again at every frame. `<driver requests="0x7F"/>` (optional, Grobda) names one more slot of the shared RAM, and a track with `request="0x7F"` writes 1 to it together with its own request (the game's sound test does this for number 0C). |
 | `NAMCO_NB1` / all variants | `bios` (the 16 KB internal ROM of the sound processor, `archive="namcoc75"`), `program` (the sound processor's program ROM, up to 512 KB), `voice0` (the C352 sample ROM; a second `voice1` for Mach Breakers) | `bios`, `program` and `voice0` are required. The track `command` is the request the game's main processor writes to the sound processor (0x01 to 0xFF); a request that is sent after an earlier one restarts the board first. |
 | `NAMCO_SYSTEM11` / all variants | `bios` (the 16 KB internal ROM of the sound processor, `archive="namcoc76"`), `program` (the sound processor's program and data ROM, 256 KB), `voice0` (the C352 sample ROM) | All three are required. The track `command` is the request the game's main processor writes to the sound processor (0x01 to 0x1FF in Tekken; a request above 0xFF is written as the low byte in `command` with `set` naming the first `<set>` of `<driver>`, which adds 0x100). A request that is sent after an earlier one restarts the board first. |
 | `NAMCO_SYSTEM22` / all variants | `bios` (the 16 KB internal ROM of the sound processor, `archive="namcoc74"`), `program` (the sound processor's data ROM, 512 KB), `voice0` to `voice3` (the four 1 MB C352 sample ROMs, in the order of their file names: wav0, wav1, wav2, wav3) | `bios`, `program` and `voice0` are required. The track `command` is the request the game's main processor writes to the sound processor (0x01 to 0xFF). The sound processor takes about 3 seconds to start; a request that is sent after an earlier one restarts the board first. |
@@ -858,6 +906,18 @@ For these boards a track needs only `id`, `title` and `command` (section 5); the
 from its sound test or from a shipped file. `type="control"` is the Music Stop: for the boards that cannot silence the sound program (Dragon Spirit, Street
 Fighter and the others whose driver has no stop request) the Machine starts again from power-on and sends no request, so the sound ends. Dragon Spirit is the one
 board that plays `type="wsg"` tracks, with the numbers `0x00` to `0x24`; it also starts again whenever you choose another track.
+
+## 4l. Neo Geo sound programs: `<driver>` (`SNK_NEOGEO`)
+
+The game's main program sends setup commands to the sound program before its first song, and in some games they change what the song numbers mean. The commands in `boot_commands` are sent in order after the reset that comes with choosing a track.
+
+| Attribute | Meaning |
+|---|---|
+| `boot_commands` | Up to 8 values from 0x01 to 0xFF, separated by spaces. Without it nothing is sent. |
+
+```xml
+<driver boot_commands="0x04 0x07"/>
+```
 
 ## 5. Tracks: `<tracks>` and `<track>`
 
@@ -902,9 +962,9 @@ does not list values; take them from the game's own sound test or from existing 
 **`type`.**
 
 - Omitted: an ordinary track. It is sent to the sound hardware and played.
-- `control`: a control command such as "stop". The command is sent, but playback is not started and
-  the play time does not advance. Use it for a Music Stop entry. On an NES the Machine only starts again from
-  the freshly initialized state for it and makes no request (section 4a, "Control tracks").
+- `control`: a "stop" entry (the Music Stop). Choosing it starts the Machine again from the freshly
+  initialized state, which silences everything. Its `command` is not sent, playback is not started and the play
+  time does not advance. The next track sounds as it does right after the game is loaded.
 - `wsg`: a request for a **WSG sound effect**. `command` is the effect number from the game's own
   sound test (the game's test screen labels it "PSG NUMBER"). Only Dragon Spirit (`NAMCO_SYSTEM1`)
   supports it (see section 4k); the numbers are `0x00` to `0x24`. Numbers `0x02`, `0x06`, `0x10`, `0x11`, `0x12` and

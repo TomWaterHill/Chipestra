@@ -1,0 +1,48 @@
+<chipestra>
+  <game id="aof" title="龍虎の拳" manufacturer="SNK"
+        machine="SNK_NEOGEO" variant="NEOGEO_BASE"
+        archive="aof" level_gain_db="-3.6">
+    <resources>
+      <rom name="soundcpu" file="044-m1.m1" size="131072" crc32="0987e4bb"/>
+      <rom name="adpcma1" file="044-v2.v2" size="2097152" crc32="3ec632ea"/>
+      <rom name="adpcma2" file="044-v4.v4" size="2097152" crc32="4b0f8e23"/>
+    </resources>
+    <driver boot_commands="0x07"/>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C02" title="Neo Geo Logo (ネオジオロゴ)" command="0x02" loops="false"/>
+      <track id="C29" title="Ryukoh-no Theme" command="0x29" loops="false"/>
+      <track id="C3A" title="200yen Arigatou" command="0x3a" loops="false"/>
+      <track id="C2B" title="Dono ko-ga hoshii, Ano ko-ga hoshii" command="0x2b"/>
+      <track id="C46" title="Youkoso Todo-no Kan-e" command="0x46"/>
+      <track id="C21" title="Art Of Fight" command="0x21"/>
+      <track id="C30" title="Oyou(?) Nihon-e Kaeritai" command="0x30"/>
+      <track id="C2E" title="Yuri-chan mattoiteya" command="0x2e"/>
+      <track id="C22" title="Mamemamemaame" command="0x22"/>
+      <track id="C31" title="Furyou-nimo mentsu-ga arunda" command="0x31"/>
+      <track id="C23" title="Chuugoku Ryoujin" command="0x23"/>
+      <track id="C32" title="Yappari *-niwa kattennou" command="0x32"/>
+      <track id="C24" title="Michaiya," command="0x24"/>
+      <track id="C33" title="Futsu-ni mamoritai" command="0x33"/>
+      <track id="C2D" title="Bonus Game" command="0x2d"/>
+      <track id="C40" title="Haowken Practice" command="0x40"/>
+      <track id="C38" title="Tatake! Tatake! #1" command="0x38" loops="false"/>
+      <track id="C39" title="Tatake! Tatake! #2" command="0x39" loops="false"/>
+      <track id="C42" title="Tatake! Tatake! #3" command="0x42" loops="false"/>
+      <track id="C44" title="Tatake! Tatake! #4" command="0x44" loops="false"/>
+      <track id="C47" title="Youkoso Downtown-e" command="0x47"/>
+      <track id="C25" title="Gottsuuee Kanji" command="0x25"/>
+      <track id="C34" title="Gottsuu Yokattaaa" command="0x34"/>
+      <track id="C26" title="Koukuu Bokaan!" command="0x26"/>
+      <track id="C35" title="Koukuu Dokkaan!!" command="0x35"/>
+      <track id="C27" title="Koba-no Blue Moon" command="0x27"/>
+      <track id="C36" title="Tatakatteke-ga nashi" command="0x36"/>
+      <track id="C2C" title="Atochotto" command="0x2c"/>
+      <track id="C28" title="The Tengu Show" command="0x28"/>
+      <track id="C37" title="Dekinune" command="0x37"/>
+      <track id="C2A" title="Sono hito-wa watashitachi-no kodomo kana?" command="0x2a" loops="false"/>
+      <track id="C2F" title="Nee Mou Ikkai Shiyo" command="0x2f" loops="false"/>
+      <track id="C41" title="Unused" command="0x41"/>
+    </tracks>
+  </game>
+</chipestra>

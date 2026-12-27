@@ -1,0 +1,42 @@
+<chipestra>
+  <game id="rodlandj" title="ロッドランド" manufacturer="Jaleco"
+        machine="JALECO_MEGASYS1" variant="MEGASYS1A_BASE"
+        archive="rodlandj" level_gain_db="-11.3">
+    <resources>
+      <rom name="sndcpu_even" file="jaleco_rod_land_5.rom5" size="65536" crc32="c1617c28" archive="rodland"/>
+      <rom name="sndcpu_odd" file="jaleco_rod_land_6.rom6" size="65536" crc32="663392b2" archive="rodland"/>
+      <rom name="oki1a" file="lh5321t5.rom10" size="262144" crc32="e1d1cd99" archive="rodland"/>
+      <rom name="oki2a" file="s202000dr.rom8" size="262144" crc32="8a49d3a7" archive="rodland"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0xFF" type="control"/>
+      <track id="C1A" title="Demo (デモ)" command="0x1a" loops="false"/>
+      <track id="C1F" title="Credit (コイン)" command="0x1f" loops="false"/>
+      <track id="C01" title="Chapter 1 - Opening 1 (一話 オープニング1)" command="0x01" loops="false"/>
+      <track id="C02" title="Chapter 1 - Opening 2 (一話 オープニング2)" command="0x02" loops="false"/>
+      <track id="C14" title="Scene of the Forest &quot;Morning Has Come to the Forest&quot; (森のシーン「森に朝がやってきた」)" command="0x14"/>
+      <track id="C07" title="Chapter 1 - Song 1 &quot;Let's Sing Gaily&quot; (一話 第一曲「陽気に歌おう」)" command="0x07"/>
+      <track id="C03" title="Chapter 1 - Interval 1 (一話 途中演出1)" command="0x03" loops="false"/>
+      <track id="C08" title="Chapter 1 - Song 2 &quot;Duet of Birds&quot; (一話 第二曲「鳥たちの二重唱」)" command="0x08"/>
+      <track id="C0D" title="Extra Game ~ When I Got The Courage (エクストラゲーム～勇気をもらったとき)" command="0x0d"/>
+      <track id="C15" title="Chapter 1 - Song 3 &quot;Dance on Maple Leaf&quot; (一話 第三曲「かえでの葉のうえで踊ろうよ」)" command="0x15"/>
+      <track id="C04" title="Chapter 1 - Interval 2 (一話 途中演出2)" command="0x04" loops="false"/>
+      <track id="C10" title="Boss Theme 1 (ボスのテーマ1)" command="0x10"/>
+      <track id="C12" title="Chapter 1 - Ending (一話 エンディング)" command="0x12"/>
+      <track id="C16" title="Chapter 2 - Song 1 &quot;What the Auster Encountered&quot; (二話 第一曲「南風のみたもの)" command="0x16"/>
+      <track id="C17" title="Chapter 2 - Interval [unused] (二話 途中演出 [未使用曲])" command="0x17"/>
+      <track id="C09" title="Chapter 2 - Song 2 &quot;Waltz of the Ants&quot; (二話 第二曲「ありんこワルツ)" command="0x09"/>
+      <track id="C19" title="Chapter 2 - Interval (二話 途中演出)" command="0x19"/>
+      <track id="C06" title="Chapter 2 - Song 3 &quot;March&quot; (二話 第三曲「行進曲」)" command="0x06"/>
+      <track id="C13" title="Boss Theme 2 (ボスのテーマ2)" command="0x13"/>
+      <track id="C05" title="Chapter 2 - Ending (二話 エンディング)" command="0x05" loops="false"/>
+      <track id="C18" title="Boss Theme 3 (ボスのテーマ3)" command="0x18"/>
+      <track id="C0F" title="Credits Roll &quot;Harmonica of Peace&quot; (スタッフロール「平和へのハーモニカ」)" command="0x0f"/>
+      <track id="C0A" title="When I'm Discouraged [unused] (勇気を失ったとき [未使用])" command="0x0a" loops="false"/>
+      <track id="C0B" title="Continue (コンティニュー)" command="0x0b"/>
+      <track id="C0C" title="Game Over (ゲームオーバー)" command="0x0c" loops="false"/>
+      <track id="C11" title="Name Entry &quot;Memory of the Old Flautist&quot; (ネームエントリー「笛ふきじいさんの思い出」)" command="0x11"/>
+      <track id="C0E" title="When I'm Encouraged (Extend) (CD未収録曲)" command="0x0e" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

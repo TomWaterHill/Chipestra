@@ -1,0 +1,36 @@
+<chipestra>
+  <game id="syvalion" title="サイバリオン" manufacturer="Taito"
+        machine="TAITO_HSYSTEM" variant="HSYSTEM_BASE"
+        archive="syvalion" level_gain_db="-4.8">
+    <resources>
+      <rom name="soundcpu" file="b51-23.bin" size="65536" crc32="734662de"/>
+      <rom name="adpcma1" file="b51-17.bin" size="524288" crc32="d85096aa"/>
+      <rom name="adpcmb" file="b51-18.bin" size="524288" crc32="8b23ac83"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C32" title="Title" command="0x32" loops="false"/>
+      <track id="C45" title="Credit" command="0x45" loops="false"/>
+      <track id="C47" title="Stand-bye!" command="0x47"/>
+      <track id="C38" title="Main Theme" command="0x38"/>
+      <track id="C3F" title="Boss 1" command="0x3f"/>
+      <track id="C39" title="Universe [Theme 2]" command="0x39"/>
+      <track id="C40" title="Boss 2" command="0x40"/>
+      <track id="C48" title="Next Area" command="0x48"/>
+      <track id="C3A" title="Fire! Fire! Fire! [Theme 3]" command="0x3a"/>
+      <track id="C41" title="Boss 3" command="0x41"/>
+      <track id="C3C" title="___ so easy [Theme 5]" command="0x3c"/>
+      <track id="C27" title="[SFX] Warning" command="0x27" loops="false"/>
+      <track id="C44" title="Hurry" command="0x44"/>
+      <track id="C3B" title="Larful [Theme 4]" command="0x3b"/>
+      <track id="C42" title="Boss 4" command="0x42"/>
+      <track id="C49" title="Contact" command="0x49"/>
+      <track id="C3E" title="Ja Fre [Theme 7]" command="0x3e"/>
+      <track id="C3D" title="Confusion [Theme 6]" command="0x3d"/>
+      <track id="C43" title="Boss 5" command="0x43"/>
+      <track id="C46" title="Beginning of the end [Ending]" command="0x46"/>
+      <track id="C4A" title="See you again [Name Entry]" command="0x4a"/>
+      <track id="C4C" title="Boss5 (w/o intro)" command="0x4c"/>
+    </tracks>
+  </game>
+</chipestra>

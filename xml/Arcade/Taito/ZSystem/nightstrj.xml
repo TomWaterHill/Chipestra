@@ -1,0 +1,38 @@
+<chipestra>
+  <game id="nightstrj" title="ナイトストライカー" manufacturer="Taito"
+        machine="TAITO_ZSYSTEM" variant="ZSYSTEM_GAIN2"
+        archive="nightstr" level_gain_db="-7.4">
+    <resources>
+      <rom name="soundcpu" file="b91-41.bin" size="131072" crc32="2694bb42"/>
+      <rom name="adpcma1" file="b91-13.bin" size="524288" crc32="8c7bf0f5"/>
+      <rom name="adpcma2" file="b91-12.bin" size="524288" crc32="da77c7af"/>
+      <rom name="adpcmb" file="b91-14.bin" size="524288" crc32="6bc314d3"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C3A" title="Credit" command="0x3a" loops="false"/>
+      <track id="C17" title="Start" command="0x17" loops="false"/>
+      <track id="C5E" title="Introduction" command="0x5e" loops="false"/>
+      <track id="C2D" title="[SFX] Voice &quot;Stand by, ready? Good luck!&quot;" command="0x2d" loops="false"/>
+      <track id="C3F" title="Urban Trail" command="0x3f"/>
+      <track id="C22" title="Warning!" command="0x22"/>
+      <track id="C32" title="[SFX] Voice &quot;Warning! Target is approaching.&quot;" command="0x32" loops="false"/>
+      <track id="C46" title="Boss 1" command="0x46"/>
+      <track id="C4C" title="Round Clear" command="0x4c"/>
+      <track id="C3E" title="Trance Parlent in Blue" command="0x3e"/>
+      <track id="C47" title="Boss 2" command="0x47"/>
+      <track id="C43" title="Brain Worker" command="0x43"/>
+      <track id="C48" title="Boss 3" command="0x48"/>
+      <track id="C41" title="Aquarius" command="0x41"/>
+      <track id="C40" title="Fly Away" command="0x40"/>
+      <track id="C49" title="Boss 4" command="0x49"/>
+      <track id="C42" title="Terarist" command="0x42"/>
+      <track id="C4A" title="Boss 5" command="0x4a"/>
+      <track id="C45" title="ma-gu-ri-vu" command="0x45"/>
+      <track id="C44" title="Burning Road" command="0x44"/>
+      <track id="C4B" title="Boss 6" command="0x4b"/>
+      <track id="C3D" title="Schimmel [Ending]" command="0x3d"/>
+      <track id="C3C" title="Commune [Name Set]" command="0x3c"/>
+    </tracks>
+  </game>
+</chipestra>

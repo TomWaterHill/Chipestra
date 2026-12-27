@@ -1,0 +1,38 @@
+<chipestra>
+  <game id="1942" title="1942" manufacturer="Capcom"
+        machine="CAPCOM_1942" variant="1942_BASE"
+        archive="1942" level_gain_db="-3.2">
+    <resources>
+      <rom name="soundcpu" file="sr-01.c11" size="16384" crc32="bd87f06b"/>
+      <rom name="irqprom" file="sb-1.k6" size="256" crc32="712ac508"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0xFF" type="control"/>
+      <track id="C0A" title="Credit (クレジット)" command="0x0a" loops="false"/>
+      <track id="C0D" title="Start (1) (スタート(1))" command="0x0d" loops="false"/>
+      <track id="C06" title="Start (2) (スタート(2))" command="0x06" loops="false"/>
+      <track id="C11" title="Main BGM (メインBGM)" command="0x11"/>
+      <track id="C1B" title="Stage Clear (ステージクリア)" command="0x1b" loops="false"/>
+      <track id="C13" title="Restart (リスタート)" command="0x13" loops="false"/>
+      <track id="C15" title="Bonus Stage Clear (ボーナスステージクリア)" command="0x15" loops="false"/>
+      <track id="C1A" title="Ayako BGM (1) (亜也虎BGM(1))" command="0x1a" loops="false"/>
+      <track id="C14" title="Ayako BGM (2) (亜也虎BGM(2))" command="0x14"/>
+      <track id="C16" title="Game Over (ゲームオーバー)" command="0x16" loops="false"/>
+      <track id="C17" title="Name Register (ネームレジスト)" command="0x17"/>
+      <track id="C08" title="BGM #08" command="0x08" loops="false"/>
+      <track id="C12" title="BGM #12" command="0x12" loops="false"/>
+      <track id="C18" title="BGM #18" command="0x18" loops="false"/>
+      <track id="C19" title="BGM #19" command="0x19" loops="false"/>
+      <track id="C01" title="[SFX] #01" command="0x01"/>
+      <track id="C02" title="[SFX] #02" command="0x02" loops="false"/>
+      <track id="C03" title="[SFX] #03" command="0x03" loops="false"/>
+      <track id="C04" title="[SFX] #04" command="0x04" loops="false"/>
+      <track id="C05" title="[SFX] #05" command="0x05" loops="false"/>
+      <track id="C07" title="[SFX] #07" command="0x07" loops="false"/>
+      <track id="C09" title="[SFX] #09" command="0x09" loops="false"/>
+      <track id="C0C" title="[SFX] #0C" command="0x0c"/>
+      <track id="C0E" title="[SFX] #0E" command="0x0e" loops="false"/>
+      <track id="C1F" title="[SFX] #1F" command="0x1f" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright (C) 2026 Tom Water Hill
+#pragma once
+
+void Cps1MachineHandsEachCommandToTheSoundProgramForOneFrame();
+void Cps1MachineBanksTheProgramAndRoutesTheChannels();
+void Cps1MachineRealRomMatchesTheOriginal();

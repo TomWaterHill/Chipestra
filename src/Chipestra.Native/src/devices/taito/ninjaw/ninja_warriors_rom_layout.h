@@ -20,3 +20,7 @@ struct NinjaWarriorsSoundRoms {
 // names; the three ADPCM-A files are assembled at board-fixed offsets. A missing
 // resource leaves its bytes zero; the consumers tolerate short/empty vectors.
 NinjaWarriorsSoundRoms AssembleNinjaWarriorsSoundRoms(const MachineResources& resources);
+
+// The other Taito boards with this sound CPU: "soundcpu", the ADPCM-A ROMs "adpcma1", "adpcma2", ... one after
+// another, and "adpcmb".
+NinjaWarriorsSoundRoms AssembleTaitoYm2610SoundRoms(const MachineResources& resources);

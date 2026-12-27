@@ -1,0 +1,33 @@
+<chipestra>
+  <game id="contcircj" title="コンチネンタルサーカス" manufacturer="Taito"
+        machine="TAITO_ZSYSTEM" variant="ZSYSTEM_GAIN2"
+        archive="contcirc" level_gain_db="-5.6">
+    <resources>
+      <rom name="soundcpu" file="b33-30.11" size="65536" crc32="d8746234"/>
+      <rom name="adpcma1" file="b33-09.18" size="524288" crc32="1e6724b5"/>
+      <rom name="adpcma2" file="b33-10.17" size="524288" crc32="e9ce03ab"/>
+      <rom name="adpcmb" file="b33-08.19" size="524288" crc32="caa1c4c8"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C1A" title="Credit" command="0x1a" loops="false"/>
+      <track id="C09" title="Brazil" command="0x09" loops="false"/>
+      <track id="C0B" title="America" command="0x0b" loops="false"/>
+      <track id="C0C" title="France" command="0x0c" loops="false"/>
+      <track id="C0A" title="Monaco" command="0x0a" loops="false"/>
+      <track id="C0D" title="Germany" command="0x0d" loops="false"/>
+      <track id="C0E" title="Spain" command="0x0e" loops="false"/>
+      <track id="C0F" title="Mexico" command="0x0f" loops="false"/>
+      <track id="C10" title="Japan" command="0x10" loops="false"/>
+      <track id="C11" title="Pit In" command="0x11"/>
+      <track id="C12" title="Goal In (Clear)" command="0x12" loops="false"/>
+      <track id="C13" title="Goal In (Not Clear)" command="0x13" loops="false"/>
+      <track id="C14" title="End Map" command="0x14" loops="false"/>
+      <track id="C15" title="Continue" command="0x15" loops="false"/>
+      <track id="C16" title="Ending" command="0x16" loops="false"/>
+      <track id="C17" title="Name Set" command="0x17" loops="false"/>
+      <track id="C18" title="Name Set 2" command="0x18"/>
+      <track id="C19" title="Game Over" command="0x19" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

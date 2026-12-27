@@ -1026,6 +1026,7 @@ void MameDerivedZ80Adapter::ExecuteUnprefixed(std::uint8_t opcode, Z80RegisterPa
                         case 2: {
                             std::uint8_t port = FetchByte();
                             wz_ = static_cast<std::uint16_t>(((af_.high << 8) | port) + 1);
+                            ioAddressHigh_ = af_.high;
                             if (ioWrite_) ioWrite_(port, af_.high);
                             AddCycles(11);
                             break;
@@ -1033,6 +1034,7 @@ void MameDerivedZ80Adapter::ExecuteUnprefixed(std::uint8_t opcode, Z80RegisterPa
                         case 3: {
                             std::uint8_t port = FetchByte();
                             wz_ = static_cast<std::uint16_t>(((af_.high << 8) | port) + 1);
+                            ioAddressHigh_ = af_.high;
                             af_.high = ioRead_ ? ioRead_(port) : 0xFF;
                             AddCycles(11);
                             break;
@@ -1225,6 +1227,7 @@ void MameDerivedZ80Adapter::ExecuteEd(std::uint8_t opcode) {
     if (x == 1) {
         switch (z) {
             case 0: {  // IN r[y],(C) - y==6 discards the value (still sets flags)
+                ioAddressHigh_ = bc_.high;
                 std::uint8_t value = ioRead_ ? ioRead_(bc_.low) : 0xFF;
                 if (y != kRegIndirectHl) {
                     switch (y) {
@@ -1256,6 +1259,7 @@ void MameDerivedZ80Adapter::ExecuteEd(std::uint8_t opcode) {
                     case kRegIndirectHl: value = 0; break;
                     default: value = af_.high; break;
                 }
+                ioAddressHigh_ = bc_.high;
                 if (ioWrite_) ioWrite_(bc_.low, value);
                 AddCycles(12);
                 break;
@@ -1392,6 +1396,7 @@ void MameDerivedZ80Adapter::ExecuteEd(std::uint8_t opcode) {
                 break;
             }
             case 2: {  // INI/IND/INIR/INDR
+                ioAddressHigh_ = bc_.high;
                 std::uint8_t value = ioRead_ ? ioRead_(bc_.low) : 0xFF;
                 WriteMemory(hl_.Word(), value);
                 if (isDecrement) --hl_; else ++hl_;
@@ -1401,6 +1406,7 @@ void MameDerivedZ80Adapter::ExecuteEd(std::uint8_t opcode) {
             }
             default: {  // OUTI/OUTD/OTIR/OTDR
                 std::uint8_t value = ReadMemory(hl_.Word());
+                ioAddressHigh_ = bc_.high;
                 if (ioWrite_) ioWrite_(bc_.low, value);
                 if (isDecrement) --hl_; else ++hl_;
                 OpDec(bc_.high);

@@ -1,5 +1,5 @@
 <chipestra>
-  <game id="enduror1" title="エンデューロレーサー" manufacturer="Sega" machine="SEGA_SPACEHARRIER" variant="HANGON_BASE"
+  <game id="enduror1" title="エンデューロレーサー (YM2203版)" manufacturer="Sega" machine="SEGA_SPACEHARRIER" variant="HANGON_BASE"
         archive="enduror" level_gain_db="3.8">
     <resources>
       <rom name="soundcpu0" file="epr-7765.ic73" archive="enduror1" size="16384" crc32="81c82fc9"/>

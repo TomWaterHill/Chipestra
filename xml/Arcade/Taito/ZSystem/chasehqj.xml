@@ -1,0 +1,81 @@
+<chipestra>
+  <game id="chasehqj" title="チェイスH.Q." manufacturer="Taito"
+        machine="TAITO_ZSYSTEM" variant="ZSYSTEM_BASE"
+        archive="chasehqj" level_gain_db="4.3">
+    <resources>
+      <rom name="soundcpu" file="b52-134.51" size="65536" crc32="91faac7f"/>
+      <rom name="adpcma1" file="b52-41.71" size="524288" crc32="8204880c"/>
+      <rom name="adpcma2" file="b52-40.72" size="524288" crc32="f0551055"/>
+      <rom name="adpcma3" file="b52-39.73" size="524288" crc32="ac9cbbd3"/>
+      <rom name="adpcmb" file="b52-42.70" size="524288" crc32="6e617df1"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C54" title="Credit Inserted" command="0x54" loops="false"/>
+      <track id="C70" title="Round Start" command="0x70"/>
+      <track id="C71" title="Los Angeles" command="0x71"/>
+      <track id="C72" title="Idaho" command="0x72"/>
+      <track id="C7C" title="Count Down" command="0x7c" loops="false"/>
+      <track id="C73" title="Washington" command="0x73"/>
+      <track id="C74" title="Chicago" command="0x74"/>
+      <track id="C75" title="New York" command="0x75"/>
+      <track id="C76" title="This is Chase H.Q.! (Main Theme)" command="0x76"/>
+      <track id="C77" title="Arrest (Round Clear)" command="0x77" loops="false"/>
+      <track id="C78" title="Perfect Chaser" command="0x78" loops="false"/>
+      <track id="C79" title="My Name &amp; Your Name (Name Entry)" command="0x79"/>
+      <track id="C7A" title="Not on CD" command="0x7a" loops="false"/>
+      <track id="C7B" title="This is Chase H.Q.! (Attract Mode)" command="0x7b" loops="false"/>
+      <track id="V09" title="[Voice] #09" command="0x09" loops="false"/>
+      <track id="V0A" title="[Voice] #0A" command="0x0a" loops="false"/>
+      <track id="V0B" title="[Voice] #0B" command="0x0b" loops="false"/>
+      <track id="V0C" title="[Voice] #0C" command="0x0c" loops="false"/>
+      <track id="V0D" title="[Voice] #0D" command="0x0d" loops="false"/>
+      <track id="V0E" title="[Voice] #0E" command="0x0e" loops="false"/>
+      <track id="V0F" title="[Voice] #0F" command="0x0f" loops="false"/>
+      <track id="V10" title="[Voice] #10" command="0x10" loops="false"/>
+      <track id="V11" title="[Voice] #11" command="0x11" loops="false"/>
+      <track id="V15" title="[Voice] #15" command="0x15" loops="false"/>
+      <track id="V16" title="[Voice] #16" command="0x16" loops="false"/>
+      <track id="V18" title="[Voice] #18" command="0x18" loops="false"/>
+      <track id="V19" title="[Voice] #19" command="0x19" loops="false"/>
+      <track id="V1B" title="[Voice] #1B" command="0x1b" loops="false"/>
+      <track id="V1C" title="[Voice] #1C" command="0x1c" loops="false"/>
+      <track id="V20" title="[Voice] #20" command="0x20" loops="false"/>
+      <track id="V21" title="[Voice] #21" command="0x21" loops="false"/>
+      <track id="V2B" title="[Voice] #2B" command="0x2b" loops="false"/>
+      <track id="V2C" title="[Voice] #2C" command="0x2c" loops="false"/>
+      <track id="V2D" title="[Voice] #2D" command="0x2d" loops="false"/>
+      <track id="V2E" title="[Voice] #2E" command="0x2e" loops="false"/>
+      <track id="V33" title="[Voice] #33" command="0x33" loops="false"/>
+      <track id="V34" title="[Voice] #34" command="0x34" loops="false"/>
+      <track id="V41" title="[Voice] #41" command="0x41" loops="false"/>
+      <track id="V42" title="[Voice] #42" command="0x42" loops="false"/>
+      <track id="V43" title="[Voice] #43" command="0x43" loops="false"/>
+      <track id="V44" title="[Voice] #44" command="0x44" loops="false"/>
+      <track id="V45" title="[Voice] #45" command="0x45" loops="false"/>
+      <track id="V46" title="[Voice] #46" command="0x46" loops="false"/>
+      <track id="V47" title="[Voice] #47" command="0x47" loops="false"/>
+      <track id="V48" title="[Voice] #48" command="0x48" loops="false"/>
+      <track id="V49" title="[Voice] #49" command="0x49" loops="false"/>
+      <track id="V4A" title="[Voice] #4A" command="0x4a" loops="false"/>
+      <track id="V4B" title="[Voice] #4B" command="0x4b" loops="false"/>
+      <track id="V4C" title="[Voice] #4C" command="0x4c" loops="false"/>
+      <track id="V4D" title="[Voice] #4D" command="0x4d" loops="false"/>
+      <track id="V4E" title="[Voice] #4E" command="0x4e" loops="false"/>
+      <track id="V4F" title="[Voice] #4F" command="0x4f" loops="false"/>
+      <track id="V50" title="[Voice] #50" command="0x50" loops="false"/>
+      <track id="V51" title="[Voice] #51" command="0x51" loops="false"/>
+      <track id="V52" title="[Voice] #52" command="0x52" loops="false"/>
+      <track id="V8C" title="[Voice] #8C" command="0x8c" loops="false"/>
+      <track id="V8D" title="[Voice] #8D" command="0x8d" loops="false"/>
+      <track id="V8E" title="[Voice] #8E" command="0x8e" loops="false"/>
+      <track id="V8F" title="[Voice] #8F" command="0x8f" loops="false"/>
+      <track id="V90" title="[Voice] #90" command="0x90" loops="false"/>
+      <track id="V91" title="[Voice] #91" command="0x91" loops="false"/>
+      <track id="V92" title="[Voice] #92" command="0x92" loops="false"/>
+      <track id="V94" title="[Voice] #94" command="0x94" loops="false"/>
+      <track id="V95" title="[Voice] #95" command="0x95" loops="false"/>
+      <track id="V96" title="[Voice] #96" command="0x96" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

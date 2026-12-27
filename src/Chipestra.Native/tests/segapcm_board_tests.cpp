@@ -10,6 +10,7 @@
 
 #include "default_machine_catalog.h"
 #include "devices/sega/pcmboard/segapcm_board_machine.h"
+#include "devices/sega/xboard/xboard_machine.h"
 #include "machine_registry.h"
 #include "resource_resolver.h"
 #include "test_support.h"
@@ -51,7 +52,8 @@ void SegaPcmBoardRealRomWritesMatchTheOriginal() {
     // (`restart`) are not replayed, and the writes are compared from `from`, when the game asks for music.
     struct Case { const char* game; double restart; double from; };
     for (const Case& test : {Case{"shangon", 0.198, 10.15}, Case{"toutrunj", 16.89, 17.0}, Case{"gforce2j", 0.121, 15.0},
-                             Case{"pdrift", 0.105, 15.1}, Case{"rchasej", 0.078, 11.5}, Case{"strkfgtrj", 0.088, 13.3}}) {
+                             Case{"pdrift", 0.105, 15.1}, Case{"rchasej", 0.078, 11.5}, Case{"strkfgtrj", 0.088, 13.3},
+                             Case{"enduror", 0.17, 16.5}}) {
         const char* game = test.game;
         const std::filesystem::path logPath =
             ReferenceFolder("sega_pcmboard", "", "real_game") / (std::string(game) + ".txt");
@@ -104,7 +106,10 @@ void SegaPcmBoardRealRomWritesMatchTheOriginal() {
         std::uint64_t at = 0;
         bool cleared = false;
         for (const Latch& latch : latches) {
-            const auto target = static_cast<std::uint64_t>(latch.t * 192000.0);
+            // Writes are kept at least 5 ticks (104 Z80 cycles) apart: rounding the times down to ticks must not
+            // overwrite a byte before the sound CPU has read it (Enduro Racer writes eight bytes 97 cycles apart).
+            auto target = static_cast<std::uint64_t>(latch.t * 192000.0);
+            if (at != 0 && target < at + 5) target = at + 5;
             if (target > at) board->Render(EmuDuration{target - at}, nullptr);
             at = target > at ? target : at;
             if (!cleared && latch.t >= test.from) {
@@ -123,7 +128,7 @@ void SegaPcmBoardRealRomWritesMatchTheOriginal() {
         };
         const auto originalNotes = keyOns(originalY), notes = keyOns(y);
         const std::string name = game;
-        if (name == "shangon" || name == "gforce2j" || name == "rchasej") {
+        if (name == "shangon" || name == "gforce2j" || name == "rchasej" || name == "enduror") {
             Check(!originalNotes.empty() && notes == originalNotes, "the same notes start in the same order");
         } else {
             // These recordings part from the original in places; the number of notes stays close.
@@ -240,4 +245,112 @@ void SegaPcmBoardRealRomGlocSongsMatchTheOriginal() {
         same = same && equal == count && firstOurs - firstOriginal < 0.05 && firstOriginal - firstOurs < 0.05;
     }
     Check(same, "the G-LOC songs start at the same time with the same notes");
+}
+
+// The reference is the attract mode of the original board (smgpj): the main processor's latch writes "L ...", the main
+// sound CPU's YM2151 writes "Y ..." and SegaPCM writes "P ...", and the rear board's SegaPCM writes "R ...".
+void XBoardRealRomSuperMonacoGpMatchesTheOriginal() {
+    std::printf("XBoardRealRomSuperMonacoGpMatchesTheOriginal\n");
+    const char* romRootEnv = EnvironmentValue("CHIPESTRA_ROM_ROOT");
+    const char* referenceEnv = EnvironmentValue("CHIPESTRA_REFERENCE_DIR");
+    const auto xml = FindDefinitionXml("smgpj.xml");
+    if (romRootEnv == nullptr || referenceEnv == nullptr || !xml.has_value()) {
+        std::printf("  SKIP: CHIPESTRA_ROM_ROOT and CHIPESTRA_REFERENCE_DIR are needed\n");
+        return;
+    }
+    std::ifstream log(ReferenceFolder("sega_xboard_smgp", "", "real_game") / "attract.txt");
+    if (!log) {
+        std::printf("  SKIP: attract.txt not found\n");
+        return;
+    }
+    std::ifstream file(*xml, std::ios::binary);
+    std::ostringstream text;
+    text << file.rdbuf();
+    const XmlParseResult parsed = ParseGameDefinition(text.str());
+    const ResourceResolver resolver{std::filesystem::path(romRootEnv)};
+    const auto resources = resolver.Resolve(parsed.Definition.BuildRequiredResources());
+    if (!resources.Ok) {
+        std::printf("  SKIP: the ROMs of smgpj are not available\n");
+        return;
+    }
+
+    // Notes: YM2151 key-ons and the start or stop writes (flags register) of the two SegaPCM chips.
+    struct Note { double t; unsigned value; };
+    std::vector<Note> original[3], ours[3];
+    struct Latch { double t; std::uint8_t value; };
+    std::vector<Latch> latches;
+    unsigned ymAddress = 0;
+    std::string line;
+    while (std::getline(log, line)) {
+        char kind = 0;
+        double t = 0;
+        unsigned frame = 0, a = 0, b = 0;
+        if (std::sscanf(line.c_str(), "%c %lf %u %x %x", &kind, &t, &frame, &a, &b) != 5) continue;
+        if (kind == 'L' && (a & 0x1F) == 0x16) latches.push_back({t, static_cast<std::uint8_t>(b)});
+        if (kind == 'Y') {
+            if ((a & 1) == 0) ymAddress = b;
+            else if (ymAddress == 0x08 && (b & 0x78) != 0) original[0].push_back({t, b});
+        }
+        if ((kind == 'P' || kind == 'R') && (a & 0x87) == 0x86)
+            original[kind == 'P' ? 1 : 2].push_back({t, ((a & 0x78) << 8) | b});
+    }
+
+    auto machine = DefaultMachineRegistry().Create(MachineId(parsed.Definition.Machine),
+                                                   VariantId(parsed.Definition.Variant), resources.Resources);
+    auto* board = dynamic_cast<XBoardMachine*>(machine.get());
+    Check(board != nullptr && board->HasRearBoard(), "Super Monaco GP runs on the X-Board with the rear board");
+    if (board == nullptr) return;
+    board->DisableMainProcessorForTest();
+    board->Initialize();
+    double now = 0;
+    board->SetYm2151WriteObserverForTest([&](std::uint8_t address, std::uint8_t value) {
+        if (address == 0x08 && (value & 0x78) != 0) ours[0].push_back({now, value});
+    });
+    board->SetSegaPcmWriteObserverForTest([&](int which, std::uint8_t address, std::uint8_t value) {
+        if ((address & 0x87) == 0x86) ours[1 + which].push_back({now, ((address & 0x78u) << 8) | value});
+    });
+    std::uint64_t rendered = XBoardMachine::kBootWarmupFrames;
+    auto renderTo = [&](double seconds) {
+        const auto target = static_cast<std::uint64_t>(seconds * 192000.0);
+        while (rendered < target) {
+            const std::uint64_t step = target - rendered > 64 ? 64 : target - rendered;
+            now = static_cast<double>(rendered) / 192000.0;
+            board->Render(EmuDuration{step}, nullptr);
+            rendered += step;
+        }
+    };
+    for (const Latch& latch : latches) {
+        renderTo(latch.t);
+        board->WriteLatchForTest(latch.value);
+    }
+
+    // The original main processor releases the sound CPUs about 0.1 s after power-on, so the start-up writes are
+    // compared from the first second on.
+    bool same = true;
+    const char* names[3] = {"YM2151", "PCM", "rear PCM"};
+    for (int i = 0; i < 3; ++i) {
+        for (auto* notes : {&original[i], &ours[i]}) {
+            std::size_t skip = 0;
+            while (skip < notes->size() && (*notes)[skip].t < 1.0) ++skip;
+            notes->erase(notes->begin(), notes->begin() + static_cast<std::ptrdiff_t>(skip));
+        }
+        const std::size_t count = original[i].size() < ours[i].size() ? original[i].size() : ours[i].size();
+        std::size_t equal = 0;
+        double worst = 0;
+        while (equal < count && original[i][equal].value == ours[i][equal].value) {
+            const double d = original[i][equal].t - ours[i][equal].t;
+            worst = d > worst ? d : (-d > worst ? -d : worst);
+            ++equal;
+        }
+        std::printf("  %s: %zu of %zu (ours %zu) the same, largest time difference %.3f s\n", names[i], equal,
+                    original[i].size(), ours[i].size(), worst);
+        if (equal < count) {
+            for (std::size_t k = equal > 2 ? equal - 2 : 0; k < equal + 3 && k < count; ++k)
+                std::printf("    %zu: original %.3f %04X ours %.3f %04X\n", k, original[i][k].t, original[i][k].value,
+                            ours[i][k].t, ours[i][k].value);
+        }
+        // The original's recording runs a few frames past the last latch write replayed here.
+        same = same && equal == ours[i].size() && equal + 20 >= original[i].size() && equal > 200 && worst < 0.001;
+    }
+    Check(same, "the YM2151 and both SegaPCM chips play the same notes at the same times");
 }

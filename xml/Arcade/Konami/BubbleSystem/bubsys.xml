@@ -10,7 +10,7 @@
       <rom name="wave1"    file="400a2.1b"  size="256"  crc32="2f44f970"/>
     </resources>
     <tracks>
-      <track id="1" title="STOP"          command="0x00" type="control"/>
+      <track id="1" title="Music Stop"          command="0x00" type="control"/>
       <track id="2" title="Morning Music" command="0x01"/>
       <track id="3" title="Countdown"     command="0x40"/>
     </tracks>

@@ -1,0 +1,38 @@
+<chipestra>
+  <game id="topland" title="トップランディング" manufacturer="Taito"
+        machine="TAITO_AIRSYSTEM" variant="AIRSYSTEM_BASE"
+        archive="topland" level_gain_db="0.2">
+    <resources>
+      <rom name="soundcpu" file="b62-42.34" size="65536" crc32="389230e0"/>
+      <rom name="adpcma1" file="b62-17.5" size="131072" crc32="36447066"/>
+      <rom name="adpcma2" file="b62-16.4" size="131072" crc32="203a5c27"/>
+      <rom name="adpcma3" file="b62-15.3" size="131072" crc32="e35ffe81"/>
+      <rom name="adpcma4" file="b62-14.2" size="131072" crc32="617948a3"/>
+      <rom name="adpcma5" file="b62-13.1" size="131072" crc32="b37dc3ea"/>
+      <rom name="adpcmb" file="b62-18.31" size="131072" crc32="3a4e687a"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C01" title="Title Demo (タイトルデモ)" command="0x01" loops="false"/>
+      <track id="C13" title="Credit (クレジット)" command="0x13" loops="false"/>
+      <track id="C02" title="Handle Alignment (ハンドル位置合わせ)" command="0x02"/>
+      <track id="C05" title="Tokyo International Airport (東京国際空港)" command="0x05" loops="false"/>
+      <track id="C0B" title="Main Theme 1 [Practice, Light Airplane] (Main Theme 1 [練習・小型機])" command="0x0b" loops="false"/>
+      <track id="C12" title="Success &amp; Results (成功＆結果)" command="0x12" loops="false"/>
+      <track id="C03" title="Osaka International Airport (大阪国際空港)" command="0x03" loops="false"/>
+      <track id="C04" title="Fukuoka International Airport (福岡国際空港)" command="0x04" loops="false"/>
+      <track id="C06" title="San Francisco International Airport (サンフランシスコ国際空港)" command="0x06" loops="false"/>
+      <track id="C0C" title="Main Theme 2 [Medium Airplane] (Main Theme 2 [中型機])" command="0x0c" loops="false"/>
+      <track id="C09" title="Charles de Gaulle Airport (ドゴール空港)" command="0x09" loops="false"/>
+      <track id="C07" title="Rio de Janeiro International Airport (リオデジャネイロ国際空港)" command="0x07" loops="false"/>
+      <track id="C08" title="Sydney International Airport (シドニー国際空港)" command="0x08" loops="false"/>
+      <track id="C0D" title="Main Theme 3 [Large Airplane] (Main Theme 3 [大型機])" command="0x0d" loops="false"/>
+      <track id="C0A" title="Dulles International Airport (ダレス国際空港)" command="0x0a" loops="false"/>
+      <track id="C0E" title="Landing Failed (着陸失敗)" command="0x0e" loops="false"/>
+      <track id="C0F" title="Failure &amp; Result (失敗＆結果)" command="0x0f" loops="false"/>
+      <track id="C14" title="Staff Roll" command="0x14" loops="false"/>
+      <track id="C11" title="Name Entry" command="0x11"/>
+      <track id="C10" title="Game Over" command="0x10" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

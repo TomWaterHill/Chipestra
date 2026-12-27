@@ -144,13 +144,14 @@ CHIPESTRA_API ChipestraResult chipestra_load_machine(ChipestraHandle handle, con
 // the MachineLoaded state.
 CHIPESTRA_API ChipestraResult chipestra_unload_machine(ChipestraHandle handle) CHIPESTRA_NOEXCEPT;
 
-// Resets the Machine currently loaded into `handle` to its post-Initialize
-// state (IMachine::Reset), deterministically.
+// Returns the Machine currently loaded into `handle` to its state right after loading:
+// it is built again from the same resources, so nothing it played before is left.
+// The channels keep their mute, gain and overridden pan.
 //
 // Returns CHIPESTRA_E_INVALID_ARGUMENT if handle is null.
 // Returns CHIPESTRA_E_INVALID_STATE if handle is not a live instance currently in
-// the MachineLoaded state (Created has no Machine to reset).
-// Returns CHIPESTRA_E_INTERNAL if the underlying IMachine::Reset() throws.
+// the MachineLoaded or Ready state (Created has no Machine to reset; stop playback first when Playing or Paused).
+// Returns CHIPESTRA_E_INTERNAL if building the Machine throws; the previous one stays.
 CHIPESTRA_API ChipestraResult chipestra_reset_machine(ChipestraHandle handle) CHIPESTRA_NOEXCEPT;
 
 // Number of LogicalChannels the Machine currently loaded into `handle` exposes.

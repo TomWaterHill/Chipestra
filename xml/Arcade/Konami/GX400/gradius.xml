@@ -12,7 +12,7 @@
       <rom name="maindata_lo" file="456-a05.12l" size="131072" crc32="5cafb263"/>
     </resources>
     <tracks>
-      <track id="13" title="STOP"                                      command="0x00" type="control"/>
+      <track id="13" title="Music Stop"                                      command="0x00" type="control"/>
       <track id="12" title="Coin"                                      command="0x40" loops="false"/>
       <track id="1"  title="Beginning Of The History (AIR BATTLE BGM)" command="0x41"/>
       <track id="2"  title="Challenger 1985 (1st BGM)"                 command="0x4B"/>

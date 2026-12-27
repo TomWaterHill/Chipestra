@@ -43,6 +43,14 @@ public:
     // many canonical frames (audio discarded) so the driver is already waiting
     // for a command.
     static constexpr std::uint64_t kBootWarmupFrames = 256ull * 24;
+    // Super Monaco GP (the games with the rear board): the main processor writes eleven latch bytes at every frame
+    // (the command or 0x80, then 0x04 as the fourth byte, zeros elsewhere). The period and the spacing, in Z80 cycles,
+    // were measured in a recording of the original board's attract mode.
+    static constexpr std::uint64_t kFrameWritePeriodCycles = 67'072;
+    static constexpr std::uint64_t kFrameWriteSpacingCycles = 171;
+    static constexpr std::uint32_t kFrameWriteSlots = 11;
+    static constexpr std::uint8_t kFrameIdleByte = 0x80;
+    static constexpr std::uint8_t kFrameFourthByte = 0x04;
 
     // SegaPCM master input (16.000MHz; see SegaPcmDeviceAdapter for why the
     // 16MHz form is used rather than MAME's SOUND_CLOCK/4). It is exactly 4x the
@@ -70,8 +78,12 @@ public:
     // `z80_rom` is loaded into the sound Z80's ROM region and `pcm_rom` into the
     // SegaPCM sample ROM during Initialize(). Both default to empty (registered
     // but not playable); see AssembleXBoardSoundRoms (xboard_rom_layout.h).
+    // `rear_z80_rom` and `rear_pcm_rom` are the second sound board of Super Monaco GP (a Z80 and a SegaPCM that
+    // drive the rear speakers and take the same commands); empty on the other games.
     explicit XBoardMachine(std::vector<std::uint8_t> z80_rom,
-                           std::vector<std::uint8_t> pcm_rom = {});
+                           std::vector<std::uint8_t> pcm_rom = {},
+                           std::vector<std::uint8_t> rear_z80_rom = {},
+                           std::vector<std::uint8_t> rear_pcm_rom = {});
 
     void Initialize() override;
     void Reset() override;
@@ -87,6 +99,13 @@ private:
     // drivers see device state as of that exact Z80 cycle, and once more at the
     // end of the block.
     void SyncSoundDevices(std::uint64_t z80CycleMark);
+    void InitializeRearBoard();
+    // Runs both sound processors until `target` cycles since reset, writing the main processor's frame bytes on the way.
+    void RunWithFrameWrites(std::uint64_t target);
+    void RunFront(std::uint64_t target);
+    void RunRear(std::uint64_t target);
+    void WriteFrameByte();
+    void SyncRearDevices(std::uint64_t z80CycleMark);
 
     // Refreshes every LogicalChannel's Pan/RoutingGain from the current
     // YM2151 RL bits and SegaPCM per-voice L/R volumes. Called at the end of
@@ -101,6 +120,7 @@ public:
     // Lets a test program the YM2151's timers directly and observe the IRQ path.
     Ym2151DeviceAdapter& Ym2151ForTest();
     MameDerivedZ80Adapter& Z80ForTest() { return *z80_; }
+    bool HasRearBoard() const { return !rear_z80_rom_.empty(); }
     // Lets a test program SegaPCM voice registers directly.
     SegaPcmDeviceAdapter& SegaPcmForTest();
 
@@ -126,9 +146,34 @@ public:
         ym2151_write_observer_ = std::move(observer);
     }
 
+    // Called on every SegaPCM register write of either board (0 = main, 1 = rear). Null by default.
+    using SegaPcmWriteObserver = std::function<void(int board, std::uint8_t address, std::uint8_t value)>;
+    void SetSegaPcmWriteObserverForTest(SegaPcmWriteObserver observer) {
+        pcm_write_observer_ = std::move(observer);
+    }
+
+    // Stops the stand-in for the main processor, so that a recording's own latch writes can be replayed.
+    void DisableMainProcessorForTest() { main_processor_off_ = true; }
+    // A latch write as the main processor makes it (tests): the latch and the NMI of both boards.
+    void WriteLatchForTest(std::uint8_t value) { WriteLatch(value); }
+
 private:
+    void WriteLatch(std::uint8_t value);
+    SegaPcmWriteObserver pcm_write_observer_;
+    bool main_processor_off_ = false;
+    bool command_sent_ = false;
+    bool command_pending_ = false;
+    std::uint8_t pending_command_ = 0;
+    std::uint64_t next_write_ = 0;  // Z80 cycles since reset
+    std::uint32_t write_slot_ = 0;
+    std::uint64_t slice_start_ = 0;       // cycles of the current Render() before the running slice
+    std::uint64_t rear_slice_start_ = 0;
+    std::uint64_t block_base_cycles_ = 0;
+    std::uint64_t rear_block_base_cycles_ = 0;
     std::vector<std::uint8_t> z80_rom_;
     std::vector<std::uint8_t> pcm_rom_;
+    std::vector<std::uint8_t> rear_z80_rom_;
+    std::vector<std::uint8_t> rear_pcm_rom_;
     XBoardMemoryMap memory_map_;
     DeviceManager device_manager_;
     // Concrete type so Z80Snapshot() can call MameDerivedZ80Adapter::Snapshot();
@@ -148,6 +193,14 @@ private:
     std::uint64_t cumulative_ticks_processed_ = 0;
     std::uint64_t cumulative_cycles_executed_ = 0;
     std::unique_ptr<XBoardCommandInterface> command_interface_;
+    // The rear board (only when rear_z80_rom_ is not empty).
+    XBoardMemoryMap rear_memory_map_;
+    MameDerivedZ80Adapter* rear_z80_ = nullptr;
+    SegaPcmDeviceAdapter* rear_segapcm_ = nullptr;
+    std::unique_ptr<XBoardCommandInterface> rear_command_interface_;
+    std::uint64_t rear_cycles_executed_ = 0;
+    std::uint64_t rear_sync_cursor_ = 0;
+    std::vector<std::vector<float>> rear_scratch_;
     // Z80-cycle mark the sound devices have been advanced to within the current Render() call.
     std::uint64_t sound_sync_cursor_ = 0;
     std::vector<LogicalChannel> channels_;

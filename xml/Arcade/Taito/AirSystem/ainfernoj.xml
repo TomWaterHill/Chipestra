@@ -1,0 +1,32 @@
+<chipestra>
+  <game id="ainfernoj" title="エアーインフェルノ" manufacturer="Taito"
+        machine="TAITO_AIRSYSTEM" variant="AIRSYSTEM_BASE"
+        archive="ainferno" level_gain_db="0.1">
+    <resources>
+      <rom name="soundcpu" file="c45-23.34" size="65536" crc32="d0750c78"/>
+      <rom name="adpcma1" file="c45-01.5" size="131072" crc32="052997b2"/>
+      <rom name="adpcma2" file="c45-02.4" size="131072" crc32="2fc0a88e"/>
+      <rom name="adpcma3" file="c45-03.3" size="131072" crc32="0e1e5b5f"/>
+      <rom name="adpcma4" file="c45-04.2" size="131072" crc32="6d081044"/>
+      <rom name="adpcma5" file="c45-05.1" size="131072" crc32="6c59a808"/>
+      <rom name="adpcmb" file="c45-06.31" size="131072" crc32="6a7976d4"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C09" title="Open [Attract]" command="0x09" loops="false"/>
+      <track id="C0A" title="Ju Ju [Select]" command="0x0a"/>
+      <track id="C15" title="#1279 [Briefing]" command="0x15"/>
+      <track id="C10" title="Flight [Practice]" command="0x10"/>
+      <track id="C11" title="Fire [Fire-fighting Exercise]" command="0x11"/>
+      <track id="C0B" title="Bom [Oil Carrier - Unused]" command="0x0b"/>
+      <track id="C0E" title="Red City [Street of Buildings - Unused]" command="0x0e"/>
+      <track id="C0C" title="Volcano [Volcanic Island]" command="0x0c"/>
+      <track id="C0D" title="Camel Land [Pyramid]" command="0x0d"/>
+      <track id="C0F" title="In Focus [Main Theme]" command="0x0f"/>
+      <track id="C12" title="Clear [Mission Completed]" command="0x12" loops="false"/>
+      <track id="C14" title="Morning [Ending]" command="0x14" loops="false"/>
+      <track id="C16" title="Na-Ma-Su-Te [Name Entry]" command="0x16" loops="false"/>
+      <track id="C45" title="Over [Game Over]" command="0x45" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

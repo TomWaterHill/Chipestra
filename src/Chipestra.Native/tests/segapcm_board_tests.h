@@ -6,3 +6,4 @@
 void SegaPcmBoardRealRomWritesMatchTheOriginal();
 void SegaPcmBoardRealRomTurboOutRunRequestsEachSongOnce();
 void SegaPcmBoardRealRomGlocSongsMatchTheOriginal();
+void XBoardRealRomSuperMonacoGpMatchesTheOriginal();

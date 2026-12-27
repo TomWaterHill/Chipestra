@@ -24,6 +24,8 @@ public:
                 return ym2610_.Read(static_cast<std::uint8_t>(offset - kYm2610RegBase));
             case kCiuSlaveCommOffset:
                 return ciu_.SlaveCommR();
+            case kRotarySwitchOffset:
+                return owner_.board_.rotarySwitch >= 0 ? static_cast<std::uint8_t>(owner_.board_.rotarySwitch) : 0;
             default:
                 // 0xE200 (slave_port_w) is a no-op read; the write-only
                 // pancontrol_w and the unwired stubs also read as 0.
@@ -56,11 +58,18 @@ public:
             case kPanControl1Offset:
             case kPanControl2Offset:
             case kPanControl3Offset:
-                owner_.pan_percent_[offset - kPanControl0Offset] = PanPercentOf(value);
+                if (owner_.board_.mix == Mix::Othunder) {
+                    owner_.pan_raw_[offset - kPanControl0Offset] = value & 0x1f;
+                    owner_.pan_percent_[offset - kPanControl0Offset] = (value & 0x1f) * 100 / 31;
+                } else if (owner_.board_.mix == Mix::TaitoZ) {
+                    owner_.pan_value_[offset - kPanControl0Offset] = value;
+                } else {
+                    owner_.pan_percent_[offset - kPanControl0Offset] = PanPercentOf(value);
+                }
                 owner_.UpdateChannelStereoRouting(true);
                 break;
             case kBankswitchOffset:
-                owner_.sound_memory_map_.SetBank(value & 0x07);
+                owner_.sound_memory_map_.SetBank(value & owner_.board_.bankMask);
                 break;
             default:
                 // Unwired addresses in the window (no-op stubs) are accepted
@@ -78,6 +87,7 @@ private:
     static constexpr std::uint64_t kPanControl1Offset = 0x0401;   // 0xE401
     static constexpr std::uint64_t kPanControl2Offset = 0x0402;   // 0xE402
     static constexpr std::uint64_t kPanControl3Offset = 0x0403;   // 0xE403
+    static constexpr std::uint64_t kRotarySwitchOffset = 0x0A00;  // 0xEA00
     static constexpr std::uint64_t kBankswitchOffset = 0x1200;    // 0xF200
 
     Ym2610DeviceAdapter& ym2610_;
@@ -88,11 +98,16 @@ private:
 NinjaWarriorsMachine::NinjaWarriorsMachine(std::vector<std::uint8_t> audiocpu_rom,
                                            std::vector<std::uint8_t> adpcmARom,
                                            std::vector<std::uint8_t> adpcmBRom, Mix mix)
+    : NinjaWarriorsMachine(std::move(audiocpu_rom), std::move(adpcmARom), std::move(adpcmBRom), Board{mix}) {}
+
+NinjaWarriorsMachine::NinjaWarriorsMachine(std::vector<std::uint8_t> audiocpu_rom,
+                                           std::vector<std::uint8_t> adpcmARom,
+                                           std::vector<std::uint8_t> adpcmBRom, const Board& board)
     : audiocpu_rom_(std::move(audiocpu_rom)),
       adpcm_a_rom_(std::move(adpcmARom)),
       adpcm_b_rom_(std::move(adpcmBRom)),
       clock_converter_(kNativeRuntimeTickRateHz, kZ80ClockRate),
-      mix_(mix) {}
+      board_(board) {}
 
 // The board stores int(float(value) * (100 / 255)) percent; the float arithmetic is kept as written.
 int NinjaWarriorsMachine::PanPercentOf(std::uint8_t value) {
@@ -186,6 +201,9 @@ void NinjaWarriorsMachine::Initialize() {
     command_interface_->Reset();
     sound_memory_map_.SetBank(0);
     pan_percent_[0] = pan_percent_[1] = pan_percent_[2] = pan_percent_[3] = 100;
+    pan_raw_[0] = pan_raw_[1] = pan_raw_[2] = pan_raw_[3] = 0x1f;
+    pan_value_[0] = pan_value_[1] = pan_value_[2] = pan_value_[3] = 0xff;
+    command_sent_ = false;
     for (DcBlocker& blocker : ssg_dc_) blocker = DcBlocker{};
     sound_sync_cursor_ = 0;
     cumulative_ticks_processed_ = 0;
@@ -195,7 +213,8 @@ void NinjaWarriorsMachine::Initialize() {
     // SendCommand() is always safe to call immediately afterward.
     RunBootWarmup();
     // Replay the master's boot handshake (without it no later command has any effect).
-    SendMasterBootHandshake();
+    if (board_.masterHandshake) SendMasterBootHandshake();
+    else SendBootCommand();
 }
 
 void NinjaWarriorsMachine::Reset() {
@@ -204,6 +223,9 @@ void NinjaWarriorsMachine::Reset() {
     command_interface_->Reset();
     sound_memory_map_.SetBank(0);
     pan_percent_[0] = pan_percent_[1] = pan_percent_[2] = pan_percent_[3] = 100;
+    pan_raw_[0] = pan_raw_[1] = pan_raw_[2] = pan_raw_[3] = 0x1f;
+    pan_value_[0] = pan_value_[1] = pan_value_[2] = pan_value_[3] = 0xff;
+    command_sent_ = false;
     for (DcBlocker& blocker : ssg_dc_) blocker = DcBlocker{};
     channels_registered_ = false;
     song_active_ = false;
@@ -213,7 +235,8 @@ void NinjaWarriorsMachine::Reset() {
     cumulative_cycles_executed_ = 0;
 
     RunBootWarmup();
-    SendMasterBootHandshake();
+    if (board_.masterHandshake) SendMasterBootHandshake();
+    else SendBootCommand();
 }
 
 void NinjaWarriorsMachine::Shutdown() {
@@ -252,7 +275,7 @@ void NinjaWarriorsMachine::Render(EmuDuration duration, LogicalChannelSink* sink
     render_sink_ = nullptr;
     UpdateChannelStereoRouting();
 
-    if (mix_ == Mix::TaitoF2) {
+    if (board_.mix != Mix::NinjaWarriors) {
         const float r = 1.0f - 2.0f * 3.14159265358979f * 30.0f /
                                    static_cast<float>(Ym2610DeviceAdapter::kSsgOutputSampleRateHz);
         for (std::uint32_t ch = 0; ch < Ym2610DeviceAdapter::kSsgChannelCount; ++ch) {
@@ -279,15 +302,24 @@ void NinjaWarriorsMachine::UpdateChannelStereoRouting(bool mark) {
     // through the mixer's pan law.
     // The F2 System board has fixed gains (left to left and right to right only); the Ninja Warriors
     // board's gains are the four values the Z80 wrote.
-    const bool f2 = (mix_ == Mix::TaitoF2);
+    const bool f2 = (board_.mix == Mix::TaitoF2);
     const float leftToLeft = f2 ? 1.0f : static_cast<float>(pan_percent_[1]) / 100.0f;
     const float leftToRight = f2 ? 0.0f : static_cast<float>(pan_percent_[0]) / 100.0f;
     const float rightToLeft = f2 ? 0.0f : static_cast<float>(pan_percent_[3]) / 100.0f;
     const float rightToRight = f2 ? 1.0f : static_cast<float>(pan_percent_[2]) / 100.0f;
 
     auto route = [&](LogicalChannel& channel, bool outLeft, bool outRight) {
-        const float toLeft = (outLeft ? leftToLeft : 0.0f) + (outRight ? rightToLeft : 0.0f);
-        const float toRight = (outLeft ? leftToRight : 0.0f) + (outRight ? rightToRight : 0.0f);
+        float toLeft = (outLeft ? leftToLeft : 0.0f) + (outRight ? rightToLeft : 0.0f);
+        float toRight = (outLeft ? leftToRight : 0.0f) + (outRight ? rightToRight : 0.0f);
+        if (board_.mix == Mix::TaitoZ) {
+            const auto g = [this](int port) { return static_cast<float>(pan_value_[port]) / 255.0f; };
+            const float front = (outLeft ? g(1) : 0.0f) + (outRight ? g(3) : 0.0f);
+            const float rear = (outLeft ? g(0) : 0.0f) + (outRight ? g(2) : 0.0f);
+            toLeft = toRight = board_.chipRoute * 0.5f * (front + rear);
+        }
+        if (board_.mix == Mix::Mono) {
+            toLeft = toRight = board_.chipRoute * ((outLeft ? 1.0f : 0.0f) + (outRight ? 1.0f : 0.0f));
+        }
         const float sum = toLeft + toRight;
         const float pan = sum > 0.0f ? (toRight - toLeft) / sum : 0.0f;
         const bool changed = sum != channel.RoutingGain || (!channel.PanOverridden && pan != channel.Pan);
@@ -316,8 +348,21 @@ void NinjaWarriorsMachine::UpdateChannelStereoRouting(bool mark) {
     // and centred. The F2 System board sends it to both speakers with gain 0.75 each (1.5 in total, centred).
     for (std::uint32_t ch = 0; ch < Ym2610DeviceAdapter::kSsgChannelCount; ++ch) {
         LogicalChannel& channel = channels_[kSsgBase + ch];
-        channel.RoutingGain = f2 ? 1.5f : kSsgRoutingGain;
-        if (!channel.PanOverridden) channel.Pan = 0.0f;
+        float gain = f2 ? 1.5f : kSsgRoutingGain;
+        float pan = 0.0f;
+        if (board_.mix == Mix::Mono) gain = 2.0f * board_.ssgRoute;
+        if (board_.mix == Mix::Othunder) {
+            const float left = board_.ssgRoute * static_cast<float>((pan_raw_[1] + pan_raw_[3]) * 100 / 62) / 100.0f;
+            const float right = board_.ssgRoute * static_cast<float>((pan_raw_[0] + pan_raw_[2]) * 100 / 62) / 100.0f;
+            gain = left + right;
+            pan = gain > 0.0f ? (right - left) / gain : 0.0f;
+        }
+        const bool changed = gain != channel.RoutingGain || (!channel.PanOverridden && pan != channel.Pan);
+        channel.RoutingGain = gain;
+        if (!channel.PanOverridden) channel.Pan = pan;
+        if (changed && mark && render_sink_ != nullptr && board_.mix == Mix::Othunder) {
+            render_sink_->AddRoutingEvent(channel.Id, ym2610_channel_scratch_[channel.Id].size(), gain, pan);
+        }
     }
 }
 
@@ -335,6 +380,15 @@ void NinjaWarriorsMachine::RunBootWarmup() {
     for (std::uint64_t rendered = 0; rendered < kBootWarmupFrames; rendered += 256) {
         Render(EmuDuration{256}, nullptr);
     }
+}
+
+void NinjaWarriorsMachine::SendBootCommand() {
+    static constexpr std::uint64_t kWaitFrames = 256ull * 192;  // 0.256s
+    static_assert(kWaitFrames % 256 == 0, "must be a multiple of the render chunk");
+    for (std::uint64_t rendered = 0; rendered < kWaitFrames; rendered += 256) Render(EmuDuration{256}, nullptr);
+    if (board_.bootCommand == 0) return;
+    command_interface_->Send(board_.bootCommand);
+    for (std::uint64_t rendered = 0; rendered < kWaitFrames; rendered += 256) Render(EmuDuration{256}, nullptr);
 }
 
 void NinjaWarriorsMachine::SendMasterBootHandshake() {
@@ -376,6 +430,17 @@ void NinjaWarriorsMachine::SendCommand(const MusicCommand& command) {
     // drain it (a full single-mailbox gap, rendered silently) before the requested
     // command. 2 s is enough (1, 2 and 4 s all matched over 81 Metal Black pairs).
     // Called by the Player only while the pump is stopped.
+    //
+    // A board without a handshake is restarted instead, so that nothing of the last song remains; command 0x00
+    // ("Music Stop") is the restart alone.
+    if (!board_.masterHandshake) {
+        if (command_sent_) Reset();
+        if (command.Value != 0x00) {
+            command_interface_->Send(command.Value);
+            command_sent_ = true;
+        }
+        return;
+    }
     if (song_active_ && command.Value != 0x00) {
         command_interface_->Send(0x00);
         for (std::uint64_t rendered = 0; rendered < kSwitchStopGapFrames; rendered += 256) {

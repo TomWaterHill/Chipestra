@@ -1,0 +1,64 @@
+<chipestra>
+  <game id="sf2j" title="ストリートファイター２" manufacturer="Capcom"
+        machine="CAPCOM_CPS1" variant="CPS1_BASE"
+        archive="sf2" level_gain_db="-8.8">
+    <resources>
+      <rom name="soundcpu" file="sf2_9.12a" size="65536" crc32="a4823a1b"/>
+      <rom name="oki0" file="sf2_18.11c" size="131072" crc32="7f162009"/>
+      <rom name="oki1" file="sf2_19.12c" size="131072" crc32="beade53f"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0xFF" type="control"/>
+      <track id="C20" title="Credit" command="0x20" loops="false"/>
+      <track id="C16" title="Title" command="0x16" loops="false"/>
+      <track id="C0E" title="Player Select" command="0x0e"/>
+      <track id="C0F" title="VS." command="0x0f" loops="false"/>
+      <track id="C01" title="Japan (Ryu) I" command="0x01"/>
+      <track id="C79" title="Japan (Ryu) II" command="0x79"/>
+      <track id="C10" title="Stage End" command="0x10" loops="false"/>
+      <track id="C03" title="Brazil (Blanka) I" command="0x03"/>
+      <track id="C7B" title="Brazil (Blanka) II" command="0x7b"/>
+      <track id="C05" title="U.S.A. (Guile) I" command="0x05"/>
+      <track id="C7C" title="U.S.A. (Guile) II" command="0x7c"/>
+      <track id="C06" title="China (Chun Li) I" command="0x06"/>
+      <track id="C7E" title="China (Chun Li) II" command="0x7e"/>
+      <track id="C0D" title="Bonus Stage" command="0x0d"/>
+      <track id="C15" title="Here Comes A New Challenger" command="0x15" loops="false"/>
+      <track id="C02" title="Japan (E. Honda) I" command="0x02"/>
+      <track id="C7A" title="Japan (E. Honda) II" command="0x7a"/>
+      <track id="C04" title="U.S.A. (Ken) I" command="0x04"/>
+      <track id="C7D" title="U.S.A. (Ken) II" command="0x7d"/>
+      <track id="C07" title="U.S.S.R. (Zangief) I" command="0x07"/>
+      <track id="C7F" title="U.S.S.R. (Zangief) II" command="0x7f"/>
+      <track id="C08" title="India (Dhalsim) I" command="0x08"/>
+      <track id="C80" title="India (Dhalsim) II" command="0x80"/>
+      <track id="C09" title="U.S.A. (Balrog) I" command="0x09"/>
+      <track id="C81" title="U.S.A. (Balrog) II" command="0x81"/>
+      <track id="C0A" title="Spain (Vega) I" command="0x0a"/>
+      <track id="C82" title="Spain (Vega) II" command="0x82"/>
+      <track id="C0B" title="Thailand (Sagat) I" command="0x0b"/>
+      <track id="C83" title="Thailand (Sagat) II" command="0x83"/>
+      <track id="C0C" title="Thailand (M. Bison) I" command="0x0c"/>
+      <track id="C84" title="Thailand (M. Bison) II" command="0x84"/>
+      <track id="C18" title="Ending (Ryu)" command="0x18" loops="false"/>
+      <track id="C1A" title="Ending (Blanka)" command="0x1a"/>
+      <track id="C1B" title="Ending (Guile)" command="0x1b"/>
+      <track id="C1D" title="Ending (Chun Li) I" command="0x1d"/>
+      <track id="C35" title="Ending (Chun Li) II" command="0x35"/>
+      <track id="C19" title="Ending (E. Honda)" command="0x19"/>
+      <track id="C1C" title="Ending (Ken) I" command="0x1c"/>
+      <track id="C34" title="Ending (Ken) II" command="0x34"/>
+      <track id="C1E" title="Ending (Zangief)" command="0x1e"/>
+      <track id="C1F" title="Ending (Dhalsim)" command="0x1f" loops="false"/>
+      <track id="C11" title="Continue" command="0x11"/>
+      <track id="C13" title="Game Over" command="0x13" loops="false"/>
+      <track id="C14" title="Ranking Display" command="0x14" loops="false"/>
+      <track id="C12" title="Unused" command="0x12" loops="false"/>
+      <track id="C40" title="Voice #40" command="0x40" loops="false"/>
+      <track id="C4A" title="Voice #4A" command="0x4a" loops="false"/>
+      <track id="C4C" title="Voice #4C" command="0x4c" loops="false"/>
+      <track id="C4D" title="Voice #4D" command="0x4d" loops="false"/>
+      <track id="C85" title="Voice #85" command="0x85" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

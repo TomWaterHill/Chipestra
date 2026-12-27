@@ -347,7 +347,9 @@ namespace Chipestra.Core
                 _state = PlaybackState.Ready;
             }
 
-            ChipestraResult sendResult = SendTrackCommand(track);
+            // A control-command track (STOP) starts the machine afresh and sends nothing: nothing renders the machine
+            // while a STOP track is selected, so a command would only be acted on together with the next song's.
+            ChipestraResult sendResult = track.IsControlCommand ? ResetForControlTrack() : SendTrackCommand(track);
             if (sendResult != ChipestraResult.Ok)
             {
                 return sendResult;
@@ -358,20 +360,10 @@ namespace Chipestra.Core
             _silenceStreakStartUtc = null;  // fresh track: any earlier silence streak no longer applies
             _soundHeardSinceStart = false;
 
-            // Control-command tracks (e.g. STOP) are not real songs: Command was still sent
-            // above (hardware side effects are kept) but the Player stops short of Playing,
-            // so Play Time never advances. From Paused, StopPlayback() finishes the
-            // transition back to Ready (SendCommand alone does not change state).
+            // Control-command tracks (e.g. STOP) are not real songs: the Player stops short of Playing, so Play Time
+            // never advances.
             if (track.IsControlCommand)
             {
-                if (_state == PlaybackState.Paused)
-                {
-                    ChipestraResult stopFromPausedResult = _session.StopPlayback();
-                    if (stopFromPausedResult != ChipestraResult.Ok)
-                    {
-                        return stopFromPausedResult;
-                    }
-                }
                 _state = PlaybackState.Ready;
                 return ChipestraResult.Ok;
             }
@@ -582,6 +574,21 @@ namespace Chipestra.Core
             }
 
             return ChipestraResult.Ok;
+        }
+
+        // Stops a paused session and resets the machine; the channels' mute, gain and pan stay.
+        private ChipestraResult ResetForControlTrack()
+        {
+            if (_state == PlaybackState.Paused)
+            {
+                ChipestraResult stopResult = _session.StopPlayback();
+                if (stopResult != ChipestraResult.Ok)
+                {
+                    return stopResult;
+                }
+                _state = PlaybackState.Ready;
+            }
+            return _session.Reset();
         }
 
         // A command number above 0xFF goes through the wide entry point; every other number is sent as before.

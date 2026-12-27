@@ -77,7 +77,7 @@ namespace Chipestra.App.Tests
             Add("YM2151", "FM1", "FM8", "FM 1", "FM 8");
             Add("MSM5205-1", "ADPCM"); Add("MSM5205-2", "ADPCM"); Add("MSM5205", "ADPCM");
             Add("YM2203", "FM1", "FM3", "SSG1", "SSG3", "FM 1", "FM 3", "SSG 1", "SSG 3", "YM1 FM1", "YM1 PSG3", "YM2 FM2", "YM2 PSG1");
-            Add("OKIM6295 #1", "Voice1", "Voice4"); Add("OKIM6295 #2", "Voice1", "Voice4");
+            Add("OKIM6295", "Voice1", "Voice4"); Add("OKIM6295 #1", "Voice1", "Voice4"); Add("OKIM6295 #2", "Voice1", "Voice4");
             Add("AY8910", "AY1 1", "AY1 3", "AY2 1", "AY2 3", "AY5 3");
             Add("K005289", "K005289 1", "K005289 2"); Add("VLM5030", "VLM5030");
             Add("i8039", "DAC"); Add("63701X", "Voice1", "Voice2"); Add("DAC (R-2R)", "Output"); Add("C140", "Voice1", "Voice24"); Add("C219", "Voice1", "Voice16"); Add("C352", "Voice1", "Voice32"); Add("CUS30", "Voice1", "Voice8"); Add("15XX", "Voice1", "Voice8"); Add("WSG (TTL)", "Voice1", "Voice3"); Add("54XX", "Noise1", "Noise3"); Add("52XX", "Voice"); Add("Engine", "Engine"); Add("DAC1", "Output"); Add("DAC2", "Output");
@@ -88,7 +88,7 @@ namespace Chipestra.App.Tests
             Add("315-5818", "Left", "Right");
             Add("YMW258-F #1", "PCM 1", "PCM 28"); Add("YMW258-F #2", "PCM 1", "PCM 28");
             Add("YM3438", "FM1", "FM6", "DAC");
-            Add("315-5218", "PCM 1", "PCM 16");
+            Add("315-5218", "PCM 1", "PCM 16"); Add("315-5218 Rear", "PCM 1", "PCM 16");
             Add("SegaPCM (TTL)", "PCM 1", "PCM 8");
             Add("YMF292-F", "PCM 1", "PCM 32", "DSP Left", "DSP Right");
             Add("YMF292-F #1", "PCM 1", "PCM 32", "DSP Left", "DSP Right"); Add("YMF292-F #2", "PCM 1", "PCM 32", "DSP Left", "DSP Right");

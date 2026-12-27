@@ -1,0 +1,21 @@
+<chipestra>
+  <game id="rastsag2" title="ラスタンサーガII" manufacturer="Taito"
+        machine="TAITO_BSYSTEM" variant="BSYSTEM_BASE"
+        archive="nastar" level_gain_db="-6.0">
+    <resources>
+      <rom name="soundcpu" file="b81-11.37" size="65536" crc32="3704bf09"/>
+      <rom name="adpcma1" file="b81-02.2" size="524288" crc32="20ec3b86"/>
+      <rom name="adpcmb" file="b81-01.1" size="524288" crc32="b33f796b"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C2F" title="Opening" command="0x2f" loops="false"/>
+      <track id="C2C" title="-I- The Story [Main Theme]" command="0x2c"/>
+      <track id="C2D" title="-II- The Trap [Trap]" command="0x2d"/>
+      <track id="C2E" title="-III- The Battle" command="0x2e"/>
+      <track id="C30" title="Motive [Stage Clear]" command="0x30" loops="false"/>
+      <track id="C31" title="-IV- The Big Swords [Ending]" command="0x31"/>
+      <track id="C32" title="Ya-Bu&#x27;s Dream [Name Entry]" command="0x32"/>
+    </tracks>
+  </game>
+</chipestra>

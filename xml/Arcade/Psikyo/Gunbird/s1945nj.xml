@@ -1,0 +1,29 @@
+<chipestra>
+  <game id="s1945nj" title="ストライカーズ1945" manufacturer="Psikyo"
+        machine="PSIKYO_GUNBIRD" variant="GUNBIRD_BASE"
+        archive="s1945nj" level_gain_db="-4.8">
+    <resources>
+      <rom name="soundcpu" file="3-u71.bin" size="131072" crc32="e3e366bd"/>
+      <rom name="adpcma1" file="u56.bin" size="1048576" crc32="fe1312c2"/>
+      <rom name="adpcmb" file="u64.bin" size="524288" crc32="a44a4a9b"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C30" title="In the Name of Strikers (Title)" command="0x30"/>
+      <track id="C2D" title="Strikers Scramble (Fighter Selection -YM2610 version-)" command="0x2d"/>
+      <track id="C21" title="Rising Sun (Japanese Stage)" command="0x21"/>
+      <track id="C2A" title="Devil in the Steel (Boss 1)" command="0x2a"/>
+      <track id="C2E" title="Mission Over (Stage Clear)" command="0x2e" loops="false"/>
+      <track id="C22" title="Shadow of Reich (German Stage)" command="0x22"/>
+      <track id="C23" title="Twin Mustang (American Stage -YM2610 version-)" command="0x23"/>
+      <track id="C24" title="White Hell (Russian Stage)" command="0x24"/>
+      <track id="C2B" title="Deadline (Boss 2)" command="0x2b"/>
+      <track id="C25" title="Triebflugel (Base -YM2610 version-)" command="0x25"/>
+      <track id="C26" title="Stratesphere Flight (Space)" command="0x26"/>
+      <track id="C27" title="Strange Moon (Moon)" command="0x27"/>
+      <track id="C28" title="Decisive Battle (Final Stage)" command="0x28"/>
+      <track id="C2C" title="Caught in Fire (Final Boss)" command="0x2c"/>
+      <track id="C2F" title="Battle Report (Ranking)" command="0x2f"/>
+    </tracks>
+  </game>
+</chipestra>

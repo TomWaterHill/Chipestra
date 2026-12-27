@@ -1,0 +1,36 @@
+<chipestra>
+  <game id="lwingsj" title="アレスの翼" manufacturer="Capcom"
+        machine="CAPCOM_LWINGS" variant="LWINGS_BASE"
+        archive="lwingsj" level_gain_db="0.8">
+    <resources>
+      <rom name="soundcpu" file="11e_lw04.bin" size="32768" crc32="a20337a2" archive="lwings"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0xFF" type="control"/>
+      <track id="C20" title="GAME START" command="0x20" loops="false"/>
+      <track id="C21" title="AREA CLEAR 1" command="0x21" loops="false"/>
+      <track id="C22" title="AREA CLEAR 2" command="0x22" loops="false"/>
+      <track id="C23" title="SCREEN CHANGE" command="0x23" loops="false"/>
+      <track id="C24" title="EXTEND" command="0x24" loops="false"/>
+      <track id="C25" title="CREDIT" command="0x25" loops="false"/>
+      <track id="C26" title="GAME OVER" command="0x26" loops="false"/>
+      <track id="C27" title="RANKING 1" command="0x27"/>
+      <track id="C28" title="RANKING 2" command="0x28"/>
+      <track id="C29" title="RANKING DISPLAY 1" command="0x29" loops="false"/>
+      <track id="C2A" title="RANKING DISPLAY 2" command="0x2a" loops="false"/>
+      <track id="C2B" title="AREA 1" command="0x2b"/>
+      <track id="C2C" title="AREA 2" command="0x2c"/>
+      <track id="C2D" title="AREA 3" command="0x2d"/>
+      <track id="C2E" title="AREA 4" command="0x2e"/>
+      <track id="C2F" title="AREA 5" command="0x2f"/>
+      <track id="C30" title="BONUS AREA" command="0x30"/>
+      <track id="C31" title="UNDERGROUND" command="0x31"/>
+      <track id="C32" title="SANCTUARY" command="0x32"/>
+      <track id="C33" title="UNDERGROUND BOSS" command="0x33"/>
+      <track id="C34" title="AREA BOSS" command="0x34"/>
+      <track id="C35" title="SANCTUARY BOSS" command="0x35"/>
+      <track id="C36" title="CONTINUE" command="0x36" loops="false"/>
+      <track id="C37" title="START DEMO" command="0x37" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

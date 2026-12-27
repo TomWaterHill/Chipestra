@@ -250,6 +250,18 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/konami/bubblesystem/bubble_system_machine.cpp
     src/devices/konami/bubblesystem/bubble_system_rom_layout.h
     src/devices/konami/bubblesystem/bubble_system_rom_layout.cpp
+    src/devices/capcom/cps1/cps1_machine.h
+    src/devices/capcom/cps1/cps1_machine.cpp
+    src/devices/capcom/bionicc/bionic_commando_machine.h
+    src/devices/capcom/bionicc/bionic_commando_machine.cpp
+    src/devices/capcom/c1942/capcom_1942_machine.h
+    src/devices/capcom/c1942/capcom_1942_machine.cpp
+    src/devices/konami/timeplt/timeplt_machine.h
+    src/devices/konami/timeplt/timeplt_machine.cpp
+    src/devices/capcom/ym2203x2/capcom_2203_machine.h
+    src/devices/capcom/ym2203x2/capcom_2203_machine.cpp
+    src/devices/jaleco/megasys1/megasys1_machine.h
+    src/devices/jaleco/megasys1/megasys1_machine.cpp
     src/devices/capcom/sf/sf_memory_map.h
     src/devices/capcom/sf/sf_memory_map.cpp
     src/devices/capcom/sf/sf_rom_layout.h
@@ -276,6 +288,8 @@ set(CHIPESTRA_CORE_SOURCES
     src/devices/taito/ninjaw/ninja_warriors_rom_layout.cpp
     src/devices/taito/ninjaw/ninja_warriors_machine.h
     src/devices/taito/ninjaw/ninja_warriors_machine.cpp
+    src/devices/z80_ym2610/z80_ym2610_machine.h
+    src/devices/z80_ym2610/z80_ym2610_machine.cpp
     src/devices/taito/metalblk/metalblack_rom_layout.h
     src/devices/taito/metalblk/metalblack_rom_layout.cpp
     src/devices/dataeast/vaportra/vapor_trail_memory_map.h
@@ -568,6 +582,11 @@ add_executable(chipestra_native_tests
     tests/ym2203_adapter_tests.cpp
     tests/msm5205_adapter_tests.cpp
     tests/sf_machine_tests.cpp
+    tests/cps1_machine_tests.cpp
+    tests/capcom_2203_machine_tests.cpp
+    tests/ay_boards_machine_tests.cpp
+    tests/bionic_machine_tests.cpp
+    tests/megasys1_machine_tests.cpp
     tests/model1_machine_tests.cpp
     tests/level_matching_tests.cpp
     tests/routing_timeline_tests.cpp
@@ -581,6 +600,7 @@ add_executable(chipestra_native_tests
     tests/metalblack_machine_tests.cpp
     tests/metalblack_reference_tests.cpp
     tests/taito_ym2610_reference_tests.cpp
+    tests/z80_ym2610_machine_tests.cpp
 )
 
 target_include_directories(chipestra_native_tests PRIVATE include src ${CMAKE_CURRENT_SOURCE_DIR}/../../thirdparty)

@@ -38,5 +38,16 @@ XBoardSoundRoms AssembleXBoardSoundRoms(const MachineResources& resources) {
                      kSegaPcmRegionSize - offset);
     }
 
+    if (const ResolvedResource* soundcpu = resources.Find("rear_soundcpu")) {
+        roms.RearZ80Program.assign(soundcpu->Data(), soundcpu->Data() + soundcpu->Size());
+        roms.RearSegaPcmSamples.assign(kSegaPcmRegionSize, 0xFF);
+        const std::array<const char*, 3> rearSockets{"rear_pcm1", "rear_pcm2", "rear_pcm3"};
+        for (std::size_t socket = 0; socket < rearSockets.size(); ++socket) {
+            const std::size_t offset = socket * kSegaPcmSocketSize;
+            CopyResource(resources, rearSockets[socket], roms.RearSegaPcmSamples.data() + offset,
+                         kSegaPcmRegionSize - offset);
+        }
+    }
+
     return roms;
 }

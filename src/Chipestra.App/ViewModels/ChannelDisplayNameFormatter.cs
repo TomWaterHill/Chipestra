@@ -196,6 +196,8 @@ namespace Chipestra.App.ViewModels
                     return new Parsed(deviceName, null, "MPEG " + channelName, 1);
                 case "315-5218":
                     return new Parsed("315-5218", null, "PCM", TrailingDigitOrOne(channelName));
+                case "315-5218 Rear":
+                    return new Parsed("315-5218 Rear", null, "PCM", TrailingDigitOrOne(channelName));
                 case "SegaPCM (TTL)":
                     return new Parsed("SegaPCM (TTL)", null, "PCM", TrailingDigitOrOne(channelName));
                 case "YM2612":
@@ -270,6 +272,10 @@ namespace Chipestra.App.ViewModels
                         if (inst.Success)
                         {
                             return new Parsed("OKIM6295", inst.Groups[1].Value, "ADPCM", TrailingDigitOrOne(channelName));
+                        }
+                        if (deviceName == "OKIM6295")
+                        {
+                            return new Parsed("OKIM6295", null, "ADPCM", TrailingDigitOrOne(channelName));
                         }
                     }
                     break;

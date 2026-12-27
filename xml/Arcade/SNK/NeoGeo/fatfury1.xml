@@ -1,0 +1,43 @@
+<chipestra>
+  <game id="fatfury1" title="餓狼伝説 -宿命の闘い-" manufacturer="SNK"
+        machine="SNK_NEOGEO" variant="NEOGEO_BASE"
+        archive="fatfury1" level_gain_db="-2.0">
+    <resources>
+      <rom name="soundcpu" file="033-m1.m1" size="131072" crc32="5be10ffd"/>
+      <rom name="adpcma1" file="033-v1.v1" size="1048576" crc32="212fd20d"/>
+      <rom name="adpcma2" file="033-v2.v2" size="1048576" crc32="fa2ae47f"/>
+    </resources>
+    <driver boot_commands="0x04 0x07"/>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C02" title="Neo Geo Logo (ネオジオロゴ)" command="0x02" loops="false"/>
+      <track id="C33" title="Garou Densetsu Title" command="0x33" loops="false"/>
+      <track id="C4B" title="Garou Densetsu Title (MVS)" command="0x4b" loops="false"/>
+      <track id="C4A" title="Garou Densetsu Title (MVS Endless)" command="0x4a"/>
+      <track id="C31" title="Two Heads are Better Than One (Player Select)" command="0x31"/>
+      <track id="C35" title="Fight! (Garou Densetsu begins)" command="0x35" loops="false"/>
+      <track id="C36" title="Downtown Rascal (Duck King Theme)" command="0x36"/>
+      <track id="C30" title="The Halema School of Capoeira's Battle Song (Richard Meyer Theme)" command="0x30"/>
+      <track id="C25" title="Sea Knows (Michael Max Theme)" command="0x25"/>
+      <track id="C3C" title="China's 4000 Years of History (Tung Fu Rue Theme)" command="0x3c"/>
+      <track id="C43" title="Results are Everything (Fight Result)" command="0x43" loops="false"/>
+      <track id="C44" title="The Suspicious Guy (Midway Demo)" command="0x44"/>
+      <track id="C34" title="King Cobra Arrives (Hwa Jai Stage)" command="0x34"/>
+      <track id="C3A" title="Raiden the Brave (Raiden Stage)" command="0x3a"/>
+      <track id="C39" title="That Begins (Bonus Game Start)" command="0x39" loops="false"/>
+      <track id="C38" title="Push and Push Till the End of Hell (Bonus Game BGM)" command="0x38"/>
+      <track id="C48" title="You're Great! (Bonus Game Victory)" command="0x48" loops="false"/>
+      <track id="C49" title="Losing is Winning (Bonus Game Defeat)" command="0x49" loops="false"/>
+      <track id="C46" title="Kidnapping (Geese's Subordinates Demo)" command="0x46"/>
+      <track id="C47" title="The Melancholy of an Awakening (Geese Appearance Demo)" command="0x47"/>
+      <track id="C32" title="Kiss for Geese (Geese Howard Theme)" command="0x32"/>
+      <track id="C37" title="Just a Stylish Brawler (2P Fight BGM)" command="0x37"/>
+      <track id="C45" title="In the Shadow of Victory (Victory Demo)" command="0x45"/>
+      <track id="C3F" title="When Walking on a Bridge, You Can Find a Line (Billy Kane Stage)" command="0x3f"/>
+      <track id="C4D" title="If You Stare at Reality (Ending)" command="0x4d"/>
+      <track id="C40" title="Inner Tenacity (Continue)" command="0x40" loops="false"/>
+      <track id="C41" title="In the Other Side of Despair (Game Over)" command="0x41" loops="false"/>
+      <track id="C42" title="Give a Name (Fight Record Display)" command="0x42"/>
+    </tracks>
+  </game>
+</chipestra>

@@ -1,0 +1,60 @@
+<chipestra>
+  <game id="raimaisj" title="レイメイズ" manufacturer="Taito"
+        machine="TAITO_LSYSTEM" variant="LSYSTEM_BASE"
+        archive="raimais" level_gain_db="-3.2">
+    <resources>
+      <rom name="soundcpu" file="b36-06.bin" size="65536" crc32="29bbc4f8"/>
+      <rom name="adpcma1" file="b36-03.bin" size="524288" crc32="96166516"/>
+      <rom name="adpcmb" file="b36-03.bin" size="524288" crc32="96166516"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C05" title="Title (Unused)" command="0x05" loops="false"/>
+      <track id="C28" title="1st Credit" command="0x28" loops="false"/>
+      <track id="C06" title="Theme #1" command="0x06"/>
+      <track id="C07" title="Round Clear (Unused)" command="0x07" loops="false"/>
+      <track id="C29" title="2nd Credit" command="0x29" loops="false"/>
+      <track id="C0C" title="Theme #2" command="0x0c"/>
+      <track id="C2A" title="3rd Credit" command="0x2a" loops="false"/>
+      <track id="C0D" title="Theme of Giant Crab" command="0x0d"/>
+      <track id="C08" title="Player Extended" command="0x08" loops="false"/>
+      <track id="C2B" title="4th Credit" command="0x2b" loops="false"/>
+      <track id="C0E" title="Theme #3" command="0x0e"/>
+      <track id="C2C" title="5th Credit" command="0x2c" loops="false"/>
+      <track id="C0F" title="Final Round" command="0x0f"/>
+      <track id="C10" title="Ending" command="0x10"/>
+      <track id="C0A" title="Game Over" command="0x0a" loops="false"/>
+      <track id="C0B" title="Name Regist (1st Place)" command="0x0b"/>
+      <track id="C09" title="Name Regist (2nd to 5th Place)" command="0x09"/>
+      <track id="V49" title="[Voice] #49" command="0x49" loops="false"/>
+      <track id="V4A" title="[Voice] #4A" command="0x4a" loops="false"/>
+      <track id="V4B" title="[Voice] #4B" command="0x4b" loops="false"/>
+      <track id="V4C" title="[Voice] #4C" command="0x4c" loops="false"/>
+      <track id="V4D" title="[Voice] #4D" command="0x4d" loops="false"/>
+      <track id="V4E" title="[Voice] #4E" command="0x4e" loops="false"/>
+      <track id="V4F" title="[Voice] #4F" command="0x4f" loops="false"/>
+      <track id="V50" title="[Voice] #50" command="0x50" loops="false"/>
+      <track id="V51" title="[Voice] #51" command="0x51" loops="false"/>
+      <track id="V52" title="[Voice] #52" command="0x52" loops="false"/>
+      <track id="V53" title="[Voice] #53" command="0x53" loops="false"/>
+      <track id="V54" title="[Voice] #54" command="0x54" loops="false"/>
+      <track id="V55" title="[Voice] #55" command="0x55" loops="false"/>
+      <track id="V56" title="[Voice] #56" command="0x56" loops="false"/>
+      <track id="V57" title="[Voice] #57" command="0x57" loops="false"/>
+      <track id="V58" title="[Voice] #58" command="0x58" loops="false"/>
+      <track id="V59" title="[Voice] #59" command="0x59" loops="false"/>
+      <track id="V5A" title="[Voice] #5A" command="0x5a" loops="false"/>
+      <track id="V5B" title="[Voice] #5B" command="0x5b" loops="false"/>
+      <track id="V5C" title="[Voice] #5C" command="0x5c" loops="false"/>
+      <track id="V5E" title="[Voice] #5E" command="0x5e" loops="false"/>
+      <track id="V5F" title="[Voice] #5F" command="0x5f" loops="false"/>
+      <track id="V60" title="[Voice] #60" command="0x60" loops="false"/>
+      <track id="V61" title="[Voice] #61" command="0x61" loops="false"/>
+      <track id="V62" title="[Voice] #62" command="0x62" loops="false"/>
+      <track id="V63" title="[Voice] #63" command="0x63" loops="false"/>
+      <track id="V64" title="[Voice] #64" command="0x64" loops="false"/>
+      <track id="V65" title="[Voice] #65" command="0x65" loops="false"/>
+      <track id="V66" title="[Voice] #66" command="0x66" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

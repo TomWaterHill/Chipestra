@@ -1,0 +1,49 @@
+<chipestra>
+  <game id="galaxyfg" title="ギャラクシーファイト -ユニバーサル・ウォリアーズ-" manufacturer="Sunsoft"
+        machine="SNK_NEOGEO" variant="NEOGEO_BASE"
+        archive="galaxyfg" level_gain_db="-3.5">
+    <resources>
+      <rom name="soundcpu" file="078-m1.m1" size="131072" crc32="8e9e3b10"/>
+      <rom name="adpcma1" file="078-v1.v1" size="2097152" crc32="e3b735ac"/>
+      <rom name="adpcma2" file="078-v2.v2" size="2097152" crc32="6a8e78c2"/>
+      <rom name="adpcma3" file="078-v3.v3" size="1048576" crc32="70bca656"/>
+    </resources>
+    <driver boot_commands="0x07"/>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C5F" title="Neo Geo Logo" command="0x5f" loops="false"/>
+      <track id="C23" title="Galaxy Fight (Title)" command="0x23" loops="false"/>
+      <track id="C24" title="Here We Go! (Character Select)" command="0x24"/>
+      <track id="C37" title="Rolf's Intro" command="0x37"/>
+      <track id="C38" title="Power Of Fire (Rolf: Planet Air Rass)" command="0x38"/>
+      <track id="C3C" title="Kazuma's Intro" command="0x3c"/>
+      <track id="C3D" title="Yami-Kagura (Kazuma: Planet Air Rass)" command="0x3d"/>
+      <track id="C2D" title="Juri's Intro" command="0x2d"/>
+      <track id="C2E" title="Eternal Beauty Forever (Juri: Planet Lezaar)" command="0x2e"/>
+      <track id="C2A" title="Roomi's Intro" command="0x2a"/>
+      <track id="C2B" title="Are You Listening? (Roomi: Planet Lutecia)" command="0x2b"/>
+      <track id="C35" title="Gunter's Intro" command="0x35"/>
+      <track id="C36" title="Ancient Wrath (Gunter: Planet Guljeff)" command="0x36"/>
+      <track id="C26" title="Alvan's Intro" command="0x26"/>
+      <track id="C27" title="Ba-Rock (Alvan: Planet Rozalis)" command="0x27"/>
+      <track id="C28" title="Golden Done's Intro" command="0x28"/>
+      <track id="C29" title="Ethereal Dance (Golden Done: Planet Mani)" command="0x29"/>
+      <track id="C33" title="Musafar's Intro" command="0x33"/>
+      <track id="C34" title="Strong of Bring The Noise (Musafar: Planet Fakir)" command="0x34"/>
+      <track id="C22" title="Bloody Street (Matchup: Planet Verazques)" command="0x22"/>
+      <track id="C30" title="Jacob's Intro" command="0x30"/>
+      <track id="C31" title="Trip! Trip! Trip! (Jacob: Planet Lutecia)" command="0x31"/>
+      <track id="C3A" title="Feldenkrais' Intro" command="0x3a"/>
+      <track id="C3B" title="Pressure Drop (Feldenkrais' Stage)" command="0x3b"/>
+      <track id="C3E" title="Loewe's Intro" command="0x3e"/>
+      <track id="C3F" title="You Will Not A Mysterious Hermit (Loewe's Stage)" command="0x3f"/>
+      <track id="C41" title="What the hell are you doing? (Continue)" command="0x41" loops="false"/>
+      <track id="C43" title="Full of Fight (Rolf, Musafar: Ending)" command="0x43"/>
+      <track id="C47" title="Bloody Sabbath Day (Kazuma, Juri, Golden Done: Ending)" command="0x47"/>
+      <track id="C45" title="Good Fortune! (Gunter, Alvan: Ending)" command="0x45"/>
+      <track id="C49" title="Star Puncher (Roomi: Ending)" command="0x49"/>
+      <track id="C4A" title="The End of Fights (Credits)" command="0x4a" loops="false"/>
+      <track id="C42" title="Game Over" command="0x42" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

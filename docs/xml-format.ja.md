@@ -87,8 +87,7 @@ xml/Console/<maker of the console>/<console>/<publisher>/<file>.xml
 | `NAMCO_SYSTEM22` | `RIDGERACER_BASE`、`RIDGERACER2_BASE`、`RAVERACER_BASE` | ナムコ System 22 のハードウェア（リッジレーサー、リッジレーサー2、レイブレーサー） |
 | `NAMCO_NA1` | `NUMANATH_C70`、`FA_C69` | ナムコ NA-1 のハードウェア（ニューマンアスレチックス、F/A） |
 | `NAMCO_SUPERPAC` | `SUPERPAC_BASE` | ナムコ スーパーパックマンのハードウェア |
-| `NAMCO_TOYPOP` | `TOYPOP_BASE` | ナムコ トイポップのハードウェア |
-| `NAMCO_LIBLRABL` | `LIBLRABL_BASE` | ナムコ リブルラブルのハードウェア |
+| `NAMCO_LIBLRABL` | `LIBLRABL_BASE`、`TOYPOP_BASE` | ナムコ リブルラブルのハードウェア（`TOYPOP_BASE` はトイポップ） |
 | `NAMCO_GAPLUS` | `GAPLUS_BASE` | ナムコ ギャプラスのハードウェア |
 | `NAMCO_DIGDUG` | `DIGDUG_BASE` | ナムコ ディグダグのハードウェア（ディグダグ） |
 | `NAMCO_XEVIOUS` | `XEVIOUS_BASE` | ナムコ ゼビウスのハードウェア（ゼビウス） |
@@ -102,6 +101,28 @@ xml/Console/<maker of the console>/<console>/<publisher>/<file>.xml
 | `NAMCO_BARADUKE` | `BARADUKE_BASE` | ナムコ バラデューク のハードウェア（メトロクロス） |
 | `NAMCO_TCEPTOR` | `TCEPTOR_BASE` | ナムコ サンダーセプターのハードウェア（サンダーセプター、サンダーセプターII） |
 | `CAPCOM_68000` | `SF_BASE` | カプコン 68000 ベース（ストリートファイター） |
+| `CAPCOM_CPS1` | `CPS1_BASE` | カプコン CPS-1 の音源部 |
+| `CAPCOM_CPS1` | `CPS_CHANGER` | カプコン CPS-1 の音源部（CPS チェンジャーのゲーム） |
+| `JALECO_MEGASYS1` | `MEGASYS1A_BASE` | ジャレコ メガシステム1（タイプA）の音源部 |
+| `CAPCOM_BIONICC` | `BIONICC_BASE` | カプコン トップシークレット（Bionic Commando）の音源部 |
+| `CAPCOM_1942` | `1942_BASE` | カプコン 1942 の音源部 |
+| `KONAMI_TIMEPILOT` | `TIMEPILOT_BASE` | コナミ タイムパイロットのサウンドボード |
+| `CAPCOM_1943` | `1943_BASE` | カプコン 1943 の音源部 |
+| `CAPCOM_GNG` | `GNG_BASE` | カプコン 魔界村の音源部 |
+| `CAPCOM_LWINGS` | `LWINGS_BASE` | カプコン アレスの翼（Legendary Wings）の基板の音源部 |
+| `SEGA_SPACEHARRIER` | `HANGON_BASE` | セガ スペースハリアーのハードウェア: ハングオンとエンデューロレーサー（YM2203版） |
+| `SEGA_OUTRUN` | `SHANGON_BOARD`, `TOUTRUN_BOARD`, `ENDUROR_YM2151` | セガ スーパーハングオンとターボアウトランのサウンドボード、YM2151 版のエンデューロレーサー |
+| `SEGA_YBOARD` | `YBOARD_BASE` | セガ Y-Board（G-LOC、パワードリフトなど） |
+| `NAMCO_SYSTEM2` | `BURNFORCE_BASE`, `DSABER_BASE` | ナムコ システム2のハードウェア（バーニングフォース、ドラゴンセイバー） |
+| `TAITO_AIRSYSTEM` | `AIRSYSTEM_BASE` | タイトー Air System（エアーインフェルノ、トップランディング） |
+| `TAITO_BSYSTEM` | `BSYSTEM_BASE` | タイトー B System（ラスタンサーガII） |
+| `TAITO_HSYSTEM` | `HSYSTEM_BASE` | タイトー H System（サイバリオン） |
+| `TAITO_LSYSTEM` | `LSYSTEM_BASE` | タイトー L System（レイメイズ） |
+| `TAITO_OTHUNDER` | `OTHUNDER_BASE` | タイトー オペレーションサンダーボルトのハードウェア |
+| `TAITO_ZSYSTEM` | `ZSYSTEM_BASE`, `ZSYSTEM_GAIN2` | タイトー Z System（チェイスH.Q.、コンチネンタルサーカス、ナイトストライカー） |
+| `SNK_NEOGEO` | `NEOGEO_BASE` | SNK ネオジオのサウンドプログラム。`<driver>` は省略可（4l 節） |
+| `PSIKYO_GUNBIRD` | `GUNBIRD_BASE` | Psikyo ガンバードの音の回路（ストライカーズ1945） |
+| `VSYSTEM_AEROFIGHTERS` | `AEROFIGHTERS_BASE` | Video System エアロファイターズの音の回路（ソニックウイングス） |
 | `NINTENDO_NES` | `NES_BASE` | 任天堂 ファミコン / NES のカートリッジ（スターソルジャー）。`<driver>` 要素が必要です。4a 章を見てください |
 | `NINTENDO_FDS` | `FDS_BASE` | ファミコン ディスクシステム（メトロイド）。ディスクのファイルを指定する `<driver>` 要素が必要です。4a 章と 4b 章を見てください |
 | `SEGA_MEGADRIVE` | `MEGADRIVE_BASE` | メガドライブ / Genesis。音楽は Z80 のプログラムが鳴らします。`<driver>` が必要です。4c 章を見てください |
@@ -196,7 +217,7 @@ ROM ファイルは、基板が作られる前に探されます。そのため�
 | `NAMCO_PACLAND`, `NAMCO_SKYKID`, `NAMCO_BARADUKE` | `mcu`, `mcusub` |
 | `NAMCO_SYSTEM86_GENPEI`, `NAMCO_SYSTEM86_RTHUNDER` | `mcu`, `mcusub`, `pcm0` to `pcm7` |
 | `NAMCO_TCEPTOR` | `mcu`, `mcusub`, `audio1`, `audio2` |
-| `NAMCO_MAPPY`, `NAMCO_SUPERPAC`, `NAMCO_TOYPOP`, `NAMCO_LIBLRABL`, `NAMCO_GAPLUS` | `sub`, `namco` |
+| `NAMCO_MAPPY`, `NAMCO_SUPERPAC`, `NAMCO_LIBLRABL`, `NAMCO_GAPLUS` | `sub`, `namco` |
 | `NAMCO_NB1` | `bios`, `program`, `voice0`, `voice1` |
 | `NAMCO_SYSTEM11` | `bios`, `program`, `voice0` |
 | `NAMCO_SYSTEM22` | `bios`, `program`, `voice0`, `voice1`, `voice2`, `voice3` |
@@ -209,6 +230,24 @@ ROM ファイルは、基板が作られる前に探されます。そのため�
 | `NAMCO_SYSTEM2` | `audio`, `voice1`, `voice2` |
 | `NAMCO_SYSTEM21` | `audio`, `voice0`〜`voice3` |
 | `CAPCOM_68000` | `soundcpu`, `samples0`, `samples1` |
+| `CAPCOM_CPS1` | `soundcpu`, `oki0`, `oki1` |
+| `JALECO_MEGASYS1` | `sndcpu_even`, `sndcpu_odd`, `oki1a`, `oki1b`, `oki2a`, `oki2b` |
+| `CAPCOM_BIONICC` | `soundcpu` |
+| `CAPCOM_1942` | `soundcpu`, `irqprom` |
+| `KONAMI_TIMEPILOT` | `soundcpu` |
+| `CAPCOM_1943` | `soundcpu` |
+| `CAPCOM_GNG` | `soundcpu` |
+| `CAPCOM_LWINGS` | `soundcpu` |
+| `SEGA_SPACEHARRIER` / `HANGON_BASE` | `soundcpu0`, `soundcpu1`, `pcm1`, `pcm2` |
+| `SEGA_OUTRUN` / `ENDUROR_YM2151` | `soundcpu`, `pcm1`, `pcm2` |
+| `SEGA_OUTRUN` / `SHANGON_BOARD` | `soundcpu`, `pcm1` ～ `pcm4` |
+| `SEGA_OUTRUN` / `TOUTRUN_BOARD`, `SEGA_YBOARD` | `soundcpu`, `pcm1` ～ `pcm6` （Y-Board は `pcm1` ～ `pcm3`） |
+| `NAMCO_SYSTEM2` / `BURNFORCE_BASE`, `DSABER_BASE` | `audio`, `voice1` （ドラゴンセイバーは `audio2`、`voice2` も） |
+| `TAITO_AIRSYSTEM` | `soundcpu`, `adpcma1` ～ `adpcma5`, `adpcmb` |
+| `TAITO_BSYSTEM`, `TAITO_HSYSTEM`, `TAITO_LSYSTEM`, `TAITO_OTHUNDER` | `soundcpu`, `adpcma1`, `adpcmb` |
+| `TAITO_ZSYSTEM` | `soundcpu`, `adpcma1` ～ `adpcma3` （ゲームにある数だけ）, `adpcmb` |
+| `SNK_NEOGEO` | `soundcpu`, `adpcma1` ～ `adpcma3` （サンプル ROM を順に。ゲームにある数だけ） |
+| `PSIKYO_GUNBIRD`, `VSYSTEM_AEROFIGHTERS` | `soundcpu`, `adpcma1`, `adpcmb` |
 | `KONAMI_BUBBLESYSTEM_GRADIUS`（カートリッジあり） | `soundcpu`, `wave0`, `wave1`, `bootcode`, `bubblememory` |
 | `NINTENDO_NES` | `cart`（`.nes` ファイル全体）。VRC7 のゲームは `instruments` も |
 | `NINTENDO_FDS` | `disk`（`.fds` ファイル全体。16 バイトのヘッダーはあってもなくても可） |
@@ -595,6 +634,15 @@ Super 32X のゲームの一部(スペースハリアー)では、Z80 のサウ�
 | `KONAMI_GYRUSS` / `GYRUSS_BASE` | `soundcpu_lo`, `soundcpu_hi`, `audio2` | |
 | `TAITO_DARIUS` / `DARIUS_BASE` | `soundcpu`, `adpcm` | |
 | `CAPCOM_68000` / `SF_BASE` | `soundcpu`, `samples0`, `samples1` | |
+| `CAPCOM_CPS1` / `CPS1_BASE` | `soundcpu`, `oki0`, `oki1` | |
+| `CAPCOM_CPS1` / `CPS_CHANGER` | `soundcpu`, `oki0`, `oki1` | |
+| `JALECO_MEGASYS1` / `MEGASYS1A_BASE` | `sndcpu_even`, `sndcpu_odd`, `oki1a`, `oki1b`, `oki2a`, `oki2b` | |
+| `CAPCOM_BIONICC` / `BIONICC_BASE` | `soundcpu` | |
+| `CAPCOM_1942` / `1942_BASE` | `soundcpu`, `irqprom` | |
+| `KONAMI_TIMEPILOT` / `TIMEPILOT_BASE` | `soundcpu` | |
+| `CAPCOM_1943` / `1943_BASE` | `soundcpu` | |
+| `CAPCOM_GNG` / `GNG_BASE` | `soundcpu` | |
+| `CAPCOM_LWINGS` / `LWINGS_BASE` | `soundcpu` | |
 | `TAITO_NINJAWARRIORS` / `NINJAWARRIORS_BASE` | `soundcpu`, `adpcma1`, `adpcma2`, `adpcma3`, `adpcmb` | |
 | `TAITO_F2SYSTEM` / `METALBLACK_BASE` | `soundcpu`, `adpcma`（1 MB の 1 ファイル）, `adpcmb` | |
 | `DATAEAST_VAPORTRAIL` / `VAPORTRAIL_BASE` | `soundcpu`, `oki1`, `oki2` | ROM を指定したら、3 つとも必須です。 |
@@ -602,7 +650,7 @@ Super 32X のゲームの一部(スペースハリアー)では、Z80 のサウ�
 | `NAMCO_SYSTEM1` / `SYSTEM1_BASE` | `soundcpu0`, `soundcpu1`, `mcu`, `voice0` から `voice4` | `soundcpu0`、`soundcpu1`、`mcu`、`voice0` は必須で、`voice1` から `voice4` は省略できます（基板には、ゲームが使う数の声の ROM があります）。64 KB の `voice0` は最初の128 KB の枠に2回並べ、128 KB の `voice0` はそのまま枠を埋めます。 |
 | `NAMCO_PACLAND` / `PACLAND_BASE`、`NAMCO_SKYKID` / `SKYKID_BASE`、`NAMCO_BARADUKE` / `BARADUKE_BASE` | `mcu`（サウンドプロセッサーの内蔵 ROM、4 KB）、`mcusub`（そのプログラム ROM、8 KB） | 両方とも必須です。トラックの `command` はリクエスト番号です（ゲームのメインプロセッサーが、サウンドプロセッサーの共有 RAM の 0x280 ＋番号のバイトに書きます）。 |
 | `NAMCO_TCEPTOR` / `TCEPTOR_BASE` | `mcu`（サウンドプロセッサーの内蔵 ROM、4 KB）、`mcusub`（そのプログラム ROM、16 KB）、`audio1`（1 つ目の R65C02 のプログラム ROM、32 KB）、`audio2`（2 つ目の R65C02 のプログラム ROM、32 KB） | 4 つとも必須です。トラックの `command` は、曲のポートへの要求です（ゲームのメインプロセッサーが CUS30 の共有 RAM の 0x3A1 に書くバイトで、0x3A0 のストローブを 2 フレームの間 1 にします）。0x00〜0xFF。`type="sfx"` はその番号（0〜0x1F）の要求フラグを立てます。`repeat="true"` は、毎フレーム書き直します。 |
-| `NAMCO_MAPPY` / `MAPPY_BASE`、`NAMCO_SUPERPAC` / `SUPERPAC_BASE`、`NAMCO_TOYPOP` / `TOYPOP_BASE`、`NAMCO_LIBLRABL` / `LIBLRABL_BASE`、`NAMCO_GAPLUS` / `GAPLUS_BASE` | `sub`（サウンドプロセッサーの 8 KB のプログラム ROM）、`namco`（256 バイトの波形 PROM） | 両方とも必須です。トラックの `command` は、サウンドプロセッサーの共有 RAM の中の要求のバイトの位置（0x40〜0x3FF。ゲームのメインプロセッサーが基板ごとの先頭アドレス＋位置に書く。マッピーとグロブダーは 0x4000、トイポップは 0x6800、リブルラブルとギャプラスは 0x6000）です。そこに書く数は 1 で、トラックに `set` があるときは、その番号の下位4ビットです。`<driver sub_reset_ms=".." sub_release_ms=".."/>`（省略可）は、ゲームのメインプロセッサーが電源投入のすぐあとにサウンドプロセッサーをもう一度リセットするときの、そのリセットと、続くリセット解除の時刻（最初の解除からのミリ秒）です。`handshake="true"`（省略可、グロブダー）は、サウンドプログラムがメインプロセッサーとの起動時のやり取り（オフセット 0x40 と 0x41 に2つのワードを書き、0x42 と 0x43 で答える）を待つ作品の指定で、Machine が自分で行います。書く数は、`<driver><set id=".."/>` で宣言した set の位置（1から数える）です。`repeat="true"` は、毎フレーム同じ数を書き直します。`<driver requests="0x7F"/>`（省略可、グロブダー）は、共有 RAM のもう1つの場所を宣言し、`request="0x7F"` を付けたトラックは、自分の要求と一緒にそこへ 1 を書きます（ゲームのサウンドテストの 0C がこうします）。 |
+| `NAMCO_MAPPY` / `MAPPY_BASE`、`NAMCO_SUPERPAC` / `SUPERPAC_BASE`、`NAMCO_LIBLRABL` / `LIBLRABL_BASE` か `TOYPOP_BASE`、`NAMCO_GAPLUS` / `GAPLUS_BASE` | `sub`（サウンドプロセッサーの 8 KB のプログラム ROM）、`namco`（256 バイトの波形 PROM） | 両方とも必須です。トラックの `command` は、サウンドプロセッサーの共有 RAM の中の要求のバイトの位置（0x40〜0x3FF。ゲームのメインプロセッサーが基板ごとの先頭アドレス＋位置に書く。マッピーとグロブダーは 0x4000、トイポップは 0x6800、リブルラブルとギャプラスは 0x6000）です。そこに書く数は 1 で、トラックに `set` があるときは、その番号の下位4ビットです。`<driver sub_reset_ms=".." sub_release_ms=".."/>`（省略可）は、ゲームのメインプロセッサーが電源投入のすぐあとにサウンドプロセッサーをもう一度リセットするときの、そのリセットと、続くリセット解除の時刻（最初の解除からのミリ秒）です。`handshake="true"`（省略可、グロブダー）は、サウンドプログラムがメインプロセッサーとの起動時のやり取り（オフセット 0x40 と 0x41 に2つのワードを書き、0x42 と 0x43 で答える）を待つ作品の指定で、Machine が自分で行います。書く数は、`<driver><set id=".."/>` で宣言した set の位置（1から数える）です。`repeat="true"` は、毎フレーム同じ数を書き直します。`<driver requests="0x7F"/>`（省略可、グロブダー）は、共有 RAM のもう1つの場所を宣言し、`request="0x7F"` を付けたトラックは、自分の要求と一緒にそこへ 1 を書きます（ゲームのサウンドテストの 0C がこうします）。 |
 | `NAMCO_NB1` / すべてのバリアント | `bios`（サウンドプロセッサーの内蔵 ROM、16 KB、`archive="namcoc75"`）、`program`（サウンドプロセッサーのプログラム ROM、最大 512 KB）、`voice0`（C352 のサンプル ROM。マッハブレイカーズには `voice1` もあります） | `bios`、`program`、`voice0` は必須です。トラックの `command` は、ゲームのメインプロセッサーがサウンドプロセッサーへ書く要求です（0x01〜0xFF）。前の要求のあとにもう一度要求を送ると、基板を最初の状態に戻してから送ります。 |
 | `NAMCO_SYSTEM11` / すべてのバリアント | `bios`（サウンドプロセッサーの内蔵 ROM、16 KB、`archive="namcoc76"`）、`program`（サウンドプロセッサーのプログラムとデータの ROM、256 KB）、`voice0`（C352 のサンプル ROM） | 3 つとも必須です。トラックの `command` は、ゲームのメインプロセッサーがサウンドプロセッサーへ書く要求です（0x01〜0x1FF。0xFF を超える要求は、`command` に下位バイトを書き、`set` で `<driver>` の最初の `<set>` を指すと 0x100 が加わります）。前の要求のあとにもう一度要求を送ると、基板を最初の状態に戻してから送ります。 |
 | `NAMCO_SYSTEM22` / すべてのバリアント | `bios`（サウンドプロセッサーの内蔵 ROM、16 KB、`archive="namcoc74"`）、`program`（サウンドプロセッサーのデータ ROM、512 KB）、`voice0`〜`voice3`（1 MB の C352 のサンプル ROM 4 個。ファイル名の wav0、wav1、wav2、wav3 の順） | `bios`、`program`、`voice0` は必須です。トラックの `command` は、ゲームのメインプロセッサーがサウンドプロセッサーへ書く要求です（0x01〜0xFF）。サウンドプロセッサーの起動に約 3 秒かかります。前の要求のあとにもう一度要求を送ると、基板を最初の状態に戻してから送ります。 |
@@ -616,6 +664,18 @@ Super 32X のゲームの一部(スペースハリアー)では、Z80 のサウ�
 | `NAMCO_BOSCO` / `BOSCO_BASE` | `sub2`、`namco`（ゼビウスと同じ）、`mcu54` と `mcu52`（ノイズと音声のチップの1 KB のマスク ROM。`archive="namco54"`、`archive="namco52"`）、`voice1`〜`voice3`（4 KB の音声 ROM） | すべて必須です。共有 RAM は 0x7800 から始まります（`<driver ram_base="0x8A00">`）。トラックの `command` は、`<request command="N">` 要素が定義する番号です（1回だけ使えます）。要素には、設定する RAM のバイト（`<ram addr value>`、サウンドプログラムの音を始めるフラグのバイト）と、54XX（ノイズ）または 52XX（音声）に送るバイト（`<mcu chip="54" bytes="0x10 0x10"/>`、chip は 52 か 54。ゲームのメインプロセッサーが 06XX を通して送るもの）を並べます。要求の外の `<driver><mcu chip bytes/></driver>` は、電源投入のときにチップへ送るバイト列です。 |
 
 これらの基板のトラックに必要なのは、`id`、`title`、`command` だけです（5章）。`command` はゲームのサウンドプログラムのリクエスト番号で、そのゲームのサウンドテストか、同梱のファイルから取ります。`type="control"` は Music Stop です。サウンドプログラムを無音にできない基板（ドラゴンスピリット、ストリートファイターなど、ドライバーに停止のリクエストがないもの）では、Machine が電源投入からやり直し、リクエストは送りません。これで音が止まります。`type="wsg"` のトラックを鳴らせるのはドラゴンスピリットだけで、番号は `0x00` から `0x24` です。ドラゴンスピリットは、別のトラックを選ぶたびにやり直します。
+
+## 4l. ネオジオのサウンドプログラム: `<driver>` (`SNK_NEOGEO`)
+
+ゲームのメインプログラムは、最初の曲の前に設定のコマンドをサウンドプログラムへ送ります。曲の番号の意味が、そのコマンドで変わるゲームがあります。`boot_commands` に書いたコマンドは、曲を選ぶたびのリセットのあとで、順に送られます。
+
+| 属性 | 意味 |
+|---|---|
+| `boot_commands` | 0x01 ～ 0xFF の値を空白で区切って、8個まで。省略すると何も送りません。 |
+
+```xml
+<driver boot_commands="0x04 0x07"/>
+```
 
 ## 5. トラック: `<tracks>` と `<track>`
 
@@ -650,7 +710,7 @@ Super 32X のゲームの一部(スペースハリアー)では、Z80 のサウ�
 **`type`。**
 
 - 省略: 通常のトラックです。サウンドハードウェアに送られ、再生されます。
-- `control`: 「停止」のような制御コマンドです。コマンドは送られますが、再生は始まらず、再生時間も進みません。Music Stop の項目に使います。NES では、Machine は初期化し直した状態から始めるだけで、リクエストは送りません（4a 章の「Control tracks」）。
+- `control`: 「停止」の項目（Music Stop）です。選ぶと、Machine を初期化した状態から始め直すので、すべての音が止まります。`command` は送られず、再生は始まらず、再生時間も進みません。次のトラックは、ゲームを読み込んだ直後と同じように鳴ります。
 - `wsg`: **WSG 効果音**のリクエストです。`command` は、ゲーム自身のサウンドテストの効果音番号です（ゲームのテスト画面では「PSG NUMBER」と表示されます）。対応しているのはドラゴンスピリット（`NAMCO_SYSTEM1`）だけです（4k 章を見てください）。番号は `0x00` から `0x24` です。番号 `0x02`、`0x06`、`0x10`、`0x11`、`0x12`、`0x13` は、今の Chipestra では音が出ないので、同梱のファイルには載せていません。
 - `sfx`: **ゲームのサウンドプログラム自身の効果音**のリクエストです（NES のゲーム、メガドライブ、および 2 つ目の要求の枠としてのナムコのシステム2、システム21、システム86の基板とサンダーセプターの 2 つ目の要求のポート）。`command` は、ゲーム自身が使う効果音の番号です。曲と同じように再生されます（ゲームが自分の効果音リクエストで効果音を始めます）。この方法で効果音を始められるゲームだけが鳴らせます。対象は、`<driver>` で `sfx` 変数を指定している NES のゲーム（4a 章）と、メガドライブ（4c 章と 4d 章。通常のリクエスト番号です）です。
 - それ以外の値（`Control`、`psg`、空の値など）はエラーで、ファイル全体が読み込まれません。

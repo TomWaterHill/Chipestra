@@ -13,7 +13,7 @@ It also plays the music of some Famicom / NES, Famicom Disk System and Mega Driv
 Chipestra is not a music composition tool, and it does not play VGM or other
 pre-recorded music files. No ROMs are included.
 
-Version: Ver 1.017.00
+Version: Ver 1.021.00
 
 ### Support history
 
@@ -161,8 +161,7 @@ The sound board of Model 3 is a 68000 with two YMF292-F (SCSP) chips. Scud Race,
 | Namco Sky Kid hardware | Dragon Buster (ドラゴンバスター) |
 | Namco Baraduke hardware | Metro-Cross (メトロクロス) |
 | Namco Mappy hardware | Mappy (マッピー), The Tower of Druaga (ドルアーガの塔), Grobda (グロブダー) |
-| Namco Toypop hardware | Toypop (トイポップ) |
-| Namco Libble Rabble hardware | Libble Rabble (リブルラブル) |
+| Namco Libble Rabble hardware | Libble Rabble (リブルラブル), Toypop (トイポップ) |
 | Namco Gaplus hardware | Gaplus (ギャプラス) |
 | Namco Dig Dug hardware | Dig Dug (ディグダグ) |
 | Namco Xevious hardware | Xevious (ゼビウス) |
@@ -273,7 +272,7 @@ Burning Force uses the set burnforc, and Dragon Saber the Japanese set dsaberj w
 |---|---|
 | Taito The Ninja Warriors hardware | Darius II (ダライアスII) |
 | Taito F2 System | Cameltry (キャメルトライ), Don Doko Don (ドンドコドン), PuLiRuLa (プリルラ), Gun Frontier (ガンフロンティア) |
-| Sega Space Harrier hardware | Hang-On (ハングオン), Enduro Racer (エンデューロレーサー) |
+| Sega Space Harrier hardware | Hang-On (ハングオン), Enduro Racer (YM2203 version) (エンデューロレーサー) |
 
 Darius II has the same sound board as The Ninja Warriors (MAME's darius2.zip). The four F2 System games use the Japanese sets cameltryj, dondokodj, pulirulaj and gunfrontj, together with the zips of their parents (cameltry, dondokod, pulirula and gunfront), which hold the sound ROMs. Hang-On and Enduro Racer are the versions with a YM2203 sound chip, on the same sound board as Space Harrier (hangon.zip, and enduror1.zip with enduror.zip).
 
@@ -288,6 +287,39 @@ Darius II has the same sound board as The Ninja Warriors (MAME's darius2.zip). T
 | Sega Y-Board | G-LOC, Galaxy Force II (ギャラクシーフォースII), Power Drift (パワードリフト), Rail Chase (レイルチェイス), Strike Fighter (ストライクファイター) |
 
 These games have a Z80 with a YM2151 and a SegaPCM sound chip. Chipestra runs the sound board's own program and gives it the sound commands that the game's main processor sends. The ROM files are in MAME's shangon.zip, toutrun.zip, gloc.zip, gforce2.zip, pdrift.zip, rchase.zip and strkfgtr.zip (for the Japanese versions listed here, the sound ROMs are in these zips of the parent sets). The engine sounds of Super Hang-On and Turbo OutRun, which the main processor makes as the game runs, are not played.
+
+#### Ver 1.021.00
+
+| System | Verified titles |
+|---|---|
+| Sega X-Board | Super Monaco GP (スーパーモナコGP) |
+| Sega Out Run hardware | Enduro Racer (YM2151 version) (エンデューロレーサー) |
+| Taito Air System | Air Inferno (エアーインフェルノ), Top Landing (トップランディング) |
+| Taito B System | Rastan Saga II (ラスタンサーガII) |
+| Taito H System | Syvalion (サイバリオン) |
+| Taito L System | Raimais (レイメイズ) |
+| Taito Operation Thunderbolt hardware | Operation Thunderbolt (オペレーションサンダーボルト) |
+| Taito Z System | Chase H.Q. (チェイスH.Q.), Continental Circus (コンチネンタルサーカス), Night Striker (ナイトストライカー) |
+| SNK Neo Geo | Art of Fighting (龍虎の拳), Fatal Fury (餓狼伝説), The King of Fighters '94, Metal Slug (メタルスラッグ), Samurai Shodown (サムライスピリッツ), Twinkle Star Sprites (ティンクルスタースプライツ), Galaxy Fight (ギャラクシーファイト) |
+| Psikyo Gunbird hardware | Strikers 1945 (ストライカーズ1945) |
+| Video System Aero Fighters hardware | Sonic Wings (ソニックウイングス) |
+| Capcom CPS-1 | Forgotten Worlds (フォゴットンワールド), Ghouls'n Ghosts (大魔界村), Street Fighter II (ストリートファイターII), Strider (ストライダー飛竜), Street Fighter Alpha (ストリートファイターZERO, CPS Changer) |
+| Jaleco Mega System 1 | Plus Alpha (プラスアルファ), Rod-Land (ロッドランド) |
+| Capcom 1942 hardware | 1942 |
+| Capcom YM2203 hardware | 1943 (1943 ミッドウェイ海戦), 1943 Kai (1943改), Legendary Wings (アレスの翼), Section Z (セクションZ) |
+| Capcom Bionic Commando hardware | Bionic Commando (トップシークレット) |
+| Konami Time Pilot hardware | Time Pilot (タイムパイロット) |
+
+The Taito boards have a Z80 and a YM2610, and Chipestra runs the sound board's own program. The ROM files are in MAME's ainferno.zip, topland.zip, nastar.zip, syvalion.zip, raimais.zip, othunder.zip, chasehqj.zip, contcirc.zip and nightstr.zip (for the Japanese versions listed here, the sound ROMs are in these zips of the parent sets, except Chase H.Q., whose Japanese set has its own sound ROMs in chasehqj.zip). The arcade boards of the Z System have front and rear speakers; Chipestra mixes them into the two outputs. Super Monaco GP (smgp.zip) includes the second sound board for its rear speakers, and Enduro Racer is now also available as the version with a YM2151 (enduror.zip). Raimais and Chase H.Q. also list their voices, marked [Voice].
+
+These boards have a Z80 (or a compatible) and a YM2610, and Chipestra runs the sound board's own program. The Neo Geo games use MAME's aof.zip, fatfury1.zip, kof94.zip, mslug.zip, samsho.zip, twinspri.zip and galaxyfg.zip. Strikers 1945 uses the Japanese set s1945nj with the sound ROMs of its parent (s1945nj.zip and s1945.zip), and Sonic Wings uses sonicwi.zip with aerofgt.zip.
+
+The CPS-1 boards have a Z80 with a YM2151 and an OKI M6295, and the Mega System 1 boards have a 68000 with a YM2151 and two OKI M6295. Chipestra runs the sound board's own program. The ROM files are in MAME's forgottn.zip, ghouls.zip, sf2.zip, striderjr.zip with strider.zip, sfzch.zip, plusalph.zip, and rodlandj.zip with rodland.zip.
+
+1942 and Time Pilot have a Z80 with two AY-3-8910, the YM2203 boards have a Z80 with two YM2203, and Bionic Commando has a Z80 with a YM2151. Chipestra runs the sound board's own program. The ROM files are in MAME's 1942.zip, 1943j.zip with 1943.zip, 1943kai.zip, lwingsj.zip with lwings.zip, sectionza.zip with sectionz.zip, topsecrt2.zip with bionicc.zip, and timeplt.zip (the Japanese versions listed here may need the zips of their parent sets).
+
+- XML: a new `<driver boot_commands>` attribute for Neo Geo games gives the commands the game's main program sends to the sound program before its first song (see [docs/xml-format.md](docs/xml-format.md)).
+- [docs/xml-format.md](docs/xml-format.md) now also lists the boards that the last versions added.
 
 ### Features
 
@@ -415,7 +447,7 @@ Chipestra（チップエストラ。「チップ」と「オーケストラ」�
 
 Chipestra は作曲用のソフトではなく、VGM などの録音済みの音楽ファイルを再生するソフトでもありません。ROM は含まれていません。
 
-バージョン: Ver 1.017.00
+バージョン: Ver 1.021.00
 
 ### 対応の履歴
 
@@ -556,8 +588,7 @@ Model 3 のサウンドボードは、68000 に YMF292-F（SCSP）を2つ載せ�
 | ナムコ スカイキッドのハードウェア | ドラゴンバスター（Dragon Buster） |
 | ナムコ バラデュークのハードウェア | メトロクロス（Metro-Cross） |
 | ナムコ マッピーのハードウェア | マッピー（Mappy）、ドルアーガの塔（The Tower of Druaga）、グロブダー（Grobda） |
-| ナムコ トイポップのハードウェア | トイポップ（Toypop） |
-| ナムコ リブルラブルのハードウェア | リブルラブル（Libble Rabble） |
+| ナムコ リブルラブルのハードウェア | リブルラブル（Libble Rabble）、トイポップ（Toypop） |
 | ナムコ ギャプラスのハードウェア | ギャプラス（Gaplus） |
 | ナムコ ディグダグのハードウェア | ディグダグ（Dig Dug） |
 | ナムコ ゼビウスのハードウェア | ゼビウス（Xevious） |
@@ -668,7 +699,7 @@ Sega Rally Championship（Model 2A）、Dead or Alive（Model 2A）、Zero Gunne
 |---|---|
 | タイトー ニンジャウォリアーズのハードウェア | ダライアスII（Darius II） |
 | Taito F2 System | キャメルトライ（Cameltry）、ドンドコドン（Don Doko Don）、プリルラ（PuLiRuLa）、ガンフロンティア（Gun Frontier） |
-| セガ スペースハリアーのハードウェア | ハングオン（Hang-On）、エンデューロレーサー（Enduro Racer） |
+| セガ スペースハリアーのハードウェア | ハングオン（Hang-On）、エンデューロレーサー（Enduro Racer、YM2203版） |
 
 ダライアスII は、ニンジャウォリアーズと同じサウンドボードです（MAME の darius2.zip）。F2 System の4作品は、日本版の cameltryj、dondokodj、pulirulaj、gunfrontj を使い、サウンド ROM が入っている親の zip（cameltry、dondokod、pulirula、gunfront）も必要です。ハングオンとエンデューロレーサーは、音源に YM2203 を使う版で、サウンドボードはスペースハリアーと同じです（hangon.zip、および enduror1.zip と enduror.zip）。
 
@@ -683,6 +714,39 @@ Sega Rally Championship（Model 2A）、Dead or Alive（Model 2A）、Zero Gunne
 | セガ Y-Board | G-LOC、ギャラクシーフォースII（Galaxy Force II）、パワードリフト（Power Drift）、レイルチェイス（Rail Chase）、ストライクファイター（Strike Fighter） |
 
 これらのゲームのサウンドボードは、Z80 に YM2151 と SegaPCM の音源を載せたものです。Chipestra は、ボードのプログラムをそのまま動かし、ゲームのメインプロセッサーが送るサウンドコマンドを与えます。ROM のファイルは、MAME の shangon.zip、toutrun.zip、gloc.zip、gforce2.zip、pdrift.zip、rchase.zip、strkfgtr.zip に入っているものを使います（日本版として一覧に出る作品も、サウンド ROM はこれらの親セットの zip にあります）。スーパーハングオンとターボアウトランのエンジン音は、メインプロセッサーがゲームの進行に合わせて作る音なので、鳴らしません。
+
+#### Ver 1.021.00
+
+| システム | 確認したタイトル |
+|---|---|
+| セガ X-Board | スーパーモナコGP（Super Monaco GP） |
+| セガ アウトランのハードウェア | エンデューロレーサー（Enduro Racer、YM2151版） |
+| タイトー Air System | エアーインフェルノ（Air Inferno）、トップランディング（Top Landing） |
+| タイトー B System | ラスタンサーガII（Rastan Saga II） |
+| タイトー H System | サイバリオン（Syvalion） |
+| タイトー L System | レイメイズ（Raimais） |
+| タイトー オペレーションサンダーボルトのハードウェア | オペレーションサンダーボルト（Operation Thunderbolt） |
+| タイトー Z System | チェイスH.Q.（Chase H.Q.）、コンチネンタルサーカス（Continental Circus）、ナイトストライカー（Night Striker） |
+| SNK ネオジオ | 龍虎の拳（Art of Fighting）、餓狼伝説（Fatal Fury）、ザ・キング・オブ・ファイターズ'94、メタルスラッグ（Metal Slug）、サムライスピリッツ（Samurai Shodown）、ティンクルスタースプライツ（Twinkle Star Sprites）、ギャラクシーファイト（Galaxy Fight） |
+| Psikyo ガンバードのハードウェア | ストライカーズ1945（Strikers 1945） |
+| Video System エアロファイターズのハードウェア | ソニックウイングス（Sonic Wings） |
+| Capcom CPS-1 | フォゴットンワールド（Forgotten Worlds）、大魔界村（Ghouls'n Ghosts）、ストリートファイターII（Street Fighter II）、ストライダー飛竜（Strider）、ストリートファイターZERO（Street Fighter Alpha、CPS チェンジャー版） |
+| ジャレコ メガシステム1 | プラスアルファ（Plus Alpha）、ロッドランド（Rod-Land） |
+| Capcom 1942 の基板 | 1942 |
+| Capcom YM2203 の基板 | 1943 ミッドウェイ海戦（1943）、1943改 ミッドウェイ海戦（1943 Kai）、アレスの翼（Legendary Wings）、セクションZ（Section Z） |
+| Capcom Bionic Commando の基板 | トップシークレット（Bionic Commando） |
+| Konami Time Pilot の基板 | タイムパイロット（Time Pilot） |
+
+タイトーの各ボードは Z80 と YM2610 を載せていて、Chipestra はサウンドボードのプログラムをそのまま動かします。ROM のファイルは、MAME の ainferno.zip、topland.zip、nastar.zip、syvalion.zip、raimais.zip、othunder.zip、chasehqj.zip、contcirc.zip、nightstr.zip に入っているものを使います（日本版として一覧に出る作品も、サウンド ROM はこれらの親セットの zip にあります。チェイスH.Q. だけは、日本版のサウンド ROM が chasehqj.zip に入っています）。Z System の実機には前と後ろのスピーカーがありますが、Chipestra は左右の2つの出力にまとめて鳴らします。スーパーモナコGP（smgp.zip）は、後ろのスピーカー用の2枚目のサウンドボードも鳴らします。エンデューロレーサーは、音源に YM2151 を使う版（enduror.zip）も選べるようになりました。レイメイズとチェイスH.Q. は、声（[Voice]）も一覧にあります。
+
+これらのボードは Z80（または互換の CPU）と YM2610 を載せていて、Chipestra はサウンドボードのプログラムをそのまま動かします。ネオジオのゲームは、MAME の aof.zip、fatfury1.zip、kof94.zip、mslug.zip、samsho.zip、twinspri.zip、galaxyfg.zip を使います。ストライカーズ1945は日本版の s1945nj を使い、サウンド ROM は親のものを読みます（s1945nj.zip と s1945.zip）。ソニックウイングスは sonicwi.zip と aerofgt.zip を使います。
+
+CPS-1 は Z80 と YM2151、OKI M6295 を、メガシステム1は 68000 と YM2151、OKI M6295 を2個載せていて、Chipestra はサウンドボードのプログラムをそのまま動かします。ROM のファイルは、MAME の forgottn.zip、ghouls.zip、sf2.zip、striderjr.zip と strider.zip、sfzch.zip、plusalph.zip、rodlandj.zip と rodland.zip に入っているものを使います。
+
+1942 とタイムパイロットは Z80 と AY-3-8910 を2個、YM2203 の基板は Z80 と YM2203 を2個、トップシークレットは Z80 と YM2151 を載せていて、Chipestra はサウンドボードのプログラムをそのまま動かします。ROM のファイルは、MAME の 1942.zip、1943j.zip と 1943.zip、1943kai.zip、lwingsj.zip と lwings.zip、sectionza.zip と sectionz.zip、topsecrt2.zip と bionicc.zip、timeplt.zip に入っているものを使います（ここに挙げた日本版は、親のセットの zip が要る場合があります）。
+
+- XML: ネオジオのゲーム向けに `<driver boot_commands>` の属性を足しました。ゲームのメインプログラムが最初の曲の前にサウンドプログラムへ送るコマンドを書きます（[docs/xml-format.ja.md](docs/xml-format.ja.md) を参照）。
+- [docs/xml-format.ja.md](docs/xml-format.ja.md) に、これまでの版で足したボードも載せました。
 
 ### 機能
 

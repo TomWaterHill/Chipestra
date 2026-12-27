@@ -1,0 +1,38 @@
+<chipestra>
+  <game id="daimakai" title="大魔界村" manufacturer="Capcom"
+        machine="CAPCOM_CPS1" variant="CPS1_BASE"
+        archive="ghouls" level_gain_db="-4.8">
+    <resources>
+      <rom name="soundcpu" file="26.10a" size="65536" crc32="3692f6e5"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0xFF" type="control"/>
+      <track id="C07" title="Credit (クレジット)" command="0x07" loops="false"/>
+      <track id="C00" title="Opening" command="0x00" loops="false"/>
+      <track id="C0C" title="Stage 1" command="0x0c"/>
+      <track id="C0D" title="Stage 1 Boss (Shielder)" command="0x0d"/>
+      <track id="C02" title="Stage Clear" command="0x02" loops="false"/>
+      <track id="C0A" title="The Map" command="0x0a" loops="false"/>
+      <track id="C0E" title="Stage 2" command="0x0e"/>
+      <track id="C0F" title="Stage 2 Boss (Cerberus)" command="0x0f"/>
+      <track id="C10" title="Stage 3" command="0x10"/>
+      <track id="C11" title="Stage 3 Boss (Gassuto)" command="0x11"/>
+      <track id="C12" title="Stage 4" command="0x12"/>
+      <track id="C13" title="Stage 4 Boss (Ohme)" command="0x13"/>
+      <track id="C14" title="Stage 5" command="0x14"/>
+      <track id="C15" title="Stage 5 Boss (Beelzebub)" command="0x15"/>
+      <track id="C17" title="Ending (1st Round)" command="0x17" loops="false"/>
+      <track id="C18" title="Zap" command="0x18" loops="false"/>
+      <track id="C16" title="Final Boss (Lucifer)" command="0x16"/>
+      <track id="C19" title="Ending" command="0x19"/>
+      <track id="C03" title="Name Register (1st Place)" command="0x03" loops="false"/>
+      <track id="C05" title="Name Register Finished (1st Place)" command="0x05" loops="false"/>
+      <track id="C04" title="Name Register (2nd Place and below)" command="0x04" loops="false"/>
+      <track id="C06" title="Name Register Finished (2nd Place and below)" command="0x06" loops="false"/>
+      <track id="C09" title="Timeout Warning" command="0x09"/>
+      <track id="C08" title="Player Out" command="0x08" loops="false"/>
+      <track id="C01" title="Game Over" command="0x01" loops="false"/>
+      <track id="C0B" title="Continue" command="0x0b" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

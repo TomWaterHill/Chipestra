@@ -1,0 +1,37 @@
+<chipestra>
+  <game id="kof94" title="ザ・キング・オブ・ファイターズ'94" manufacturer="SNK"
+        machine="SNK_NEOGEO" variant="NEOGEO_BASE"
+        archive="kof94" level_gain_db="-5.2">
+    <resources>
+      <rom name="soundcpu" file="055-m1.m1" size="131072" crc32="f6e77cf5"/>
+      <rom name="adpcma1" file="055-v1.v1" size="2097152" crc32="8889596d"/>
+      <rom name="adpcma2" file="055-v2.v2" size="2097152" crc32="25022b27"/>
+      <rom name="adpcma3" file="055-v3.v3" size="2097152" crc32="83cf32c0"/>
+    </resources>
+    <driver boot_commands="0x07"/>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C02" title="Neo Geo Logo (ネオジオロゴ)" command="0x02" loops="false"/>
+      <track id="C2A" title="The King of Fighters '94 (Title)" command="0x2a" loops="false"/>
+      <track id="C2D" title="The King of Fighters '94 (MVS Title)" command="0x2d"/>
+      <track id="C32" title="Death or Abasement (Player Selection)" command="0x32"/>
+      <track id="C21" title="Jungle Bouncer (Brazil)" command="0x21"/>
+      <track id="C30" title="Clear" command="0x30" loops="false"/>
+      <track id="C22" title="Ne! (Engliand)" command="0x22"/>
+      <track id="C23" title="Ryuuko no hen (Mexico)" command="0x23"/>
+      <track id="C24" title="Slum No. 5 (America)" command="0x24"/>
+      <track id="C25" title="Napolitan Blues (Italy)" command="0x25"/>
+      <track id="C26" title="Esaka (Japan)" command="0x26"/>
+      <track id="C27" title="Sorrow (Korea)" command="0x27"/>
+      <track id="C28" title="Psycho Soldier &quot;K.O.F Version&quot; (China)" command="0x28"/>
+      <track id="C35" title="Head for R &amp; D (Intermission)" command="0x35"/>
+      <track id="C29" title="Duello R &amp; D (Boss 1)" command="0x29"/>
+      <track id="C34" title="Um... (Demonstration after Boss 1)" command="0x34"/>
+      <track id="C2B" title="Showdown R &amp; D (Boss 2)" command="0x2b"/>
+      <track id="C40" title="pure, bon (Ending 1)" command="0x40" loops="false"/>
+      <track id="C41" title="Happy Jah!aarimasenka (Ending 2-1)" command="0x41"/>
+      <track id="C2C" title="Sunset Sky Part4 &quot;Papaya Version&quot; (Ending 2-2)" command="0x2c"/>
+      <track id="C31" title="Continue / Game Over" command="0x31" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

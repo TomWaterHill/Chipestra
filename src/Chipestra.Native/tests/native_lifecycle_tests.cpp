@@ -59,6 +59,7 @@
 #include "metalblack_machine_tests.h"
 #include "metalblack_reference_tests.h"
 #include "taito_ym2610_reference_tests.h"
+#include "z80_ym2610_machine_tests.h"
 #include "z80_adapter_tests.h"
 #include "m68000_adapter_tests.h"
 #include "model2_scsp_machine_tests.h"
@@ -111,6 +112,11 @@
 #include "namco_polepos_machine_tests.h"
 #include "namco_system2_machine_tests.h"
 #include "sf_machine_tests.h"
+#include "cps1_machine_tests.h"
+#include "ay_boards_machine_tests.h"
+#include "bionic_machine_tests.h"
+#include "capcom_2203_machine_tests.h"
+#include "megasys1_machine_tests.h"
 #include "model1_machine_tests.h"
 #include "level_matching_tests.h"
 #include "routing_timeline_tests.h"
@@ -260,6 +266,21 @@ void InvalidTransitionsAndUnknownMachine() {
     Check(chipestra_load_machine(handle, "TEST_MACHINE", "STANDARD", nullptr, 0) == CHIPESTRA_OK, "setup: chipestra_load_machine() == CHIPESTRA_OK");
     Check(chipestra_load_machine(handle, "TEST_MACHINE", "STANDARD", nullptr, 0) == CHIPESTRA_E_INVALID_STATE,
           "chipestra_load_machine() on MachineLoaded == CHIPESTRA_E_INVALID_STATE");
+
+    // Ready (an output selected, nothing playing) accepts a reset; Playing does not.
+    chipestra_select_null_output(handle);
+    chipestra_start_audio_output(handle);
+    chipestra_set_logical_channel_muted(handle, 0, 1);
+    chipestra_set_logical_channel_gain(handle, 0, 0.5f);
+    chipestra_set_logical_channel_pan(handle, 0, -0.5f);
+    Check(chipestra_reset_machine(handle) == CHIPESTRA_OK, "chipestra_reset_machine() on Ready == CHIPESTRA_OK");
+    ChipestraLogicalChannelInfo channel{};
+    chipestra_get_logical_channel_info(handle, 0, &channel);
+    Check(channel.muted == 1 && channel.gain == 0.5f && channel.pan == -0.5f, "chipestra_reset_machine() keeps mute, gain and pan");
+    chipestra_start_playback(handle);
+    Check(chipestra_reset_machine(handle) == CHIPESTRA_E_INVALID_STATE, "chipestra_reset_machine() on Playing == CHIPESTRA_E_INVALID_STATE");
+    chipestra_stop_playback(handle);
+    chipestra_stop_audio_output(handle);
 
     // MachineLoaded -> Dead is a valid transition (destroy without unload
     // first); the registry-based liveness check must then reject any further
@@ -1255,7 +1276,9 @@ void AllResetReturnsAChannelToItsDefaultPan() {
     Check(chipestra_set_logical_channel_pan(handle, 0, 0.5f) == CHIPESTRA_OK, "the pan is set to 0.5");
     Check(chipestra_clear_logical_channel_pan_override(handle, 0) == CHIPESTRA_OK, "ALL RESET succeeds");
     Check(chipestra_get_logical_channel_info(handle, 0, &info) == CHIPESTRA_OK && info.pan == -1.0f, "after ALL RESET the channel is hard left again, not centred");
+    TestMachine::SetFirstChannelPanForTest(-1.0f);  // the reset builds the Machine again, with the same default
     Check(chipestra_reset_machine(handle) == CHIPESTRA_OK, "the Machine is reset (a track change)");
+    TestMachine::SetFirstChannelPanForTest(0.0f);
     Check(chipestra_get_logical_channel_info(handle, 0, &info) == CHIPESTRA_OK && info.pan == -1.0f, "after the reset the channel is still hard left");
     Check(chipestra_unload_machine(handle) == CHIPESTRA_OK, "the Machine is unloaded");
     chipestra_destroy_instance(handle);
@@ -1565,6 +1588,24 @@ int main() {
     // than just failing), the last line printed is the test it died in
     // instead of being lost in a stale buffer.
     std::setvbuf(stdout, nullptr, _IONBF, 0);
+    // CHIPESTRA_TEST_GROUP=cps1 runs only the CPS-1 and Mega System 1 tests.
+    if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "cps1") {
+        Cps1MachineHandsEachCommandToTheSoundProgramForOneFrame();
+        Cps1MachineBanksTheProgramAndRoutesTheChannels();
+        Cps1MachineRealRomMatchesTheOriginal();
+        Megasys1MachineHandsEachCommandToTheSoundProgramWithAnInterrupt();
+        Megasys1MachineRoutesTheChannels();
+        Megasys1MachineRealRomMatchesTheOriginal();
+        Capcom2203MachineInterruptsTheSoundProgramFourTimesAFrame();
+        Capcom2203MachineRoutesTheChannels();
+        Capcom2203MachineRealRomMatchesTheOriginal();
+        AyBoardsHandCommandsToTheSoundProgram();
+        AyBoardsRealRomMatchesTheOriginal();
+        BionicCommandoHandsOneCommandToAFrame();
+        BionicCommandoRealRomMatchesTheOriginal();
+        std::printf(g_failures == 0 ? "native lifecycle tests (CPS-1 only): all checks passed\n" : "native lifecycle tests (CPS-1 only): %d check(s) FAILED\n", g_failures);
+        return g_failures == 0 ? 0 : 1;
+    }
     // CHIPESTRA_TEST_GROUP=system1 runs only the Namco System 1 comparisons with the original.
     if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "system1") {
         NamcoSystem1MatchesTheOriginalWrites();
@@ -1593,6 +1634,8 @@ int main() {
     // CHIPESTRA_TEST_GROUP=taitoym2610 runs only the comparison of the Taito YM2610 games with the original.
     if (const char* group = std::getenv("CHIPESTRA_TEST_GROUP"); group != nullptr && std::string_view(group) == "taitoym2610") {
         TaitoYm2610RealRomWritesMatchTheOriginal();
+        Z80Ym2610MachineHandsTheCommandToTheSoundProgramAndBanks();
+        Z80Ym2610PsikyoPowerOnSampleDoesNotSoundAfterTheBoot();
         std::printf(g_failures == 0 ? "native lifecycle tests (Taito YM2610 only): all checks passed\n" : "native lifecycle tests (Taito YM2610 only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
@@ -1601,6 +1644,7 @@ int main() {
         SegaPcmBoardRealRomWritesMatchTheOriginal();
         SegaPcmBoardRealRomTurboOutRunRequestsEachSongOnce();
         SegaPcmBoardRealRomGlocSongsMatchTheOriginal();
+        XBoardRealRomSuperMonacoGpMatchesTheOriginal();
         std::printf(g_failures == 0 ? "native lifecycle tests (Sega PCM boards only): all checks passed\n" : "native lifecycle tests (Sega PCM boards only): %d check(s) FAILED\n", g_failures);
         return g_failures == 0 ? 0 : 1;
     }
@@ -2314,6 +2358,19 @@ int main() {
     RUN_TEST(Model3ViaDefinitionXmlRealRomMatchesTheOriginal);
     RUN_TEST(Model3DigitalSoundBoardsStartTheirMusicSoonAfterTheRequest);
     RUN_TEST(SfMachineRegisteredInDefaultCatalog);
+    RUN_TEST(Cps1MachineHandsEachCommandToTheSoundProgramForOneFrame);
+    RUN_TEST(Cps1MachineBanksTheProgramAndRoutesTheChannels);
+    RUN_TEST(Cps1MachineRealRomMatchesTheOriginal);
+    RUN_TEST(Megasys1MachineHandsEachCommandToTheSoundProgramWithAnInterrupt);
+    RUN_TEST(Megasys1MachineRoutesTheChannels);
+    RUN_TEST(Megasys1MachineRealRomMatchesTheOriginal);
+    RUN_TEST(Capcom2203MachineInterruptsTheSoundProgramFourTimesAFrame);
+    RUN_TEST(Capcom2203MachineRoutesTheChannels);
+    RUN_TEST(Capcom2203MachineRealRomMatchesTheOriginal);
+    RUN_TEST(AyBoardsHandCommandsToTheSoundProgram);
+    RUN_TEST(AyBoardsRealRomMatchesTheOriginal);
+    RUN_TEST(BionicCommandoHandsOneCommandToAFrame);
+    RUN_TEST(BionicCommandoRealRomMatchesTheOriginal);
     RUN_TEST(SfRomLayoutAssemblesTheSampleImage);
     RUN_TEST(SfSamplesCpuHasNoRam);
     RUN_TEST(SfSamplesCpuBankIsSelectedByIoPort);
@@ -2484,6 +2541,7 @@ int main() {
     RUN_TEST(SegaPcmBoardRealRomWritesMatchTheOriginal);
     RUN_TEST(SegaPcmBoardRealRomTurboOutRunRequestsEachSongOnce);
     RUN_TEST(SegaPcmBoardRealRomGlocSongsMatchTheOriginal);
+    RUN_TEST(XBoardRealRomSuperMonacoGpMatchesTheOriginal);
     RUN_TEST(SpaceHarrierSongSwitchThroughTheCAbiKeepsPlaying);
     RUN_TEST(EveryMachineKeepsPlayingThroughTheCAbiAfterSwitchesAndReset);
     RUN_TEST(SelectingATrackWhilePausedStartsTheNewSongFromAFreshPipeline);
@@ -2573,6 +2631,9 @@ int main() {
     RUN_TEST(MetalBlackYm2610RegisterTraceDiagnostic);
     RUN_TEST(MetalBlackKeyOnSweepDiagnostic);
     RUN_TEST(TaitoYm2610RealRomWritesMatchTheOriginal);
+    RUN_TEST(Z80Ym2610MachineHandsTheCommandToTheSoundProgramAndBanks);
+    RUN_TEST(Z80Ym2610BootCommandsComeFromTheDriverElement);
+    RUN_TEST(Z80Ym2610PsikyoPowerOnSampleDoesNotSoundAfterTheBoot);
 
     RUN_TEST(SegaPcmVoiceRegisterReadback);
     RUN_TEST(SegaPcmVoiceEnableAndBankSelect);

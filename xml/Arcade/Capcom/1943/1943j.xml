@@ -1,0 +1,34 @@
+<chipestra>
+  <game id="1943j" title="1943 ミッドウェイ海戦" manufacturer="Capcom"
+        machine="CAPCOM_1943" variant="1943_BASE"
+        archive="1943j" level_gain_db="-1.0">
+    <resources>
+      <rom name="soundcpu" file="bm05.4k" size="32768" crc32="ee2bd2d7" archive="1943"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0xFF" type="control"/>
+      <track id="C12" title="Credit (クレジット)" command="0x12" loops="false"/>
+      <track id="C20" title="Air Battle A (Round 1, 2, 7, 10, 13, 16)" command="0x20"/>
+      <track id="C21" title="Antiship Battle A (Round 1-Tone, 2-Kaga, 7-Ise, 10-Mutsu, 13-Souryu)" command="0x21"/>
+      <track id="C2A" title="Ayako (Round 3, 9)" command="0x2a"/>
+      <track id="C2B" title="Mission Completed I (Hit Ratio Result 1)" command="0x2b" loops="false"/>
+      <track id="C27" title="Refuel (Counting Bonus Points)" command="0x27" loops="false"/>
+      <track id="C22" title="Air Battle B (Round 3, 4, 8, 14)" command="0x22"/>
+      <track id="C23" title="Antiship Battle B (Round 4-Fuso, 8-Hiryu)" command="0x23"/>
+      <track id="C2D" title="Failed in the Attack (Hit Ratio Result 2)" command="0x2d" loops="false"/>
+      <track id="C24" title="Air Battle C (Round 5, 9, 12, 15)" command="0x24"/>
+      <track id="C25" title="Antiship Battle C (Round 5-Akagi, 12-Yamashiro, 15-Nagato, 16-Yamato)" command="0x25"/>
+      <track id="C29" title="Daihiryu (Round 6, 11)" command="0x29"/>
+      <track id="C2C" title="Mission Completed II (Hit Ratio Result 3)" command="0x2c" loops="false"/>
+      <track id="C30" title="Air Battle D (Round 6, 11)" command="0x30"/>
+      <track id="C31" title="Final Ayako (Round 14)" command="0x31"/>
+      <track id="C28" title="Final Stage Cleared" command="0x28" loops="false"/>
+      <track id="C32" title="Star-spangled Banner" command="0x32" loops="false"/>
+      <track id="C2F" title="Credits Roll" command="0x2f"/>
+      <track id="C14" title="Continue" command="0x14" loops="false"/>
+      <track id="C2E" title="Game Over" command="0x2e" loops="false"/>
+      <track id="C0A" title="[SFX] Sound 0A" command="0x0a" loops="false"/>
+      <track id="C19" title="[SFX] Sound 19" command="0x19" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

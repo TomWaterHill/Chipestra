@@ -421,7 +421,9 @@ void ManyGameSwitchesOverTheEndpointKeepTheOverflowAndTheResourcesFlat() {
     std::printf("  threads %zu -> %zu, working set %zu -> %zu MB\n", baseThreads, lastThreads, baseMemory >> 20, lastMemory >> 20);
     Check(cycles == kCycles, "the game was switched ten times over the audio endpoint");
     Check(worstOverflow == 0, "no switch overflows the endpoint queue");
-    Check(lastThreads <= baseThreads, "the thread count does not grow with the switches");
+    // The count is that of the whole process, in which Windows adds and removes worker threads of its own. A thread
+    // left behind by every switch would add eight.
+    Check(lastThreads < baseThreads + 4, "the thread count does not grow with the switches");
     Check(lastMemory < baseMemory + (48u << 20), "the working set does not keep growing with the switches");
 #endif
 }
@@ -444,11 +446,26 @@ public:
             frames_.insert(frames_.end(), frames, frames + frameCount);
         }
         changed_.notify_all();
+        std::unique_lock<std::mutex> lock(mutex_);
+        changed_.wait(lock, [&] { return holdAt_ == 0 || frames_.size() < holdAt_; });
     }
     std::uint64_t SubmittedFrameCount() const override { return Size(); }
     ChipestraAudioOutputDiagnostics GetDiagnostics() const override { return {}; }
     void Shutdown() override {}
 
+    // Keeps the pump inside SubmitStereo from the block that reaches `frames` on, until Release(). A pause or a stop
+    // requested while it is held therefore ends after exactly that block, however loaded the machine is.
+    void HoldAt(std::size_t frames) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        holdAt_ = frames;
+    }
+    void Release() {
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            holdAt_ = 0;
+        }
+        changed_.notify_all();
+    }
     std::size_t Size() const {
         std::lock_guard<std::mutex> lock(mutex_);
         return frames_.size();
@@ -469,8 +486,22 @@ private:
     mutable std::mutex mutex_;
     std::condition_variable changed_;
     std::vector<StereoFrame> frames_;
+    std::size_t holdAt_ = 0;
     int flushes_ = 0;
 };
+
+// Runs `request` (a pause or a stop, which waits for the block in progress) while `capture` holds the pump, and lets
+// the pump go once the request has had time to be registered.
+template <typename Request>
+ChipestraResult RequestWhileHeld(CaptureOutput* capture, Request request) {
+    std::thread release([capture] {
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        capture->Release();
+    });
+    const ChipestraResult result = request();
+    release.join();
+    return result;
+}
 
 struct SongCommand {
     std::uint8_t Value = 0;
@@ -577,10 +608,13 @@ void SelectingATrackWhilePausedStartsTheNewSongFromAFreshPipeline() {
 
         // A normal switch: A plays, Stop, B.
         ChipestraHandle normal = LoadCapturing(*xml, romRoot, &unusedA, &unusedB, &capture);
+        // Both switches happen after the same number of frames of song A: a machine that keeps part of its state
+        // across a selection would otherwise make the two runs differ.
         chipestra_send_command(normal, 2, a.Value, a.Auxiliary);
+        capture->HoldAt(kBefore);
         chipestra_start_playback(normal);
         bool normalOk = capture->WaitForSize(kBefore, 20000);
-        chipestra_stop_playback(normal);
+        RequestWhileHeld(capture, [&] { return chipestra_stop_playback(normal); });
         chipestra_send_command(normal, 2, b.Value, b.Auxiliary);
         std::size_t mark = capture->Size();
         chipestra_start_playback(normal);
@@ -591,10 +625,11 @@ void SelectingATrackWhilePausedStartsTheNewSongFromAFreshPipeline() {
         // The switch while paused: A plays, Pause, B, Resume.
         ChipestraHandle paused = LoadCapturing(*xml, romRoot, &unusedA, &unusedB, &capture);
         chipestra_send_command(paused, 2, a.Value, a.Auxiliary);
+        capture->HoldAt(kBefore);
         chipestra_start_playback(paused);
         bool pausedOk = capture->WaitForSize(kBefore, 20000);
         const bool paused1 = pausedOk;
-        const ChipestraResult pauseResult = chipestra_pause_playback(paused);
+        const ChipestraResult pauseResult = RequestWhileHeld(capture, [&] { return chipestra_pause_playback(paused); });
         pausedOk = pauseResult == CHIPESTRA_OK && pausedOk;
         const ChipestraResult sendResult = chipestra_send_command(paused, 2, b.Value, b.Auxiliary);
         pausedOk = sendResult == CHIPESTRA_OK && pausedOk;

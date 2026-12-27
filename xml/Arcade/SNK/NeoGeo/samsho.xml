@@ -1,0 +1,46 @@
+<chipestra>
+  <game id="samsho" title="サムライスピリッツ" manufacturer="SNK"
+        machine="SNK_NEOGEO" variant="NEOGEO_BASE"
+        archive="samsho" level_gain_db="-6.4">
+    <resources>
+      <rom name="soundcpu" file="045-m1.m1" size="131072" crc32="95170640"/>
+      <rom name="adpcma1" file="045-v1.v1" size="2097152" crc32="37f78a9b"/>
+      <rom name="adpcma2" file="045-v2.v2" size="2097152" crc32="568b20cf"/>
+    </resources>
+    <driver boot_commands="0x07"/>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C02" title="Neo Geo Logo (ネオジオロゴ)" command="0x02" loops="false"/>
+      <track id="C27" title="Static and Dynamic (Title)" command="0x27" loops="false"/>
+      <track id="C35" title="Static and Dynamic -Short Edit- (Title)" command="0x35" loops="false"/>
+      <track id="C2D" title="Twelve Swordsmen (Player Select)" command="0x2d"/>
+      <track id="C31" title="Wanderings (Map)" command="0x31" loops="false"/>
+      <track id="C21" title="Masculine Song -Sun- (Haohmaru)" command="0x21"/>
+      <track id="C22" title="Masculine Song -Moon- (Ukyo Tachibana)" command="0x22"/>
+      <track id="C56" title="Drum Roll 1 (Amakusa Demo)" command="0x56" loops="false"/>
+      <track id="C24" title="Bamboo Thicket (Jubei Yagyu)" command="0x24"/>
+      <track id="C41" title="Shadow (Hanzo Hattori)" command="0x41"/>
+      <track id="C57" title="Ominous Feeling (Four Wins Demo)" command="0x57" loops="false"/>
+      <track id="C40" title="Tunny (Galford)" command="0x40"/>
+      <track id="C42" title="Banquet of Nature (Nakoruru)" command="0x42"/>
+      <track id="C43" title="Barbarian (Tam Tam)" command="0x43"/>
+      <track id="C29" title="Hard Work (Bonus Stage)" command="0x29"/>
+      <track id="C45" title="Foreign Lady (Charlotte)" command="0x45"/>
+      <track id="C23" title="Ogre (Gen-an Shiranui)" command="0x23"/>
+      <track id="C44" title="Comma-Shaped Bead (Kyoshiro Senryo)" command="0x44"/>
+      <track id="C28" title="Earth (Earthquake)" command="0x28"/>
+      <track id="C25" title="Wan-Fu (Wan-Fu)" command="0x25"/>
+      <track id="C2C" title="Conclusion (Winning Demo)" command="0x2c" loops="false"/>
+      <track id="C2F" title="Drum Roll 2 (Final Demo)" command="0x2f" loops="false"/>
+      <track id="C2A" title="Heartbeat (Amakusa Shiro Tokisada 1)" command="0x2a"/>
+      <track id="C55" title="Blaze (Transformation)" command="0x55" loops="false"/>
+      <track id="C26" title="Darkness (Amakusa Shiro Tokisada 2)" command="0x26"/>
+      <track id="C51" title="Shout (Ending 1)" command="0x51" loops="false"/>
+      <track id="C52" title="Peace (Ending 2)" command="0x52"/>
+      <track id="C46" title="Revolutionary Lady (Charlotte Ending)" command="0x46" loops="false"/>
+      <track id="C50" title="Festival Music (Credits Roll)" command="0x50"/>
+      <track id="C53" title="Encore (Continue)" command="0x53" loops="false"/>
+      <track id="C54" title="Curtain Fall (Game Over)" command="0x54" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

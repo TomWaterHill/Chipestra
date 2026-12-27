@@ -1,0 +1,28 @@
+<chipestra>
+  <game id="mslug" title="メタルスラッグ" manufacturer="SNK"
+        machine="SNK_NEOGEO" variant="NEOGEO_BASE"
+        archive="mslug" level_gain_db="-10.5">
+    <resources>
+      <rom name="soundcpu" file="201-m1.m1" size="131072" crc32="c28b3253"/>
+      <rom name="adpcma1" file="201-v1.v1" size="4194304" crc32="23d22ed1"/>
+      <rom name="adpcma2" file="201-v2.v2" size="4194304" crc32="472cf9db"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C02" title="Neo Geo Logo (ネオジオロゴ)" command="0x02" loops="false"/>
+      <track id="C2B" title="The Military System" command="0x2b"/>
+      <track id="C21" title="Main Theme from Metal Slug (Mission 1)" command="0x21"/>
+      <track id="C22" title="Inner Station (Mission 2)" command="0x22"/>
+      <track id="C23" title="Assault Theme (Mission 3)" command="0x23"/>
+      <track id="C28" title="Steel Beast (Boss)" command="0x28"/>
+      <track id="C20" title="Carry Out (Misson Complete)" command="0x20" loops="false"/>
+      <track id="C24" title="Ridge 256 (Mission 4)" command="0x24"/>
+      <track id="C25" title="Gerhardt City (Mission 5)" command="0x25"/>
+      <track id="C27" title="Gravestone (Game Over)" command="0x27" loops="false"/>
+      <track id="C26" title="Final Attack (Mission 6)" command="0x26"/>
+      <track id="C29" title="End Title (Ending)" command="0x29"/>
+      <track id="C2A" title="Hold you still! (2 Player Game Ending)" command="0x2a"/>
+      <track id="C2C" title="Nazca Logo" command="0x2c" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

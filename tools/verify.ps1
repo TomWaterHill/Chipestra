@@ -311,8 +311,21 @@ if ($Longrun -and -not (Test-Path "$RepoRoot/src/Chipestra.Native/tools/CMakeLis
 
 # 2. Managed (Core / App / Core.Tests) - dotnet SDK owns this build, Native is excluded
 #    from Chipestra.slnx's build graph (the dotnet SDK cannot build the C++ project).
+# A running application holds its files in bin/Release. It is not stopped: the managed build and tests then
+# use bin/alt instead, and bin/Release keeps the previous build.
+$managedArgs = @()
+$appBinRoot = "$RepoRoot/src/Chipestra.App/bin"
+$appExe = "$appBinRoot/Release/net10.0-windows/Chipestra.exe"
+if (Test-Path $appExe) {
+    try { ([IO.File]::Open($appExe, 'Open', 'ReadWrite', 'None')).Close() }
+    catch {
+        Write-Host "WARNING: $appExe is in use (is the application running?). Building into bin/alt instead; bin/Release is not updated, so do not package it." -ForegroundColor Yellow
+        $managedArgs = @('-p:BaseOutputPath=bin/alt/')
+        $appBinRoot = "$appBinRoot/alt"
+    }
+}
 Invoke-BuildGateStep -Name "Managed: dotnet build (Release)" -ScriptBlock {
-    dotnet build Chipestra.slnx -c Release
+    dotnet build Chipestra.slnx -c Release @managedArgs
 }
 
 # 2.5. Deployment check: the App's bin folder must hold the same chipestra_native.dll
@@ -320,7 +333,7 @@ Invoke-BuildGateStep -Name "Managed: dotnet build (Release)" -ScriptBlock {
 #      though the Native build and tests passed.
 Write-StepHeader -Name "Deployment: chipestra_native.dll MD5 match (build output vs App bin)"
 $nativeBuildDll = "$RepoRoot/build/native/Release/chipestra_native.dll"
-$appBinDll = "$RepoRoot/src/Chipestra.App/bin/Release/net10.0-windows/chipestra_native.dll"
+$appBinDll = "$appBinRoot/Release/net10.0-windows/chipestra_native.dll"
 if (-not (Test-Path $nativeBuildDll)) {
     Write-StepFail -Name "Deployment: chipestra_native.dll MD5 match" -Detail "Native build DLL not found: $nativeBuildDll"
     exit 1
@@ -366,10 +379,10 @@ Write-StepOk -Name ("Version: version.props = {0}.{1}.{2}" -f $versionGroup.Chip
 
 # 3. Tests
 Invoke-BuildGateStep -Name "Tests: dotnet test (Release)" -ScriptBlock {
-    dotnet test tests/Chipestra.Core.Tests -c Release --no-build
+    dotnet test tests/Chipestra.Core.Tests -c Release --no-build @managedArgs
 }
 Invoke-BuildGateStep -Name "Tests: Chipestra.App.Tests (Release)" -ScriptBlock {
-    dotnet test tests/Chipestra.App.Tests -c Release --no-build
+    dotnet test tests/Chipestra.App.Tests -c Release --no-build @managedArgs
 }
 
 # 4. No unexpected untracked/generated files left behind.

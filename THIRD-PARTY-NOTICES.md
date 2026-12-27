@@ -348,10 +348,95 @@ The sources of the following MAME drivers were read, and the ROM layout, memory 
 - Copyright holders (as listed in the original files): David Graves, Bryan McPhail, Brad Oliver, Andrew Prime, Brian Troha, Nicola Salmoria
 - Board referenced: Metal Black (F2 System)
 
+#### src/mame/taito/taito_l.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Olivier Galibert
+- Board referenced: Raimais (L System)
+
+#### src/mame/snk/neogeo.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Bryan McPhail, Ernesto Corvi, Andrew Prime, Zsolt Vasvari
+- Board referenced: Neo Geo (sound CPU memory and port maps, sound latch, speaker routes)
+
+#### src/mame/psikyo/psikyo.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Luca Elia, Olivier Galibert, Paul Priest
+- Board referenced: Gunbird hardware (Strikers 1945: sound CPU maps, speaker routes)
+
+#### src/mame/vsystem/pspikes.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Nicola Salmoria
+- Board referenced: Sonic Wings hardware (sound CPU maps, sound latch)
+
+#### src/mame/taito/taito_z.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): David Graves
+- Board referenced: Chase H.Q., Continental Circus, Night Striker (Z System)
+
+#### src/mame/taito/taitoair.cpp
+- License: LGPL-2.1+
+- Copyright holders (as listed in the original files): Angelo Salese, Olivier Galibert
+- Board referenced: Air Inferno, Top Landing (Air System)
+
+#### src/mame/taito/taito_b.cpp
+- License: GPL-2.0+
+- Copyright holders (as listed in the original files): Jarek Burczynski
+- Board referenced: Nastar (B System)
+
+#### src/mame/taito/taito_h.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Yochizo
+- Board referenced: Syvalion (H System)
+
+#### src/mame/taito/othunder.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): David Graves
+- Board referenced: Operation Thunderbolt
+
 #### src/mame/dataeast/vaportra.cpp
 - License: BSD-3-Clause
 - Copyright holders (as listed in the original files): Bryan McPhail
 - Board referenced: Vapor Trail
+
+#### src/mame/capcom/cps1.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Paul Leaman
+- Board referenced: Capcom CPS-1 (sound CPU memory map, clocks, sound latch, speaker routes)
+
+#### src/mame/jaleco/megasys1.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Luca Elia, David Haywood
+- Board referenced: Jaleco Mega System 1 type A (sound CPU memory map, clocks, sound latch and interrupts, speaker routes)
+
+#### src/mame/capcom/1943.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Paul Leaman
+- Board referenced: Capcom 1943 (sound CPU memory map, clocks, sound latch, interrupts, speaker routes)
+
+#### src/mame/capcom/gng.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Pierpaolo Prazzoli
+- Board referenced: Capcom Ghosts'n Goblins (sound CPU memory map, clocks, sound latch, interrupts, speaker routes)
+
+#### src/mame/capcom/lwings.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Paul Leaman
+- Board referenced: Capcom Legendary Wings (sound CPU memory map, clocks, sound latch, interrupts, speaker routes)
+
+#### src/mame/capcom/1942.cpp, src/mame/capcom/nl_1942.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Paul Leaman, Couriersud
+- Board referenced: Capcom 1942 (sound CPU memory map, clocks, sound latches, interrupt timing, analog mixer)
+
+#### src/mame/shared/timeplt_a.cpp, src/mame/konami/timeplt.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original files): Nicola Salmoria
+- Board referenced: Konami Time Pilot (sound CPU memory map, clocks, command latch and interrupt, filters, speaker routes)
+
+#### src/mame/capcom/bionicc.cpp
+- License: BSD-3-Clause
+- Copyright holders (as listed in the original file): Steven Frew, Phil Stroffolino, Paul Leaman
+- Board referenced: Capcom Bionic Commando (sound CPU memory map, clocks, frame interrupt, speaker routes)
 
 #### src/mame/capcom/sf.cpp
 - License: BSD-3-Clause

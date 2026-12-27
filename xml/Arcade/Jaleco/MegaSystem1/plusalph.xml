@@ -1,0 +1,43 @@
+<chipestra>
+  <game id="plusalph" title="プラスアルファ" manufacturer="Jaleco"
+        machine="JALECO_MEGASYS1" variant="MEGASYS1A_BASE"
+        archive="plusalph" level_gain_db="-5.7">
+    <resources>
+      <rom name="sndcpu_even" file="pa-rom5.bin" size="65536" crc32="ddc2739b"/>
+      <rom name="sndcpu_odd" file="pa-rom6.bin" size="65536" crc32="f6f8a167"/>
+      <rom name="oki1a" file="pa-rom9.bin" size="131072" crc32="065364bd"/>
+      <rom name="oki1b" file="pa-rom10.bin" size="131072" crc32="395df3b2"/>
+      <rom name="oki2a" file="pa-rom7.bin" size="131072" crc32="9f5d800e"/>
+      <rom name="oki2b" file="pa-rom8.bin" size="131072" crc32="ae007750"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0xFF" type="control"/>
+      <track id="C08" title="Prelude to Triumph [Title] (凱旋序曲 [TITLE])" command="0x08" loops="false"/>
+      <track id="C1C" title="Credit" command="0x1c" loops="false"/>
+      <track id="C0D" title="Game Start 1" command="0x0d" loops="false"/>
+      <track id="C01" title="Dancing Girl in the Wind [Stage 1: Wind Country] (風の踊り子 [STAGE 1: WIND COUNTRY])" command="0x01"/>
+      <track id="C11" title="Extra Game" command="0x11"/>
+      <track id="C02" title="Into Blue [Stage 2: Sea Colony]" command="0x02"/>
+      <track id="C04" title="Bird Island [Stage 3: Flower Town]" command="0x04"/>
+      <track id="C0A" title="Sun Colors [Stage 4: Snow Country]" command="0x0a"/>
+      <track id="C05" title="Last Heart [Stage 5: Sand City]" command="0x05"/>
+      <track id="C0B" title="Alborada [Stage 6: Dark Sodom]" command="0x0b"/>
+      <track id="C0C" title="Neo Baroque [Stage 7: Eden]" command="0x0c"/>
+      <track id="C0E" title="Game Start 2" command="0x0e" loops="false"/>
+      <track id="C03" title="Boss Stage" command="0x03"/>
+      <track id="C09" title="Explosion [Boss Out]" command="0x09"/>
+      <track id="C0F" title="Ending Theme" command="0x0f"/>
+      <track id="C07" title="Continue" command="0x07"/>
+      <track id="C06" title="Game Over" command="0x06" loops="false"/>
+      <track id="C10" title="Harmonica for Peace [Unused]" command="0x10"/>
+      <track id="C15" title="Voice &quot;Ready, Go!&quot;" command="0x15" loops="false"/>
+      <track id="C16" title="Voice &quot;Lucky!&quot;" command="0x16" loops="false"/>
+      <track id="C17" title="Voice &quot;Congratulations!&quot;" command="0x17" loops="false"/>
+      <track id="C18" title="Voice &quot;1-Up&quot;" command="0x18" loops="false"/>
+      <track id="C19" title="Voice &quot;Laser&quot;" command="0x19" loops="false"/>
+      <track id="C1A" title="Voice &quot;Shot Up&quot;" command="0x1a" loops="false"/>
+      <track id="C1B" title="Voice &quot;Hyper&quot;" command="0x1b" loops="false"/>
+      <track id="C2D" title="Voice &quot;Ieiiei~&quot; (イェィイェィ～!)" command="0x2d" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

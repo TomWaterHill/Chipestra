@@ -1,0 +1,40 @@
+<chipestra>
+  <game id="twinspri" title="ティンクルスタースプライツ" manufacturer="ADK"
+        machine="SNK_NEOGEO" variant="NEOGEO_BASE"
+        archive="twinspri" level_gain_db="-6.5">
+    <resources>
+      <rom name="soundcpu" file="224-m1.m1" size="131072" crc32="364d6f96"/>
+      <rom name="adpcma1" file="224-v1.v1" size="4194304" crc32="ff57f088"/>
+      <rom name="adpcma2" file="224-v2.v2" size="2097152" crc32="7ad26599"/>
+    </resources>
+    <driver boot_commands="0xfc"/>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C02" title="Neo Geo Logo" command="0x02" loops="false"/>
+      <track id="C0F" title="Respiration (Opening 1)" command="0x0f" loops="false"/>
+      <track id="C08" title="Twinkle Star (Opening 2)" command="0x08" loops="false"/>
+      <track id="C1E" title="Character Select" command="0x1e"/>
+      <track id="C1C" title="Map Preview" command="0x1c"/>
+      <track id="C1F" title="Demo BGM 1" command="0x1f"/>
+      <track id="C04" title="Applicot Ground (Forrest 1 - Yan YanYung)" command="0x04"/>
+      <track id="C05" title="Holidays (Forrest 2 - Realy Till)" command="0x05"/>
+      <track id="C19" title="Won" command="0x19" loops="false"/>
+      <track id="C22" title="Challenger Appeared" command="0x22" loops="false"/>
+      <track id="C1B" title="Versus Game" command="0x1b" loops="false"/>
+      <track id="C10" title="Disagreeable (Achelis 1 - Nanja Monja)" command="0x10"/>
+      <track id="C11" title="Curiouser and Curiouser (Achelis 2 - Kim)" command="0x11"/>
+      <track id="C0B" title="Love Me (Cloudia 1 - Arthur Schmitt)" command="0x0b"/>
+      <track id="C21" title="Love So &quot;Radio Active Mix&quot; (Cloudia 2 - Tinker &amp; Linker)" command="0x21"/>
+      <track id="C13" title="Like Sisters Like (Freezia 1 - Macky &amp; Pentell)" command="0x13"/>
+      <track id="C12" title="Both You and Me (Freezia 2 - Griffon)" command="0x12"/>
+      <track id="C1A" title="Demo BGM 2" command="0x1a"/>
+      <track id="C06" title="Rosselian (Mevious Castle 1 - Dark Ran)" command="0x06"/>
+      <track id="C07" title="Neo Life (Mevious Castle 2 - Mevious)" command="0x07"/>
+      <track id="C0C" title="Love will never Die (Wonder World - Queen Memory)" command="0x0c"/>
+      <track id="C20" title="Longing / Re-Birth (Ending / Credits)" command="0x20"/>
+      <track id="C1D" title="Rating" command="0x1d" loops="false"/>
+      <track id="C0A" title="Continue" command="0x0a" loops="false"/>
+      <track id="C18" title="Game Over" command="0x18" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

@@ -1,0 +1,35 @@
+<chipestra>
+  <game id="sonicwi" title="ソニックウイングス" manufacturer="Video System"
+        machine="VSYSTEM_AEROFIGHTERS" variant="AEROFIGHTERS_BASE"
+        archive="aerofgt" level_gain_db="1.3">
+    <resources>
+      <rom name="soundcpu" file="2.153" size="131072" crc32="a1ef64ec"/>
+      <rom name="adpcma1" file="it-19-06" size="1048576" crc32="cdbbdb1d"/>
+      <rom name="adpcmb" file="it-19-01" size="262144" crc32="6d42723d"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C30" title="Opening (オープニング)" command="0x30" loops="false"/>
+      <track id="C39" title="Pilot Select (パイロットセレクト)" command="0x39"/>
+      <track id="C20" title="Mediterranean (地中海ステージ)" command="0x20"/>
+      <track id="C28" title="Boss (ボス)" command="0x28"/>
+      <track id="C32" title="Stage Clear (ステージクリア)" command="0x32" loops="false"/>
+      <track id="C21" title="America (アメリカステージ)" command="0x21"/>
+      <track id="C22" title="NATO (England) (NATO(イギリス)ステージ)" command="0x22"/>
+      <track id="C23" title="Russia (ロシアステージ)" command="0x23"/>
+      <track id="C24" title="Middle East (中東ステージ)" command="0x24"/>
+      <track id="C25" title="Japan (日本ステージ)" command="0x25"/>
+      <track id="C26" title="Sweden (スウェーデンステージ)" command="0x26"/>
+      <track id="C29" title="Final Boss (最終ボス)" command="0x29"/>
+      <track id="C33" title="Ending (Dramatic) (エンディング ドラマチック編)" command="0x33" loops="false"/>
+      <track id="C34" title="Ending (Serious) (エンディング シリアス編)" command="0x34" loops="false"/>
+      <track id="C35" title="Ending (Heartwarming) (エンディング ほのぼの編)" command="0x35" loops="false"/>
+      <track id="C36" title="Ending (Fanatic) (エンディング オタッキー編)" command="0x36" loops="false"/>
+      <track id="C37" title="Ending (Japan) (エンディング 日本編)" command="0x37" loops="false"/>
+      <track id="C38" title="Bad Ending (バッドエンディング)" command="0x38" loops="false"/>
+      <track id="C3A" title="Name Entry (ネームエントリー)" command="0x3a"/>
+      <track id="C2A" title="Unused 1 (未使用曲1)" command="0x2a"/>
+      <track id="C31" title="Unused 2 (未使用曲2)" command="0x31" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

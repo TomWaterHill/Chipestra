@@ -1,0 +1,36 @@
+<chipestra>
+  <game id="forgottn" title="フォゴットンワールド" manufacturer="Capcom"
+        machine="CAPCOM_CPS1" variant="CPS1_BASE"
+        archive="forgottn" level_gain_db="-5.7">
+    <resources>
+      <rom name="soundcpu" file="lw_37.13c" size="65536" crc32="59df2a63"/>
+      <rom name="oki0" file="lw-03u.12e" size="131072" crc32="807d051f"/>
+      <rom name="oki1" file="lw-04u.13e" size="131072" crc32="e6cd098e"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0xFF" type="control"/>
+      <track id="C00" title="Credit (クレジット)" command="0x00" loops="false"/>
+      <track id="C01" title="Opening" command="0x01" loops="false"/>
+      <track id="C02" title="Round 1 BGM (Dust World #1)" command="0x02"/>
+      <track id="C03" title="Round 2 BGM (Dust World #2)" command="0x03"/>
+      <track id="C04" title="Round 3 BGM (Dust World #3)" command="0x04"/>
+      <track id="C05" title="Round 4 BGM (Pyramid World #1)" command="0x05"/>
+      <track id="C06" title="Round 5 BGM (Pyramid World #2)" command="0x06"/>
+      <track id="C07" title="Round 6 BGM (Pyramid World #3)" command="0x07"/>
+      <track id="C12" title="Shoppin'" command="0x12"/>
+      <track id="C08" title="Round 7 BGM (Ethereous World #1)" command="0x08"/>
+      <track id="C09" title="Round 8 BGM (Ethereous World #2)" command="0x09"/>
+      <track id="C0A" title="Round 9 BGM (Ethereous World #3)" command="0x0a"/>
+      <track id="C0B" title="Mid Boss A &lt;Outside>" command="0x0b"/>
+      <track id="C0C" title="Mid Boss B &lt;Inside>" command="0x0c"/>
+      <track id="C0D" title="Boss" command="0x0d"/>
+      <track id="C0E" title="Last Round Boss (Bios)" command="0x0e"/>
+      <track id="C0F" title="Round Clear" command="0x0f" loops="false"/>
+      <track id="C14" title="Ending" command="0x14" loops="false"/>
+      <track id="C10" title="Staff Roll" command="0x10" loops="false"/>
+      <track id="C13" title="Game Over" command="0x13" loops="false"/>
+      <track id="C15" title="Not on CD 1 (未使用 1)" command="0x15" loops="false"/>
+      <track id="C16" title="Not on CD 2 (未使用 2)" command="0x16" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

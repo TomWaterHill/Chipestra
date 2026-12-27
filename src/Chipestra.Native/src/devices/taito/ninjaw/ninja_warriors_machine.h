@@ -86,12 +86,33 @@ public:
     //    left output goes to the left speaker and its right output to the right speaker, each
     //    with gain 1.0, and the SSG goes to both speakers with gain 0.75. The Z80's writes to
     //    0xE400-0xE403 are ignored by that board. The SSG has its resting DC removed.
-    enum class Mix { NinjaWarriors, TaitoF2 };
+    //  Mono: a cabinet with one speaker (Air System, B System, H System). The speaker gets every output the chip
+    //    drives, at the machine configuration's route gain; it is played on both player speakers. 0xE400-0xE403 are
+    //    ignored. The SSG has its resting DC removed.
+    //  Othunder: as NinjaWarriors, but a gain is the low five bits of the value in steps of 1/31 (whole percents), and
+    //    the SSG goes to both speakers, each through the mean of the two gains of that side.
+    //  TaitoZ: a cabinet with a front and a rear speaker, each mono, and one for the low frequencies. 0xE400-0xE403
+    //    are gains of value/255 from the chip's left and right to the rear and the front. Both player speakers get the
+    //    mean of the front and the rear speaker; the SSG, which goes to the low-frequency speaker, stays silent.
+    enum class Mix { NinjaWarriors, TaitoF2, Mono, Othunder, TaitoZ };
+
+    // What differs between the boards that share this sound CPU program layout.
+    struct Board {
+        Mix mix = Mix::NinjaWarriors;
+        float chipRoute = 1.0f;          // Mono and TaitoZ: route gain of the chip's left and right outputs
+        float ssgRoute = 0.75f;          // Mono and Othunder: route gain of the SSG
+        bool masterHandshake = true;     // false: no commands at boot; every change of song restarts the board
+        std::uint8_t bankMask = 0x07;    // number of 16KB ROM banks, less one
+        int rotarySwitch = -1;           // the byte read at 0xEA00, or -1 when nothing is wired there
+        std::uint8_t bootCommand = 0;    // without a handshake: the command the game sends once after power-on
+    };
 
     explicit NinjaWarriorsMachine(std::vector<std::uint8_t> audiocpu_rom,
                                   std::vector<std::uint8_t> adpcmARom = {},
                                   std::vector<std::uint8_t> adpcmBRom = {},
                                   Mix mix = Mix::NinjaWarriors);
+    NinjaWarriorsMachine(std::vector<std::uint8_t> audiocpu_rom, std::vector<std::uint8_t> adpcmARom,
+                         std::vector<std::uint8_t> adpcmBRom, const Board& board);
     ~NinjaWarriorsMachine() override;
 
     void Initialize() override;
@@ -163,7 +184,10 @@ private:
     //   port 1: chip left -> left speaker, port 0: chip left -> right speaker,
     //   port 3: chip right -> left speaker, port 2: chip right -> right speaker.
     int pan_percent_[4] = {100, 100, 100, 100};
-    Mix mix_;
+    std::uint8_t pan_raw_[4] = {0x1f, 0x1f, 0x1f, 0x1f};  // Othunder: the five bits as written
+    std::uint8_t pan_value_[4] = {0xff, 0xff, 0xff, 0xff};  // TaitoZ: the bytes as written
+    Board board_;
+    bool command_sent_ = false;  // boards without a handshake: a command was sent since the last restart
 
     std::vector<LogicalChannel> channels_;
     // Gap between the STOP and the next command when switching songs.
@@ -196,6 +220,8 @@ private:
     LogicalChannelSink* render_sink_ = nullptr;  // the sink of the Render() call in progress
     static int PanPercentOf(std::uint8_t value);
     void RunBootWarmup();
+    // Without a handshake: waits for the sound program to start and sends the board's boot command.
+    void SendBootCommand();
     // Substitutes for the real master's boot handshake (0xEF -> gap -> 0x5A -> gap
     // -> 0x3B -> gap -> STOP); called after RunBootWarmup() in Initialize()/Reset().
     void SendMasterBootHandshake();

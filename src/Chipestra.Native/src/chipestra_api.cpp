@@ -70,6 +70,10 @@ struct ChipestraInstanceOpaque {
 
     State state = State::Created;
     std::unique_ptr<IMachine> machine;
+    // What the Machine was built from, for chipestra_reset_machine to build it again.
+    std::string machine_id;
+    std::string variant_id;
+    MachineResources resources;
     std::unique_ptr<IAudioOutput> output;
     // The mix format a failed chipestra_select_wasapi_shared_output rejected
     // (CHIPESTRA_E_UNSUPPORTED_FORMAT), for chipestra_get_audio_output_format.
@@ -222,6 +226,9 @@ extern "C" ChipestraResult chipestra_load_machine(ChipestraHandle handle, const 
         }
         machine->Initialize();
         handle->machine = std::move(machine);
+        handle->machine_id = machine_id;
+        handle->variant_id = variant_id;
+        handle->resources = std::move(machineResources);
         handle->state = ChipestraInstanceOpaque::State::MachineLoaded;
         return CHIPESTRA_OK;
     } catch (...) {
@@ -247,6 +254,7 @@ extern "C" ChipestraResult chipestra_unload_machine(ChipestraHandle handle) noex
         result = CHIPESTRA_E_INTERNAL;
     }
     handle->machine.reset();
+    handle->resources = MachineResources{};
     handle->state = ChipestraInstanceOpaque::State::Created;
     return result;
 }
@@ -258,12 +266,40 @@ extern "C" ChipestraResult chipestra_reset_machine(ChipestraHandle handle) noexc
     if (!IsLiveInstance(handle)) {
         return CHIPESTRA_E_INVALID_STATE;
     }
-    if (handle->state != ChipestraInstanceOpaque::State::MachineLoaded) {
+    // Also allowed with an output selected while nothing plays or is paused: no thread renders the Machine then.
+    if (handle->state != ChipestraInstanceOpaque::State::MachineLoaded &&
+        handle->state != ChipestraInstanceOpaque::State::Ready) {
         return CHIPESTRA_E_INVALID_STATE;
     }
 
     try {
-        handle->machine->Reset();
+        // The Machine is built again rather than reset in place, so that nothing of what it played before (chip
+        // registers, envelope and oscillator phases, work RAM) can be heard in what it plays next.
+        auto machine = DefaultMachineRegistry().Create(MachineId(handle->machine_id), VariantId(handle->variant_id),
+                                                       handle->resources);
+        if (!machine) {
+            return CHIPESTRA_E_INTERNAL;
+        }
+        machine->Initialize();
+        std::unique_ptr<IMachine> previous;
+        {
+            // The user's channel settings stay.
+            std::lock_guard<std::mutex> lock(handle->channels_mutex);
+            const std::vector<LogicalChannel>& before = handle->machine->LogicalChannels();
+            std::vector<LogicalChannel>& after = machine->LogicalChannels();
+            for (std::size_t i = 0; i < before.size() && i < after.size(); ++i) {
+                after[i].Mute = before[i].Mute;
+                after[i].Gain = before[i].Gain;
+                if (before[i].PanOverridden) {
+                    after[i].Pan = before[i].Pan;
+                    after[i].PanOverridden = true;
+                }
+            }
+            previous = std::move(handle->machine);
+            handle->machine = std::move(machine);
+        }
+        previous->Shutdown();
+        handle->sink = LogicalChannelSink{};
         handle->resampler.Reset();
         return CHIPESTRA_OK;
     } catch (...) {

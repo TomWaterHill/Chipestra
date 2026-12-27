@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <string>
 
 namespace {
 
@@ -43,5 +44,21 @@ NinjaWarriorsSoundRoms AssembleNinjaWarriorsSoundRoms(const MachineResources& re
         roms.AdpcmBSamples.assign(adpcmb->Data(), adpcmb->Data() + adpcmb->Size());
     }
 
+    return roms;
+}
+
+NinjaWarriorsSoundRoms AssembleTaitoYm2610SoundRoms(const MachineResources& resources) {
+    NinjaWarriorsSoundRoms roms;
+    if (const ResolvedResource* soundcpu = resources.Find("soundcpu")) {
+        roms.AudioCpuProgram.assign(soundcpu->Data(), soundcpu->Data() + soundcpu->Size());
+    }
+    for (int chunk = 1; chunk <= 8; ++chunk) {
+        const ResolvedResource* part = resources.Find("adpcma" + std::to_string(chunk));
+        if (part == nullptr) break;
+        roms.AdpcmASamples.insert(roms.AdpcmASamples.end(), part->Data(), part->Data() + part->Size());
+    }
+    if (const ResolvedResource* adpcmb = resources.Find("adpcmb")) {
+        roms.AdpcmBSamples.assign(adpcmb->Data(), adpcmb->Data() + adpcmb->Size());
+    }
     return roms;
 }

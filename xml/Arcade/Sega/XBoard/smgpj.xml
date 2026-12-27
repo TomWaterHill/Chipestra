@@ -1,0 +1,26 @@
+<chipestra>
+  <game id="smgpj" title="スーパーモナコGP" manufacturer="Sega" machine="SEGA_XBOARD" variant="XBOARD_BASE"
+        archive="smgp" level_gain_db="3.5">
+    <resources>
+      <rom name="soundcpu" file="epr-12436.17" size="65536" crc32="16ec5f0a"/>
+      <rom name="pcm1" file="mpr-12437.11" size="131072" crc32="a1c7e712"/>
+      <rom name="pcm2" file="mpr-12438.12" size="131072" crc32="6573d46b"/>
+      <rom name="pcm3" file="mpr-12439.13" size="131072" crc32="13bf6de5"/>
+      <rom name="rear_soundcpu" file="epr-12535.8" size="65536" crc32="80453597"/>
+      <rom name="rear_pcm1" file="mpr-12437.20" size="131072" crc32="a1c7e712"/>
+      <rom name="rear_pcm2" file="mpr-12438.21" size="131072" crc32="6573d46b"/>
+      <rom name="rear_pcm3" file="mpr-12439.22" size="131072" crc32="13bf6de5"/>
+    </resources>
+    <tracks>
+      <track id="C00" title="Music Stop" command="0x00" type="control"/>
+      <track id="C81" title="アドバタイズ時BGM" command="0x81"/>
+      <track id="C86" title="F1テーマ" command="0x86" loops="false"/>
+      <track id="C85" title="予選通過" command="0x85" loops="false"/>
+      <track id="C83" title="ファンファーレ" command="0x83" loops="false"/>
+      <track id="C84" title="セカンドレース" command="0x84" loops="false"/>
+      <track id="C88" title="表彰" command="0x88" loops="false"/>
+      <track id="C82" title="ネームエントリー" command="0x82"/>
+      <track id="C87" title="ゲームオーバー" command="0x87" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

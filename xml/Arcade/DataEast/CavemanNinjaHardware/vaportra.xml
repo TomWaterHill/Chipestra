@@ -7,7 +7,7 @@
       <rom name="oki2"     file="fj05" size="131072" crc32="39cda2b5"/>
     </resources>
     <tracks>
-      <track id="1"  title="STOP"                                      command="0x00" type="control"/>
+      <track id="1"  title="Music Stop"                                      command="0x00" type="control"/>
       <track id="2"  title="NIGHTMARE -LAGNAROK- (IDOL)"               command="0x04"/>
       <track id="3"  title="TAKEOFF (START)"                           command="0x05"/>
       <track id="4"  title="VAPOR TRAIL (BGM1)"                        command="0x06"/>

@@ -36,6 +36,12 @@
 #include "devices/sega/pcmboard/segapcm_board_machine.h"
 #include "devices/sega/xboard/xboard_machine.h"
 #include "devices/sega/xboard/xboard_rom_layout.h"
+#include "devices/capcom/bionicc/bionic_commando_machine.h"
+#include "devices/capcom/c1942/capcom_1942_machine.h"
+#include "devices/capcom/cps1/cps1_machine.h"
+#include "devices/konami/timeplt/timeplt_machine.h"
+#include "devices/capcom/ym2203x2/capcom_2203_machine.h"
+#include "devices/jaleco/megasys1/megasys1_machine.h"
 #include "devices/capcom/sf/sf_machine.h"
 #include "devices/capcom/sf/sf_rom_layout.h"
 #include "devices/sega/model1/model1_machine.h"
@@ -46,6 +52,7 @@
 #include "devices/taito/metalblk/metalblack_rom_layout.h"
 #include "devices/taito/ninjaw/ninja_warriors_machine.h"
 #include "devices/taito/ninjaw/ninja_warriors_rom_layout.h"
+#include "devices/z80_ym2610/z80_ym2610_machine.h"
 #include "test_machine.h"
 
 #include <array>
@@ -88,7 +95,8 @@ MachineRegistry BuildDefaultRegistry() {
     // not-yet-playable XBoardMachine (ROM buffers left empty).
     xboard_def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
         XBoardSoundRoms roms = AssembleXBoardSoundRoms(resources);
-        return std::make_unique<XBoardMachine>(std::move(roms.Z80Program), std::move(roms.SegaPcmSamples));
+        return std::make_unique<XBoardMachine>(std::move(roms.Z80Program), std::move(roms.SegaPcmSamples),
+                                               std::move(roms.RearZ80Program), std::move(roms.RearSegaPcmSamples));
     };
     registry.Register(std::move(xboard_def));
 
@@ -101,6 +109,9 @@ MachineRegistry BuildDefaultRegistry() {
     // The same board in the games that run on it after Out Run (Super Hang-On, Turbo OutRun).
     outrun_def.Variants.push_back(MachineVariant{VariantId("SHANGON_BOARD"), "Super Hang-On"});
     outrun_def.Variants.push_back(MachineVariant{VariantId("TOUTRUN_BOARD"), "Turbo OutRun"});
+    // Enduro Racer's version with a YM2151: a Z80, a YM2151 and a SegaPCM (in MAME, segahang.cpp
+    // sound_board_2151, with the routes 0.30 and 0.70).
+    outrun_def.Variants.push_back(MachineVariant{VariantId("ENDUROR_YM2151"), "Enduro Racer (YM2151)"});
     // Same pattern as SEGA_XBOARD: the game XML declares the resources
     // ("soundcpu"/"pcm1".."pcm6"); an empty `resources` constructs a
     // not-yet-playable OutRunMachine.
@@ -111,6 +122,11 @@ MachineRegistry BuildDefaultRegistry() {
                                                          192000, 66'611, 8, 184, 0x80};
         static constexpr SegaPcmBoardConfig kTurboOutRun{4'000'000, false, SegaPcmDeviceAdapter::kBank512, 0x10000,
                                                          192000 / 4, 31'740, 1, 0, 0x00};
+        // Enduro Racer's main processor writes eight bytes at each frame, the request or 0x80 first, 97 Z80 cycles
+        // apart (measured in a recording of the original board; the engine's values, the other seven, are left at 0).
+        static constexpr SegaPcmBoardConfig kEnduroRacer{4'000'000, true, SegaPcmDeviceAdapter::kBank512, 0x10000,
+                                                         192000 / 4, 66'705, 8, 97, 0x80};
+        if (variant == VariantId("ENDUROR_YM2151")) return SegaPcmBoardMachine::Create(kEnduroRacer, resources);
         if (variant == VariantId("SHANGON_BOARD")) return SegaPcmBoardMachine::Create(kSuperHangOn, resources);
         if (variant == VariantId("TOUTRUN_BOARD")) return SegaPcmBoardMachine::Create(kTurboOutRun, resources);
         OutRunSoundRoms roms = AssembleOutRunSoundRoms(resources);
@@ -251,6 +267,141 @@ MachineRegistry BuildDefaultRegistry() {
     };
     registry.Register(std::move(sf_def));
 
+    MachineDefinition cps1_def;
+    cps1_def.Id = MachineId("CAPCOM_CPS1");
+    cps1_def.DisplayName = "CPS-1";
+    cps1_def.Category = MachineCategory::Arcade;
+    cps1_def.Manufacturer = "Capcom";
+    cps1_def.Variants.push_back(MachineVariant{VariantId("CPS1_BASE"), "Base"});
+    cps1_def.Variants.push_back(MachineVariant{VariantId("CPS_CHANGER"), "CPS Changer"});
+    // The game XML declares "soundcpu" (the Z80's 64KB program) and the sample ROMs "oki0" and "oki1" (128KB each;
+    // a board may have none).
+    cps1_def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        std::vector<std::uint8_t> program;
+        std::vector<std::uint8_t> samples;
+        if (const ResolvedResource* soundcpu = resources.Find("soundcpu")) {
+            program.assign(soundcpu->Data(), soundcpu->Data() + soundcpu->Size());
+        }
+        for (const char* name : {"oki0", "oki1"}) {
+            if (const ResolvedResource* rom = resources.Find(name)) {
+                samples.insert(samples.end(), rom->Data(), rom->Data() + rom->Size());
+            }
+        }
+        const Cps1Machine::Latches latches =
+            variant == VariantId("CPS_CHANGER") ? Cps1Machine::Latches::Changer : Cps1Machine::Latches::Arcade;
+        return std::make_unique<Cps1Machine>(std::move(program), std::move(samples), latches);
+    };
+    registry.Register(std::move(cps1_def));
+
+    // The boards with a Z80 and two YM2203. The game XML declares "soundcpu" (the Z80's 32KB program).
+    struct Capcom2203Board {
+        const char* id;
+        const char* name;
+        const char* variant;
+        const Capcom2203Machine::Board* board;
+    };
+    for (const Capcom2203Board& entry :
+         {Capcom2203Board{"CAPCOM_1943", "1943", "1943_BASE", &Capcom2203Machine::kBoard1943},
+          Capcom2203Board{"CAPCOM_GNG", "Ghosts'n Goblins", "GNG_BASE", &Capcom2203Machine::kBoardGng},
+          Capcom2203Board{"CAPCOM_LWINGS", "Legendary Wings", "LWINGS_BASE", &Capcom2203Machine::kBoardLwings}}) {
+        MachineDefinition def;
+        def.Id = MachineId(entry.id);
+        def.DisplayName = entry.name;
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Capcom";
+        def.Variants.push_back(MachineVariant{VariantId(entry.variant), "Base"});
+        const Capcom2203Machine::Board* board = entry.board;
+        def.Factory = [board](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            std::vector<std::uint8_t> program;
+            if (const ResolvedResource* soundcpu = resources.Find("soundcpu")) {
+                program.assign(soundcpu->Data(), soundcpu->Data() + soundcpu->Size());
+            }
+            return std::make_unique<Capcom2203Machine>(*board, std::move(program));
+        };
+        registry.Register(std::move(def));
+    }
+
+    // The game XML declares "soundcpu" (the Z80's program).
+    MachineDefinition timeplt_def;
+    timeplt_def.Id = MachineId("KONAMI_TIMEPILOT");
+    timeplt_def.DisplayName = "Time Pilot";
+    timeplt_def.Category = MachineCategory::Arcade;
+    timeplt_def.Manufacturer = "Konami";
+    timeplt_def.Variants.push_back(MachineVariant{VariantId("TIMEPILOT_BASE"), "Base"});
+    timeplt_def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        std::vector<std::uint8_t> program;
+        if (const ResolvedResource* soundcpu = resources.Find("soundcpu")) {
+            program.assign(soundcpu->Data(), soundcpu->Data() + soundcpu->Size());
+        }
+        return std::make_unique<TimePilotMachine>(std::move(program));
+    };
+    registry.Register(std::move(timeplt_def));
+
+    // "soundcpu" (the Z80's program) and "irqprom" (the interrupt timing PROM).
+    MachineDefinition c1942_def;
+    c1942_def.Id = MachineId("CAPCOM_1942");
+    c1942_def.DisplayName = "1942";
+    c1942_def.Category = MachineCategory::Arcade;
+    c1942_def.Manufacturer = "Capcom";
+    c1942_def.Variants.push_back(MachineVariant{VariantId("1942_BASE"), "Base"});
+    c1942_def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        std::vector<std::uint8_t> program;
+        std::vector<std::uint8_t> prom;
+        if (const ResolvedResource* soundcpu = resources.Find("soundcpu")) {
+            program.assign(soundcpu->Data(), soundcpu->Data() + soundcpu->Size());
+        }
+        if (const ResolvedResource* irq = resources.Find("irqprom")) {
+            prom.assign(irq->Data(), irq->Data() + irq->Size());
+        }
+        return std::make_unique<Capcom1942Machine>(std::move(program), std::move(prom));
+    };
+    registry.Register(std::move(c1942_def));
+
+    MachineDefinition bionic_def;
+    bionic_def.Id = MachineId("CAPCOM_BIONICC");
+    bionic_def.DisplayName = "Bionic Commando";
+    bionic_def.Category = MachineCategory::Arcade;
+    bionic_def.Manufacturer = "Capcom";
+    bionic_def.Variants.push_back(MachineVariant{VariantId("BIONICC_BASE"), "Base"});
+    bionic_def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        std::vector<std::uint8_t> program;
+        if (const ResolvedResource* soundcpu = resources.Find("soundcpu")) {
+            program.assign(soundcpu->Data(), soundcpu->Data() + soundcpu->Size());
+        }
+        return std::make_unique<BionicCommandoMachine>(std::move(program));
+    };
+    registry.Register(std::move(bionic_def));
+
+    MachineDefinition ms1_def;
+    ms1_def.Id = MachineId("JALECO_MEGASYS1");
+    ms1_def.DisplayName = "Mega System 1";
+    ms1_def.Category = MachineCategory::Arcade;
+    ms1_def.Manufacturer = "Jaleco";
+    ms1_def.Variants.push_back(MachineVariant{VariantId("MEGASYS1A_BASE"), "Type A"});
+    // The game XML declares the sound CPU's program as two byte lanes ("sndcpu_even", "sndcpu_odd") and the samples of
+    // the two M6295 as "oki1a"/"oki1b" and "oki2a"/"oki2b" (the "b" files are optional).
+    ms1_def.Factory = [](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        std::vector<std::uint8_t> program(Megasys1Machine::kProgramSize, 0);
+        const ResolvedResource* even = resources.Find("sndcpu_even");
+        const ResolvedResource* odd = resources.Find("sndcpu_odd");
+        for (std::size_t i = 0; i < program.size() / 2; ++i) {
+            if (even != nullptr && i < even->Size()) program[2 * i] = even->Data()[i];
+            if (odd != nullptr && i < odd->Size()) program[2 * i + 1] = odd->Data()[i];
+        }
+        const auto samples = [&resources](const char* first, const char* second) {
+            std::vector<std::uint8_t> rom;
+            for (const char* name : {first, second}) {
+                if (const ResolvedResource* part = resources.Find(name)) {
+                    rom.insert(rom.end(), part->Data(), part->Data() + part->Size());
+                }
+            }
+            return rom;
+        };
+        return std::make_unique<Megasys1Machine>(std::move(program), samples("oki1a", "oki1b"),
+                                                 samples("oki2a", "oki2b"));
+    };
+    registry.Register(std::move(ms1_def));
+
     MachineDefinition model1_def;
     model1_def.Id = MachineId("SEGA_MODEL1");
     model1_def.DisplayName = "Model 1";
@@ -343,6 +494,92 @@ MachineRegistry BuildDefaultRegistry() {
                                                        NinjaWarriorsMachine::Mix::TaitoF2);
     };
     registry.Register(std::move(metalblack_def));
+
+    // The other Taito boards with a Z80, a YM2610 and a TC0140SYT. The route gains are those of the MAME machine
+    // configurations; the bank mask is the size of the sound program.
+    const auto addTaito = [&registry](const char* id, const char* variant, const char* name,
+                                      NinjaWarriorsMachine::Board board) {
+        MachineDefinition def;
+        def.Id = MachineId(id);
+        def.DisplayName = name;
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = "Taito";
+        def.Variants.push_back(MachineVariant{VariantId(variant), "Base"});
+        def.Factory = [board](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            NinjaWarriorsSoundRoms roms = AssembleTaitoYm2610SoundRoms(resources);
+            NinjaWarriorsMachine::Board built = board;
+            if (roms.AudioCpuProgram.size() == 0x20000) built.bankMask = 0x07;
+            return std::make_unique<NinjaWarriorsMachine>(std::move(roms.AudioCpuProgram),
+                                                           std::move(roms.AdpcmASamples),
+                                                           std::move(roms.AdpcmBSamples), built);
+        };
+        registry.Register(std::move(def));
+    };
+    using TaitoMix = NinjaWarriorsMachine::Mix;
+    addTaito("TAITO_AIRSYSTEM", "AIRSYSTEM_BASE", "Air System", {TaitoMix::Mono, 0.60f, 0.90f, false, 0x03, -1, 0xEF});
+    addTaito("TAITO_BSYSTEM", "BSYSTEM_BASE", "B System", {TaitoMix::Mono, 1.0f, 0.75f, false, 0x03, -1, 0xEF});
+    addTaito("TAITO_HSYSTEM", "HSYSTEM_BASE", "H System", {TaitoMix::Mono, 1.0f, 0.75f, false, 0x03, -1, 0xEF});
+    addTaito("TAITO_LSYSTEM", "LSYSTEM_BASE", "L System", {TaitoMix::Mono, 1.0f, 0.75f, false, 0x03, -1, 0xEF});
+    // The rotary switch read by the sound program selects the separation; 0x07 ("maximum") is the factory setting.
+    addTaito("TAITO_OTHUNDER", "OTHUNDER_BASE", "Operation Thunderbolt",
+             {TaitoMix::Othunder, 1.0f, 0.75f, false, 0x03, 0x07, 0xEF});
+
+    // The Z System games differ in the route gain of the YM2610, 1.0 (Chase H.Q.) or 2.0 (Continental Circus, Night
+    // Striker), so each has its variant.
+    MachineDefinition zsystem_def;
+    zsystem_def.Id = MachineId("TAITO_ZSYSTEM");
+    zsystem_def.DisplayName = "Z System";
+    zsystem_def.Category = MachineCategory::Arcade;
+    zsystem_def.Manufacturer = "Taito";
+    zsystem_def.Variants.push_back(MachineVariant{VariantId("ZSYSTEM_BASE"), "Base"});
+    zsystem_def.Variants.push_back(MachineVariant{VariantId("ZSYSTEM_GAIN2"), "Route gain 2"});
+    zsystem_def.Factory = [](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        NinjaWarriorsSoundRoms roms = AssembleTaitoYm2610SoundRoms(resources);
+        NinjaWarriorsMachine::Board board{NinjaWarriorsMachine::Mix::TaitoZ, 1.0f, 0.0f, false, 0x03, -1, 0xEF};
+        if (variant == VariantId("ZSYSTEM_GAIN2")) board.chipRoute = 2.0f;
+        if (roms.AudioCpuProgram.size() == 0x20000) board.bankMask = 0x07;
+        return std::make_unique<NinjaWarriorsMachine>(std::move(roms.AudioCpuProgram), std::move(roms.AdpcmASamples),
+                                                       std::move(roms.AdpcmBSamples), board);
+    };
+    registry.Register(std::move(zsystem_def));
+
+    // Boards with a Z80 and a YM2610 on the Z80's I/O ports. The routes are those of the MAME machine
+    // configurations; the mono ones send every chip output to both speakers.
+    const auto addZ80Ym2610 = [&registry](const char* id, const char* variant, const char* name,
+                                          const char* manufacturer, Z80Ym2610Machine::Board board) {
+        MachineDefinition def;
+        def.Id = MachineId(id);
+        def.DisplayName = name;
+        def.Category = MachineCategory::Arcade;
+        def.Manufacturer = manufacturer;
+        def.Variants.push_back(MachineVariant{VariantId(variant), "Base"});
+        def.Factory = [board](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            NinjaWarriorsSoundRoms roms = AssembleTaitoYm2610SoundRoms(resources);
+            // A board with no separate ADPCM-B ROM reads those samples from the ADPCM-A ROMs.
+            if (roms.AdpcmBSamples.empty()) roms.AdpcmBSamples = roms.AdpcmASamples;
+            Z80Ym2610Machine::Board withBoot = board;
+            if (const ResolvedResource* xml = resources.Find("driver_xml")) {
+                std::string error;
+                if (!Z80Ym2610Machine::ParseBootCommands(
+                        std::string(reinterpret_cast<const char*>(xml->Data()), xml->Size()), withBoot.bootCommands,
+                        &error)) {
+                    throw std::runtime_error("Z80 + YM2610 board: " + error);
+                }
+            }
+            return std::make_unique<Z80Ym2610Machine>(std::move(roms.AudioCpuProgram), std::move(roms.AdpcmASamples),
+                                                      std::move(roms.AdpcmBSamples), withBoot);
+        };
+        registry.Register(std::move(def));
+    };
+    using Z80Map = Z80Ym2610Machine::Map;
+    addZ80Ym2610("SNK_NEOGEO", "NEOGEO_BASE", "Neo Geo", "SNK",
+                 {Z80Map::NeoGeo, 4'000'000, {0.98f, 0.0f, 0.0f, 0.98f, 0.84f, 0.84f}});
+    addZ80Ym2610("PSIKYO_GUNBIRD", "GUNBIRD_BASE", "Gunbird", "Psikyo",
+                 {Z80Map::Psikyo, 8'000'000, {0.55f, 0.55f, 0.55f, 0.55f, 0.55f, 0.55f}});
+    // MAME 0.289 lists the FM routes of this board crossed, unlike every other board of the same driver; the usual
+    // wiring (left to left, right to right) is used.
+    addZ80Ym2610("VSYSTEM_AEROFIGHTERS", "AEROFIGHTERS_BASE", "Aero Fighters", "Video System",
+                 {Z80Map::VideoSystem, 4'000'000, {1.0f, 0.0f, 0.0f, 1.0f, 0.75f, 0.75f}});
 
     MachineDefinition vaportrail_def;
     vaportrail_def.Id = MachineId("DATAEAST_VAPORTRAIL");
@@ -452,13 +689,15 @@ MachineRegistry BuildDefaultRegistry() {
         const char* display_name;
         const char* variant;
         NamcoMappyMachine::Board board;
+        const char* second_variant = nullptr;  // a second board of the same system, told apart by the variant
+        NamcoMappyMachine::Board second_board = NamcoMappyMachine::Board::Mappy;
     };
     static constexpr MappyBoard kMappyBoards[] = {
         {"NAMCO_SUPERPAC", "Super Pac-Man", "SUPERPAC_BASE", NamcoMappyMachine::Board::Mappy},
         {"NAMCO_MAPPY", "Mappy", "MAPPY_BASE", NamcoMappyMachine::Board::Mappy},
         {"NAMCO_GAPLUS", "Gaplus", "GAPLUS_BASE", NamcoMappyMachine::Board::Gaplus},
-        {"NAMCO_TOYPOP", "Toypop", "TOYPOP_BASE", NamcoMappyMachine::Board::Toypop},
-        {"NAMCO_LIBLRABL", "Libble Rabble", "LIBLRABL_BASE", NamcoMappyMachine::Board::Liblrabl},
+        {"NAMCO_LIBLRABL", "Libble Rabble", "LIBLRABL_BASE", NamcoMappyMachine::Board::Liblrabl, "TOYPOP_BASE",
+         NamcoMappyMachine::Board::Toypop},
     };
     for (const MappyBoard& entry : kMappyBoards) {
         MachineDefinition def;
@@ -467,8 +706,10 @@ MachineRegistry BuildDefaultRegistry() {
         def.Category = MachineCategory::Arcade;
         def.Manufacturer = "Namco";
         def.Variants.push_back(MachineVariant{VariantId(entry.variant), "Base"});
-        const NamcoMappyMachine::Board board = entry.board;
-        def.Factory = [board](const VariantId&, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+        if (entry.second_variant != nullptr) def.Variants.push_back(MachineVariant{VariantId(entry.second_variant), entry.second_variant});
+        def.Factory = [entry](const VariantId& variant, const MachineResources& resources) -> std::unique_ptr<IMachine> {
+            const NamcoMappyMachine::Board board =
+                entry.second_variant != nullptr && variant == VariantId(entry.second_variant) ? entry.second_board : entry.board;
             std::vector<std::uint8_t> sub_rom;
             std::vector<std::uint8_t> wave_rom;
             if (const ResolvedResource* sub = resources.Find("sub")) sub_rom.assign(sub->Data(), sub->Data() + sub->Size());

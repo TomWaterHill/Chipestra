@@ -1,0 +1,63 @@
+<chipestra>
+  <game id="othunderj" title="オペレーションサンダーボルト" manufacturer="Taito"
+        machine="TAITO_OTHUNDER" variant="OTHUNDER_BASE"
+        archive="othunder" level_gain_db="-4.0">
+    <resources>
+      <rom name="soundcpu" file="b67-13.ic40" size="65536" crc32="2936b4b1"/>
+      <rom name="adpcma1" file="b67-08.ic67" size="524288" crc32="458f41fb"/>
+      <rom name="adpcmb" file="b67-07.ic44" size="524288" crc32="4f834357"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
+      <track id="C07" title="Master of Dragon" command="0x07" loops="false"/>
+      <track id="C40" title="[SFX] Voice &quot;Operation Thunderbolt&quot;" command="0x40" loops="false"/>
+      <track id="C13" title="Insert Coin" command="0x13" loops="false"/>
+      <track id="C08" title="Welcome to Fighting World!!" command="0x08" loops="false"/>
+      <track id="C41" title="[SFX] Voice &quot;Operation init...&quot;" command="0x41" loops="false"/>
+      <track id="C09" title="Mission Clear 1" command="0x09" loops="false"/>
+      <track id="C0A" title="Mission Clear 2" command="0x0a" loops="false"/>
+      <track id="C0B" title="Mission Clear 3" command="0x0b" loops="false"/>
+      <track id="C0C" title="Mission Clear 4" command="0x0c" loops="false"/>
+      <track id="C0D" title="Mission Clear 5" command="0x0d" loops="false"/>
+      <track id="C0E" title="Mission Clear 6" command="0x0e" loops="false"/>
+      <track id="C0F" title="Mission Clear 7" command="0x0f" loops="false"/>
+      <track id="C10" title="Mission Clear 8" command="0x10" loops="false"/>
+      <track id="C51" title="[SFX] Voice &quot;Escape Succesful&quot;" command="0x51" loops="false"/>
+      <track id="C55" title="[SFX] Voice &quot;Misson Complete...&quot;" command="0x55" loops="false"/>
+      <track id="C56" title="[SFX] Voice &quot;Now...&quot;" command="0x56" loops="false"/>
+      <track id="C57" title="[SFX] Voice &quot;Nobody...&quot;" command="0x57" loops="false"/>
+      <track id="C12" title="We Have Fight For Liberty" command="0x12"/>
+      <track id="C11" title="Game Over" command="0x11" loops="false"/>
+      <track id="C42" title="[SFX] Voice - Stage 1 Intro" command="0x42" loops="false"/>
+      <track id="C43" title="[SFX] Voice - Stage 2 Intro" command="0x43" loops="false"/>
+      <track id="C44" title="[SFX] Voice - Stage 3 Intro" command="0x44" loops="false"/>
+      <track id="C45" title="[SFX] Voice - Stage 4 Intro" command="0x45" loops="false"/>
+      <track id="C46" title="[SFX] Voice - Stage 5 Intro" command="0x46" loops="false"/>
+      <track id="C47" title="[SFX] Voice - Stage 6 Intro" command="0x47" loops="false"/>
+      <track id="C48" title="[SFX] Voice - Stage 7 Intro" command="0x48" loops="false"/>
+      <track id="C49" title="[SFX] Voice - Stage 8 Intro" command="0x49" loops="false"/>
+      <track id="C4A" title="[SFX] Voice - Stage 1 Clear" command="0x4a" loops="false"/>
+      <track id="C4B" title="[SFX] Voice - Stage 2 Clear" command="0x4b" loops="false"/>
+      <track id="C4C" title="[SFX] Voice - Stage 3 Clear" command="0x4c" loops="false"/>
+      <track id="C4D" title="[SFX] Voice - Stage 4 Clear" command="0x4d" loops="false"/>
+      <track id="C4E" title="[SFX] Voice - Stage 5 Clear" command="0x4e" loops="false"/>
+      <track id="C4F" title="[SFX] Voice - Stage 6 Clear" command="0x4f" loops="false"/>
+      <track id="C50" title="[SFX] Voice - Stage 7 Clear" command="0x50" loops="false"/>
+      <track id="C53" title="[SFX] Voice - Game Over A" command="0x53" loops="false"/>
+      <track id="C52" title="[SFX] Voice - Game Over B" command="0x52" loops="false"/>
+      <track id="C54" title="[SFX] Voice - Game Over C" command="0x54" loops="false"/>
+      <track id="C58" title="[SFX] Voice - Enemy A" command="0x58" loops="false"/>
+      <track id="C59" title="[SFX] Voice - Enemy B" command="0x59" loops="false"/>
+      <track id="C5A" title="[SFX] Voice - Enemy C" command="0x5a" loops="false"/>
+      <track id="C5B" title="[SFX] Voice - Enemy D" command="0x5b" loops="false"/>
+      <track id="C5C" title="[SFX] Voice - Hostage A" command="0x5c" loops="false"/>
+      <track id="C5D" title="[SFX] Voice - Hostage B" command="0x5d" loops="false"/>
+      <track id="C5E" title="[SFX] Voice - Hostage C" command="0x5e" loops="false"/>
+      <track id="C5F" title="[SFX] Voice - Hostage D" command="0x5f" loops="false"/>
+      <track id="C60" title="[SFX] Voice - Hostage E" command="0x60" loops="false"/>
+      <track id="C61" title="[SFX] Voice - Hostage F" command="0x61" loops="false"/>
+      <track id="C67" title="[SFX] Voice - Hostage G" command="0x67" loops="false"/>
+      <track id="C66" title="All ADPCM Data Test" command="0x66" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

@@ -9,7 +9,7 @@
       <rom name="audio2" file="tc1-22.3m" size="32768" crc32="9f5a3e98"/>
     </resources>
     <tracks>
-      <track id="STOP" title="演奏停止" command="0x00" type="control"/>
+      <track id="STOP" title="Music Stop" command="0x00" type="control"/>
       <track id="C07" title="CREDIT" command="0x07" loops="false"/>
       <track id="C0E" title="コマンドスタート" command="0x0E" loops="false"/>
       <track id="C01" title="メインテーマ" command="0x01"/>

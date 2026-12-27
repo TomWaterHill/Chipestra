@@ -1,0 +1,30 @@
+<chipestra>
+  <game id="sectionza" title="セクションZ" manufacturer="Capcom"
+        machine="CAPCOM_LWINGS" variant="LWINGS_BASE"
+        archive="sectionza" level_gain_db="-1.1">
+    <resources>
+      <rom name="soundcpu" file="11e_sz04.bin" size="32768" crc32="a6073566" archive="sectionz"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0xFF" type="control"/>
+      <track id="C18" title="START (SECTION →A)" command="0x18" loops="false"/>
+      <track id="C19" title="BGM 1 (SECTION A→E)" command="0x19"/>
+      <track id="C1F" title="POINT CLEAR" command="0x1f" loops="false"/>
+      <track id="C22" title="GAME OVER" command="0x22" loops="false"/>
+      <track id="C1A" title="BGM 2 (SECTION F→J)" command="0x1a"/>
+      <track id="C1B" title="BGM 3 (SECTION K→O)" command="0x1b"/>
+      <track id="C1C" title="BGM 4 (SECTION P→T)" command="0x1c"/>
+      <track id="C1D" title="BGM 5 (SECTION U→Z)" command="0x1d"/>
+      <track id="C1E" title="EL-BRAIN (LAST BOSS)" command="0x1e"/>
+      <track id="C20" title="ENDING (SECTION →E)" command="0x20"/>
+      <track id="C23" title="NAME ENTRY" command="0x23"/>
+      <track id="C24" title="CONTINUE?" command="0x24"/>
+      <track id="C21" title="EXTEND PLAYER" command="0x21" loops="false"/>
+      <track id="C25" title="CREDIT" command="0x25" loops="false"/>
+      <track id="C26" title="RANKING (NAME ENTRY END)" command="0x26" loops="false"/>
+      <track id="C05" title="SE 死亡" command="0x05" loops="false"/>
+      <track id="C0C" title="SE 虫" command="0x0c" loops="false"/>
+      <track id="C0D" title="SE アイテム" command="0x0d" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

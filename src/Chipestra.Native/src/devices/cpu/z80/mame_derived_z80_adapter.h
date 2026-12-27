@@ -74,6 +74,10 @@ public:
     // drivers that busy-poll a chip status register need it fresh at the
     // moment of the IN). Not part of IZ80Core. Reset to 0 at the top of every
     // Execute().
+    // The upper byte of the address bus during the latest IN or OUT (A or B, depending on the instruction); the
+    // I/O callbacks receive the low byte only, and some boards decode both.
+    std::uint8_t IoAddressHigh() const { return ioAddressHigh_; }
+
     std::uint64_t CyclesConsumedThisCall() const { return cyclesConsumedThisCall_; }
 
     // Diagnostic-only: invoked for every opcode fetch with the PC the byte was
@@ -137,6 +141,7 @@ private:
     MemoryWriteFn memoryWrite_;
     IoReadFn ioRead_;
     IoWriteFn ioWrite_;
+    std::uint8_t ioAddressHigh_ = 0;
     InterruptAckFn interruptAck_;
     OpcodeFetchObserver opcodeFetchObserver_;
     MemoryWriteObserver memoryWriteObserver_;

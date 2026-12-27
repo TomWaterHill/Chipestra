@@ -112,14 +112,15 @@ std::vector<float> RenderWeighted(IMachine& machine, LogicalChannelSink& sink, s
 
 void NamcoMappyMachinesAreRegistered() {
     std::printf("NamcoMappyMachinesAreRegistered\n");
-    const char* ids[] = {"NAMCO_SUPERPAC", "NAMCO_MAPPY", "NAMCO_TOYPOP", "NAMCO_LIBLRABL", "NAMCO_GAPLUS"};
+    const char* ids[] = {"NAMCO_SUPERPAC", "NAMCO_MAPPY", "NAMCO_LIBLRABL", "NAMCO_GAPLUS"};
     for (const char* id : ids) {
         const MachineDefinition* def = DefaultMachineRegistry().Find(MachineId(id));
         Check(def != nullptr, "catalog: the Mappy-family board is registered in the default MachineRegistry");
         if (def != nullptr) {
             Check(def->Category == MachineCategory::Arcade, "catalog: the board is an arcade board");
             Check(def->Manufacturer == "Namco", "catalog: the board's manufacturer is Namco");
-            Check(def->Variants.size() == 1, "catalog: the board has one variant");
+            const std::size_t variants = def->Id == MachineId("NAMCO_LIBLRABL") ? 2u : 1u;  // Libble Rabble and Toypop
+            Check(def->Variants.size() == variants, "catalog: the board has its variants");
         }
     }
 }

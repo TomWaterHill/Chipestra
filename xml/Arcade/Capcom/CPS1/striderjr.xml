@@ -1,0 +1,48 @@
+<chipestra>
+  <game id="striderjr" title="ストライダー飛竜" manufacturer="Capcom"
+        machine="CAPCOM_CPS1" variant="CPS1_BASE"
+        archive="striderjr" level_gain_db="-6.9">
+    <resources>
+      <rom name="soundcpu" file="sth_09.12a" size="65536" crc32="08d63519"/>
+      <rom name="oki0" file="18.11c" size="131072" crc32="4386bc80" archive="strider"/>
+      <rom name="oki1" file="19.12c" size="131072" crc32="444536d7" archive="strider"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0xFF" type="control"/>
+      <track id="C14" title="Credit" command="0x14" loops="false"/>
+      <track id="C11" title="Range of Defense (Stage 1 Introduction)" command="0x11" loops="false"/>
+      <track id="C00" title="Knock Over! (Stage 1 BGM 1)" command="0x00"/>
+      <track id="C04" title="Blow (Mid Boss)" command="0x04"/>
+      <track id="C01" title="Insensate Cathedral (Stage 1 BGM 2)" command="0x01"/>
+      <track id="C02" title="Wild Beast (Stage 1 BGM 3)" command="0x02"/>
+      <track id="C03" title="Bullets Corridor (Stage 1 BGM 4)" command="0x03"/>
+      <track id="C05" title="Ouroboros -Iron Reign- (Big Boss)" command="0x05"/>
+      <track id="C12" title="Stage 2 Introduction" command="0x12" loops="false"/>
+      <track id="C06" title="Siberian Mine Shaft (Big Boss: Kong)" command="0x06"/>
+      <track id="C07" title="Driving Wheel (Stage 2 BGM 1)" command="0x07"/>
+      <track id="C08" title="Dash Away (Stage 2 BGM 2)" command="0x08"/>
+      <track id="C09" title="Cloud Sea (Stage 2 BGM 3)" command="0x09"/>
+      <track id="C10" title="Fuujin (Big Boss: Sky)" command="0x10"/>
+      <track id="C0F" title="Stage Clear" command="0x0f" loops="false"/>
+      <track id="C13" title="Stage 3 Introduction" command="0x13" loops="false"/>
+      <track id="C0A" title="Ring (Start 1)" command="0x0a" loops="false"/>
+      <track id="C16" title="Beset (Start 2)" command="0x16" loops="false"/>
+      <track id="C0B" title="Valley and River (Stage 3 BGM 1)" command="0x0b"/>
+      <track id="C0C" title="Bark (Stage 3 BGM 2)" command="0x0c"/>
+      <track id="C0D" title="The Devil in Africa (Big Boss)" command="0x0d"/>
+      <track id="C18" title="Short Spin (Stage 4 BGM 1)" command="0x18"/>
+      <track id="C19" title="Reverse Minor G (Stage 4 BGM 2)" command="0x19"/>
+      <track id="C1A" title="Seize! (Big Boss)" command="0x1a"/>
+      <track id="C1F" title="Stage 5 Introduction" command="0x1f" loops="false"/>
+      <track id="C1B" title="Hiryu (Stage 5 BGM 1)" command="0x1b"/>
+      <track id="C1C" title="Speed of Countercharge (Stage 5 BGM 2)" command="0x1c"/>
+      <track id="C1D" title="The Dark Lord, Grand Master (Big Boss)" command="0x1d"/>
+      <track id="C20" title="Clear" command="0x20" loops="false"/>
+      <track id="C21" title="And Then.. (Ending)" command="0x21"/>
+      <track id="C22" title="Ranking" command="0x22" loops="false"/>
+      <track id="C0E" title="Game Over" command="0x0e" loops="false"/>
+      <track id="C15" title="Continue" command="0x15" loops="false"/>
+      <track id="C17" title="Ring (Start 1) alt." command="0x17" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>

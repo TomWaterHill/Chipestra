@@ -1,0 +1,61 @@
+<chipestra>
+  <game id="sfzch" title="ストリートファイターZERO" manufacturer="Capcom"
+        machine="CAPCOM_CPS1" variant="CPS_CHANGER"
+        archive="sfzch" level_gain_db="-2.3">
+    <resources>
+      <rom name="soundcpu" file="sfz_09.12a" size="65536" crc32="c772628b"/>
+      <rom name="oki0" file="sfz_18.11c" size="131072" crc32="61022b2d"/>
+      <rom name="oki1" file="sfz_19.12c" size="131072" crc32="3b5886d5"/>
+    </resources>
+    <tracks>
+      <track id="STOP" title="Music Stop" command="0xFF" type="control"/>
+      <track id="C0D" title="Opening Demo" command="0x0d" loops="false"/>
+      <track id="C0E" title="Player Select" command="0x0e"/>
+      <track id="C0F" title="VS." command="0x0f" loops="false"/>
+      <track id="C01" title="Ryu: Stage" command="0x01"/>
+      <track id="C15" title="Ryu: Ending" command="0x15"/>
+      <track id="C09" title="Charlie (Nash): Stage" command="0x09"/>
+      <track id="C1D" title="Charlie (Nash): Ending" command="0x1d"/>
+      <track id="C03" title="Chun-Li: Stage" command="0x03"/>
+      <track id="C17" title="Chun-Li: Ending" command="0x17" loops="false"/>
+      <track id="C06" title="Adon: Stage" command="0x06"/>
+      <track id="C1A" title="Adon: Ending" command="0x1a"/>
+      <track id="C08" title="Guy: Stage" command="0x08"/>
+      <track id="C1C" title="Guy: Ending" command="0x1c"/>
+      <track id="C0B" title="Akuma (Gouki): Stage" command="0x0b"/>
+      <track id="C1F" title="Akuma (Gouki): Ending" command="0x1f"/>
+      <track id="C10" title="Stage End" command="0x10" loops="false"/>
+      <track id="C11" title="Continue" command="0x11"/>
+      <track id="C12" title="Here Comes The New Challenger" command="0x12" loops="false"/>
+      <track id="C02" title="Ken: Stage" command="0x02"/>
+      <track id="C16" title="Ken: Ending" command="0x16"/>
+      <track id="C05" title="Sodom: Stage" command="0x05"/>
+      <track id="C19" title="Sodom: Ending" command="0x19"/>
+      <track id="C0A" title="Rose: Stage" command="0x0a"/>
+      <track id="C1E" title="Rose: Ending" command="0x1e"/>
+      <track id="C07" title="Birdie: Stage" command="0x07"/>
+      <track id="C1B" title="Birdie: Ending" command="0x1b"/>
+      <track id="C04" title="Sagat: Stage" command="0x04"/>
+      <track id="C18" title="Sagat: Ending" command="0x18"/>
+      <track id="C0C" title="M. Bison: Stage" command="0x0c"/>
+      <track id="C20" title="M. Bison: Ending" command="0x20"/>
+      <track id="C28" title="Dan: Stage" command="0x28"/>
+      <track id="C29" title="Dan: Ending" command="0x29"/>
+      <track id="C21" title="Credits Roll" command="0x21"/>
+      <track id="C13" title="Game Over" command="0x13" loops="false"/>
+      <track id="C14" title="Ranking Display" command="0x14" loops="false"/>
+      <track id="C39" title="[SFX] #39" command="0x39" loops="false"/>
+      <track id="C3A" title="[SFX] #3A" command="0x3a" loops="false"/>
+      <track id="C3B" title="[SFX] #3B" command="0x3b" loops="false"/>
+      <track id="C3C" title="[SFX] #3C" command="0x3c" loops="false"/>
+      <track id="C3D" title="[SFX] #3D" command="0x3d" loops="false"/>
+      <track id="C3E" title="[SFX] #3E" command="0x3e" loops="false"/>
+      <track id="C3F" title="[SFX] #3F" command="0x3f" loops="false"/>
+      <track id="C40" title="[SFX] #40" command="0x40" loops="false"/>
+      <track id="C42" title="[SFX] #42" command="0x42" loops="false"/>
+      <track id="C43" title="[SFX] #43" command="0x43" loops="false"/>
+      <track id="C44" title="[SFX] #44" command="0x44" loops="false"/>
+      <track id="C61" title="[SFX] #61" command="0x61" loops="false"/>
+    </tracks>
+  </game>
+</chipestra>
